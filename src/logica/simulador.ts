@@ -44,11 +44,11 @@ export const MODOS: Modo[] = [
   { id: 'medium-standard', nome: 'Médio · Padrão', dif: 'medium', ini: 1, fim: 60, vidas: 150, dinheiro: 650 },
   { id: 'military-only', nome: 'Médio · Só Militares', dif: 'medium', ini: 1, fim: 60, vidas: 150, dinheiro: 650, categorias: ['Military'] },
   { id: 'reverse', nome: 'Médio · Reverso', dif: 'medium', ini: 1, fim: 60, vidas: 150, dinheiro: 650, nota: 'Os balões vêm pelo caminho ao contrário: as posições sugeridas continuam valendo, mas a "entrada" vira a saída.' },
-  { id: 'apopalypse', nome: 'Médio · Apopalypse', dif: 'medium', ini: 1, fim: 60, vidas: 150, dinheiro: 650, nota: 'As rodadas vêm sem pausa: o simulador conta como rodadas normais, então compre antes.' },
+  { id: 'apopalypse', nome: 'Médio · Apopalypse', dif: 'medium', ini: 1, fim: 60, vidas: 150, dinheiro: 650, indisponivel: 'No Apopalypse os balões são sorteados a cada partida e vêm sem pausa (Bloons Wiki): não dá pra planejar rodada a rodada. Escolha outro modo.' },
   { id: 'hard-standard', nome: 'Difícil · Padrão', dif: 'hard', ini: 3, fim: 80, vidas: 100, dinheiro: 650 },
   { id: 'magic-only', nome: 'Difícil · Só Mágicos', dif: 'hard', ini: 3, fim: 80, vidas: 100, dinheiro: 650, categorias: ['Magic'] },
   { id: 'double-hp-moabs', nome: 'Difícil · MOABs com vida dobrada', dif: 'hard', ini: 3, fim: 80, vidas: 100, dinheiro: 650, moab_pct: 200 },
-  { id: 'half-cash', nome: 'Difícil · Metade do dinheiro', dif: 'hard', ini: 3, fim: 80, vidas: 100, dinheiro: 650, metade: true, nota: 'Todo o dinheiro ganho é cortado pela metade. Confira o dinheiro inicial no jogo.' },
+  { id: 'half-cash', nome: 'Difícil · Metade do dinheiro', dif: 'hard', ini: 3, fim: 80, vidas: 100, dinheiro: 325, metade: true, nota: 'Metade do dinheiro inicial ($325), dos estouros e do bônus de fim de rodada (Blooncyclopedia, página Half Cash).' },
   { id: 'abr', nome: 'Difícil · ABR (rodadas alternativas)', dif: 'hard', ini: 3, fim: 80, vidas: 100, dinheiro: 650, indisponivel: 'As rodadas alternativas (ABR) não estão no rounds.json. Escolha outro modo.' },
   { id: 'impoppable', nome: 'Impoppable', dif: 'impoppable', ini: 6, fim: 100, vidas: 1, dinheiro: 650 },
   { id: 'chimps', nome: 'CHIMPS', dif: 'hard', ini: 6, fim: 100, vidas: 1, dinheiro: 650, chimps: true, nota: 'Sem renda extra, sem Conhecimento Símio, sem poderes, sem vender. Preços do Difícil.' },
@@ -98,9 +98,25 @@ export const AVISOS_SIMULADOR = [
   `Os números de cada upgrade vêm do campo "muda" do towers.json. Upgrade sem número (171 de 405) conta como ${PESO_SEM_NUMERO * 100}% do que o macaco já rendia por dólar gasto.`,
   `Quando o desafio não limita, a estratégia usa no máximo ${MAX_COPIAS_PADRAO} do mesmo macaco (pra caber no mapa e ficar simples).`,
   'Herói entra no nível 1 (ou 3 com o Conhecimento "Empowered Heroes"): no jogo ele sobe de nível e fica mais forte.',
-  'Da rodada 81 em diante os MOABs ganham vida extra no jogo; o simulador não conta isso.',
-  'Dinheiro: estouros + bônus de fim de rodada (100 + rodada) do rounds.json. Banana Farm e outras rendas não são usadas nas estratégias.',
+  'Da rodada 81 em diante valem as regras de Freeplay (Bloons Wiki): Cerâmica vira Supercerâmica, balão comum solta só 1 filho, MOABs ganham vida (+2% por rodada até a 100, +5% da 101 à 124, +15% depois) e todos os balões ficam mais rápidos (+2% por rodada; na 101 pula pra 1,6×).',
+  'Dinheiro: total da rodada no rounds.json (estouros + bônus de fim de rodada). Da rodada 51 em diante o wiki corta também o bônus pela mesma taxa dos estouros; o simulador usa esse número (o menor). ⚠ Conferir no jogo. Banana Farm e outras rendas não são usadas nas estratégias.',
+  `Reserva: em cada rodada o plano guarda ${FOLGA_DINHEIRO * 100}% do dinheiro que tinha no começo dela, a não ser que falte algo JÁ naquela rodada.`,
 ];
+
+/* ======================= Regras de Freeplay (rodada 81+) ======================= */
+// Fonte: Bloons Wiki, "Late Game and Freeplay (BTD6)" (HP Ramping e Speed Ramping), consultado em 12/12/2026.
+export const FREEPLAY_DESDE = 81;
+export function rampaVidaMoab(r: number): number {
+  if (r <= 80) return 1;
+  if (r <= 100) return 1 + (r - 80) * 0.02; // r100 = 1,4×
+  if (r <= 124) return 1.4 + (r - 100) * 0.05; // r124 = 2,6×
+  return 2.6 + (r - 124) * 0.15; // até a 150 (r150 = 6,5×)
+}
+export function rampaVelocidade(r: number): number {
+  if (r <= 80) return 1;
+  if (r <= 100) return 1 + (r - 80) * 0.02; // r100 = 1,4×
+  return 1.6 + (r - 101) * 0.02; // até a 150 (r101 = 1,6×, r150 = 2,58×)
+}
 
 /* ======================= Conhecimento Símio ativo ======================= */
 export function pontosMKAtivos(d: Desafio): string[] {
@@ -224,22 +240,30 @@ function capsHeroi(ctx: Contexto, h: Heroi) {
 
 /* ======================= Rodadas: vida e exigências ======================= */
 interface Grupo { balao: Balao; qtd: number; props: string[]; req: Set<Cap> }
-interface InfoRodada { rodada: number; grupos: Grupo[]; vidaNormal: number; vidaMoab: number; renda: number; ameacas: string[] }
+interface InfoRodada {
+  rodada: number; grupos: Grupo[]; vidaNormal: number; vidaMoab: number; renda: number; ameacas: string[];
+  tempo: number; // segundos que um balão leva pra atravessar o mapa nesta rodada (com a velocidade de Freeplay)
+}
 
-function vidaBalao(ctx: Contexto, b: Balao, props: string[]): { normal: number; moab: number } {
+function vidaBalao(ctx: Contexto, b0: Balao, props: string[], rodada: number): { normal: number; moab: number } {
   const md = ctx.d.modificadores;
   const modo = modoPorId(ctx.d.modo);
+  const freeplay = rodada >= FREEPLAY_DESDE;
+  // Freeplay: toda Cerâmica vira Supercerâmica
+  const b = freeplay && b0.id === 'ceramic' ? balaoPorId('super-ceramic') ?? b0 : b0;
   let v = props.includes('fortified') && b.vida_fortified ? b.vida_fortified : b.vida;
   v *= md.vida_baloes_pct / 100;
   if (b.id === 'ceramic' || b.id === 'super-ceramic') v *= md.vida_ceramica_pct / 100;
-  if (b.classe === 'moab') v *= (md.vida_moab_pct / 100) * ((modo.moab_pct ?? 100) / 100);
+  if (b.classe === 'moab') v *= (md.vida_moab_pct / 100) * ((modo.moab_pct ?? 100) / 100) * rampaVidaMoab(rodada);
   const out = b.classe === 'moab' ? { normal: 0, moab: v } : { normal: v, moab: 0 };
-  // filhos herdam camo e regrow (fortified não passa pros filhos)
-  const herda = props.filter((p) => p !== 'fortified');
-  for (const f of b.filhos) {
+  // filhos herdam camo, regrow e fortified (o RBE fortificado do wiki conta os filhos fortificados: MOAB 856 = 400 + 4 × 114)
+  let filhos = b.filhos;
+  // Freeplay: balão comum solta só 1 filho (a Zebra solta só o Branco)
+  if (freeplay && b.classe !== 'moab' && filhos.length) filhos = [{ ...(filhos.find((f) => f.id === 'white') ?? filhos[0]), qtd: 1 }];
+  for (const f of filhos) {
     const fb = balaoPorId(f.id);
     if (!fb) continue;
-    const sub = vidaBalao(ctx, fb, [...herda, ...(f.props || [])]);
+    const sub = vidaBalao(ctx, fb, [...props, ...(f.props || [])], rodada);
     out.normal += sub.normal * f.qtd;
     out.moab += sub.moab * f.qtd;
   }
@@ -258,14 +282,14 @@ function infoRodadas(ctx: Contexto): Map<number, InfoRodada> {
       const req = exigenciasCompletas(b, g.props);
       if (g.props.includes('camo')) req.add('camo');
       grupos.push({ balao: b, qtd: g.qtd, props: g.props, req });
-      const v = vidaBalao(ctx, b, g.props);
+      const v = vidaBalao(ctx, b, g.props, r.rodada);
       vn += v.normal * g.qtd;
       vm += v.moab * g.qtd;
     }
-    const bonus = 100 + r.rodada;
-    const estouros = r.dinheiro_estouros ?? (r.dinheiro_total !== null ? r.dinheiro_total - bonus : 0);
-    const renda = ctx.semRenda ? 0 : Math.round((estouros + bonus) * ctx.multRenda);
-    out.set(r.rodada, { rodada: r.rodada, grupos, vidaNormal: vn, vidaMoab: vm, renda, ameacas: r.ameacas });
+    // total do wiki (estouros + bônus); se faltar, estouros + 100 + rodada
+    const total = r.dinheiro_total ?? (r.dinheiro_estouros ?? 0) + 100 + r.rodada;
+    const renda = ctx.semRenda ? 0 : Math.round(total * ctx.multRenda);
+    out.set(r.rodada, { rodada: r.rodada, grupos, vidaNormal: vn, vidaMoab: vm, renda, ameacas: r.ameacas, tempo: ctx.tempo / rampaVelocidade(r.rodada) });
   }
   return out;
 }
@@ -328,8 +352,8 @@ function forcaDefesa(ctx: Contexto, torres: TorreSim[]): Forca {
 }
 /** Quantas vezes a força passa a vida da rodada (o menor entre balões normais e MOABs). */
 function folgaForca(ctx: Contexto, f: Forca, r: InfoRodada): number {
-  const a = r.vidaNormal > 0 ? (f.normal * ctx.tempo) / r.vidaNormal : Infinity;
-  const b = r.vidaMoab > 0 ? (f.moab * ctx.tempo) / r.vidaMoab : Infinity;
+  const a = r.vidaNormal > 0 ? (f.normal * r.tempo) / r.vidaNormal : Infinity;
+  const b = r.vidaMoab > 0 ? (f.moab * r.tempo) / r.vidaMoab : Infinity;
   return Math.min(a, b);
 }
 
@@ -534,6 +558,9 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
     const info = rodadas.get(r);
     if (!info) continue;
     const inicio = dinheiro;
+    // reserva da rodada: 15% do dinheiro do começo dela (não 15% do que sobra a cada compra)
+    const reserva = inicio * FOLGA_DINHEIRO;
+    const cabe = (preco: number) => dinheiro - preco >= reserva;
     const proximas = [info, rodadas.get(r + 1)].filter((x): x is InfoRodada => !!x);
     const gruposJanela = proximas.flatMap((x) => x.grupos);
     let gastouSemFolga = false;
@@ -542,7 +569,7 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
     // 1) herói (se a variante usa um): coloca assim que der
     if (heroiPendente) {
       const p = precoHeroi(ctx, heroiPendente);
-      if (p <= dinheiro * (1 - FOLGA_DINHEIRO)) {
+      if (cabe(p)) {
         const pos = posicaoPara(heroiPendente);
         const t: TorreSim = { idx: torres.length + 1, tipo: 'heroi', id: heroiPendente.id, cp: [0, 0, 0], celula: pos.celula, posicao: pos.texto, desde: r };
         torres.push(t);
@@ -563,7 +590,7 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
       const passo = proximoPasso(plano);
       if (!passo) { plano = null; continue; }
       const preco = passo.tipo === 'colocar' ? precoColocar(plano.macaco) : precoSubir(plano.torre!, passo.caminho!);
-      const cabeComFolga = preco <= dinheiro * (1 - FOLGA_DINHEIRO);
+      const cabeComFolga = cabe(preco);
       if (!(cabeComFolga || (urgente && preco <= dinheiro))) break;
       if (!cabeComFolga) gastouSemFolga = true;
       if (passo.tipo === 'colocar') plano.torre = colocar(r, plano.macaco, plano.motivo, !cabeComFolga);
@@ -577,7 +604,7 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
       const urgente = folgaForca(ctx, forcaDefesa(ctx, torres), info) < 1;
       const melhor = melhorCompraDeForca(ctx, v, liberados, torres, proximas, limite, qtd, podeSubir, precoSubir, precoColocar);
       if (!melhor) break;
-      const cabeComFolga = melhor.preco <= dinheiro * (1 - FOLGA_DINHEIRO);
+      const cabeComFolga = cabe(melhor.preco);
       if (!(cabeComFolga || (urgente && melhor.preco <= dinheiro))) break;
       if (!cabeComFolga) gastouSemFolga = true;
       const motivo = 'Mais força pra ' + (proximas.some((x) => x.vidaMoab > 0) ? 'MOABs e balões' : 'estourar os balões');
@@ -658,8 +685,8 @@ function melhorCompraDeForca(
   podeSubir: (t: TorreSim, i: number) => boolean, precoSubir: (t: TorreSim, i: number) => number, precoColocar: (m: Macaco) => number,
 ): { tipo: 'colocar' | 'upgrade'; macaco?: Macaco; torre?: TorreSim; caminho?: number; preco: number } | null {
   const atual = forcaDefesa(ctx, torres);
-  const precisaN = Math.max(...proximas.map((x) => x.vidaNormal)) * FOLGA_FORCA / ctx.tempo;
-  const precisaM = Math.max(...proximas.map((x) => x.vidaMoab)) * FOLGA_FORCA / ctx.tempo;
+  const precisaN = Math.max(...proximas.map((x) => x.vidaNormal / x.tempo)) * FOLGA_FORCA;
+  const precisaM = Math.max(...proximas.map((x) => x.vidaMoab / x.tempo)) * FOLGA_FORCA;
   const nota = (f: Forca) => {
     const ganhoN = precisaN > 0 ? Math.min(f.normal, Math.max(0, precisaN - atual.normal)) / precisaN : 0;
     const ganhoM = precisaM > 0 ? Math.min(f.moab, Math.max(0, precisaM - atual.moab)) / precisaM : 0;
@@ -705,8 +732,12 @@ export function gerarEstrategias(d: Desafio): Resultado {
   if (modo.nota) avisos.push(modo.nota);
   if (!ctx.mapa.caminho) avisos.push(`O mapa ${ctx.mapa.nome.pt} ainda não tem caminho traçado: as posições são só uma orientação (perto da pista).`);
   if (!ctx.mapa.comprimento_rbs) avisos.push(`O mapa não tem o tempo de travessia no maps.json: usei ${TEMPO_PADRAO_S} s.`);
-  if (d.rodada_final > 80) avisos.push('Rodadas acima de 80: MOABs no jogo têm vida extra que o simulador não conta.');
-  if (liberados.some((m) => m.onde_coloca === 'agua') && ctx.mapa.agua === null) avisos.push('Não sei se esse mapa tem água: macacos de água podem não caber.');
+  if (d.rodada_final >= FREEPLAY_DESDE) avisos.push(`Rodadas ${FREEPLAY_DESDE}+: contei as regras de Freeplay (Supercerâmica, MOABs com mais vida e balões mais rápidos). Mesmo assim é a parte mais difícil: deixe folga.`);
+  const herois = d.herois.map(heroiPorId).filter((h): h is Heroi => !!h && !(h.onde_coloca === 'agua' && ctx.mapa.agua === false));
+  const usaAgua = liberados.some((m) => m.onde_coloca === 'agua') || herois.some((h) => h.onde_coloca === 'agua');
+  if (usaAgua && ctx.mapa.agua === null) avisos.push('Não sei se esse mapa tem água: macacos de água podem não caber.');
+  if (usaAgua && ctx.mapa.agua_nota) avisos.push(`Água neste mapa: ${ctx.mapa.agua_nota}`);
+  if (ctx.mapa.agua === false && d.herois.includes('admiral-brickell')) avisos.push('O Admiral Brickell fica de fora: ele só vai na água e este mapa não tem água pra macaco.');
 
   // variantes: equilibrada, foco em cada um dos melhores atacantes, e com herói
   const atacantes = liberados
@@ -715,7 +746,6 @@ export function gerarEstrategias(d: Desafio): Resultado {
     .sort((a, b) => b.valor - a.valor);
   const variantes: Variante[] = [{ id: 'equilibrada', nome: 'Equilibrada', descricao: 'Usa o macaco que der mais força pelo preço em cada momento.', foco: null, heroi: null }];
   for (const { m } of atacantes.slice(0, 4)) variantes.push({ id: 'foco-' + m.id, nome: 'Foco em ' + m.nome.pt, descricao: `A força vem do ${m.nome.pt}; os outros macacos só entram pra detectar/estourar o que falta.`, foco: m.id, heroi: null });
-  const herois = d.herois.map(heroiPorId).filter((h): h is Heroi => !!h);
   const heroisBons = herois
     .map((h) => { const f = forcaHeroi(ctx, h); return { h, valor: (f.normal + f.moab) / h.preco[ctx.dif] }; })
     .sort((a, b) => b.valor - a.valor).slice(0, 3);

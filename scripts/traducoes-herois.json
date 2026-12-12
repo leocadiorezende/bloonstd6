@@ -235,7 +235,7 @@
       "Mais alcance. Mais dano em Fortified.",
       "A Bola de Luz fica muito melhor, e os bônus dos Sacrifícios ficam mais fortes e duram mais."
     ]},
-  "Admiral Brickell": { "estilo": "Naval, buff em torres de água, minas",
+  "Admiral Brickell": { "estilo": "Naval, buff em torres de água, minas", "onde_coloca": "agua",
     "stats": { "dano": 3, "perfuracao": 3, "projeteis": 1, "recarga_s": 0.8, "alcance": 50 },
     "caps": ["white", "lead", "purple", "frozen", "moab"], "caps_verificar": true,
     "ganha": { "7": ["camo"], "15": ["black", "remove_camo"] },

@@ -18,6 +18,16 @@ const MECANICA_DOC = {
   Erosion: 'A borda cai na água e leva as torres junto.', "Three Mines 'Round": 'Dá pra minerar cristais por dinheiro.',
 };
 const XP = { Beginner: 1.0, Intermediate: 1.1, Advanced: 1.2, Expert: 1.3 };
+// água com condição (campo "Water?" do wiki + docs/regras-base.md). agua = se dá pra usar macaco de água.
+const AGUA_COND = {
+  'One Two Tree': { agua: true, nota: 'A água só aparece a partir da rodada 4.' },
+  Cracked: { agua: true, nota: 'A água só fica livre depois de remover a pedra (custa dinheiro).' },
+  Encrypted: { agua: true, nota: 'A água do altar militar só aceita macacos Militares; as outras águas aceitam qualquer macaco de água.' },
+  'Ship Capture': { agua: true, nota: 'A água só fica livre depois de remover a escotilha (custa dinheiro).' },
+  Skates: { agua: true, nota: 'A água só libera depois (docs/regras-base.md). ⚠ Conferir no jogo quando.' },
+  '#Ouch': { agua: true, nota: 'O wiki diz "Yes (Removable)": a água depende de um objeto removível. ⚠ Conferir no jogo.' },
+  Ravine: { agua: false, nota: 'Tem rio, mas o wiki diz que a água é toda bloqueada: não dá pra colocar macaco de água. ⚠ Conferir no jogo.' },
+};
 
 const sim = (t) => (/^yes/i.test(t) ? true : /^no/i.test(t) ? false : null);
 const primeiroNum = (t) => { const m = (t || '').match(/\d+(?:\.\d+)?/); return m ? Number(m[0]) : null; };
@@ -34,6 +44,7 @@ for (const [dif, lista] of Object.entries(MAPAS)) {
     if (!p) { verif.push('dificuldade'); avisos.push('Sem página no wiki: ' + nome); }
     else if (difWiki && !difWiki.toLowerCase().startsWith(dif.toLowerCase())) { verif.push('dificuldade'); avisos.push(`${nome}: doc diz ${dif}, wiki diz ${difWiki}`); }
     const mid = id(nome);
+    if (/^yes./i.test(limparWiki(ib['water?'] || '')) && !AGUA_COND[nome]) avisos.push(`${nome}: água com condição no wiki ("${limparWiki(ib['water?'])}"), falta pôr em AGUA_COND`);
     const cam = caminhos[mid];
     if (!cam) verif.push('caminho');
     const detalhes = {
@@ -50,7 +61,8 @@ for (const [dif, lista] of Object.entries(MAPAS)) {
       dificuldade: dif,
       bonus_xp: XP[dif],
       update: UPDATE_DOC[nome] ?? null,
-      agua: sim(detalhes.agua || ''),
+      agua: AGUA_COND[nome]?.agua ?? sim(detalhes.agua || ''),
+      agua_nota: AGUA_COND[nome]?.nota ?? null,
       entradas: primeiroNum(detalhes.entradas),
       saidas: primeiroNum(detalhes.saidas),
       comprimento_rbs: primeiroNum(f('Length')),

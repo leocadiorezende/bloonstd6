@@ -52,7 +52,8 @@ const estiloEntrada = 'rounded-lg border-2 border-black bg-white px-2 py-1 font-
 
 export default function Desafio() {
   const [d, setD] = useState<TDesafio>(carregar);
-  const [resultado, setResultado] = useState<Resultado | null>(null);
+  // o resultado guarda o formulário usado: se você mexer depois, o plano mostrado não muda sozinho
+  const [resultado, setResultado] = useState<{ r: Resultado; d: TDesafio } | null>(null);
   const [calculando, setCalculando] = useState(false);
   const { setDif } = useDificuldade();
   useEffect(() => { localStorage.setItem(CHAVE, JSON.stringify(d)); }, [d]);
@@ -73,7 +74,8 @@ export default function Desafio() {
   const gerar = () => {
     setCalculando(true);
     setDif(d.dificuldade); // o resto do site passa a mostrar os preços dessa dificuldade
-    setTimeout(() => { setResultado(gerarEstrategias(d)); setCalculando(false); }, 30);
+    const usado = structuredClone(d);
+    setTimeout(() => { setResultado({ r: gerarEstrategias(usado), d: usado }); setCalculando(false); }, 30);
   };
 
   const mapasOrdenados = useMemo(() => {
@@ -130,7 +132,7 @@ export default function Desafio() {
 
           <Secao titulo="⚙ Modificadores">
             <div className="grid gap-2 sm:grid-cols-2">
-              <Marcar v={d.modificadores.dinheiro_dobro} on={(v) => { mudaMod({ dinheiro_dobro: v }); if (v && d.dinheiro_inicial === 650) muda({ dinheiro_inicial: 1300 }); if (!v && d.dinheiro_inicial === 1300) muda({ dinheiro_inicial: 650 }); }} texto="💰 Dinheiro em dobro" dica="Dobra estouros e bônus de fim de rodada (e o dinheiro inicial vai de $650 pra $1.300)" />
+              <Marcar v={d.modificadores.dinheiro_dobro} on={(v) => { mudaMod({ dinheiro_dobro: v }); if (modo.sem_renda) return; if (v && d.dinheiro_inicial === modo.dinheiro) muda({ dinheiro_inicial: modo.dinheiro * 2 }); if (!v && d.dinheiro_inicial === modo.dinheiro * 2) muda({ dinheiro_inicial: modo.dinheiro }); }} texto="💰 Dinheiro em dobro" dica="Dobra estouros e bônus de fim de rodada (e o dinheiro inicial do modo)" />
               <Marcar v={d.modificadores.poderes} on={(v) => mudaMod({ poderes: v })} texto="⚡ Poderes liberados" dica="O simulador nunca usa poderes" />
               <Marcar v={d.modificadores.vender} on={(v) => mudaMod({ vender: v })} texto="💸 Pode vender" dica="O simulador nunca vende" />
               <Marcar v={d.modificadores.renda_extra} on={(v) => mudaMod({ renda_extra: v })} texto="🍌 Renda extra (fazendas etc.)" dica="As estratégias não usam Banana Farm" />
@@ -175,7 +177,10 @@ export default function Desafio() {
         </button>
       </div>
 
-      {resultado && <Resultados r={resultado} d={d} />}
+      {resultado && JSON.stringify(resultado.d) !== JSON.stringify(d) && (
+        <p className="painel mb-3 p-3 text-center font-extrabold text-amber-800">⚠ Você mudou o formulário depois de gerar. O plano abaixo é do formulário antigo: aperte <b>Gerar estratégias</b> de novo.</p>
+      )}
+      {resultado && <Resultados r={resultado.r} d={resultado.d} />}
     </div>
   );
 }

@@ -63,6 +63,7 @@ export interface Heroi extends ComVerificar {
   id: string;
   nome: Nome;
   estilo: string;
+  onde_coloca: 'terra' | 'agua';
   preco: Preco;
   capacidades: Partial<Record<Cap, boolean>>;
   stats: Stats;
@@ -104,6 +105,7 @@ export interface Mapa extends ComVerificar {
   bonus_xp: number;
   update: number | null;
   agua: boolean | null;
+  agua_nota: string | null; // quando a água depende de algo (rodada, objeto removível, só Militares...)
   entradas: number | null;
   saidas: number | null;
   comprimento_rbs: number | null;

@@ -10,6 +10,7 @@
         "pt": "Quincy"
       },
       "estilo": "Arqueiro, bom pra começo de jogo",
+      "onde_coloca": "terra",
       "preco": {
         "easy": 460,
         "medium": 540,
@@ -243,6 +244,7 @@
         "pt": "Gwendolin"
       },
       "estilo": "Fogo, dá buff em torres de fogo",
+      "onde_coloca": "terra",
       "preco": {
         "easy": 615,
         "medium": 725,
@@ -476,6 +478,7 @@
         "pt": "Striker Jones"
       },
       "estilo": "Explosivos, buff em Bomb e Mortar",
+      "onde_coloca": "terra",
       "preco": {
         "easy": 595,
         "medium": 700,
@@ -713,6 +716,7 @@
         "pt": "Obyn Greenfoot"
       },
       "estilo": "Natureza, buff em torres Magic (e Skywarden desde o 56)",
+      "onde_coloca": "terra",
       "preco": {
         "easy": 550,
         "medium": 650,
@@ -946,6 +950,7 @@
         "pt": "Captain Churchill"
       },
       "estilo": "Tanque, muito forte contra MOABs",
+      "onde_coloca": "terra",
       "preco": {
         "easy": 1700,
         "medium": 2000,
@@ -1179,6 +1184,7 @@
         "pt": "Benjamin"
       },
       "estilo": "Hacker, gera dinheiro e enfraquece balões",
+      "onde_coloca": "terra",
       "preco": {
         "easy": 1020,
         "medium": 1200,
@@ -1417,6 +1423,7 @@
         "pt": "Ezili"
       },
       "estilo": "Vudu, dano em MOABs por porcentagem",
+      "onde_coloca": "terra",
       "preco": {
         "easy": 510,
         "medium": 600,
@@ -1656,6 +1663,7 @@
         "pt": "Pat Fusty"
       },
       "estilo": "Sapo gigante, apoio e controle",
+      "onde_coloca": "terra",
       "preco": {
         "easy": 680,
         "medium": 800,
@@ -1887,6 +1895,7 @@
         "pt": "Adora"
       },
       "estilo": "Sacerdotisa do sol, dano alto",
+      "onde_coloca": "terra",
       "preco": {
         "easy": 850,
         "medium": 1000,
@@ -2122,6 +2131,7 @@
         "pt": "Admiral Brickell"
       },
       "estilo": "Naval, buff em torres de água, minas",
+      "onde_coloca": "agua",
       "preco": {
         "easy": 765,
         "medium": 900,
@@ -2362,6 +2372,7 @@
         "pt": "Etienne"
       },
       "estilo": "Drones, dá Camo pro time",
+      "onde_coloca": "terra",
       "preco": {
         "easy": 550,
         "medium": 650,
@@ -2600,6 +2611,7 @@
         "pt": "Sauda"
       },
       "estilo": "Espadachim, ótima no começo (padrão no CHIMPS)",
+      "onde_coloca": "terra",
       "preco": {
         "easy": 510,
         "medium": 600,
@@ -2835,6 +2847,7 @@
         "pt": "Psi"
       },
       "estilo": "Psíquico, acerta qualquer balão no mapa",
+      "onde_coloca": "terra",
       "preco": {
         "easy": 850,
         "medium": 1000,
@@ -3072,6 +3085,7 @@
         "pt": "Geraldo"
       },
       "estilo": "Lojista, vende itens durante a partida",
+      "onde_coloca": "terra",
       "preco": {
         "easy": 640,
         "medium": 750,
@@ -3299,6 +3313,7 @@
         "pt": "Corvus"
       },
       "estilo": "Necromante com livro de feitiços (mana)",
+      "onde_coloca": "terra",
       "preco": {
         "easy": 1125,
         "medium": 1325,
@@ -3534,6 +3549,7 @@
         "pt": "Rosalia"
       },
       "estilo": "Inventora com mochila a jato",
+      "onde_coloca": "terra",
       "preco": {
         "easy": 745,
         "medium": 875,
@@ -3772,6 +3788,7 @@
         "pt": "Silas"
       },
       "estilo": "Gelo, buff em Ice Monkey e libera 1 tier 5 de Ice extra",
+      "onde_coloca": "terra",
       "preco": {
         "easy": 720,
         "medium": 850,
@@ -4010,6 +4027,7 @@
         "pt": "Dan D'Monke"
       },
       "estilo": "Apoio que vira The Masqued Macaque (forma de dano)",
+      "onde_coloca": "terra",
       "preco": {
         "easy": 550,
         "medium": 650,

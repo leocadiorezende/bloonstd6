@@ -49,7 +49,7 @@ const APELIDOS_MACACO: Record<string, string[]> = {
 };
 const MACACOS_T: Ente<Macaco>[] = MACACOS.map((m) => ({ item: m, termos: termosDe(m.nome, APELIDOS_MACACO[m.id]) }));
 const HEROIS_T: Ente<Heroi>[] = HEROIS.map((h) => ({ item: h, termos: termosDe(h.nome) }));
-const BALOES_T: Ente<Balao>[] = BALOES.map((b) => ({ item: b, termos: [...new Set([normalizar(b.nome.pt).trim(), normalizar(b.nome.en).trim(), ...(b.id === 'super-ceramic' ? ['super ceramica', 'supercerâmica'] : []), ...(b.id === 'rainbow' ? ['arco iris'] : [])])] }));
+const BALOES_T: Ente<Balao>[] = BALOES.map((b) => ({ item: b, termos: [...new Set([normalizar(b.nome.pt).trim(), normalizar(b.nome.en).trim(), ...(b.id === 'super-ceramic' ? ['super ceramica', 'superceramica'] : []), ...(b.id === 'rainbow' ? ['arco iris'] : [])])] }));
 const MAPAS_T: Ente<Mapa>[] = MAPAS.map((m) => ({ item: m, termos: [...new Set([normalizar(m.nome.pt).trim(), normalizar(m.nome.en).trim()])].filter((t) => t.length >= 4) }));
 const MK_T: Ente<PontoMK>[] = MK.map((p) => ({ item: p, termos: [normalizar(p.nome.en).trim()].filter((t) => t.length >= 5) }));
 interface UpgradeAchado { macaco: Macaco; caminho: number; u: Upgrade }
@@ -217,7 +217,7 @@ function respostaMapa(m: Mapa): Bloco {
     titulo: `🗺 ${nomeComEn(m.nome)}`,
     paragrafos: [
       `Dificuldade: ${dif} (bônus de XP ${m.bonus_xp.toLocaleString('pt-BR')}×).`,
-      `Água: ${m.agua === null ? '—' : m.agua ? 'sim' : 'não'} · Entradas: ${m.entradas ?? '—'} · Saídas: ${m.saidas ?? '—'}${m.comprimento_rbs ? ` · um vermelho leva ${m.comprimento_rbs.toLocaleString('pt-BR')} s pra atravessar` : ''}.`,
+      `Água: ${m.agua === null ? '—' : m.agua ? 'sim' : 'não'}${m.agua_nota ? ` (${m.agua_nota})` : ''} · Entradas: ${m.entradas ?? '—'} · Saídas: ${m.saidas ?? '—'}${m.comprimento_rbs ? ` · um vermelho leva ${m.comprimento_rbs.toLocaleString('pt-BR')} s pra atravessar` : ''}.`,
       m.mecanica ? `Mecânica: ${m.mecanica}` : '',
     ].filter(Boolean),
     fontes: ['data/maps.json'],
@@ -268,7 +268,7 @@ function montarContexto(achados: { macacos: Macaco[]; herois: Heroi[]; baloes: B
   const macacos = [...new Set([...achados.macacos, ...achados.upgrades.map((u) => u.macaco)])].slice(0, 4);
   macacos.forEach((m) => add(`Macaco ${m.nome.pt}`, resumoMacaco(m)));
   achados.herois.slice(0, 3).forEach((h) => add(`Herói ${h.nome.pt}`, { nome: h.nome, estilo: h.estilo, preco: h.preco, capacidades: h.capacidades, stats: h.stats, niveis: h.niveis.map((n) => ({ nivel: n.nivel, efeito: n.efeito })), habilidades: h.habilidades }));
-  achados.mapas.slice(0, 3).forEach((m) => add(`Mapa ${m.nome.pt}`, { nome: m.nome, dificuldade: m.dificuldade, agua: m.agua, entradas: m.entradas, saidas: m.saidas, comprimento_rbs: m.comprimento_rbs, mecanica: m.mecanica, detalhes: m.detalhes_wiki }));
+  achados.mapas.slice(0, 3).forEach((m) => add(`Mapa ${m.nome.pt}`, { nome: m.nome, dificuldade: m.dificuldade, agua: m.agua, agua_nota: m.agua_nota, entradas: m.entradas, saidas: m.saidas, comprimento_rbs: m.comprimento_rbs, mecanica: m.mecanica, detalhes: m.detalhes_wiki }));
   achados.rodadas.slice(0, 5).forEach((r) => add(`Rodada ${r.rodada}`, { texto: r.texto_wiki, rbe: r.rbe, dinheiro_total: r.dinheiro_total, xp: r.xp, ameacas: r.ameacas }));
   achados.mk.slice(0, 5).forEach((p) => add(`Conhecimento Símio ${p.nome.en}`, { arvore: p.arvore, efeito: p.efeito, efeito_wiki: p.efeito_wiki, requisitos: p.requisitos, custo_mm: p.custo_mm }));
   // sempre: balões (pequeno) e um índice dos macacos e heróis

@@ -1,5 +1,5 @@
 {
-  "_sobre": "Rodadas normais do Bloons TD 6 (modo Standard), da tabela \"Rounds (BTD6)\" do Bloons Wiki. dinheiro_estouros = dinheiro dos balões estourados (já com a taxa de fim de jogo). dinheiro_total = estouros + bônus de fim de rodada (100 + número da rodada). Na rodada 1 o wiki soma os $650 iniciais; aqui eles foram tirados. Depois da rodada 140 o jogo sorteia as rodadas, por isso elas não estão aqui. Rodadas alternativas (ABR) e Apopalypse não estão incluídas.",
+  "_sobre": "Rodadas normais do Bloons TD 6 (modo Standard), da tabela \"Rounds (BTD6)\" do Bloons Wiki. dinheiro_estouros = dinheiro dos balões estourados (já com a taxa de fim de jogo). dinheiro_total = coluna \"Total\" do wiki (estouros + bônus de fim de rodada). Até a rodada 50 o bônus é 100 + rodada; da 51 em diante a tabela do wiki corta o bônus pela mesma taxa dos estouros (ex.: rodada 51 = 947 + 76), mas o texto do wiki diz 100 + rodada. ⚠ Conferir no jogo. O Desafio usa dinheiro_total. Na rodada 1 o wiki soma os $650 iniciais; aqui eles foram tirados. Depois da rodada 140 o jogo sorteia as rodadas, por isso elas não estão aqui. Rodadas alternativas (ABR) e Apopalypse não estão incluídas.",
   "versao_jogo": "58.2",
   "consultado_em": "2026-12-12",
   "fonte": "https://bloons.fandom.com/wiki/Rounds_(BTD6)",
@@ -16,7 +16,7 @@
     "xp_torre": "o XP da rodada é dividido entre os macacos pelo dinheiro gasto em cada um (herói não conta)"
   },
   "regras_dinheiro": {
-    "bonus_fim_rodada": "100 + número da rodada",
+    "bonus_fim_rodada": "100 + número da rodada (da 51 em diante a tabela do wiki aplica a taxa_por_estouro também no bônus; ⚠ conferir no jogo)",
     "por_estouro": 1,
     "taxa_por_estouro": [
       {

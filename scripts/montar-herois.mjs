@@ -44,6 +44,7 @@ for (const nome of HEROIS) {
     id: id(nome),
     nome: { en: nome, pt: nome },
     estilo: t.estilo,
+    onde_coloca: t.onde_coloca || 'terra',
     preco,
     capacidades: caps,
     stats: t.stats,

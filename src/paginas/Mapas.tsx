@@ -92,6 +92,7 @@ function DetalheMapa({ mapa, aoFechar }: { mapa: Mapa; aoFechar: () => void }) {
         {mapa.comprimento_rbs && <span className="rounded-full border-2 border-black/30 bg-white/70 px-2 py-0.5">📏 Um vermelho leva {mapa.comprimento_rbs.toLocaleString('pt-BR')} s pra atravessar</span>}
         {mapa.update && <span className="rounded-full border-2 border-black bg-pink-300 px-2 py-0.5">🆕 Update {mapa.update}</span>}
       </div>
+      {mapa.agua_nota && <p className="mt-2 font-semibold">🌊 {mapa.agua_nota}</p>}
       {mapa.mecanica && <p className="mt-2 font-semibold">⚙️ {mapa.mecanica}</p>}
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_260px]">
