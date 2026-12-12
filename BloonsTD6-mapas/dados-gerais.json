@@ -1,0 +1,1607 @@
+{
+ "versao_jogo": "58.2.12456",
+ "como_ler": {
+  "origem": "Tudo tirado dos arquivos do próprio jogo (exportação do GameModel com o BTD6 Mod Helper 3.6.14 + textos de localização do jogo).",
+  "unidades": "Mesmas unidades do dados-mapas.json: o mapa vai de x -150 a 150 e z -115 a 115 (mais ou menos).",
+  "tamanho_no_chao": "Círculo (raio) ou retângulo (largura_x por largura_z, centrado no macaco). Dois macacos não podem se sobrepor, e o círculo/retângulo não pode encostar em área de pista, proibida ou do tipo errado (terra/água).",
+  "onde_pode_colocar": "Tipos de área do dados-mapas.json: terra, agua, pista. \"terra e água\" = pode nos dois.",
+  "preco_por_dificuldade": "preço base (Médio) x multiplicador da dificuldade, arredondado pro múltiplo de 5 mais próximo (empate vai pro par, igual o jogo). Multiplicadores: Fácil 0,85; Médio 1,0; Difícil 1,08; Impoppable 1,08 x 1,12 = 1,2096 (Impoppable e CHIMPS somam as regras do Difícil).",
+  "velocidade_base": "Valor \"speed\" do jogo: unidades do mapa por segundo na velocidade normal (o jogo divide por 60 pra andar por quadro). Multiplique pelo multiplicador_velocidade_baloes da dificuldade.",
+  "modos": "Cada modo = regras da dificuldade + regras do modo (lista em arquivos_do_jogo_usados, aplicadas nessa ordem). Qual modo pertence a qual dificuldade segue o menu do jogo.",
+  "bonus_fim_de_rodada": "Dinheiro que o jogo dá ao terminar cada rodada."
+ },
+ "macacos_e_herois": [
+  {
+   "id": "AdmiralBrickell",
+   "nome_pt": "Almirante Brickell",
+   "nome_en": "Admiral Brickell",
+   "categoria": "heroi",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "agua"
+   ],
+   "resumo_onde": "só água",
+   "preco_base": 900.0,
+   "preco_por_dificuldade": {
+    "facil": 765,
+    "medio": 900,
+    "dificil": 970,
+    "impoppable": 1090
+   }
+  },
+  {
+   "id": "Adora",
+   "nome_pt": "Adora",
+   "nome_en": "Adora",
+   "categoria": "heroi",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 1000.0,
+   "preco_por_dificuldade": {
+    "facil": 850,
+    "medio": 1000,
+    "dificil": 1080,
+    "impoppable": 1210
+   }
+  },
+  {
+   "id": "Alchemist",
+   "nome_pt": "Alquimista",
+   "nome_en": "Alchemist",
+   "categoria": "magico",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 6.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 550.0,
+   "preco_por_dificuldade": {
+    "facil": 470,
+    "medio": 550,
+    "dificil": 595,
+    "impoppable": 665
+   }
+  },
+  {
+   "id": "BananaFarm",
+   "nome_pt": "Fazenda",
+   "nome_en": "Banana Farm",
+   "categoria": "suporte",
+   "tamanho_no_chao": {
+    "formato": "retangulo",
+    "largura_x": 30.0,
+    "largura_z": 30.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 1250.0,
+   "preco_por_dificuldade": {
+    "facil": 1060,
+    "medio": 1250,
+    "dificil": 1350,
+    "impoppable": 1510
+   }
+  },
+  {
+   "id": "BeastHandler",
+   "nome_pt": "Domador de Feras",
+   "nome_en": "Beast Handler",
+   "categoria": "suporte",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 250.0,
+   "preco_por_dificuldade": {
+    "facil": 210,
+    "medio": 250,
+    "dificil": 270,
+    "impoppable": 300
+   }
+  },
+  {
+   "id": "Benjamin",
+   "nome_pt": "Benjamin",
+   "nome_en": "Benjamin",
+   "categoria": "heroi",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 1200.0,
+   "preco_por_dificuldade": {
+    "facil": 1020,
+    "medio": 1200,
+    "dificil": 1295,
+    "impoppable": 1450
+   }
+  },
+  {
+   "id": "Bloonscrapper",
+   "nome_pt": "Sucateiro de balões",
+   "nome_en": "Bloonscrapper",
+   "categoria": "suporte",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 8.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 850.0,
+   "preco_por_dificuldade": {
+    "facil": 720,
+    "medio": 850,
+    "dificil": 920,
+    "impoppable": 1030
+   }
+  },
+  {
+   "id": "BombShooter",
+   "nome_pt": "Bombardeiro",
+   "nome_en": "Bomb Shooter",
+   "categoria": "primario",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 375.0,
+   "preco_por_dificuldade": {
+    "facil": 320,
+    "medio": 375,
+    "dificil": 405,
+    "impoppable": 455
+   }
+  },
+  {
+   "id": "BoomerangMonkey",
+   "nome_pt": "Macaco Bumerangue",
+   "nome_en": "Boomerang Monkey",
+   "categoria": "primario",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 315.0,
+   "preco_por_dificuldade": {
+    "facil": 270,
+    "medio": 315,
+    "dificil": 340,
+    "impoppable": 380
+   }
+  },
+  {
+   "id": "CaptainChurchill",
+   "nome_pt": "Capitão Churchill",
+   "nome_en": "Captain Churchill",
+   "categoria": "heroi",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 8.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 2000.0,
+   "preco_por_dificuldade": {
+    "facil": 1700,
+    "medio": 2000,
+    "dificil": 2160,
+    "impoppable": 2420
+   }
+  },
+  {
+   "id": "Corvus",
+   "nome_pt": "Corvus",
+   "nome_en": "Corvus",
+   "categoria": "heroi",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 1325.0,
+   "preco_por_dificuldade": {
+    "facil": 1125,
+    "medio": 1325,
+    "dificil": 1430,
+    "impoppable": 1605
+   }
+  },
+  {
+   "id": "DanDMonke",
+   "nome_pt": "Dan D'Monke",
+   "nome_en": "Dan D'Monke",
+   "categoria": "heroi",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 8.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 650.0,
+   "preco_por_dificuldade": {
+    "facil": 550,
+    "medio": 650,
+    "dificil": 700,
+    "impoppable": 785
+   }
+  },
+  {
+   "id": "DartMonkey",
+   "nome_pt": "Macaco Dardo",
+   "nome_en": "Dart Monkey",
+   "categoria": "primario",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 6.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 200.0,
+   "preco_por_dificuldade": {
+    "facil": 170,
+    "medio": 200,
+    "dificil": 215,
+    "impoppable": 240
+   }
+  },
+  {
+   "id": "DartlingGunner",
+   "nome_pt": "Arma de Dardos",
+   "nome_en": "Dartling Gunner",
+   "categoria": "militar",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 850.0,
+   "preco_por_dificuldade": {
+    "facil": 720,
+    "medio": 850,
+    "dificil": 920,
+    "impoppable": 1030
+   }
+  },
+  {
+   "id": "Desperado",
+   "nome_pt": "Pistoleiro",
+   "nome_en": "Desperado",
+   "categoria": "primario",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 300.0,
+   "preco_por_dificuldade": {
+    "facil": 255,
+    "medio": 300,
+    "dificil": 325,
+    "impoppable": 365
+   }
+  },
+  {
+   "id": "Druid",
+   "nome_pt": "Druida",
+   "nome_en": "Druid",
+   "categoria": "magico",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 400.0,
+   "preco_por_dificuldade": {
+    "facil": 340,
+    "medio": 400,
+    "dificil": 430,
+    "impoppable": 485
+   }
+  },
+  {
+   "id": "EngineerMonkey",
+   "nome_pt": "Macaco Engenheiro",
+   "nome_en": "Engineer Monkey",
+   "categoria": "suporte",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 350.0,
+   "preco_por_dificuldade": {
+    "facil": 300,
+    "medio": 350,
+    "dificil": 380,
+    "impoppable": 425
+   }
+  },
+  {
+   "id": "Etienne",
+   "nome_pt": "Etienne",
+   "nome_en": "Etienne",
+   "categoria": "heroi",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 650.0,
+   "preco_por_dificuldade": {
+    "facil": 550,
+    "medio": 650,
+    "dificil": 700,
+    "impoppable": 785
+   }
+  },
+  {
+   "id": "Ezili",
+   "nome_pt": "Ezili",
+   "nome_en": "Ezili",
+   "categoria": "heroi",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 6.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 550.0,
+   "preco_por_dificuldade": {
+    "facil": 470,
+    "medio": 550,
+    "dificil": 595,
+    "impoppable": 665
+   }
+  },
+  {
+   "id": "Geraldo",
+   "nome_pt": "Geraldo",
+   "nome_en": "Geraldo",
+   "categoria": "heroi",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 750.0,
+   "preco_por_dificuldade": {
+    "facil": 640,
+    "medio": 750,
+    "dificil": 810,
+    "impoppable": 905
+   }
+  },
+  {
+   "id": "GlueGunner",
+   "nome_pt": "Cospe Cola",
+   "nome_en": "Glue Gunner",
+   "categoria": "primario",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 6.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 225.0,
+   "preco_por_dificuldade": {
+    "facil": 190,
+    "medio": 225,
+    "dificil": 245,
+    "impoppable": 270
+   }
+  },
+  {
+   "id": "Gwendolin",
+   "nome_pt": "Gwendolin",
+   "nome_en": "Gwendolin",
+   "categoria": "heroi",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 725.0,
+   "preco_por_dificuldade": {
+    "facil": 615,
+    "medio": 725,
+    "dificil": 785,
+    "impoppable": 875
+   }
+  },
+  {
+   "id": "HeliPilot",
+   "nome_pt": "Helicóptero",
+   "nome_en": "Heli Pilot",
+   "categoria": "militar",
+   "tamanho_no_chao": {
+    "formato": "retangulo",
+    "largura_x": 27.0,
+    "largura_z": 27.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 1500.0,
+   "preco_por_dificuldade": {
+    "facil": 1275,
+    "medio": 1500,
+    "dificil": 1620,
+    "impoppable": 1815
+   },
+   "muda_em_upgrades": [
+    {
+     "versao": "ComancheDefenceHeli",
+     "tamanho": {
+      "formato": "circulo",
+      "raio": 9.0
+     },
+     "onde": [
+      "terra"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "IceMonkey",
+   "nome_pt": "Macaco de Gelo",
+   "nome_en": "Ice Monkey",
+   "categoria": "primario",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 6.0
+   },
+   "onde_pode_colocar": [
+    "agua",
+    "terra"
+   ],
+   "resumo_onde": "terra e água",
+   "preco_base": 400.0,
+   "preco_por_dificuldade": {
+    "facil": 340,
+    "medio": 400,
+    "dificil": 430,
+    "impoppable": 485
+   }
+  },
+  {
+   "id": "Mermonkey",
+   "nome_pt": "Macaquático",
+   "nome_en": "Mermonkey",
+   "categoria": "magico",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 8.0
+   },
+   "onde_pode_colocar": [
+    "agua",
+    "terra"
+   ],
+   "resumo_onde": "terra e água",
+   "preco_base": 300.0,
+   "preco_por_dificuldade": {
+    "facil": 255,
+    "medio": 300,
+    "dificil": 325,
+    "impoppable": 365
+   }
+  },
+  {
+   "id": "MonkeyAce",
+   "nome_pt": "Macaco Ás",
+   "nome_en": "Monkey Ace",
+   "categoria": "militar",
+   "tamanho_no_chao": {
+    "formato": "retangulo",
+    "largura_x": 28.0,
+    "largura_z": 18.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 800.0,
+   "preco_por_dificuldade": {
+    "facil": 680,
+    "medio": 800,
+    "dificil": 865,
+    "impoppable": 970
+   }
+  },
+  {
+   "id": "MonkeyBuccaneer",
+   "nome_pt": "Macaco Bucaneiro",
+   "nome_en": "Monkey Buccaneer",
+   "categoria": "militar",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 8.0
+   },
+   "onde_pode_colocar": [
+    "agua"
+   ],
+   "resumo_onde": "só água",
+   "preco_base": 400.0,
+   "preco_por_dificuldade": {
+    "facil": 340,
+    "medio": 400,
+    "dificil": 430,
+    "impoppable": 485
+   }
+  },
+  {
+   "id": "MonkeySub",
+   "nome_pt": "Macaco Sub",
+   "nome_en": "Monkey Sub",
+   "categoria": "militar",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "agua"
+   ],
+   "resumo_onde": "só água",
+   "preco_base": 325.0,
+   "preco_por_dificuldade": {
+    "facil": 275,
+    "medio": 325,
+    "dificil": 350,
+    "impoppable": 395
+   }
+  },
+  {
+   "id": "MonkeyVillage",
+   "nome_pt": "Vila Macaco",
+   "nome_en": "Monkey Village",
+   "categoria": "suporte",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 11.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 1200.0,
+   "preco_por_dificuldade": {
+    "facil": 1020,
+    "medio": 1200,
+    "dificil": 1295,
+    "impoppable": 1450
+   }
+  },
+  {
+   "id": "MortarMonkey",
+   "nome_pt": "Macaco Morteiro",
+   "nome_en": "Mortar Monkey",
+   "categoria": "militar",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 11.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 600.0,
+   "preco_por_dificuldade": {
+    "facil": 510,
+    "medio": 600,
+    "dificil": 650,
+    "impoppable": 725
+   }
+  },
+  {
+   "id": "NinjaMonkey",
+   "nome_pt": "Macaco Ninja",
+   "nome_en": "Ninja Monkey",
+   "categoria": "magico",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 6.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 400.0,
+   "preco_por_dificuldade": {
+    "facil": 340,
+    "medio": 400,
+    "dificil": 430,
+    "impoppable": 485
+   }
+  },
+  {
+   "id": "ObynGreenfoot",
+   "nome_pt": "Obyn Greenfoot",
+   "nome_en": "Obyn Greenfoot",
+   "categoria": "heroi",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 650.0,
+   "preco_por_dificuldade": {
+    "facil": 550,
+    "medio": 650,
+    "dificil": 700,
+    "impoppable": 785
+   }
+  },
+  {
+   "id": "PatFusty",
+   "nome_pt": "Pat Fusty",
+   "nome_en": "Pat Fusty",
+   "categoria": "heroi",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 8.0
+   },
+   "onde_pode_colocar": [
+    "agua",
+    "terra"
+   ],
+   "resumo_onde": "terra e água",
+   "preco_base": 800.0,
+   "preco_por_dificuldade": {
+    "facil": 680,
+    "medio": 800,
+    "dificil": 865,
+    "impoppable": 970
+   }
+  },
+  {
+   "id": "Psi",
+   "nome_pt": "Psi",
+   "nome_en": "Psi",
+   "categoria": "heroi",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 1000.0,
+   "preco_por_dificuldade": {
+    "facil": 850,
+    "medio": 1000,
+    "dificil": 1080,
+    "impoppable": 1210
+   }
+  },
+  {
+   "id": "Quincy",
+   "nome_pt": "Quincy",
+   "nome_en": "Quincy",
+   "categoria": "heroi",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 540.0,
+   "preco_por_dificuldade": {
+    "facil": 460,
+    "medio": 540,
+    "dificil": 585,
+    "impoppable": 655
+   }
+  },
+  {
+   "id": "Rosalia",
+   "nome_pt": "Rosalia",
+   "nome_en": "Rosalia",
+   "categoria": "heroi",
+   "tamanho_no_chao": {
+    "formato": "retangulo",
+    "largura_x": 27.0,
+    "largura_z": 27.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 875.0,
+   "preco_por_dificuldade": {
+    "facil": 745,
+    "medio": 875,
+    "dificil": 945,
+    "impoppable": 1060
+   }
+  },
+  {
+   "id": "Sauda",
+   "nome_pt": "Sauda",
+   "nome_en": "Sauda",
+   "categoria": "heroi",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 600.0,
+   "preco_por_dificuldade": {
+    "facil": 510,
+    "medio": 600,
+    "dificil": 650,
+    "impoppable": 725
+   }
+  },
+  {
+   "id": "Sheriff",
+   "nome_pt": "Sheriff",
+   "nome_en": "Sheriff",
+   "categoria": "heroi",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 6.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 0.0,
+   "observacao": "Preço 0 nos dados: não é comprado na loja normal (ex.: herói do modo Lendas)."
+  },
+  {
+   "id": "Silas",
+   "nome_pt": "Silas",
+   "nome_en": "Silas",
+   "categoria": "heroi",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 6.0
+   },
+   "onde_pode_colocar": [
+    "terra",
+    "agua"
+   ],
+   "resumo_onde": "terra e água",
+   "preco_base": 850.0,
+   "preco_por_dificuldade": {
+    "facil": 720,
+    "medio": 850,
+    "dificil": 920,
+    "impoppable": 1030
+   }
+  },
+  {
+   "id": "Skywarden",
+   "nome_pt": "Guardacéu",
+   "nome_en": "Skywarden",
+   "categoria": "magico",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 6.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 205.0,
+   "preco_por_dificuldade": {
+    "facil": 175,
+    "medio": 205,
+    "dificil": 220,
+    "impoppable": 250
+   }
+  },
+  {
+   "id": "SniperMonkey",
+   "nome_pt": "Macaco Atirador",
+   "nome_en": "Sniper Monkey",
+   "categoria": "militar",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 6.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 350.0,
+   "preco_por_dificuldade": {
+    "facil": 300,
+    "medio": 350,
+    "dificil": 380,
+    "impoppable": 425
+   }
+  },
+  {
+   "id": "SpikeFactory",
+   "nome_pt": "Usina de Espinhos",
+   "nome_en": "Spike Factory",
+   "categoria": "suporte",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 8.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 1000.0,
+   "preco_por_dificuldade": {
+    "facil": 850,
+    "medio": 1000,
+    "dificil": 1080,
+    "impoppable": 1210
+   }
+  },
+  {
+   "id": "StrikerJones",
+   "nome_pt": "Striker Jones",
+   "nome_en": "Striker Jones",
+   "categoria": "heroi",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 700.0,
+   "preco_por_dificuldade": {
+    "facil": 595,
+    "medio": 700,
+    "dificil": 755,
+    "impoppable": 845
+   }
+  },
+  {
+   "id": "SuperMonkey",
+   "nome_pt": "Super Macaco",
+   "nome_en": "Super Monkey",
+   "categoria": "magico",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 11.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 2500.0,
+   "preco_por_dificuldade": {
+    "facil": 2125,
+    "medio": 2500,
+    "dificil": 2700,
+    "impoppable": 3025
+   },
+   "muda_em_upgrades": [
+    {
+     "versao": "SuperMonkey-400",
+     "tamanho": {
+      "formato": "retangulo",
+      "largura_x": 37.0,
+      "largura_z": 40.0
+     },
+     "onde": [
+      "terra",
+      "agua"
+     ]
+    },
+    {
+     "versao": "SuperMonkey-401",
+     "tamanho": {
+      "formato": "retangulo",
+      "largura_x": 37.0,
+      "largura_z": 40.0
+     },
+     "onde": [
+      "terra",
+      "agua"
+     ]
+    },
+    {
+     "versao": "SuperMonkey-402",
+     "tamanho": {
+      "formato": "retangulo",
+      "largura_x": 37.0,
+      "largura_z": 40.0
+     },
+     "onde": [
+      "terra",
+      "agua"
+     ]
+    },
+    {
+     "versao": "SuperMonkey-410",
+     "tamanho": {
+      "formato": "retangulo",
+      "largura_x": 37.0,
+      "largura_z": 40.0
+     },
+     "onde": [
+      "terra",
+      "agua"
+     ]
+    },
+    {
+     "versao": "SuperMonkey-420",
+     "tamanho": {
+      "formato": "retangulo",
+      "largura_x": 37.0,
+      "largura_z": 40.0
+     },
+     "onde": [
+      "terra",
+      "agua"
+     ]
+    },
+    {
+     "versao": "SuperMonkey-500",
+     "tamanho": {
+      "formato": "retangulo",
+      "largura_x": 37.0,
+      "largura_z": 40.0
+     },
+     "onde": [
+      "terra",
+      "agua"
+     ]
+    },
+    {
+     "versao": "SuperMonkey-501",
+     "tamanho": {
+      "formato": "retangulo",
+      "largura_x": 37.0,
+      "largura_z": 40.0
+     },
+     "onde": [
+      "terra",
+      "agua"
+     ]
+    },
+    {
+     "versao": "SuperMonkey-502",
+     "tamanho": {
+      "formato": "retangulo",
+      "largura_x": 37.0,
+      "largura_z": 40.0
+     },
+     "onde": [
+      "terra",
+      "agua"
+     ]
+    },
+    {
+     "versao": "SuperMonkey-510",
+     "tamanho": {
+      "formato": "retangulo",
+      "largura_x": 37.0,
+      "largura_z": 40.0
+     },
+     "onde": [
+      "terra",
+      "agua"
+     ]
+    },
+    {
+     "versao": "SuperMonkey-520",
+     "tamanho": {
+      "formato": "retangulo",
+      "largura_x": 37.0,
+      "largura_z": 40.0
+     },
+     "onde": [
+      "terra",
+      "agua"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TackShooter",
+   "nome_pt": "Cospe Tachinha",
+   "nome_en": "Tack Shooter",
+   "categoria": "primario",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 6.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 260.0,
+   "preco_por_dificuldade": {
+    "facil": 220,
+    "medio": 260,
+    "dificil": 280,
+    "impoppable": 315
+   }
+  },
+  {
+   "id": "WizardMonkey",
+   "nome_pt": "Macaco Mago",
+   "nome_en": "Wizard Monkey",
+   "categoria": "magico",
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 7.0
+   },
+   "onde_pode_colocar": [
+    "terra"
+   ],
+   "resumo_onde": "só terra",
+   "preco_base": 250.0,
+   "preco_por_dificuldade": {
+    "facil": 210,
+    "medio": 250,
+    "dificil": 270,
+    "impoppable": 300
+   }
+  }
+ ],
+ "baloes": [
+  {
+   "id": "Red",
+   "nome_pt": "Vermelho",
+   "nome_en": "Red",
+   "velocidade_base": 25.0,
+   "vida_da_camada": 1,
+   "raio": 8.0,
+   "e_moab": false
+  },
+  {
+   "id": "Blue",
+   "nome_pt": "Azul",
+   "nome_en": "Blue",
+   "velocidade_base": 35.0,
+   "vida_da_camada": 1,
+   "raio": 8.0,
+   "e_moab": false
+  },
+  {
+   "id": "Green",
+   "nome_pt": "Verde",
+   "nome_en": "Green",
+   "velocidade_base": 45.0,
+   "vida_da_camada": 1,
+   "raio": 8.0,
+   "e_moab": false
+  },
+  {
+   "id": "Yellow",
+   "nome_pt": "Amarelo",
+   "nome_en": "Yellow",
+   "velocidade_base": 80.0,
+   "vida_da_camada": 1,
+   "raio": 8.0,
+   "e_moab": false
+  },
+  {
+   "id": "Pink",
+   "nome_pt": "Rosa",
+   "nome_en": "Pink",
+   "velocidade_base": 87.5,
+   "vida_da_camada": 1,
+   "raio": 8.0,
+   "e_moab": false
+  },
+  {
+   "id": "Black",
+   "nome_pt": "Preto",
+   "nome_en": "Black",
+   "velocidade_base": 45.0,
+   "vida_da_camada": 1,
+   "raio": 8.0,
+   "e_moab": false
+  },
+  {
+   "id": "White",
+   "nome_pt": "Branco",
+   "nome_en": "White",
+   "velocidade_base": 50.0,
+   "vida_da_camada": 1,
+   "raio": 8.0,
+   "e_moab": false
+  },
+  {
+   "id": "Purple",
+   "nome_pt": "Roxo",
+   "nome_en": "Purple",
+   "velocidade_base": 75.0,
+   "vida_da_camada": 1,
+   "raio": 8.0,
+   "e_moab": false
+  },
+  {
+   "id": "Lead",
+   "nome_pt": "Chumbo",
+   "nome_en": "Lead",
+   "velocidade_base": 25.0,
+   "vida_da_camada": 1,
+   "raio": 8.0,
+   "e_moab": false
+  },
+  {
+   "id": "Zebra",
+   "nome_pt": "Zebra",
+   "nome_en": "Zebra",
+   "velocidade_base": 45.0,
+   "vida_da_camada": 1,
+   "raio": 8.0,
+   "e_moab": false
+  },
+  {
+   "id": "Rainbow",
+   "nome_pt": "Arco-Íris",
+   "nome_en": "Rainbow",
+   "velocidade_base": 55.0,
+   "vida_da_camada": 1,
+   "raio": 8.0,
+   "e_moab": false
+  },
+  {
+   "id": "Ceramic",
+   "nome_pt": "Cerâmica",
+   "nome_en": "Ceramic",
+   "velocidade_base": 62.5,
+   "vida_da_camada": 10,
+   "raio": 8.0,
+   "e_moab": false
+  },
+  {
+   "id": "Moab",
+   "nome_pt": "MOAB",
+   "nome_en": "MOAB",
+   "velocidade_base": 25.0,
+   "vida_da_camada": 200,
+   "raio": 21.0,
+   "e_moab": true
+  },
+  {
+   "id": "Bfb",
+   "nome_pt": "BFB",
+   "nome_en": "BFB",
+   "velocidade_base": 6.25,
+   "vida_da_camada": 700,
+   "raio": 30.0,
+   "e_moab": true
+  },
+  {
+   "id": "Zomg",
+   "nome_pt": "ZOMG",
+   "nome_en": "ZOMG",
+   "velocidade_base": 4.5,
+   "vida_da_camada": 4000,
+   "raio": 40.0,
+   "e_moab": true
+  },
+  {
+   "id": "Ddt",
+   "nome_pt": "DDT",
+   "nome_en": "DDT",
+   "velocidade_base": 66.0,
+   "vida_da_camada": 400,
+   "raio": 30.0,
+   "e_moab": true
+  },
+  {
+   "id": "Bad",
+   "nome_pt": "BAD",
+   "nome_en": "BAD",
+   "velocidade_base": 4.5,
+   "vida_da_camada": 20000,
+   "raio": 40.0,
+   "e_moab": true
+  },
+  {
+   "id": "Golden",
+   "nome_pt": "Dourado",
+   "nome_en": "Golden",
+   "velocidade_base": 30.0,
+   "vida_da_camada": 8,
+   "raio": 8.0,
+   "e_moab": false
+  }
+ ],
+ "dificuldades_e_modos": [
+  {
+   "dinheiro_inicial": 650.0,
+   "vidas": 200.0,
+   "rodada_inicial": 1,
+   "rodada_final": 40,
+   "multiplicador_preco": 0.85,
+   "multiplicador_velocidade_baloes": 1.0,
+   "venda_devolve": 0.7,
+   "bonus_fim_de_rodada": "100 + número da rodada",
+   "outras_regras": [
+    "Moab da rodada 40 com vida x0.6667"
+   ],
+   "dificuldade": "facil",
+   "modo": "padrao",
+   "nome_pt": "Padrão",
+   "nome_en": "Standard",
+   "arquivos_do_jogo_usados": [
+    "Easy"
+   ]
+  },
+  {
+   "dinheiro_inicial": 650.0,
+   "vidas": 200.0,
+   "rodada_inicial": 1,
+   "rodada_final": 40,
+   "multiplicador_preco": 0.85,
+   "multiplicador_velocidade_baloes": 1.0,
+   "venda_devolve": 0.7,
+   "bonus_fim_de_rodada": "100 + número da rodada",
+   "outras_regras": [
+    "Moab da rodada 40 com vida x0.6667",
+    "bloqueia categoria militar",
+    "bloqueia categoria magico",
+    "bloqueia categoria suporte"
+   ],
+   "dificuldade": "facil",
+   "modo": "so_primarios",
+   "nome_pt": "Só Primários",
+   "nome_en": "Primary Only",
+   "arquivos_do_jogo_usados": [
+    "Easy",
+    "PrimaryOnly"
+   ]
+  },
+  {
+   "dinheiro_inicial": 20000.0,
+   "vidas": 200.0,
+   "rodada_inicial": 31,
+   "rodada_final": 60,
+   "multiplicador_preco": 0.85,
+   "multiplicador_velocidade_baloes": 1.0,
+   "venda_devolve": 0.7,
+   "bonus_fim_de_rodada": "100 + número da rodada",
+   "outras_regras": [
+    "Moab da rodada 40 com vida x0.6667",
+    "bloqueia BananaFarm",
+    "modelo Deflação: não ganha dinheiro, só o inicial",
+    "todo dinheiro ganho x0.0",
+    "não pode continuar depois de perder"
+   ],
+   "dificuldade": "facil",
+   "modo": "deflacao",
+   "nome_pt": "Esvaziamento",
+   "nome_en": "Deflation",
+   "arquivos_do_jogo_usados": [
+    "Easy",
+    "Deflation"
+   ]
+  },
+  {
+   "dinheiro_inicial": 650.0,
+   "vidas": 150.0,
+   "rodada_inicial": 1,
+   "rodada_final": 60,
+   "multiplicador_preco": 1.0,
+   "multiplicador_velocidade_baloes": 1.1,
+   "venda_devolve": 0.7,
+   "bonus_fim_de_rodada": "100 + número da rodada",
+   "outras_regras": [],
+   "dificuldade": "medio",
+   "modo": "padrao",
+   "nome_pt": "Padrão",
+   "nome_en": "Standard",
+   "arquivos_do_jogo_usados": [
+    "Medium"
+   ]
+  },
+  {
+   "dinheiro_inicial": 650.0,
+   "vidas": 150.0,
+   "rodada_inicial": 1,
+   "rodada_final": 60,
+   "multiplicador_preco": 1.0,
+   "multiplicador_velocidade_baloes": 1.1,
+   "venda_devolve": 0.7,
+   "bonus_fim_de_rodada": "100 + número da rodada",
+   "outras_regras": [
+    "bloqueia categoria primario",
+    "bloqueia categoria magico",
+    "bloqueia categoria suporte"
+   ],
+   "dificuldade": "medio",
+   "modo": "so_militares",
+   "nome_pt": "Só Militares",
+   "nome_en": "Military Only",
+   "arquivos_do_jogo_usados": [
+    "Medium",
+    "MilitaryOnly"
+   ]
+  },
+  {
+   "dinheiro_inicial": 650.0,
+   "vidas": 150.0,
+   "rodada_inicial": 1,
+   "rodada_final": 60,
+   "multiplicador_preco": 1.0,
+   "multiplicador_velocidade_baloes": 1.1,
+   "venda_devolve": 0.7,
+   "bonus_fim_de_rodada": "100 + número da rodada",
+   "outras_regras": [
+    "o arquivo do modo só muda a rodada final; as rodadas seguidas sem pausa são regra do código do jogo"
+   ],
+   "dificuldade": "medio",
+   "modo": "apopalypse",
+   "nome_pt": "Estouralipse",
+   "nome_en": "Apopalypse",
+   "arquivos_do_jogo_usados": [
+    "Medium",
+    "Apopalypse"
+   ]
+  },
+  {
+   "dinheiro_inicial": 650.0,
+   "vidas": 150.0,
+   "rodada_inicial": 1,
+   "rodada_final": 60,
+   "multiplicador_preco": 1.0,
+   "multiplicador_velocidade_baloes": 1.1,
+   "venda_devolve": 0.7,
+   "bonus_fim_de_rodada": "100 + número da rodada",
+   "outras_regras": [
+    "balões andam ao contrário"
+   ],
+   "dificuldade": "medio",
+   "modo": "reverso",
+   "nome_pt": "Reverso",
+   "nome_en": "Reverse",
+   "arquivos_do_jogo_usados": [
+    "Medium",
+    "Reverse"
+   ]
+  },
+  {
+   "dinheiro_inicial": 650.0,
+   "vidas": 100.0,
+   "rodada_inicial": 3,
+   "rodada_final": 80,
+   "multiplicador_preco": 1.08,
+   "multiplicador_velocidade_baloes": 1.25,
+   "venda_devolve": 0.7,
+   "bonus_fim_de_rodada": "100 + número da rodada",
+   "outras_regras": [],
+   "dificuldade": "dificil",
+   "modo": "padrao",
+   "nome_pt": "Padrão",
+   "nome_en": "Standard",
+   "arquivos_do_jogo_usados": [
+    "Hard"
+   ]
+  },
+  {
+   "dinheiro_inicial": 650.0,
+   "vidas": 100.0,
+   "rodada_inicial": 3,
+   "rodada_final": 80,
+   "multiplicador_preco": 1.08,
+   "multiplicador_velocidade_baloes": 1.25,
+   "venda_devolve": 0.7,
+   "bonus_fim_de_rodada": "100 + número da rodada",
+   "outras_regras": [
+    "bloqueia categoria primario",
+    "bloqueia categoria militar",
+    "bloqueia categoria suporte"
+   ],
+   "dificuldade": "dificil",
+   "modo": "so_magicos",
+   "nome_pt": "Apenas Macacos Mágicos",
+   "nome_en": "Magic Monkeys Only",
+   "arquivos_do_jogo_usados": [
+    "Hard",
+    "MagicOnly"
+   ]
+  },
+  {
+   "dinheiro_inicial": 650.0,
+   "vidas": 100.0,
+   "rodada_inicial": 3,
+   "rodada_final": 80,
+   "multiplicador_preco": 1.08,
+   "multiplicador_velocidade_baloes": 1.25,
+   "venda_devolve": 0.7,
+   "bonus_fim_de_rodada": "100 + número da rodada",
+   "outras_regras": [
+    "vida do MOAB e maiores (tag Moabs) x2.0"
+   ],
+   "dificuldade": "dificil",
+   "modo": "moab_vida_dobrada",
+   "nome_pt": "MOABs de Vida em Dobro",
+   "nome_en": "Double HP MOABs",
+   "arquivos_do_jogo_usados": [
+    "Hard",
+    "DoubleMoabHealth"
+   ]
+  },
+  {
+   "dinheiro_inicial": 325.0,
+   "vidas": 100.0,
+   "rodada_inicial": 3,
+   "rodada_final": 80,
+   "multiplicador_preco": 1.08,
+   "multiplicador_velocidade_baloes": 1.25,
+   "venda_devolve": 0.7,
+   "bonus_fim_de_rodada": "100 + número da rodada",
+   "outras_regras": [
+    "todo dinheiro ganho x0.5"
+   ],
+   "dificuldade": "dificil",
+   "modo": "meio_dinheiro",
+   "nome_pt": "Metade do Dinheiro",
+   "nome_en": "Half Cash",
+   "arquivos_do_jogo_usados": [
+    "Hard",
+    "HalfCash"
+   ]
+  },
+  {
+   "dinheiro_inicial": 650.0,
+   "vidas": 100.0,
+   "rodada_inicial": 3,
+   "rodada_final": 80,
+   "multiplicador_preco": 1.08,
+   "multiplicador_velocidade_baloes": 1.25,
+   "venda_devolve": 0.7,
+   "bonus_fim_de_rodada": "100 + número da rodada",
+   "outras_regras": [
+    "usa as rodadas AlternateRoundSet"
+   ],
+   "dificuldade": "dificil",
+   "modo": "abr",
+   "nome_pt": "Rodadas Bloons Alternativas",
+   "nome_en": "Alternate Bloons Rounds",
+   "arquivos_do_jogo_usados": [
+    "Hard",
+    "AlternateBloonsRounds"
+   ]
+  },
+  {
+   "dinheiro_inicial": 650.0,
+   "vidas": 1.0,
+   "rodada_inicial": 6,
+   "rodada_final": 100,
+   "multiplicador_preco": 1.2096,
+   "multiplicador_velocidade_baloes": 1.25,
+   "venda_devolve": 0.7,
+   "bonus_fim_de_rodada": "100 + número da rodada",
+   "outras_regras": [
+    "vidas máximas fixas em 1",
+    "sem o escudo de vidas extras",
+    "modelo Impoppable (restrições extras no código do jogo)"
+   ],
+   "dificuldade": "dificil",
+   "modo": "impoppable",
+   "nome_pt": "Inestourável",
+   "nome_en": "Impoppable",
+   "arquivos_do_jogo_usados": [
+    "Hard",
+    "Impoppable"
+   ]
+  },
+  {
+   "dinheiro_inicial": 650.0,
+   "vidas": 1.0,
+   "rodada_inicial": 6,
+   "rodada_final": 100,
+   "multiplicador_preco": 1.08,
+   "multiplicador_velocidade_baloes": 1.25,
+   "venda_devolve": 0.0,
+   "bonus_fim_de_rodada": "100 + número da rodada",
+   "outras_regras": [
+    "bloqueia BananaFarm",
+    "vidas máximas fixas em 1",
+    "modelo CHIMPS (as restrições extras do modo ficam no código do jogo, não neste arquivo)",
+    "não pode vender",
+    "não pode continuar depois de perder",
+    "Conhecimento Símio desligado"
+   ],
+   "dificuldade": "dificil",
+   "modo": "chimps",
+   "nome_pt": "CHIMPS",
+   "nome_en": "CHIMPS",
+   "arquivos_do_jogo_usados": [
+    "Hard",
+    "Clicks"
+   ]
+  },
+  {
+   "dinheiro_inicial": 9999999.0,
+   "vidas": 999999.0,
+   "rodada_inicial": 1,
+   "rodada_final": null,
+   "multiplicador_preco": 1.0,
+   "multiplicador_velocidade_baloes": 1.0,
+   "venda_devolve": null,
+   "bonus_fim_de_rodada": null,
+   "outras_regras": [],
+   "dificuldade": "soma_com_a_escolhida",
+   "modo": "sandbox",
+   "nome_pt": "Sandbox",
+   "nome_en": "Sandbox",
+   "arquivos_do_jogo_usados": [
+    "Sandbox"
+   ]
+  }
+ ]
+}
