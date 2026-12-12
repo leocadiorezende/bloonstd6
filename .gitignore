@@ -1,0 +1,4 @@
+.wiki-cache/
+node_modules/
+.env
+dist/

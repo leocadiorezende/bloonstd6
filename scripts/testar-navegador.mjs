@@ -1,0 +1,80 @@
+// Teste automático: abre o site num Chrome invisível, clica nas telas e junta os erros do console.
+// Uso: node scripts/testar-navegador.mjs  (precisa do site rodando e do Chrome instalado)
+// Não usa nenhuma biblioteca extra: conversa com o Chrome pelo protocolo de depuração (WebSocket do Node).
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const URL_SITE = process.env.URL_SITE || 'http://localhost:5173/';
+const CHROME = process.env.CHROME || 'chrome';
+const PASTA = path.resolve('.wiki-cache/shots');
+fs.mkdirSync(PASTA, { recursive: true });
+const perfil = path.resolve('.wiki-cache/chrome-perfil');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const chrome = spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', `--user-data-dir=${perfil}`, '--remote-debugging-port=9333', '--window-size=1366,1000', 'about:blank'], { stdio: 'ignore', env: { ...process.env, HOME: perfil } });
+let alvo;
+for (let i = 0; i < 40 && !alvo; i++) {
+  await sleep(250);
+  try { alvo = (await (await fetch('http://127.0.0.1:9333/json')).json()).find((t) => t.type === 'page'); } catch {}
+}
+if (!alvo) { console.error('Chrome não abriu'); chrome.kill(); process.exit(1); }
+
+const ws = new WebSocket(alvo.webSocketDebuggerUrl);
+await new Promise((r) => ws.addEventListener('open', r));
+let n = 0; const espera = new Map(); const erros = [];
+ws.addEventListener('message', (ev) => {
+  const m = JSON.parse(ev.data);
+  if (m.id && espera.has(m.id)) { espera.get(m.id)(m); espera.delete(m.id); }
+  if (m.method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(m.params.type)) erros.push(`${m.params.type}: ${m.params.args.map((a) => a.value ?? a.description).join(' ')}`);
+  if (m.method === 'Runtime.exceptionThrown') erros.push('exceção: ' + (m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text));
+  if (m.method === 'Log.entryAdded' && ['error', 'warning'].includes(m.params.entry.level)) erros.push(`log ${m.params.entry.level}: ${m.params.entry.text} ${m.params.entry.url || ''}`);
+});
+const cdp = (method, params = {}) => new Promise((r) => { const id = ++n; espera.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
+const js = async (expr) => (await cdp('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true })).result?.result?.value;
+const foto = async (nome) => {
+  const r = await cdp('Page.captureScreenshot', { format: 'png' });
+  fs.writeFileSync(path.join(PASTA, nome), Buffer.from(r.result.data, 'base64'));
+};
+const clicarTexto = (seletor, texto) => js(`(() => { const el = [...document.querySelectorAll(${JSON.stringify(seletor)})].find(e => e.textContent.includes(${JSON.stringify(texto)})); if (!el) return false; el.click(); return true; })()`);
+
+await cdp('Runtime.enable'); await cdp('Log.enable'); await cdp('Page.enable');
+await cdp('Emulation.setDeviceMetricsOverride', { width: 1366, height: 1000, deviceScaleFactor: 1, mobile: false });
+await cdp('Page.navigate', { url: URL_SITE });
+await sleep(3500);
+
+const passos = [];
+const passo = async (nome, fn) => { const r = await fn(); passos.push(`${nome}: ${JSON.stringify(r)}`); await sleep(700); };
+
+const roteiro = (process.env.ROTEIRO || 'macacos').split(',');
+if (roteiro.includes('macacos')) {
+  await passo('cards de macacos', () => js(`document.querySelectorAll('.card-torre').length`));
+  await foto('1-macacos.png');
+  await passo('abrir Dart Monkey', () => clicarTexto('.card-torre', 'Macaco Dardo'));
+  await passo('clicar tier 2 de baixo (Visão Aprimorada)', () => clicarTexto('button', 'Visão Aprimorada'));
+  await passo('clicar tier 4 de cima (Juggernaut)', () => clicarTexto('button', 'Juggernaut'));
+  await passo('montagem mostrada', () => js(`[...document.querySelectorAll('.texto-jogo')].map(e=>e.textContent).find(t=>/^\\d-\\d-\\d$/.test(t))`));
+  await foto('2-dart-detalhe.png');
+  await passo('fechar', () => clicarTexto('button[aria-label="Fechar"]', 'X'));
+  await passo('aba heróis', () => clicarTexto('button', 'Heróis ('));
+  await passo('cards de heróis', () => js(`document.querySelectorAll('.card-torre').length`));
+  await passo('abrir Sauda', () => clicarTexto('.card-torre', 'Sauda'));
+  await foto('3-heroi.png');
+  await passo('fechar', () => clicarTexto('button[aria-label="Fechar"]', 'X'));
+}
+if (roteiro.includes('baloes')) {
+  await passo('aba balões', () => clicarTexto('nav button', 'Balões'));
+  await foto('4-baloes.png');
+  await passo('abrir DDT', () => clicarTexto('button', 'DDT'));
+  await passo('quem dá conta (qtd de cards)', () => js(`document.querySelectorAll('.fundo-modal .anima-subir').length`));
+  await foto('5-ddt.png');
+}
+for (const extra of (process.env.EXTRA || '').split(',').filter(Boolean)) {
+  await passo('aba ' + extra, () => clicarTexto('nav button', extra));
+  await foto(`x-${extra.replace(/\W+/g, '_')}.png`);
+}
+
+console.log('PASSOS:\n - ' + passos.join('\n - '));
+console.log('ERROS/AVISOS NO CONSOLE:', erros.length ? '\n - ' + erros.join('\n - ') : 'nenhum');
+ws.close(); chrome.kill();
+process.exit(0);

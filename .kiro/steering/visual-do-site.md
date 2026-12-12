@@ -1,0 +1,10 @@
+# Visual do site (pedido do dono do projeto)
+
+O site tem que parecer o próprio Bloons TD 6, igual aos prints do jogo que ele mandou:
+
+- **Cores e formas do jogo:** fundo de grama/madeira, painéis com borda grossa marrom/madeira e cantos arredondados, botões verdes "gordinhos" com borda escura e sombra embaixo (como o botão "Melhorias" e o botão de play), botões amarelos/laranja de ação, ícones redondos coloridos.
+- **Texto no estilo do jogo:** letras grandes, arredondadas e em negrito, brancas com contorno preto (como "$13.700", "RODADA 29/100"). Usar uma fonte parecida (ex.: "Luckiest Guy" ou similar) instalada junto com o projeto, sem depender da internet.
+- **Animações ao clicar, como no jogo:** botão "afunda" quando aperta e volta quicando; cartas e painéis entram com pulinho (bounce/pop); itens com hover que crescem um pouco; troca de aba com deslize; selos e números aparecendo com "pop". Animações rápidas (100–300 ms) e nada que atrapalhe a leitura.
+- **Cards de macaco** parecidos com a barra de torres do jogo: quadradinho com fundo azul, ícone/imagem do macaco e o preço embaixo em letra contornada.
+- Respeitar `prefers-reduced-motion` (se o computador pedir menos animação, desligar os pulos).
+- Interface toda em português.
