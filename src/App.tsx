@@ -6,6 +6,7 @@ import Macacos from './paginas/Macacos';
 import Baloes from './paginas/Baloes';
 import Mapas from './paginas/Mapas';
 import Desafio from './paginas/Desafio';
+import Perguntas from './paginas/Perguntas';
 
 type Aba = 'macacos' | 'baloes' | 'mapas' | 'desafio' | 'perguntas';
 const ABAS: { id: Aba; nome: string; emoji: string; cor: string }[] = [
@@ -15,16 +16,6 @@ const ABAS: { id: Aba; nome: string; emoji: string; cor: string }[] = [
   { id: 'desafio', nome: 'Desafio do Dia', emoji: '📅', cor: 'botao-amarelo' },
   { id: 'perguntas', nome: 'Perguntas', emoji: '❓', cor: 'botao-cinza' },
 ];
-
-function EmBreve({ etapa, texto }: { etapa: number; texto: string }) {
-  return (
-    <div className="painel anima-pop mx-auto mt-10 max-w-xl p-8 text-center">
-      <div className="anima-quicar text-6xl">🚧</div>
-      <p className="texto-jogo mt-3 text-3xl">Em construção</p>
-      <p className="mt-2 font-semibold">{texto} Fica pronto na etapa {etapa}.</p>
-    </div>
-  );
-}
 
 export default function App() {
   const [aba, setAba] = useState<Aba>('macacos');
@@ -60,7 +51,7 @@ export default function App() {
             {aba === 'baloes' && <Baloes />}
             {aba === 'mapas' && <Mapas />}
             {aba === 'desafio' && <Desafio />}
-            {aba === 'perguntas' && <EmBreve etapa={5} texto="Perguntas respondidas pelos dados do site e, se precisar, pela IA." />}
+            {aba === 'perguntas' && <Perguntas />}
           </main>
 
           <footer className="texto-jogo-fino mt-10 text-center text-sm">

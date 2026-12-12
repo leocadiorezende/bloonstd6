@@ -100,6 +100,31 @@ if (roteiro.includes('desafio')) {
   await sleep(600);
   await foto('9-desafio-resultado.png');
 }
+if (roteiro.includes('perguntas')) {
+  await js(`localStorage.removeItem('btd6:ia-chave')`);
+  await passo('aba perguntas', () => clicarTexto('nav button', 'Perguntas'));
+  await sleep(800);
+  await passo('situação da IA', () => js(`[...document.querySelectorAll('span')].map(s=>s.textContent).find(t=>t.startsWith('🤖 IA'))`));
+  await passo('perguntar (exemplo camuflado)', () => clicarTexto('button', 'qual macaco detecta camuflado e a partir de qual tier?'));
+  await passo('veio da busca local (sem IA)', () => js(`[...document.querySelectorAll('div')].some(d=>d.textContent.startsWith('📚 Resposta dos dados do site (sem IA)'))`));
+  await passo('título da resposta', () => js(`[...document.querySelectorAll('.text-lg.font-black')].map(e=>e.textContent)[0]`));
+  await passo('linhas da tabela', () => js(`document.querySelectorAll('main table tbody tr').length`));
+  await passo('primeiras linhas', () => js(`[...document.querySelectorAll('main table tbody tr')].slice(0,3).map(tr=>[...tr.children].map(td=>td.textContent).join(' | '))`));
+  await passo('chamou a IA?', () => js(`[...document.querySelectorAll('div,p')].some(d=>d.textContent.startsWith('🤖 Resposta da IA') || d.textContent.includes('Perguntando pra IA'))`));
+  await foto('10-perguntas.png');
+  if (process.env.CHAVE_FALSA) {
+    await js(`localStorage.setItem('btd6:ia-chave', 'sk-ant-chave-falsa-de-teste')`);
+    await passo('recarregar com chave falsa', () => js(`location.reload(), true`));
+    await sleep(3000);
+    await passo('aba perguntas', () => clicarTexto('nav button', 'Perguntas'));
+    await sleep(800);
+    await passo('situação da IA', () => js(`[...document.querySelectorAll('span')].map(s=>s.textContent).find(t=>t.startsWith('🤖 IA'))`));
+    await passo('perguntar (melhor herói)', () => clicarTexto('button', 'qual o melhor herói pra CHIMPS?'));
+    await sleep(5000);
+    await passo('erro da IA mostrado', () => js(`[...document.querySelectorAll('p')].map(p=>p.textContent).find(t=>t.startsWith('🤖 '))`));
+    await js(`localStorage.removeItem('btd6:ia-chave')`);
+  }
+}
 for (const extra of (process.env.EXTRA || '').split(',').filter(Boolean)) {
   await passo('aba ' + extra, () => clicarTexto('nav button', extra));
   await foto(`x-${extra.replace(/\W+/g, '_')}.png`);
