@@ -1,5 +1,5 @@
 import UnityPy,sys,os,json,numpy as np
-D='/mnt/user-data/uploads/BloonsTD6/BloonsTD6_Data/StreamingAssets/aa/StandaloneWindows64/Full'
+D='/mnt/user-data/uploads/Full'
 def qmat(q):
     x,y,z,w=q['x'],q['y'],q['z'],q['w']
     return np.array([[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]])
@@ -29,6 +29,11 @@ def extract(bundle):
             tid=tr[tid]['m_Father']['m_PathID']
         return True
     def name(tid): return gos[tr[tid]['m_GameObject']['m_PathID']]['m_Name']
+    def fullpath(tid):
+        n=[]
+        while tid:
+            n.append(name(tid)); tid=tr[tid]['m_Father']['m_PathID']
+        return '/'.join(reversed(n))
     out={'areas':[],'paths':[]}
     linekind={}
     for o in env.objects:
@@ -41,14 +46,15 @@ def extract(bundle):
         mb=o.read(); n=mb.m_Script.read().m_ClassName
         if mb.m_GameObject.path_id not in go_tr: continue
         tid=go_tr[mb.m_GameObject.path_id]
-        if n=='Removeable':
-            d=o.read_typetree(); out.setdefault('removeables',[]).append({'name':name(tid),'cost':d['removealCost'],'active':d['isActive'],'text':d['textKey'],'obj':d['removeableObject']['m_PathID'],'pid':o.path_id})
+        if n in('Removeable','RoundRemoveable','RegenRemovable','CustomMushroomGrottoRemoveable'):
+            d=o.read_typetree(); d={k:v for k,v in d.items() if isinstance(v,(int,float,str))}
+            out.setdefault('removeables',[]).append({'cls':n,'name':name(tid),'gopath':fullpath(tid),'cost':d.get('removealCost'),'active':d.get('isActive'),'text':d.get('textKey',''),'pid':o.path_id,'raw':d})
         if n=='Area':
             d=o.read_typetree(); W=world(tid)
             polys=[[ vis(W@np.array([p['x'],p['y'],p['z'],1])) for p in poly['points']] for poly in d['polygons']]
             out['areas'].append({'name':name(tid),'type':d['type'],'blocker':d['isBlocker'],'disabled':d['isDisabled'],'active':active_chain(tid),
               'circles':[[c['position']['x'],-c['position']['y'],c['radius']] for c in d.get('blockerCircles',[])],'pid':o.path_id,
-              'filterSets':d['filterInTowerSets'],'polys':polys})
+              'filterSets':d['filterInTowerSets'],'polys':polys,'gopath':fullpath(tid)})
         elif n=='Path':
             d=o.read_typetree()
             # children transforms = nodes (recursively first level)

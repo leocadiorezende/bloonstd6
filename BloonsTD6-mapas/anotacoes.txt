@@ -1,35 +1,37 @@
 ANOTAÇÕES DOS MAPAS — Bloons TD 6
-Gerado a partir dos arquivos de dados do próprio jogo (versão instalada em 12/12/2026).
+Gerado a partir dos arquivos de dados do próprio jogo (versão 58.2.12456).
 
 ============================================================
-01 — Campo dos Símios
+01 — Campo dos Símios (Monkey Meadow) — Iniciante
 ============================================================
 Os balões entram pela esquerda, no meio e saem por baixo, um pouco à esquerda do meio.
-Quantidade de pistas: 1
+Quantidade de pistas no início: 1
 Água onde dá pra colocar macaco: NÃO.
 Objetos removíveis: nenhum.
 Muda alguma coisa no meio da partida?
-  - Nada muda durante a partida (o mapa não tem eventos).
-Imagens: 01-campo-dos-simios__1-limpo.png (mapa), __2-caminho.png (caminho com setas), __3-areas.png (onde pode/não pode colocar macaco).
+  - Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).
+Imagem: 01-campo-dos-simios__3-areas.png (onde pode/não pode colocar macaco).
 
 ============================================================
-02 — No Loop
+02 — No Loop (In The Loop) — Iniciante
 ============================================================
 Os balões entram pela esquerda, na parte de baixo e saem por baixo, à esquerda.
-Quantidade de pistas: 1
+Quantidade de pistas no início: 1
 Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
 Objetos removíveis: nenhum.
 Muda alguma coisa no meio da partida?
-  - Nada muda durante a partida (o mapa não tem eventos).
+  - Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).
   - O carrinho de mão no canto de cima à direita é obstáculo fixo: não dá pra remover (cliquei no jogo e não aparece preço).
-Imagens: 02-no-loop__1-limpo.png (mapa), __2-caminho.png (caminho com setas), __3-areas.png (onde pode/não pode colocar macaco).
+Imagem: 02-no-loop__3-areas.png (onde pode/não pode colocar macaco).
 
 ============================================================
-03 — Ajuste da Caveira
+03 — Ajuste da Caveira (Skull Tweak) — Iniciante
 ============================================================
 Os balões entram pela esquerda, na parte de baixo e saem por cima, à esquerda.
-Quantidade de pistas: 1
+Quantidade de pistas no início: 1
+Ordem das pistas: No jogo normal é uma pista só (os MOABs e chefões usam cópias dela). Depois do easter egg, os balões se dividem entre as 2 pistas que saem da caveira.
 Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+O terreno padrão é PROIBIDO: só dá pra pôr macaco nas áreas marcadas como terra/água.
 Objetos removíveis: nenhum.
 Muda alguma coisa no meio da partida?
   - Os balões normais, os MOABs e os chefões usam caminhos separados nos dados, mas no modo normal os três fazem o mesmo percurso.
@@ -37,4 +39,133 @@ Muda alguma coisa no meio da partida?
   - Se você "remover" esse item, o mapa muda: os balões passam a nascer de DENTRO da caveira, em 2 pistas novas. Uma vai até a saída de cima e a outra faz o caminho ao contrário, até a entrada da esquerda. E a área do ninho deixa de aceitar macaco.
   - Quando a rodada 1 começa, o easter egg é desligado. Ou seja, só dá pra ativar antes da rodada 1.
   - O terreno padrão deste mapa é PROIBIDO: só dá pra pôr macaco nas áreas de terra marcadas (os platôs de pedra).
-Imagens: 03-ajuste-da-caveira__1-limpo.png (mapa), __2-caminho.png (caminho com setas), __3-areas.png (onde pode/não pode colocar macaco).
+  - A área "TallLand (1)" é terra alta: dá pra pôr macaco em cima e ela bloqueia a visão de quem está em volta (ver "regra_tallland" no como_ler).
+Imagem: 03-ajuste-da-caveira__3-areas.png (onde pode/não pode colocar macaco).
+
+============================================================
+04 — Rodada de Três Minas (Three Mines 'Round) — Iniciante
+============================================================
+Os balões entram por cima, um pouco à esquerda do meio e saem por baixo, um pouco à esquerda do meio.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - RemovableOre6 (embaixo, direita): $85.000 / $100.000 / $108.000 / $120.960 — leva 20 rodadas e devolve $160.000 — depois vira: proibido (100%)
+  - RemovableOre2 (no centro): $42.500 / $50.000 / $54.000 / $60.480 — leva 10 rodadas e devolve $72.000 — depois vira: terra (100%)
+  - RemovableOre3 (no centro): $8.500 / $10.000 / $10.800 / $12.095 — leva 10 rodadas e devolve $15.000 — depois vira: terra (100%)
+  - RemovableOre (no meio, esquerda): $2.550 / $3.000 / $3.240 / $3.630 — leva 10 rodadas e devolve $4.600 — depois vira: terra (100%)
+  - RemovableOre5 (em cima, no centro): $21.250 / $25.000 / $27.000 / $30.240 — leva 10 rodadas e devolve $37.000 — depois vira: terra (100%)
+  - RemovableOre4 (embaixo, no centro): $370 / $435 / $470 / $525 — leva 10 rodadas e devolve $870 — depois vira: terra (100%)
+Muda alguma coisa no meio da partida?
+  - Os 6 minérios ("Ore") são removíveis especiais: você paga, o macaco minerador trabalha durante algumas rodadas (10, ou 20 no maior) e no fim você recebe um dinheiro de volta MAIOR do que pagou. Depois disso o lugar vira terra (menos o maior, o de $100.000, que fica em cima do penhasco: ali continua proibido).
+  - Retorno de cada minério (paga → recebe): $435 → $870; $3.000 → $4.600; $10.000 → $15.000; $25.000 → $37.000; $50.000 → $72.000; $100.000 → $160.000 (este leva 20 rodadas).
+  - Esses minérios não aparecem no modo Fronteira (Frontier).
+Imagem: 04-rodada-de-tres-minas__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+05 — Piscinas de Spa (Spa Pits) — Iniciante
+============================================================
+Os balões entram por baixo, à esquerda e saem por baixo, à esquerda.
+Quantidade de pistas no início: 1
+Ordem das pistas: No jogo normal é uma pista só. Depois do easter egg, os balões se revezam entre as 5 pistas novas (PathA a PathE).
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - EASTER EGG: antes da rodada 1, clicar numa sequência de objetos do cenário libera um removível de $0 ("Tar Pits"). Se você remover, as piscinas viram piche: a pista antiga some e aparecem 5 pistas novas, uma saindo de cada piscina; as piscinas viram área proibida.
+  - Quando a rodada 1 começa, o easter egg é desligado (só dá pra ativar antes).
+Imagem: 05-piscinas-de-spa__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+06 — Engenhópolis (Tinkerton) — Iniciante
+============================================================
+Os balões entram pela esquerda, no meio e saem pela direita, na parte de baixo.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Míssil do cenário: clique no míssil uma vez (ele se prepara) e clique de novo (ele voa). Ele cai no balão MAIS FORTE da tela: o míssil tira 3 de dano e a explosão tira 50 de dano (tipo explosão, raio 16, acerta até 16 balões). Só funciona uma vez por partida.
+  - No modo Reverso só mudam as texturas (nada de jogo).
+Imagem: 06-engenhopolis__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+07 — Toco de Árvore (Tree Stump) — Iniciante
+============================================================
+Os balões entram por cima, à esquerda e saem pela direita, no meio.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: NÃO.
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).
+Imagem: 07-toco-de-arvore__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+08 — Centro da Cidade (Town Center) — Iniciante
+============================================================
+Os balões entram por baixo, à esquerda e saem pela direita, no meio.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).
+Imagem: 08-centro-da-cidade__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+09 — Meio da Estrada (Middle of the Road) — Iniciante
+============================================================
+Os balões entram pela esquerda, no meio e saem pela esquerda, no meio.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).
+Imagem: 09-meio-da-estrada__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+10 — Um Dois Três (One Two Tree) — Iniciante
+============================================================
+Os balões entram pela esquerda, na parte de cima e saem pela direita, na parte de baixo.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: NÃO.
+O terreno padrão é PROIBIDO: só dá pra pôr macaco nas áreas marcadas como terra/água.
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - O terreno padrão é PROIBIDO. O mapa tem 23 "lotes" (Plots) que começam bloqueados e vão abrindo sozinhos ao longo da partida, depois das rodadas 2, 4, 5, 7, 8, 15, 16, 18, 19, 21, 23, 24, 25, 27, 28, 55, 56, 58, 59, 71, 72, 76 e 77.
+  - Cada lote aberto vira terra (dois deles viram água), e vários só aceitam uma categoria de macaco (primários, militares, mágicos ou suporte) e dão bônus pra quem está nele: +1 de dano, +1 de perfuração, 10% de desconto no preço ou ataque 15% mais rápido. Detalhe de cada lote em "areas" (campos "quando", "so_para" e "bonus_para_macacos_aqui").
+  - As faixas de terra da esquerda e da direita ("Land -LeftRange" e "Land -RightRange") dão +15% de alcance o tempo todo.
+  - Se você começar a partida depois da rodada de abertura de um lote, ele já abre logo no início.
+Imagem: 10-um-dois-tres__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+11 — Ferro-Velho (Scrapyard) — Iniciante
+============================================================
+Os balões entram por baixo, no meio e saem por baixo, no meio.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: NÃO.
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Prensa de carros: ela fica disponível depois dos primeiros 60 segundos de rodada. Clique na prensa e ela solta um golpe na pista que acerta todos os balões num raio de 30 (5 de dano, +5 contra Cerâmica) e deixa eles paralisados por 6 segundos. Depois de usar, precisa esperar 60 segundos de rodada pra usar de novo.
+  - EASTER EGG: procurar nos 3 montes de terra e fazer a sequência secreta dá o pet "Bloonchipper" (só cosmético, não muda o jogo).
+Imagem: 11-ferro-velho__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+12 — A Cabana (The Cabin) — Iniciante
+============================================================
+Os balões entram pela esquerda, na parte de cima e saem por baixo, no meio.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - RemoveableCar (embaixo, direita): $425 / $500 / $540 / $605 — depois vira: terra (100%)
+Muda alguma coisa no meio da partida?
+  - O carro na garagem pode ser removido por $500 (preço no Médio).
+  - Tem uma sequência de cliques secreta que só faz um susto visual (não muda o jogo).
+Imagem: 12-a-cabana__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+13 — Resort (Resort) — Iniciante
+============================================================
+Os balões entram pela esquerda, na parte de cima e saem pela direita, na parte de cima.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).
+Imagem: 13-resort__3-areas.jpg (onde pode/não pode colocar macaco).

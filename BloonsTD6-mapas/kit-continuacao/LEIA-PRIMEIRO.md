@@ -15,6 +15,8 @@ Versão do jogo: 58.2.12456 (Steam). Tudo sai dos arquivos do jogo, sem abrir o 
 - dados-mapas.json + anotacoes.txt + imagens dos mapas 1-3 (Campo dos Símios, No Loop, Ajuste da Caveira).
 - Parte 1: dados-gerais.json (tamanho/onde de 46 macacos e heróis, preços por dificuldade, velocidade dos balões, dificuldades e modos). Gerado por gerais.py.
 
+- Parte 2 (em andamento): lotes subidos ficam em dados-mapas.json/anotacoes.txt/NN-slug__3-areas.jpg. Ver "Parte 2 — como continuar" lá embaixo pra saber até qual mapa já foi.
+
 ## Falta (pedido do Kiro, nesta ordem)
 - Parte 2: mapas restantes em lotes de ~10 no mesmo dados-mapas.json, com campos novos: caminhos "usado_por"/"quando"; áreas desligadas "quando"; removíveis com formato/posição, preço por dificuldade (custo base x multiplicador da dificuldade, arredondado pra 5) e áreas liberadas; tipo "bloqueia_visao" se existir; regra da TallLand no como_ler; ordem das pistas se os dados disserem; "nome_en" em todos (também nos 3 primeiros). Imagens: só __3-areas em JPG qualidade 80 (<500 KB).
 - Parte 3: dados-macacos.json (cada macaco 0-0-0 + 15 upgrades: preço por dificuldade, alcance, ataques com dano/perfuração/tempo/projéteis/tipo de dano, Camo, o que estoura; heróis níveis 1-20 com XP). Fonte: Towers/, Upgrades/ do zip 1.
@@ -30,3 +32,15 @@ Versão do jogo: 58.2.12456 (Steam). Tudo sai dos arquivos do jogo, sem abrir o 
 - Validação feita: desenho das áreas por cima de print real do jogo bateu certinho (mapas 1 e 2).
 - notes.py gera anotacoes.txt e dados-mapas.json.
 - gerais.py gera dados-gerais.json (precisa das pastas do zip 1 e do zip 2 como z2/, e loc.py com English.txt/Portuguese.txt extraídos do bundle de localização).
+
+## Parte 2 — como continuar (programas novos, pasta de trabalho /home/claude/w)
+- Mapas já feitos: 1 a 13 (lote 1). Ordem oficial dos 89 mapas = mapset.json (gd.py tira do game_data bundle), sem isDebug/isBrowserOnly.
+- Bundles: os mapas são copiados do PC (pasta Full do jogo) pra /mnt/user-data/uploads/Full/. extract.py e os outros leem dali.
+- locx.py: tira English.txt/Portuguese.txt do bundle de localização pra /home/claude/exp (loc.py lê dali).
+- prep.py <ids>: extract (agora pega Removeable, RoundRemoveable, RegenRemovable e o caminho do objeto de cada área) + exporta a textura do terreno + encaixe pela malha do terreno (quando a malha está no bundle).
+- fitall.py <ids>: testa encaixes (malha, padrão, dobro, meia altura) e refina (refine.py) comparando a borda da pista com a textura. ATENÇÃO: sempre olhar a imagem; quando o refinamento erra, gravar "fit_manual" no out/<id>_info.json (foi o caso do Engenhópolis/tinkerton: [10.952, 2064.6, -7.32, 1024]).
+- rend.py x <ids>: desenha só o __3-areas em JPG q80 (1920x1382, diminui se passar de 490 KB), com contorno roxo nos removíveis.
+- ev.py <id>: resumo legível da lógica do mapa (pistas, divisores, eventos, removíveis) — usado pra escrever o curated.py.
+- model.py + gen.py: montam o registro do mapa (pistas com usado_por/quando, áreas com desligada/bloqueia_visao/quando/so_para/bonus, removíveis com preço por dificuldade, posição, formato e o que vira depois, eventos automáticos) e o bloco do anotacoes.txt.
+- curated.py: textos escritos à mão por mapa ("muda", e quando precisa, "caminhos"/"ordem"). COMO_LER_EXTRA = o como_ler do JSON.
+- run.py A B: gera os mapas A..B, junta no dados-mapas.json do repo e reescreve anotacoes.txt (textos dos outros mapas ficam guardados em textos.json).

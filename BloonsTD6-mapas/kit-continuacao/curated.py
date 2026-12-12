@@ -1,0 +1,67 @@
+# Textos escritos à mão (a partir dos dados) para cada mapa. O resto é automático (gen.py).
+COMO_LER_EXTRA = {
+ 'sistema': 'Coordenadas do jogo vistas de cima. x vai de -155 (esquerda) a 155 (direita); z vai de -115 (baixo) a 115 (cima). Os pontos que passam desses limites ficam fora da tela (entrada e saída dos balões).',
+ 'para_pixel_nas_imagens': 'px = (x + 155) * largura / 310 ; py = (115 - z) * altura / 230. Use a largura e a altura de "imagem_areas" de cada mapa (normalmente 1920 x 1382).',
+ 'tipos_de_area': {'0': 'pista', '1': 'agua', '2': 'terra', '3': 'proibido', '5': 'clicavel_easter_egg'},
+ 'regra': 'Começa pelo terreno_padrao e por cima aplica terra/agua, depois proibido (polígonos e círculos), depois pista. A camada de cima vale. Áreas com "desligada": true só passam a valer quando um evento do mapa liga elas (o campo "quando" diz qual evento).',
+ 'circulos': '[x, z, raio] — obstáculos redondos (árvores, pedras). Proibido colocar macaco que encoste neles.',
+ 'bloqueia_visao': 'true = a área bloqueia a linha de visão: os macacos não enxergam nem atiram em balões atrás dela. Quem não depende de visão (ex.: Morteiro, Heli, Ás) ignora isso.',
+ 'regra_tallland': 'Área de TERRA com "bloqueia_visao": true (ex.: "TallLand" no Ajuste da Caveira) é um terreno alto: dá pra colocar macaco em cima dela, e ela bloqueia a visão dos macacos que estão em volta. O macaco que está em cima dela não é bloqueado por ela (essa parte é a regra geral do jogo, não vem escrita nos arquivos de dados).',
+ 'so_para': 'Área que só aceita macacos de certas categorias (primários, militares, mágicos, suporte).',
+ 'bonus_para_macacos_aqui': 'Bônus que o macaco ganha enquanto está dentro dessa área.',
+ 'caminhos': '"usado_por" = quais balões andam nessa pista (todos, só MOABs, só chefões...). "quando" = em que momento ela vale (sempre, só no modo Reverso, só depois de um evento etc.). MOAB = os dirigíveis (MOAB, BFB, ZOMG, DDT, BAD). Chefões = os balões do modo Chefão (Bloonarius, Lych, Vortex, Dreadbloon, Phayze, Blastapopoulos).',
+ 'ordem_das_pistas': 'Quando há mais de uma pista ao mesmo tempo, como os balões se dividem entre elas (balão por balão, ou rodada por rodada). null = só uma pista.',
+ 'removiveis': 'Objetos que você paga pra tirar do mapa. "preco_por_dificuldade" = preço base (Médio) x multiplicador da dificuldade (Fácil 0,85; Médio 1,0; Difícil 1,08; Impoppable 1,2096), arredondado pro múltiplo de 5 mais próximo. "posicao": centro [x, z] e caixa [x_min, z_min, x_max, z_max]. "vira_depois_de_remover" = que terreno fica no lugar (calculado pelas áreas que somem/aparecem). "areas_liberadas" = áreas que deixam de valer ao remover.',
+ 'eventos': 'Lista automática de tudo que o mapa faz sozinho: "quando" (o gatilho) e "faz" (o que muda). Efeitos só visuais/sonoros foram deixados de fora.',
+ 'o_que_muda': 'Resumo em português do que muda no mapa durante a partida.',
+}
+
+CUR = {
+ 'tutorial': {'muda': ['Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).']},
+ 'intheloop': {'muda': ['Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).',
+    'O carrinho de mão no canto de cima à direita é obstáculo fixo: não dá pra remover (cliquei no jogo e não aparece preço).']},
+ 'skulltweak': {
+   'caminhos': {
+     'PathBeginner': {'usado_por': 'balões comuns', 'quando': 'sempre, até ativar o easter egg'},
+     'PathBeginnerMOAB': {'usado_por': 'só MOABs (dirigíveis)', 'quando': 'sempre, até ativar o easter egg (faz o mesmo percurso da pista normal)'},
+     'PathBeginnerBOSS': {'usado_por': 'só chefões', 'quando': 'sempre, até ativar o easter egg (mesmo percurso da pista normal)'},
+     'PathAExpert': {'usado_por': 'balões comuns', 'quando': 'só depois do easter egg: nasce dentro da caveira e vai até a saída de cima'},
+     'PathAExpertMOAB': {'usado_por': 'só MOABs', 'quando': 'só depois do easter egg (mesmo percurso da PathAExpert)'},
+     'PathBExpert': {'usado_por': 'balões comuns', 'quando': 'só depois do easter egg: nasce dentro da caveira e faz o caminho ao contrário, até a entrada da esquerda'},
+     'PathBExpertMOAB': {'usado_por': 'só MOABs', 'quando': 'só depois do easter egg (mesmo percurso da PathBExpert)'},
+     'PathBExpertBOSS': {'usado_por': 'só chefões', 'quando': 'só depois do easter egg (mesmo percurso da PathBExpert)'},
+   },
+   'ordem': 'No jogo normal é uma pista só (os MOABs e chefões usam cópias dela). Depois do easter egg, os balões se dividem entre as 2 pistas que saem da caveira.',
+   'muda': [
+     'Os balões normais, os MOABs e os chefões usam caminhos separados nos dados, mas no modo normal os três fazem o mesmo percurso.',
+     'EASTER EGG (segredo do mapa): antes de começar a rodada 1, uma sequência de 4 cliques em objetos do cenário libera um objeto especial ("Skull Party"). Ele aparece como um item "removível" que custa $0.',
+     'Se você "remover" esse item, o mapa muda: os balões passam a nascer de DENTRO da caveira, em 2 pistas novas. Uma vai até a saída de cima e a outra faz o caminho ao contrário, até a entrada da esquerda. E a área do ninho deixa de aceitar macaco.',
+     'Quando a rodada 1 começa, o easter egg é desligado. Ou seja, só dá pra ativar antes da rodada 1.',
+     'O terreno padrão deste mapa é PROIBIDO: só dá pra pôr macaco nas áreas de terra marcadas (os platôs de pedra).',
+     'A área "TallLand (1)" é terra alta: dá pra pôr macaco em cima e ela bloqueia a visão de quem está em volta (ver "regra_tallland" no como_ler).']},
+ 'threeminesaround': {
+   'muda': ['Os 6 minérios ("Ore") são removíveis especiais: você paga, o macaco minerador trabalha durante algumas rodadas (10, ou 20 no maior) e no fim você recebe um dinheiro de volta MAIOR do que pagou. Depois disso o lugar vira terra (menos o maior, o de $100.000, que fica em cima do penhasco: ali continua proibido).',
+            'Retorno de cada minério (paga → recebe): $435 → $870; $3.000 → $4.600; $10.000 → $15.000; $25.000 → $37.000; $50.000 → $72.000; $100.000 → $160.000 (este leva 20 rodadas).',
+            'Esses minérios não aparecem no modo Fronteira (Frontier).'],
+   'removiveis': {}},
+ 'spapits': {
+   'caminhos': {
+     'PathBeginner': {'usado_por': 'todos os balões', 'quando': 'sempre, até ativar o easter egg'},
+     **{f'Path{x}': {'usado_por': 'todos os balões (revezando com as outras pistas novas)', 'quando': 'só depois do easter egg das piscinas de piche'} for x in 'ABCDE'}},
+   'ordem': 'No jogo normal é uma pista só. Depois do easter egg, os balões se revezam entre as 5 pistas novas (PathA a PathE).',
+   'muda': ['EASTER EGG: antes da rodada 1, clicar numa sequência de objetos do cenário libera um removível de $0 ("Tar Pits"). Se você remover, as piscinas viram piche: a pista antiga some e aparecem 5 pistas novas, uma saindo de cada piscina; as piscinas viram área proibida.',
+            'Quando a rodada 1 começa, o easter egg é desligado (só dá pra ativar antes).']},
+ 'tinkerton': {'muda': ['Míssil do cenário: clique no míssil uma vez (ele se prepara) e clique de novo (ele voa). Ele cai no balão MAIS FORTE da tela: o míssil tira 3 de dano e a explosão tira 50 de dano (tipo explosão, raio 16, acerta até 16 balões). Só funciona uma vez por partida.',
+                               'No modo Reverso só mudam as texturas (nada de jogo).']},
+ 'treestump': {'muda': ['Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).']},
+ 'towncentre': {'muda': ['Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).']},
+ 'middleoftheroad': {'muda': ['Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).']},
+ 'onetwotree': {'muda': ['O terreno padrão é PROIBIDO. O mapa tem 23 "lotes" (Plots) que começam bloqueados e vão abrindo sozinhos ao longo da partida, depois das rodadas 2, 4, 5, 7, 8, 15, 16, 18, 19, 21, 23, 24, 25, 27, 28, 55, 56, 58, 59, 71, 72, 76 e 77.',
+                               'Cada lote aberto vira terra (dois deles viram água), e vários só aceitam uma categoria de macaco (primários, militares, mágicos ou suporte) e dão bônus pra quem está nele: +1 de dano, +1 de perfuração, 10% de desconto no preço ou ataque 15% mais rápido. Detalhe de cada lote em "areas" (campos "quando", "so_para" e "bonus_para_macacos_aqui").',
+                               'As faixas de terra da esquerda e da direita ("Land -LeftRange" e "Land -RightRange") dão +15% de alcance o tempo todo.',
+                               'Se você começar a partida depois da rodada de abertura de um lote, ele já abre logo no início.']},
+ 'scrapyard': {'muda': ['Prensa de carros: ela fica disponível depois dos primeiros 60 segundos de rodada. Clique na prensa e ela solta um golpe na pista que acerta todos os balões num raio de 30 (5 de dano, +5 contra Cerâmica) e deixa eles paralisados por 6 segundos. Depois de usar, precisa esperar 60 segundos de rodada pra usar de novo.',
+                              'EASTER EGG: procurar nos 3 montes de terra e fazer a sequência secreta dá o pet "Bloonchipper" (só cosmético, não muda o jogo).']},
+ 'thecabin': {'removiveis': {}, 'muda': ['O carro na garagem pode ser removido por $500 (preço no Médio).', 'Tem uma sequência de cliques secreta que só faz um susto visual (não muda o jogo).']},
+ 'resort': {'muda': ['Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).']},
+}
