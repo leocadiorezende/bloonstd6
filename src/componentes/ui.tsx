@@ -77,9 +77,9 @@ export function Selo({ item, nota }: { item: ComVerificar; nota?: string }) {
   const soNome = item.verificar_campos.length === 1 && item.verificar_campos[0] === 'nome.pt';
   const texto = 'Conferir: ' + item.verificar_campos.map((c) => NOMES_CAMPOS[c] || c).join(', ') + (nota ? `. ${nota}` : '');
   if (soNome) {
-    return <span title={texto} className="inline-block rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 border border-amber-400 align-middle">⚠ nome PT</span>;
+    return <span title={texto} className="inline-block rounded-full bg-amber-100 font-sans [text-shadow:none] px-1.5 py-0.5 text-[10px] font-bold text-amber-800 border border-amber-400 align-middle">⚠ nome PT</span>;
   }
-  return <span title={texto} className="inline-block rounded-full bg-yellow-300 px-2 py-0.5 text-xs font-extrabold text-black border-2 border-black align-middle shadow-[0_2px_0_#000]">⚠ verificar</span>;
+  return <span title={texto} className="inline-block rounded-full bg-yellow-300 font-sans [text-shadow:none] px-2 py-0.5 text-xs font-extrabold text-black border-2 border-black align-middle shadow-[0_2px_0_#000]">⚠ verificar</span>;
 }
 
 /* ---------- Capacidades (camo, lead...) ---------- */

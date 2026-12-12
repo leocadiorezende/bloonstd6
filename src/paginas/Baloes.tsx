@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useContext, useMemo, useState } from 'react';
 import { BALOES, PROPRIEDADES, TIPOS_DANO, balaoPorId } from '../dados';
 import type { Balao } from '../tipos';
-import { Botao, Cap, IconeTorre, Modal, Selo, Titulo, mostra, useDificuldade } from '../componentes/ui';
+import { Botao, Cap, IconeTorre, ImagensCtx, Modal, Selo, Titulo, mostra, useDificuldade } from '../componentes/ui';
 import { exigenciasCompletas, fmtCrosspath, fmtDinheiro, quemDaConta } from '../logica/torres';
 
 const CORES: Record<string, [string, string]> = {
@@ -13,6 +13,11 @@ const CORES: Record<string, [string, string]> = {
 };
 
 export function DesenhoBalao({ b, tamanho = 64, camo = false }: { b: Balao; tamanho?: number; camo?: boolean }) {
+  const imgs = useContext(ImagensCtx);
+  if (imgs.bloons?.includes(b.id)) {
+    const w = b.classe === 'moab' ? tamanho * 1.5 : tamanho;
+    return <img src={`/img/bloons/${b.id}.png`} alt={b.nome.pt} style={{ width: w, height: tamanho, objectFit: 'contain', filter: camo ? 'saturate(0.6) contrast(1.1)' : undefined }} className="drop-shadow-[0_4px_0_rgba(0,0,0,0.35)]" />;
+  }
   const [c1, c2] = CORES[b.id] || ['#ccc', '#666'];
   const listras = b.id === 'zebra' ? 'repeating-linear-gradient(35deg,#111 0 6px,#fff 6px 12px)'
     : b.id === 'rainbow' ? 'linear-gradient(180deg,#ff5a5a,#ffb84a,#fff04a,#6ee05a,#5ab0ff,#a06aff)'

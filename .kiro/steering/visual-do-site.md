@@ -8,3 +8,7 @@ O site tem que parecer o próprio Bloons TD 6, igual aos prints do jogo que ele 
 - **Cards de macaco** parecidos com a barra de torres do jogo: quadradinho com fundo azul, ícone/imagem do macaco e o preço embaixo em letra contornada.
 - Respeitar `prefers-reduced-motion` (se o computador pedir menos animação, desligar os pulos).
 - Interface toda em português.
+
+## Imagens
+- O dono do site autorizou (12/12/2026) baixar imagens do jogo da internet, porque o site é só pra uso pessoal e não vai ser publicado.
+- As imagens ficam em `public/img/<tipo>/<id>.png` (towers, heroes, bloons, maps) e são baixadas do Bloons Wiki pelo `scripts/baixar-imagens.mjs`, que nunca sobrescreve uma imagem que já existe.
