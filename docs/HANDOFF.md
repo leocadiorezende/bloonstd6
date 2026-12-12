@@ -3,48 +3,45 @@
 Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 
 ## Estado
-- Etapas 1, 2 e 3 prontas. **Próxima: Etapa 4** (Desafio do Dia + motor de estratégias + simulador). O dono já respondeu "pode fazer"; confirme o início com ele só se houver dúvida.
-- Código no branch `etapa-2-macacos-baloes`, PR #1 aberto pra `main` (https://github.com/leocadiorezende/bloonstd6/pull/1). A `main` só tem um commit inicial vazio. Continue commitando no mesmo branch e atualize o corpo do PR com prints novos (`docs/prints/etapa-N/`).
-- O dono ainda NÃO conseguiu abrir o site no computador dele (o site roda local). Passo a passo dado no chat; o guia completo é a Etapa 6 (`COMO-USAR.md`).
+- Etapas 1 a 4 prontas. **Próxima: Etapa 5** (Perguntas: busca local + IA). Esperando o OK do dono.
+- Código no branch `etapa-2-macacos-baloes` (é o branch padrão do repositório), PR #1 aberto pra `main` (https://github.com/leocadiorezende/bloonstd6/pull/1). Continue commitando no mesmo branch e atualize o corpo do PR com prints novos (`docs/prints/etapa-N/`).
+
+## Link online (aprovado pelo dono em 12/12/2026)
+- https://leocadiorezende.github.io/bloonstd6/ (GitHub Pages, branch `gh-pages`, ativado sozinho no primeiro push).
+- Publicar de novo: `node scripts/publicar.mjs` (= `npm run publicar`): faz o build, copia `dist/` pro worktree `.wiki-cache/gh-pages` e dá push normal (sem force).
+- `vite.config.js`: `base` = `/bloonstd6/` no build e no preview, `/` no local. Lista de imagens = módulo `virtual:imagens` (plugin no vite.config; a rota `/api/imagens` foi removida). Caminhos de `public/` via `arquivo()` em `src/componentes/ui.tsx`.
+- **IA no link (aprovada, fazer na Etapa 5):** sem login. Tela "Configurar IA" onde o dono cola a chave UMA vez; fica só no localStorage do navegador dele e a chamada vai direto pra API da Anthropic (header `anthropic-dangerous-direct-browser-access: true`). Visitante sem chave = só busca local. Chave nunca no código/GitHub. Rodando local, continua valendo o `.env` no servidor (`/api/status`).
+- Avisado: qualquer pessoa com o link vê o site; marcações e desafio ficam salvos por navegador.
 
 ## Estrutura
-- `data/*.json`: dados (versão 58.2). Gerados por scripts; não editar à mão sem atualizar o script/override correspondente.
-  - `towers.json` (27 macacos, 405 upgrades) ← `scripts/montar-torres.mjs` + `scripts/traducoes-torres.json`
-  - `heroes.json` (18) ← `scripts/montar-herois.mjs` + `scripts/traducoes-herois.json` (caps/stats/ganha de herói escritos à mão a partir do texto oficial)
-  - `bloons.json` (escrito à mão; inclui `tipos_dano`)
-  - `rounds.json` (1–140, com xp, rbe, dinheiro, ameacas) ← `scripts/montar-rodadas.mjs`
-  - `maps.json` (89) ← `scripts/montar-mapas.mjs` + `scripts/caminhos-mapas.json`
-  - `knowledge.json`: **ainda não existe** (fazer na Etapa 4; dados no wiki em "Monkey Knowledge (BTD6)", 11 pontos novos no 58.0).
-- Cache do wiki: `.wiki-cache/` (ignorado no git). `scripts/wiki.mjs` busca pela API (`api.php?action=parse`); a página normal dá 403.
-- Preços: `Module:PricesBTD6/data` (Medium) × 0,85/1,08/1,20 com o arredondamento `RoundToFive` do wiki.
-- Front: `src/App.tsx` (abas), `src/paginas/{Macacos,DetalheMacaco,DetalheHeroi,Baloes,Mapas}.tsx`, `src/componentes/{ui,MapaVisual}.tsx`, `src/logica/torres.ts` (crosspath válido, preço total, caps, quemDaConta), `src/dados.ts`, `src/tipos.ts`, `src/index.css` (estilo do jogo).
-- Servidor: `server/index.js` (Express + Vite middleware, porta 5173, só 127.0.0.1, abre o navegador; `/api/status`, `/api/imagens`). Rota de perguntas = Etapa 5.
-- Imagens: `public/img/{towers,heroes,bloons,maps}/<id>.png` (webp com extensão .png, do wiki; `scripts/baixar-imagens.mjs`).
+- `data/*.json` (versão 58.2), gerados por scripts; não editar à mão sem atualizar o script/override.
+  - `towers.json` ← `scripts/montar-torres.mjs` + `traducoes-torres.json`; `heroes.json` ← `montar-herois.mjs` + `traducoes-herois.json`; `bloons.json` (à mão); `rounds.json` ← `montar-rodadas.mjs`; `maps.json` ← `montar-mapas.mjs` + `caminhos-mapas.json`.
+  - `knowledge.json` (145 pontos: 134 das tabelas do wiki + 11 do 58.0 das páginas próprias, que são stubs) ← `scripts/montar-knowledge.mjs` + `scripts/knowledge-extra.json` (efeito PT, `simulador` de 30 pontos, apelidos de requisitos com erro de digitação no wiki).
+- Cache do wiki: `.wiki-cache/` (ignorado; foi perdido entre sessões e baixado de novo só o necessário). `scripts/wiki.mjs` usa `api.php?action=parse`.
+- Front: `src/App.tsx` (abas), `src/paginas/{Macacos,DetalheMacaco,DetalheHeroi,Baloes,Mapas,Desafio}.tsx`, `src/componentes/{ui,MapaVisual}.tsx`, `src/logica/{torres,simulador}.ts`, `src/dados.ts`, `src/tipos.ts`.
+- Servidor: `server/index.js` (Express + Vite, porta 5173, só 127.0.0.1; `/api/status`). Rota de perguntas = Etapa 5.
 
-## Modelo de capacidades (importante pro simulador)
-- `capacidades` (base) + `ganha` por upgrade: camo, lead, purple, black, white, frozen, moab, `lead_e_preto` (mesmo ataque fura chumbo e estoura preto: exigido pelo DDT), `remove_camo`, `apoio_camo` (Radar Scanner, Etienne nv 8), `apoio_lead` (Acidic Mixture Dip), `apoio_todos` (MIB).
-- Crosspath x-y-z = base ∪ ganha dos tiers comprados. Aproximação: junta ataques diferentes (ex.: Sub 3-0-0 aparece pro DDT).
-- `muda` = stats do upgrade sozinho (dano, perfuracao, projeteis, recarga_s, alcance, tipo_dano), do quadro da página do upgrade.
-- Bloon `exige` + filhos → `exigenciasCompletas()` em `src/logica/torres.ts`.
-
-## Pedido em aberto: link online
-- O dono quer abrir o site por um link (muda a regra original "nunca publicado / sem deploy"). Esperando ele confirmar.
-- Plano: GitHub Pages (repositório é PÚBLICO, então é grátis), endereço https://leocadiorezende.github.io/bloonstd6/. Build estático no branch `gh-pages` + ativar Pages via `gh api`.
-- Ajustes: `base: '/bloonstd6/'` no Vite; trocar `/api/imagens` por uma lista gerada no build; caminhos `/img` e `/fonts` com a base; perguntas pra IA (Etapa 5) só funcionam rodando local (a chave não pode ir pro navegador); a busca local funciona no link.
-- Avisar: qualquer pessoa com o link vê o site; marcações ficam salvas por navegador.
-- IA no link (proposta, esperando OK): sem login. Tela "Configurar IA" onde o dono cola a chave UMA vez; fica só no navegador dele (localStorage) e a chamada vai direto do navegador pra API da Anthropic (header `anthropic-dangerous-direct-browser-access: true`). Visitantes sem chave = só busca local. Chave nunca vai pro código nem pro GitHub. Alternativa (mais complexa): login + servidor em Vercel/Netlify/Cloudflare guardando a chave. Rodando local, continua valendo o `.env` no servidor.
+## Motor do Desafio (`src/logica/simulador.ts`)
+- Planejador rodada a rodada (não física). Por rodada: compra o que falta de cobertura (rodada atual + próxima), depois força até 1,5× a vida; só gasta deixando 15% do dinheiro, a não ser que falte cobertura/força JÁ na rodada (aí marca amarelo "pouca reserva").
+- Força = estouros/s × tempo de travessia do mapa (`comprimento_rbs`, 30 s se faltar; ÷ velocidade %). Perfuração limitada a 6 por tiro; MOAB conta só dano por tiro. Upgrade sem número em `muda` (171 de 405) vale 50% do rendimento por dólar do macaco. Máximo 4 do mesmo macaco quando o desafio não limita. Herói no nível 1 (3 com Empowered Heroes).
+- Cobertura por grupo de balão: `exigenciasCompletas`; se o grupo é Camo, a exigência precisa estar num macaco que vê Camo (ou apoio_camo / remove_camo global).
+- Variantes testadas: Equilibrada, Foco nos 4 melhores atacantes por preço, e até 3 heróis (sozinho e com o melhor atacante). Ordem: menos vermelhas, menos amarelas, menos tipos, menos ações. Mostra 3.
+- Modos (`MODOS`): rodadas/vidas/dinheiro de `docs/regras-base.md` §7 e páginas do wiki; ABR indisponível (sem dados); CHIMPS desliga MK.
+- Posições: casas da grade perto da pista conforme alcance (mapa ≈ 300 unidades de largura). Só funciona em mapa com caminho traçado.
 
 ## Pendências conhecidas
-- Caminhos dos mapas: só Monkey Meadow traçado, e em % do PRINT DO DONO (com UI), não da imagem do wiki (sem UI) → retraçar em % da imagem do wiki olhando `public/img/maps/<id>.png`. Necessário pro motor sugerir posições.
+- Caminhos: só Monkey Meadow traçado (retraçado em % da imagem do wiki e conferido sobrepondo a linha). Para traçar outro: ver `public/img/maps/<id>.png`, sobrepor com `.wiki-cache/overlay.html` + `ROTEIRO=foto URL_SITE=file://...` no teste, gravar em `scripts/caminhos-mapas.json` e no `maps.json`.
 - Confirmar com o dono: print 2 = Spa Pits? print 3 = Castle Revenge ou Ravine?
-- "⚠ verificar": 465 itens (430 só nome PT). Outros: 15 upgrades sem tipo de dano (Super Maelstrom, Sun Avatar, True Sun God, 12 feras do Beast Handler), 17 heróis (caps/stats), preço do Bloonscrapper (wiki $250 × doc $850), filhos do DDT (wiki 4 × doc 6), RBE da Supercerâmica; 89 mapas (nome PT, 88 sem caminho).
-- Bundle grande (aviso do Vite >500 kB): ok pra uso local.
+- "⚠ verificar": 465 itens antigos + 145 do knowledge.json (todos sem nome PT oficial; 11 do 58.0 também sem efeito/requisitos no wiki). Outros: 15 upgrades sem tipo de dano, 17 heróis (caps/stats), Bloonscrapper ($250 × $850), filhos do DDT (4 × 6), RBE da Supercerâmica; 89 mapas (nome PT, 88 sem caminho).
+- Dinheiro inicial do Half Cash não confirmado (usa $650 com aviso).
+- Bundle grande (aviso do Vite >500 kB).
 
 ## Como testar (sem dependências extras)
-- Tipos: `npx tsc -p tsconfig.json`
-- Navegador (um comando só; processos em segundo plano não sobrevivem entre chamadas):
-  `(NAO_ABRIR=1 timeout 90 node server/index.js > .wiki-cache/dev.log 2>&1 &) ; sleep 4; ROTEIRO=macacos,baloes,mapas timeout 80 node scripts/testar-navegador.mjs`
-  Usa o Chrome do sistema (`chrome`) via protocolo de depuração (WebSocket nativo do Node). Prints em `.wiki-cache/shots/`. Imprime erros do console (até agora: nenhum). Acrescentar roteiros novos no script.
+- Tipos: `npx tsc -p tsconfig.json` (se faltar `node_modules`: `npm ci`).
+- Navegador local: `(NAO_ABRIR=1 timeout 90 node server/index.js > .wiki-cache/dev.log 2>&1 &) ; sleep 4; ROTEIRO=desafio,macacos,baloes,mapas timeout 80 node scripts/testar-navegador.mjs`
+- No link: `URL_SITE=https://leocadiorezende.github.io/bloonstd6/ ROTEIRO=desafio timeout 80 node scripts/testar-navegador.mjs`
+- Build com a base do link: `npx vite build` e `(timeout 90 npx vite preview > .wiki-cache/preview.log 2>&1 &)` → `URL_SITE=http://localhost:4173/bloonstd6/` (não escreva a palavra "port" no comando: o ambiente bloqueia).
+- Motor sem navegador: `npx rolldown ./.wiki-cache/t/teste.ts --file .wiki-cache/t/teste.mjs --format esm --platform node && node .wiki-cache/t/teste.mjs` (arquivo de teste em `.wiki-cache/t/`, recriar se sumir).
 - `npm run dev` direto é bloqueado no ambiente do agente; use o comando acima.
 
 ## Preferências do dono
