@@ -44,6 +44,7 @@ export interface Macaco extends ComVerificar {
   categoria: Categoria;
   onde_coloca: 'terra' | 'agua' | 'ambos';
   tamanho?: Tamanho; // espaço no chão (arquivos do jogo)
+  classe_tamanho?: string; // pequeno, medio, grande, extra_grande (algumas áreas só aceitam alguns)
   tamanho_upgrades?: { versao: string; tamanho: Tamanho; onde_coloca: 'terra' | 'agua' | 'ambos' }[];
   preco: Preco;
   tipo_dano: string[];
@@ -70,6 +71,7 @@ export interface Heroi extends ComVerificar {
   estilo: string;
   onde_coloca: 'terra' | 'agua' | 'ambos';
   tamanho?: Tamanho;
+  classe_tamanho?: string;
   preco: Preco;
   capacidades: Partial<Record<Cap, boolean>>;
   stats: Stats;
@@ -128,17 +130,38 @@ export type TipoArea = 'pista' | 'agua' | 'terra' | 'proibido' | 'clicavel_easte
 export interface AreaMapa {
   nome: string;
   tipo: TipoArea;
+  altura?: number; // num ponto vale a área mais alta (empate: terra < água < proibido < pista)
   desligada: boolean;
   quando: string | null;
+  bloqueia_visao?: boolean;
+  so_categorias?: string[]; // só aceita macacos dessas categorias (Primary, Military, Magic, Support)
+  so_tamanhos?: string[]; // só aceita macacos desses tamanhos (pequeno, medio, grande, extra_grande)
+  bonus?: string[]; // bônus pro macaco que fica aqui
   poligonos: [number, number][][];
   circulos: [number, number, number][]; // [x, z, raio]
 }
 export interface CaminhoMapa {
   nome: string;
   ativo_no_inicio: boolean;
+  principal?: boolean; // pista dos balões comuns no começo da partida
   usado_por: string | null;
   quando: string | null;
   pontos: [number, number][];
+}
+export interface RemovivelMapa {
+  nome: string;
+  tipo: string | null;
+  preco_por_dificuldade: { facil: number; medio: number; dificil: number; impoppable: number } | null;
+  preco_base: number | null;
+  aparece_no_inicio: boolean;
+  quando_aparece: string | null;
+  easter_egg: boolean;
+  posicao: { centro: [number, number]; caixa: [number, number, number, number]; lado?: string } | null;
+  vira_depois_de_remover: string | null;
+  areas_liberadas: string[];
+  rodadas_para_terminar?: number;
+  dinheiro_que_devolve?: number;
+  aumento_de_preco?: number;
 }
 export interface AreasMapa {
   id: string;
@@ -146,10 +169,16 @@ export interface AreasMapa {
   numero_no_jogo: number;
   nome_pt: string;
   versao_jogo: string | null;
+  dificuldade_no_jogo?: string | null;
+  tem_agua_no_jogo?: boolean | null;
   terreno_padrao: 'terra' | 'agua' | 'proibido';
+  comprimento_na_tela?: number; // quanto da rota de um balão aparece na tela (unidades do mapa)
+  caminho_confiavel?: boolean; // false = o caminho veio incompleto dos arquivos: usa a área da pista
+  ordem_das_pistas?: string | null;
+  o_que_muda?: string[];
   caminhos: CaminhoMapa[];
   areas: AreaMapa[];
-  removiveis: { nome: string; preco: number | null; easter_egg?: boolean }[];
+  removiveis: RemovivelMapa[];
 }
 
 export interface Rodada extends ComVerificar {

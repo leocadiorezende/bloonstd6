@@ -24,6 +24,7 @@ export function celulaDe(x: number, z: number, grade: { colunas: number; linhas:
 
 /** Caminhos que os balões comuns usam no começo da partida (os de MOAB/chefe são cópias no modo normal). */
 export function caminhosAtivos(a: AreasMapa): CaminhoMapa[] {
+  if (a.caminhos.some((c) => c.principal !== undefined)) return a.caminhos.filter((c) => c.principal); // decidido pelo montar-areas-mapas.mjs
   const ativos = a.caminhos.filter((c) => c.ativo_no_inicio);
   const comuns = ativos.filter((c) => (c.usado_por ? /todos|bal/i.test(c.usado_por) : !/MOAB|BOSS/i.test(c.nome)));
   return comuns.length ? comuns : ativos;
@@ -32,8 +33,16 @@ export function caminhosAtivos(a: AreasMapa): CaminhoMapa[] {
 export type Terreno = 'pista' | 'agua' | 'terra' | 'proibido';
 const COD: Record<Terreno, number> = { pista: 0, agua: 1, terra: 2, proibido: 3 };
 const NOME: Terreno[] = ['pista', 'agua', 'terra', 'proibido'];
-// ordem das camadas (a de cima vale): terra/água, depois proibido, depois pista
-const CAMADAS: Terreno[][] = [['terra', 'agua'], ['proibido'], ['pista']];
+// num ponto vale a área mais alta; empate: terra < água < proibido < pista (como_ler do dados-mapas.json)
+export const ORDEM_EMPATE: Record<string, number> = { terra: 0, agua: 1, proibido: 2, pista: 3 };
+/** Áreas que valem no começo da partida, da de baixo pra de cima (a última que cobre um ponto é a que vale). */
+export function areasEmOrdem(a: AreasMapa) {
+  return a.areas.filter((ar) => !ar.desligada && ar.tipo in ORDEM_EMPATE)
+    .map((ar, i) => ({ ar, i })).sort((p, q) => (p.ar.altura ?? 0) - (q.ar.altura ?? 0) || ORDEM_EMPATE[p.ar.tipo] - ORDEM_EMPATE[q.ar.tipo] || p.i - q.i)
+    .map((p) => p.ar);
+}
+/** Quem vai ser colocado: algumas áreas só aceitam certas categorias ou tamanhos de macaco. */
+export interface Quem { categoria?: string; classe_tamanho?: string | null }
 
 function dentroPoligono(x: number, z: number, p: [number, number][]) {
   let dentro = false;
@@ -61,10 +70,10 @@ export function encostam(a: Ocupado, b: Ocupado): boolean {
 }
 export interface Posicionador {
   /** Melhor lugar livre pra um macaco: o que alcança mais pista (alcance null = infinito: um lugar fora do caminho dos outros). */
-  escolher(onde: Onde, tamanho: Tamanho, alcance: number | null, ocupados: Ocupado[]): [number, number] | null;
+  escolher(onde: Onde, tamanho: Tamanho, alcance: number | null, ocupados: Ocupado[], quem?: Quem): [number, number] | null;
   terreno(x: number, z: number): Terreno;
   /** Se um macaco desse tamanho cabe nesse ponto (sem contar os outros macacos). */
-  cabe(onde: Onde, tamanho: Tamanho, x: number, z: number): boolean;
+  cabe(onde: Onde, tamanho: Tamanho, x: number, z: number, quem?: Quem): boolean;
   temAgua: boolean;
 }
 
@@ -72,24 +81,36 @@ export function criarPosicionador(a: AreasMapa): Posicionador {
   // 1) mapa de terreno, de 1 em 1 unidade
   const W = X_MAX - X_MIN + 1, H = Z_MAX - Z_MIN + 1;
   const ras = new Uint8Array(W * H).fill(COD[a.terreno_padrao] ?? COD.terra);
-  const ativas = a.areas.filter((ar) => !ar.desligada);
-  for (const camada of CAMADAS) {
-    for (const ar of ativas) {
-      if (!camada.includes(ar.tipo as Terreno)) continue;
-      const cod = COD[ar.tipo as Terreno];
-      for (const pol of ar.poligonos) {
-        const xs = pol.map((p) => p[0]), zs = pol.map((p) => p[1]);
-        for (let z = Math.max(Z_MIN, Math.floor(Math.min(...zs))); z <= Math.min(Z_MAX, Math.ceil(Math.max(...zs))); z++)
-          for (let x = Math.max(X_MIN, Math.floor(Math.min(...xs))); x <= Math.min(X_MAX, Math.ceil(Math.max(...xs))); x++)
-            if (dentroPoligono(x, z, pol)) ras[(z - Z_MIN) * W + (x - X_MIN)] = cod;
-      }
-      for (const [cx, cz, r] of ar.circulos) {
-        for (let z = Math.max(Z_MIN, Math.floor(cz - r)); z <= Math.min(Z_MAX, Math.ceil(cz + r)); z++)
-          for (let x = Math.max(X_MIN, Math.floor(cx - r)); x <= Math.min(X_MAX, Math.ceil(cx + r)); x++)
-            if ((x - cx) ** 2 + (z - cz) ** 2 <= r * r) ras[(z - Z_MIN) * W + (x - X_MIN)] = cod;
-      }
+  const qual = new Int16Array(W * H).fill(-1); // índice (em "ordem") da área que vale no ponto
+  const ordem = areasEmOrdem(a);
+  ordem.forEach((ar, idx) => {
+    const cod = COD[ar.tipo as Terreno];
+    const marca = (x: number, z: number) => { const k = (z - Z_MIN) * W + (x - X_MIN); ras[k] = cod; qual[k] = idx; };
+    for (const pol of ar.poligonos) {
+      const xs = pol.map((p) => p[0]), zs = pol.map((p) => p[1]);
+      for (let z = Math.max(Z_MIN, Math.floor(Math.min(...zs))); z <= Math.min(Z_MAX, Math.ceil(Math.max(...zs))); z++)
+        for (let x = Math.max(X_MIN, Math.floor(Math.min(...xs))); x <= Math.min(X_MAX, Math.ceil(Math.max(...xs))); x++)
+          if (dentroPoligono(x, z, pol)) marca(x, z);
     }
-  }
+    for (const [cx, cz, r] of ar.circulos) {
+      for (let z = Math.max(Z_MIN, Math.floor(cz - r)); z <= Math.min(Z_MAX, Math.ceil(cz + r)); z++)
+        for (let x = Math.max(X_MIN, Math.floor(cx - r)); x <= Math.min(X_MAX, Math.ceil(cx + r)); x++)
+          if ((x - cx) ** 2 + (z - cz) ** 2 <= r * r) marca(x, z);
+    }
+  });
+  // área com restrição (só algumas categorias ou tamanhos de macaco)
+  const aceitaArea = (idx: number, quem?: Quem) => {
+    if (idx < 0) return true;
+    const ar = ordem[idx];
+    if (ar.so_categorias && !(quem?.categoria && ar.so_categorias.includes(quem.categoria))) return false;
+    if (ar.so_tamanhos && !(quem?.classe_tamanho && ar.so_tamanhos.includes(quem.classe_tamanho))) return false;
+    return true;
+  };
+  const temRestricao = ordem.some((ar) => ar.so_categorias || ar.so_tamanhos);
+  const idxEm = (x: number, z: number) => {
+    const ix = Math.round(x) - X_MIN, iz = Math.round(z) - Z_MIN;
+    return ix < 0 || iz < 0 || ix >= W || iz >= H ? -1 : qual[iz * W + ix];
+  };
   const codEm = (x: number, z: number) => {
     const ix = Math.round(x) - X_MIN, iz = Math.round(z) - Z_MIN;
     return ix < 0 || iz < 0 || ix >= W || iz >= H ? COD.proibido : ras[iz * W + ix];
@@ -99,9 +120,12 @@ export function criarPosicionador(a: AreasMapa): Posicionador {
   const cx: number[] = [], cz: number[] = [];
   for (let x = X_MIN; x <= X_MAX; x += PASSO) for (let z = Z_MIN; z <= Z_MAX; z += PASSO) { cx.push(x); cz.push(z); }
 
-  // 3) pontos da pista (de 2 em 2 unidades, só a parte que aparece na tela)
+  // 3) pontos da pista (de 2 em 2 unidades, só a parte que aparece na tela).
+  // Caminho do jogo incompleto (caminho_confiavel = false): usa a área da pista, de 3 em 3 unidades.
   const sx: number[] = [], sz: number[] = [];
-  for (const c of caminhosAtivos(a)) {
+  if (a.caminho_confiavel === false) {
+    for (let z = Z_MIN; z <= Z_MAX; z += 3) for (let x = X_MIN; x <= X_MAX; x += 3) if (ras[(z - Z_MIN) * W + (x - X_MIN)] === COD.pista) { sx.push(x); sz.push(z); }
+  } else for (const c of caminhosAtivos(a)) {
     for (let i = 0; i + 1 < c.pontos.length; i++) {
       const [x1, z1] = c.pontos[i], [x2, z2] = c.pontos[i + 1];
       const n = Math.max(1, Math.ceil(Math.hypot(x2 - x1, z2 - z1) / 2));
@@ -125,17 +149,17 @@ export function criarPosicionador(a: AreasMapa): Posicionador {
     }
     return offsets.get(k)!;
   };
-  const cabe = (onde: Onde, t: Tamanho, x: number, z: number) => {
+  const cabe = (onde: Onde, t: Tamanho, x: number, z: number, quem?: Quem) => {
     const [mx, mz] = meia(t);
     if (x - mx < X_MIN || x + mx > X_MAX || z - mz < Z_MIN || z + mz > Z_MAX) return false;
     const ok = permitido(onde);
-    return deslocamentos(t).every(([dx, dz]) => ok.includes(codEm(x + dx, z + dz)));
+    return deslocamentos(t).every(([dx, dz]) => ok.includes(codEm(x + dx, z + dz)) && (!temRestricao || aceitaArea(idxEm(x + dx, z + dz), quem)));
   };
 
   const validos = new Map<string, number[]>();
-  const lugaresValidos = (onde: Onde, t: Tamanho) => {
-    const k = `${onde}:${JSON.stringify(t)}`;
-    if (!validos.has(k)) validos.set(k, cx.map((_, i) => i).filter((i) => cabe(onde, t, cx[i], cz[i])));
+  const lugaresValidos = (onde: Onde, t: Tamanho, quem?: Quem) => {
+    const k = `${onde}:${JSON.stringify(t)}:${temRestricao ? `${quem?.categoria}:${quem?.classe_tamanho}` : ''}`;
+    if (!validos.has(k)) validos.set(k, cx.map((_, i) => i).filter((i) => cabe(onde, t, cx[i], cz[i], quem)));
     return validos.get(k)!;
   };
   const coberturas = new Map<number, Uint16Array>();
@@ -156,8 +180,8 @@ export function criarPosicionador(a: AreasMapa): Posicionador {
     temAgua: a.terreno_padrao === 'agua' || ras.includes(COD.agua),
     terreno: (x, z) => NOME[codEm(x, z)],
     cabe,
-    escolher(onde, tamanho, alcance, ocupados) {
-      const lugares = lugaresValidos(onde, tamanho);
+    escolher(onde, tamanho, alcance, ocupados, quem) {
+      const lugares = lugaresValidos(onde, tamanho, quem);
       const perto = alcance === null ? cobertura(30) : cobertura(alcance);
       const longe = alcance === null ? cobertura(55) : null;
       let melhor = -1, nota = -Infinity;

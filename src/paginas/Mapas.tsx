@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { MACACOS, MAPAS, MAPAS_COM_AREAS, RODADAS } from '../dados';
+import { MACACOS, MAPAS, MAPAS_COM_AREAS, NUMERO_NO_JOGO, RODADAS } from '../dados';
 import type { DificuldadeMapa, Mapa } from '../tipos';
-import { Botao, IconeTorre, Modal, Selo, Titulo } from '../componentes/ui';
+import { Botao, DIFICULDADES, IconeTorre, Modal, Selo, Titulo, useDificuldade } from '../componentes/ui';
+import { useAreas } from '../logica/carregarAreas';
+import { fmtDinheiro } from '../logica/torres';
 import MapaVisual, { type Marcador } from '../componentes/MapaVisual';
 
 const DIFS: { id: DificuldadeMapa; nome: string; cor: string }[] = [
@@ -118,16 +120,54 @@ function DetalheMapa({ mapa, aoFechar }: { mapa: Mapa; aoFechar: () => void }) {
           {marcas.length > 0 && <Botao cor="botao-vermelho" className="mt-2 w-full text-sm" onClick={() => setMarcas([])}>Limpar tudo</Botao>}
         </div>
       </div>
+      {MAPAS_COM_AREAS.has(mapa.id) && <DadosDoJogo id={mapa.id} />}
       {mapa.caminho_fonte && <p className="mt-2 text-xs text-black/50">Caminho: {mapa.caminho_fonte}</p>}
       <p className="mt-1 text-xs text-black/50">Fontes: {mapa.fontes.join(' · ')}</p>
     </Modal>
   );
 }
 
+const DIF_REMOVIVEL = { easy: 'facil', medium: 'medio', hard: 'dificil', impoppable: 'impoppable' } as const;
+/** O que muda na partida e objetos removíveis, tirados dos arquivos do jogo. */
+function DadosDoJogo({ id }: { id: string }) {
+  const a = useAreas(id);
+  const { dif } = useDificuldade();
+  if (!a) return null;
+  const removiveis = a.removiveis.filter((r) => !r.easter_egg);
+  if (!a.o_que_muda?.length && !removiveis.length && a.caminho_confiavel !== false) return null;
+  return (
+    <div className="painel mt-3 p-3 text-sm">
+      <p className="texto-jogo mb-1 text-lg">🎮 Do jogo</p>
+      {a.caminho_confiavel === false && <p className="mb-1 font-bold text-amber-800">⚠ O caminho dos balões veio incompleto dos arquivos do jogo: o Desafio mede a pista pela área amarela.</p>}
+      {a.o_que_muda?.length ? <ul className="list-disc space-y-0.5 pl-5 font-semibold">{a.o_que_muda.map((t) => <li key={t}>{t}</li>)}</ul> : null}
+      {removiveis.length > 0 && (
+        <>
+          <p className="mt-2 font-black">🪓 Objetos removíveis (preço no {DIFICULDADES.find((d) => d.id === dif)?.nome})</p>
+          <ul className="space-y-0.5 font-semibold">
+            {removiveis.map((r, i) => (
+              <li key={`${r.nome}-${i}`}>
+                {r.posicao?.lado ? `Objeto ${r.posicao.lado}` : r.nome}: <b>{fmtDinheiro(r.preco_por_dificuldade?.[DIF_REMOVIVEL[dif]] ?? r.preco_base)}</b>
+                {r.vira_depois_de_remover ? ` → vira ${r.vira_depois_de_remover}` : ''}
+                {r.rodadas_para_terminar ? ` · leva ${r.rodadas_para_terminar} rodadas` : ''}
+                {r.dinheiro_que_devolve ? ` · devolve ${fmtDinheiro(r.dinheiro_que_devolve)}` : ''}
+                {r.aumento_de_preco ? ' · fica mais caro a cada remoção' : ''}
+                {!r.aparece_no_inicio && r.quando_aparece ? ` · aparece ${r.quando_aparece}` : ''}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <p className="mt-1 text-xs text-black/50">Fonte: arquivos do jogo ({a.versao_jogo ?? 'versão ?'}).</p>
+    </div>
+  );
+}
+
 export default function Mapas() {
   const [filtro, setFiltro] = useState<DificuldadeMapa | 'todos'>('todos');
   const [aberto, setAberto] = useState<Mapa | null>(null);
-  const grupos = useMemo(() => DIFS.filter((d) => filtro === 'todos' || filtro === d.id).map((d) => ({ ...d, mapas: MAPAS.filter((m) => m.dificuldade === d.id) })), [filtro]);
+  // ordem do jogo nos mapas que já vieram dos arquivos do jogo; os outros depois, na ordem de antes
+  const ordemJogo = (id: string) => NUMERO_NO_JOGO[id] ?? 1000 + MAPAS.findIndex((m) => m.id === id);
+  const grupos = useMemo(() => DIFS.filter((d) => filtro === 'todos' || filtro === d.id).map((d) => ({ ...d, mapas: MAPAS.filter((m) => m.dificuldade === d.id).sort((a, b) => ordemJogo(a.id) - ordemJogo(b.id)) })), [filtro]);
 
   return (
     <section className="anima-subir">

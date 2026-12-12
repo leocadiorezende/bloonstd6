@@ -22,6 +22,10 @@ export const MODOS_JOGO = (modosJson as unknown as { modos: unknown[] }).modos;
 export const VELOCIDADE_BALOES = (modosJson as unknown as { velocidade_baloes: Record<string, number> }).velocidade_baloes;
 /** Mapas com as áreas do jogo (terra, água, proibido) em data/areas/<id>.json. */
 export const MAPAS_COM_AREAS = new Set(Object.keys((areasIndiceJson as { mapas: Record<string, unknown> }).mapas));
+/** Posição do mapa na lista do jogo (só nos mapas que já vieram dos arquivos do jogo). */
+export const NUMERO_NO_JOGO: Record<string, number> = Object.fromEntries(
+  Object.entries((areasIndiceJson as { mapas: Record<string, { numero_no_jogo: number }> }).mapas).map(([id, v]) => [id, v.numero_no_jogo]),
+);
 export const RODADAS = (roundsJson as unknown as { rodadas: Rodada[] }).rodadas;
 export const REGRAS_XP = (roundsJson as unknown as { regras_xp: { bonus_mapa: Record<string, number> } }).regras_xp;
 export const rodada = (n: number) => RODADAS.find((r) => r.rodada === n);

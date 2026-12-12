@@ -2,7 +2,7 @@ import { useContext, useState } from 'react';
 import type { AreasMapa, Mapa } from '../tipos';
 import { IconeTorre, ImagensCtx, arquivo } from './ui';
 import { MAPAS_COM_AREAS, macacoPorId } from '../dados';
-import { caminhosAtivos } from '../logica/areas';
+import { areasEmOrdem, caminhosAtivos } from '../logica/areas';
 import { useAreas } from '../logica/carregarAreas';
 
 export interface Marcador {
@@ -23,24 +23,31 @@ export function lerCelula(c: string): { col: number; lin: number } | null {
 
 export const COR_TERRENO: Record<string, string> = { terra: '#22c55e', agua: '#2563eb', proibido: '#ef4444', pista: '#facc15' };
 export const NOME_TERRENO: Record<string, string> = { terra: 'Terra (pode macaco)', agua: 'Água (só macaco de água)', proibido: 'Proibido', pista: 'Pista dos balões' };
-const CAMADAS = [['terra', 'agua'], ['proibido'], ['pista']];
 const pts = (p: [number, number][]) => p.map(([x, z]) => `${x},${-z}`).join(' ');
 
 /** Áreas do jogo por cima da imagem (coordenadas do jogo: x -155..155, z -115..115; o eixo z sobe). */
 function CamadaAreas({ a }: { a: AreasMapa }) {
-  const ativas = a.areas.filter((ar) => !ar.desligada);
+  // desenha da área mais baixa pra mais alta: a de cima cobre a de baixo (mesma regra do jogo)
+  const ordem = areasEmOrdem(a);
+  const comRegra = ordem.filter((ar) => ar.so_categorias || ar.so_tamanhos);
   return (
     <svg viewBox="-155 -115 310 230" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" aria-label="Onde pode colocar macaco">
       <g opacity={0.42}>
         <rect x={-155} y={-115} width={310} height={230} fill={COR_TERRENO[a.terreno_padrao]} />
-        {CAMADAS.map((tipos) => ativas.filter((ar) => tipos.includes(ar.tipo)).map((ar, i) => (
+        {ordem.map((ar, i) => (
           <g key={`${ar.nome}-${i}`} fill={COR_TERRENO[ar.tipo]}>
             {ar.poligonos.map((p, j) => <polygon key={j} points={pts(p)} />)}
             {ar.circulos.map(([x, z, r], j) => <circle key={`c${j}`} cx={x} cy={-z} r={r} />)}
           </g>
-        )))}
+        ))}
       </g>
-      {caminhosAtivos(a).map((c) => (
+      {/* áreas que só aceitam alguns macacos: contorno roxo */}
+      {comRegra.map((ar, i) => ar.poligonos.map((p, j) => (
+        <polygon key={`r${i}-${j}`} points={pts(p)} fill="none" stroke="#a21caf" strokeWidth={2} strokeDasharray="4 3" vectorEffect="non-scaling-stroke">
+          <title>{[ar.so_categorias && `Só ${ar.so_categorias.join(', ')}`, ar.so_tamanhos && `Só tamanho ${ar.so_tamanhos.join(', ')}`, ...(ar.bonus || [])].filter(Boolean).join(' · ')}</title>
+        </polygon>
+      )))}
+      {a.caminho_confiavel !== false && caminhosAtivos(a).map((c) => (
         <polyline key={c.nome} points={pts(c.pontos)} fill="none" stroke="#fff" strokeWidth={2} strokeDasharray="6 4" vectorEffect="non-scaling-stroke" />
       ))}
     </svg>
@@ -157,6 +164,7 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, celulaSele
                 <div key={k} className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-sm border border-black/40" style={{ background: COR_TERRENO[k] }} />{n}</div>
               ))}
               <div className="flex items-center gap-1"><span className="inline-block w-3 border-t-2 border-dashed border-gray-500" />Caminho dos balões</div>
+              <div className="flex items-center gap-1"><span className="inline-block w-3 border-t-2 border-dashed border-fuchsia-700" />Só alguns macacos</div>
               <div className="mt-0.5 text-black/50">Dados dos arquivos do jogo</div>
             </div>
           )}

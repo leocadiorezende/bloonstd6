@@ -4,7 +4,7 @@ Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 
 ## Estado (fim da sessão de 12/12/2026, tarde)
 - Site original: as 6 etapas da especificação + imagens de todos os upgrades. Guia do dono: `COMO-USAR.md`.
-- **Plano novo do dono (2ª rodada, parar no fim de cada etapa):** 1) erros do motor ✅; 2) mapa de áreas ✅ nos 3 primeiros mapas; 3) os outros 86 mapas ⏳ (esperando a Parte 2 do outro assistente); 4) rodadas por modo (ABR vem na Parte 4; Reverso); 5) posição contando na força, poderes, herói subindo de nível, velocidade de cada tipo de balão; 6) `npm run atualizar` (usar o `BloonsTD6-mapas/kit-continuacao/` e o como-extrair.txt que vem por último).
+- **Plano novo do dono (2ª rodada, parar no fim de cada etapa):** 1) erros do motor ✅; 2) mapa de áreas ✅; 3) os outros mapas ⏳ (39 de 89 no site; ver "Etapa 3"); 4) rodadas por modo (ABR vem na Parte 4; Reverso); 5) posição contando na força, poderes, herói subindo de nível, velocidade de cada tipo de balão; 6) `npm run atualizar` (usar o `BloonsTD6-mapas/kit-continuacao/` e o como-extrair.txt que vem por último).
 - **Dados do jogo:** o dono tem outro Claude que mexe no PC dele e extrai os dados dos arquivos do jogo (58.2.12456). Ele sobe em `BloonsTD6-mapas/` neste branch e o dono me avisa. Partes pedidas: 1 dados gerais ✅ aplicada; 2 outros mapas ⏳; 3 macacos/upgrades/heróis (stats reais, resolve os 171 upgrades sem número e nomes PT dos upgrades); 4 rodadas normais + ABR com tempos; 5 Conhecimento Símio + poderes; por último como-extrair.txt. Quando chegar um lote: `git pull`, `node scripts/montar-areas-mapas.mjs` (mapas) ou `node scripts/aplicar-dados-gerais.mjs` (gerais), testes, commit, perguntar se publica.
 - Coordenadas: x -155..155, z -115..115 (confirmado pelo outro assistente; o "-150..150" do dados-gerais era só texto).
 - Publicado no link em 12/12 com tudo acima. Última verificação no link: áreas dos 3 mapas e Desafio sem erro.
@@ -54,6 +54,14 @@ Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 - Telas: botão "🟩 Onde pode colocar macaco" no mapa (abre ligado no detalhe do mapa); Desafio põe o macaco no ponto exato; ✓ na lista de mapas = tem áreas. Mapas sem áreas continuam com a grade antiga.
 - Teste: `.wiki-cache/t/teste.ts` seção 6 (0 fora de lugar, 0 encostando nos 3 mapas) e `ROTEIRO=areas` no testar-navegador.
 - Imagens: os 3 primeiros mapas subiram em PNG (36 MB). Pedi só `__3-areas` em JPG daqui pra frente.
+
+## Etapa 3: outros mapas (em andamento)
+- Parte 2, lotes 1 a 3 aplicados: mapas 1 a 39 do jogo (todos os Iniciantes e Intermediários até Criptografado). Faltam 40 a 52 e os Avançados/Especialistas.
+- Regra das áreas mudou: vale a área mais ALTA ("altura"); empate terra < água < proibido < pista (`areasEmOrdem` em areas.ts, usada no posicionador e no desenho). Áreas com `so_categorias`/`so_tamanhos` (ex.: lotes do Um Dois Três) só aceitam esses macacos; `so_tamanhos` recusa todo mundo até chegar a "classe_tamanho" de cada macaco (pedido ao outro assistente). `bloqueia_visao` e `bonus` estão guardados, mas ainda não entram na conta (etapa 5).
+- montar-areas-mapas.mjs decide a pista "principal" (balões comuns no começo: tira só-MOAB/chefão e as que ligam depois), mede `comprimento_na_tela` seguindo as continuações ("é a continuação de") e marca `caminho_confiavel`. Mapas bons dão ~1,08× o tempo do wiki.
+- 10 caminhos vieram quebrados (pedido pra extrair de novo): 11 Ferro-Velho, 12 A Cabana, 13 Resort, 19 Caminho do Parque, 30 Portal Antigo, 33 Polifemo, 36 Rua Quieta, 37 Bloonarius Prime, 38 Equilíbrio, 39 Criptografado. Neles o posicionador usa a área amarela da pista e o tempo vem do wiki (abaixo de 5 s é ignorado). O maps.json fica sem `caminho` neles.
+- Detalhe do mapa mostra "🎮 Do jogo": o que muda e removíveis com preço na dificuldade escolhida. Lista de mapas na ordem do jogo (`NUMERO_NO_JOGO`).
+- Teste: `.wiki-cache/t/teste-mapas.ts` (os 39 mapas: 0 fora de lugar, 0 encostando); `ROTEIRO=areas` agora abre 7 mapas.
 
 ## Dados gerais do jogo (Parte 1, versão 58.2.12456)
 - `BloonsTD6-mapas/dados-gerais.json`: macacos e heróis (nome PT oficial, tamanho no chão círculo/retângulo, onde coloca, preço), balões (velocidade, vida, raio) e modos (dinheiro, vidas, rodadas, multiplicadores de preço e velocidade, venda, regras).

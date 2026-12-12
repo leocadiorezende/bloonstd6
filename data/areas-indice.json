@@ -12,6 +12,150 @@
     "skull-tweak": {
       "nome_pt": "Ajuste da Caveira",
       "numero_no_jogo": 3
+    },
+    "three-mines-round": {
+      "nome_pt": "Rodada de Três Minas",
+      "numero_no_jogo": 4
+    },
+    "spa-pits": {
+      "nome_pt": "Piscinas de Spa",
+      "numero_no_jogo": 5
+    },
+    "tinkerton": {
+      "nome_pt": "Engenhópolis",
+      "numero_no_jogo": 6
+    },
+    "tree-stump": {
+      "nome_pt": "Toco de Árvore",
+      "numero_no_jogo": 7
+    },
+    "town-center": {
+      "nome_pt": "Centro da Cidade",
+      "numero_no_jogo": 8
+    },
+    "middle-of-the-road": {
+      "nome_pt": "Meio da Estrada",
+      "numero_no_jogo": 9
+    },
+    "one-two-tree": {
+      "nome_pt": "Um Dois Três",
+      "numero_no_jogo": 10
+    },
+    "scrapyard": {
+      "nome_pt": "Ferro-Velho",
+      "numero_no_jogo": 11
+    },
+    "the-cabin": {
+      "nome_pt": "A Cabana",
+      "numero_no_jogo": 12
+    },
+    "resort": {
+      "nome_pt": "Resort",
+      "numero_no_jogo": 13
+    },
+    "skates": {
+      "nome_pt": "Patins",
+      "numero_no_jogo": 14
+    },
+    "lotus-island": {
+      "nome_pt": "Ilha de Lótus",
+      "numero_no_jogo": 15
+    },
+    "candy-falls": {
+      "nome_pt": "Cachoeira Doce",
+      "numero_no_jogo": 16
+    },
+    "winter-park": {
+      "nome_pt": "Parque do Inverno",
+      "numero_no_jogo": 17
+    },
+    "carved": {
+      "nome_pt": "Entalhado",
+      "numero_no_jogo": 18
+    },
+    "park-path": {
+      "nome_pt": "Caminho do Parque",
+      "numero_no_jogo": 19
+    },
+    "alpine-run": {
+      "nome_pt": "Corrida Alpina",
+      "numero_no_jogo": 20
+    },
+    "frozen-over": {
+      "nome_pt": "Congelado",
+      "numero_no_jogo": 21
+    },
+    "cubism": {
+      "nome_pt": "Cubismo",
+      "numero_no_jogo": 22
+    },
+    "four-circles": {
+      "nome_pt": "Quatro Círculos",
+      "numero_no_jogo": 23
+    },
+    "hedge": {
+      "nome_pt": "Cerca Viva",
+      "numero_no_jogo": 24
+    },
+    "logs": {
+      "nome_pt": "Troncos",
+      "numero_no_jogo": 25
+    },
+    "end-of-the-road": {
+      "nome_pt": "Fim da Estrada",
+      "numero_no_jogo": 26
+    },
+    "scrapyard-derby": {
+      "nome_pt": "Derby do Ferro-Velho",
+      "numero_no_jogo": 27
+    },
+    "lost-crevasse": {
+      "nome_pt": "Fenda Perdida",
+      "numero_no_jogo": 28
+    },
+    "luminous-cove": {
+      "nome_pt": "Enseada Luminosa",
+      "numero_no_jogo": 29
+    },
+    "ancient-portal": {
+      "nome_pt": "Portal Antigo",
+      "numero_no_jogo": 30
+    },
+    "sulfur-springs": {
+      "nome_pt": "Fontes Sulfúricas",
+      "numero_no_jogo": 31
+    },
+    "water-park": {
+      "nome_pt": "Parque Aquático",
+      "numero_no_jogo": 32
+    },
+    "polyphemus": {
+      "nome_pt": "Polifemo",
+      "numero_no_jogo": 33
+    },
+    "covered-garden": {
+      "nome_pt": "Jardim Coberto",
+      "numero_no_jogo": 34
+    },
+    "quarry": {
+      "nome_pt": "Pedreira",
+      "numero_no_jogo": 35
+    },
+    "quiet-street": {
+      "nome_pt": "Rua Quieta",
+      "numero_no_jogo": 36
+    },
+    "bloonarius-prime": {
+      "nome_pt": "Bloonarius Prime",
+      "numero_no_jogo": 37
+    },
+    "balance": {
+      "nome_pt": "Equilíbrio",
+      "numero_no_jogo": 38
+    },
+    "encrypted": {
+      "nome_pt": "Criptografado",
+      "numero_no_jogo": 39
     }
   }
 }

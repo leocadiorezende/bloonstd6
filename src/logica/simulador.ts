@@ -490,10 +490,14 @@ function contexto(d: Desafio, areas: AreasMapa | null): Contexto | string {
   // tempo que um vermelho leva pra atravessar: com as áreas do jogo = pista na tela ÷ velocidade do vermelho (25 por segundo);
   // senão o "comprimento_rbs" do wiki. Nos dois casos dividido pela velocidade da dificuldade (Médio 1,1×, Difícil 1,25×).
   const { vel, moab_rodada } = regrasDeVelocidade(d);
-  const base = doMapa ? comprimentoNaTela(doMapa) / (VELOCIDADE_BALOES.Red || 25) : mapa.comprimento_rbs || TEMPO_PADRAO_S;
+  const comp = doMapa && doMapa.caminho_confiavel !== false ? doMapa.comprimento_na_tela ?? comprimentoNaTela(doMapa) : 0;
+  const base = comp > 0 ? comp / (VELOCIDADE_BALOES.Red || 25) : tempoWiki(mapa) ?? TEMPO_PADRAO_S;
   const tempo = (base / vel) * (100 / Math.max(10, d.modificadores.velocidade_baloes_pct));
   return { d, dif: d.dificuldade, mapa, efeitos, tempo, multRenda: mult, semRenda: !!modo.sem_renda, categorias: modo.categorias || null, pos, agua, moabRodada: moab_rodada, vel };
 }
+
+/** Tempo de travessia do wiki ("comprimento_rbs"); abaixo de 5 s não é um valor de verdade (ex.: Equilíbrio = 1). */
+const tempoWiki = (m: Mapa) => (m.comprimento_rbs && m.comprimento_rbs >= 5 ? m.comprimento_rbs : null);
 
 /** Quanto da pista aparece na tela (média das pistas que os balões comuns usam no começo), em unidades do mapa. */
 function comprimentoNaTela(a: AreasMapa): number {
@@ -542,13 +546,13 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
   const tierMax = (id: string) => d.macacos[id]?.tier_max ?? [5, 5, 5];
 
   const ocupados: Ocupado[] = [];
-  const posicaoPara = (m: { onde_coloca?: string; tamanho?: Tamanho; stats: { alcance: number | string | null } }): { celula: string | null; pos: [number, number] | null; texto: string } => {
+  const posicaoPara = (m: { onde_coloca?: string; tamanho?: Tamanho; categoria?: string; classe_tamanho?: string; stats: { alcance: number | string | null } }): { celula: string | null; pos: [number, number] | null; texto: string } => {
     const onde = (m.onde_coloca || 'terra') as Onde;
     if (ctx.pos) {
       // mapa com as áreas do jogo: lugar livre de verdade, onde o alcance pega mais pista
       const alcance = m.stats.alcance === 'infinito' ? null : num(m.stats.alcance);
       const tamanho = m.tamanho ?? TAMANHO_PADRAO;
-      const p = ctx.pos.escolher(onde, tamanho, alcance, ocupados);
+      const p = ctx.pos.escolher(onde, tamanho, alcance, ocupados, { categoria: m.categoria, classe_tamanho: m.classe_tamanho ?? null });
       if (!p) return { celula: null, pos: null, texto: onde === 'agua' ? 'Na água (não sobrou lugar livre na água)' : 'Sem lugar livre perto da pista' };
       ocupados.push({ x: p[0], z: p[1], tamanho });
       const c = celulaDe(p[0], p[1], ctx.mapa.grade);
@@ -778,7 +782,9 @@ export function gerarEstrategias(d: Desafio, areas: AreasMapa | null = null): Re
   if (ctx.pos) avisos.push(`Posições com as áreas e o tamanho de cada macaco tirados dos arquivos do jogo. Um vermelho leva ${fmtS(ctx.tempo)} pra atravessar a pista nessa dificuldade.`);
   else if (!ctx.mapa.caminho) avisos.push(`O mapa ${ctx.mapa.nome.pt} ainda não tem caminho traçado: as posições são só uma orientação (perto da pista).`);
   else avisos.push(`O mapa ${ctx.mapa.nome.pt} ainda não tem as áreas do jogo: as casas sugeridas só fogem da pista (não sabem de árvore, pedra ou água).`);
-  if (!ctx.mapa.comprimento_rbs) avisos.push(`O mapa não tem o tempo de travessia no maps.json: usei ${TEMPO_PADRAO_S} s.`);
+  const semMedida = !(ctx.pos && areas?.caminho_confiavel !== false) && !tempoWiki(ctx.mapa);
+  if (semMedida) avisos.push(`Não tenho o tempo de travessia desse mapa: usei ${TEMPO_PADRAO_S} s (antes da velocidade da dificuldade).`);
+  if (ctx.pos && areas?.caminho_confiavel === false) avisos.push('O caminho dos balões desse mapa veio incompleto dos arquivos do jogo: as posições usam a área da pista e o tempo de travessia vem do wiki.');
   if (d.rodada_final >= FREEPLAY_DESDE) avisos.push(`Rodadas ${FREEPLAY_DESDE}+: contei as regras de Freeplay (Supercerâmica, MOABs com mais vida e balões mais rápidos). Mesmo assim é a parte mais difícil: deixe folga.`);
   const herois = d.herois.map(heroiPorId).filter((h): h is Heroi => !!h && !(h.onde_coloca === 'agua' && ctx.agua === false));
   const usaAgua = liberados.some((m) => m.onde_coloca === 'agua') || herois.some((h) => h.onde_coloca === 'agua');
