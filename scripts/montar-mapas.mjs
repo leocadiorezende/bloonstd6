@@ -6,6 +6,8 @@ import { MAPAS, paginaMapa } from './baixar-mapas.mjs';
 
 const id = (s) => s.toLowerCase().replace(/[#']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const caminhos = fs.existsSync('scripts/caminhos-mapas.json') ? JSON.parse(fs.readFileSync('scripts/caminhos-mapas.json', 'utf8')) : {};
+// nome em português tirado dos arquivos do jogo (scripts/montar-areas-mapas.mjs)
+const areasIndice = fs.existsSync('data/areas-indice.json') ? JSON.parse(fs.readFileSync('data/areas-indice.json', 'utf8')).mapas : {};
 
 // update em que o mapa entrou (docs/regras-base.md, seção 6)
 const UPDATE_DOC = { 'Spa Pits': 48, "Three Mines 'Round": 51, 'Skull Tweak': 55, 'Lost Crevasse': 50, 'Scrapyard Derby': 58, 'Sunset Gulch': 49, 'Party Parade': 53, 'Mushroom Grotto': 54, Ascent: 56, 'Ship Capture': 57, 'Tricky Tracks': 52 };
@@ -47,6 +49,7 @@ for (const [dif, lista] of Object.entries(MAPAS)) {
     if (/^yes./i.test(limparWiki(ib['water?'] || '')) && !AGUA_COND[nome]) avisos.push(`${nome}: água com condição no wiki ("${limparWiki(ib['water?'])}"), falta pôr em AGUA_COND`);
     const cam = caminhos[mid];
     if (!cam) verif.push('caminho');
+    if (areasIndice[mid]) verif.splice(verif.indexOf('nome.pt'), 1);
     const detalhes = {
       agua: f('Water?') || null,
       entradas: f('Entrances') || null,
@@ -57,7 +60,7 @@ for (const [dif, lista] of Object.entries(MAPAS)) {
     };
     mapas.push({
       id: mid,
-      nome: { en: nome, pt: nome },
+      nome: { en: nome, pt: areasIndice[mid]?.nome_pt ?? nome },
       dificuldade: dif,
       bonus_xp: XP[dif],
       update: UPDATE_DOC[nome] ?? null,

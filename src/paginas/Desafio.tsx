@@ -1,9 +1,11 @@
 // Tela DESAFIO DO DIA: formulário, estratégias geradas e simulador rodada a rodada.
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Dificuldade } from '../tipos';
-import { HEROIS, MACACOS, MAPAS, MK, MK_ULTIMO, heroiPorId, macacoPorId, mapaPorId } from '../dados';
+import { HEROIS, MACACOS, MAPAS, MAPAS_COM_AREAS, MK, MK_ULTIMO, heroiPorId, macacoPorId, mapaPorId } from '../dados';
 import { Botao, DIFICULDADES, IconeTorre, Titulo, useDificuldade } from '../componentes/ui';
 import MapaVisual, { type Marcador } from '../componentes/MapaVisual';
+import { carregarAreas } from '../logica/carregarAreas';
+import { paraPct } from '../logica/areas';
 import { fmtDinheiro, type Crosspath } from '../logica/torres';
 import {
   AVISOS_SIMULADOR, MODOS, desafioDeTeste, desafioPadrao, gerarEstrategias, modoPorId, pontosMKAtivos,
@@ -75,7 +77,10 @@ export default function Desafio() {
     setCalculando(true);
     setDif(d.dificuldade); // o resto do site passa a mostrar os preços dessa dificuldade
     const usado = structuredClone(d);
-    setTimeout(() => { setResultado({ r: gerarEstrategias(usado), d: usado }); setCalculando(false); }, 30);
+    // áreas do jogo do mapa (se tiver): o arquivo do mapa é baixado só agora
+    carregarAreas(usado.mapa).then((areas) => {
+      setTimeout(() => { setResultado({ r: gerarEstrategias(usado, areas), d: usado }); setCalculando(false); }, 30);
+    });
   };
 
   const mapasOrdenados = useMemo(() => {
@@ -95,7 +100,7 @@ export default function Desafio() {
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               <Campo rotulo="Mapa">
                 <select value={d.mapa} onChange={(e) => muda({ mapa: e.target.value })} className={estiloEntrada}>
-                  {mapasOrdenados.map((m) => <option key={m.id} value={m.id}>{m.nome.pt}{m.caminho ? ' ✓' : ''}</option>)}
+                  {mapasOrdenados.map((m) => <option key={m.id} value={m.id}>{m.nome.pt}{MAPAS_COM_AREAS.has(m.id) ? ' ✓' : ''}</option>)}
                 </select>
               </Campo>
               <Campo rotulo="Modo">
@@ -356,7 +361,7 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
     .filter((t) => t.desde <= rodada && t.celula)
     .map((t) => {
       const ult = [...acoesAte].reverse().find((a) => a.torre === t.idx && a.cpDepois);
-      return { celula: t.celula!, macacoId: t.id, tipo: t.tipo === 'heroi' ? 'heroes' : 'towers', rotulo: t.tipo === 'heroi' ? 'herói' : `#${t.idx} ${(ult?.cpDepois ?? [0, 0, 0]).join('-')}`, destaque: e.acoes.some((a) => a.rodada === rodada && a.torre === t.idx) };
+      return { celula: t.celula!, pct: t.pos ? paraPct(t.pos[0], t.pos[1]) : undefined, macacoId: t.id, tipo: t.tipo === 'heroi' ? 'heroes' : 'towers', rotulo: t.tipo === 'heroi' ? 'herói' : `#${t.idx} ${(ult?.cpDepois ?? [0, 0, 0]).join('-')}`, destaque: e.acoes.some((a) => a.rodada === rodada && a.torre === t.idx) };
     });
   const semCelula = e.torres.filter((t) => t.desde <= rodada && !t.celula);
   const acoesDaRodada = e.acoes.filter((a) => a.rodada === rodada);

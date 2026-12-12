@@ -1,0 +1,154 @@
+// Áreas do mapa (dados tirados dos arquivos do jogo, em data/areas/<id>.json):
+// onde é pista, água, terra ou proibido, e onde cabe cada macaco.
+// Coordenadas do jogo: x de -155 (esquerda) a 155 (direita), z de -115 (baixo) a 115 (cima).
+import type { AreasMapa, CaminhoMapa } from '../tipos';
+
+export const X_MIN = -155, X_MAX = 155, Z_MIN = -115, Z_MAX = 115;
+/** Raio que cada macaco ocupa no chão, até chegar o tamanho de cada um tirado do jogo. */
+export const RAIO_PROVISORIO = 7;
+const PASSO = 2; // distância entre os lugares testados (unidades do jogo)
+
+/** Coordenada do jogo -> % da imagem do mapa (conferido no Monkey Meadow contra o caminho traçado à mão). */
+export const paraPct = (x: number, z: number): [number, number] => [((x - X_MIN) / (X_MAX - X_MIN)) * 100, ((Z_MAX - z) / (Z_MAX - Z_MIN)) * 100];
+
+const LETRAS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+/** Casa da grade (A1 a T12) em que fica um ponto do jogo. */
+export function celulaDe(x: number, z: number, grade: { colunas: number; linhas: number }): string {
+  const [px, py] = paraPct(x, z);
+  const col = Math.min(grade.colunas - 1, Math.max(0, Math.floor((px / 100) * grade.colunas)));
+  const lin = Math.min(grade.linhas - 1, Math.max(0, Math.floor((py / 100) * grade.linhas)));
+  return `${LETRAS[col]}${lin + 1}`;
+}
+
+/** Caminhos que os balões comuns usam no começo da partida (os de MOAB/chefe são cópias no modo normal). */
+export function caminhosAtivos(a: AreasMapa): CaminhoMapa[] {
+  const ativos = a.caminhos.filter((c) => c.ativo_no_inicio);
+  const comuns = ativos.filter((c) => (c.usado_por ? /todos|bal/i.test(c.usado_por) : !/MOAB|BOSS/i.test(c.nome)));
+  return comuns.length ? comuns : ativos;
+}
+
+export type Terreno = 'pista' | 'agua' | 'terra' | 'proibido';
+const COD: Record<Terreno, number> = { pista: 0, agua: 1, terra: 2, proibido: 3 };
+const NOME: Terreno[] = ['pista', 'agua', 'terra', 'proibido'];
+// ordem das camadas (a de cima vale): terra/água, depois proibido, depois pista
+const CAMADAS: Terreno[][] = [['terra', 'agua'], ['proibido'], ['pista']];
+
+function dentroPoligono(x: number, z: number, p: [number, number][]) {
+  let dentro = false;
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+    const [xi, zi] = p[i], [xj, zj] = p[j];
+    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) dentro = !dentro;
+  }
+  return dentro;
+}
+
+export type Onde = 'terra' | 'agua' | 'ambos';
+export interface Ocupado { x: number; z: number; r: number }
+export interface Posicionador {
+  /** Melhor lugar livre pra um macaco: o que alcança mais pista (alcance null = infinito: um lugar fora do caminho dos outros). */
+  escolher(onde: Onde, raio: number, alcance: number | null, ocupados: Ocupado[]): [number, number] | null;
+  terreno(x: number, z: number): Terreno;
+  /** Se um macaco desse tamanho cabe nesse ponto (sem contar os outros macacos). */
+  cabe(onde: Onde, raio: number, x: number, z: number): boolean;
+  temAgua: boolean;
+}
+
+export function criarPosicionador(a: AreasMapa): Posicionador {
+  // 1) mapa de terreno, de 1 em 1 unidade
+  const W = X_MAX - X_MIN + 1, H = Z_MAX - Z_MIN + 1;
+  const ras = new Uint8Array(W * H).fill(COD[a.terreno_padrao] ?? COD.terra);
+  const ativas = a.areas.filter((ar) => !ar.desligada);
+  for (const camada of CAMADAS) {
+    for (const ar of ativas) {
+      if (!camada.includes(ar.tipo as Terreno)) continue;
+      const cod = COD[ar.tipo as Terreno];
+      for (const pol of ar.poligonos) {
+        const xs = pol.map((p) => p[0]), zs = pol.map((p) => p[1]);
+        for (let z = Math.max(Z_MIN, Math.floor(Math.min(...zs))); z <= Math.min(Z_MAX, Math.ceil(Math.max(...zs))); z++)
+          for (let x = Math.max(X_MIN, Math.floor(Math.min(...xs))); x <= Math.min(X_MAX, Math.ceil(Math.max(...xs))); x++)
+            if (dentroPoligono(x, z, pol)) ras[(z - Z_MIN) * W + (x - X_MIN)] = cod;
+      }
+      for (const [cx, cz, r] of ar.circulos) {
+        for (let z = Math.max(Z_MIN, Math.floor(cz - r)); z <= Math.min(Z_MAX, Math.ceil(cz + r)); z++)
+          for (let x = Math.max(X_MIN, Math.floor(cx - r)); x <= Math.min(X_MAX, Math.ceil(cx + r)); x++)
+            if ((x - cx) ** 2 + (z - cz) ** 2 <= r * r) ras[(z - Z_MIN) * W + (x - X_MIN)] = cod;
+      }
+    }
+  }
+  const codEm = (x: number, z: number) => {
+    const ix = Math.round(x) - X_MIN, iz = Math.round(z) - Z_MIN;
+    return ix < 0 || iz < 0 || ix >= W || iz >= H ? COD.proibido : ras[iz * W + ix];
+  };
+
+  // 2) lugares testados (de PASSO em PASSO)
+  const cx: number[] = [], cz: number[] = [];
+  for (let x = X_MIN; x <= X_MAX; x += PASSO) for (let z = Z_MIN; z <= Z_MAX; z += PASSO) { cx.push(x); cz.push(z); }
+
+  // 3) pontos da pista (de 2 em 2 unidades, só a parte que aparece na tela)
+  const sx: number[] = [], sz: number[] = [];
+  for (const c of caminhosAtivos(a)) {
+    for (let i = 0; i + 1 < c.pontos.length; i++) {
+      const [x1, z1] = c.pontos[i], [x2, z2] = c.pontos[i + 1];
+      const n = Math.max(1, Math.ceil(Math.hypot(x2 - x1, z2 - z1) / 2));
+      for (let k = 0; k < n; k++) {
+        const x = x1 + ((x2 - x1) * k) / n, z = z1 + ((z2 - z1) * k) / n;
+        if (x >= X_MIN && x <= X_MAX && z >= Z_MIN && z <= Z_MAX) { sx.push(x); sz.push(z); }
+      }
+    }
+  }
+
+  const permitido = (onde: Onde) => (onde === 'agua' ? [COD.agua] : onde === 'ambos' ? [COD.agua, COD.terra] : [COD.terra]);
+  const offsets = new Map<number, [number, number][]>();
+  const deslocamentos = (r: number) => {
+    if (!offsets.has(r)) {
+      const o: [number, number][] = [];
+      for (let dz = -Math.ceil(r); dz <= Math.ceil(r); dz++) for (let dx = -Math.ceil(r); dx <= Math.ceil(r); dx++) if (dx * dx + dz * dz <= r * r) o.push([dx, dz]);
+      offsets.set(r, o);
+    }
+    return offsets.get(r)!;
+  };
+  const cabe = (onde: Onde, r: number, x: number, z: number) => {
+    if (x - r < X_MIN || x + r > X_MAX || z - r < Z_MIN || z + r > Z_MAX) return false;
+    const ok = permitido(onde);
+    return deslocamentos(r).every(([dx, dz]) => ok.includes(codEm(x + dx, z + dz)));
+  };
+
+  const validos = new Map<string, number[]>();
+  const lugaresValidos = (onde: Onde, r: number) => {
+    const k = `${onde}:${r}`;
+    if (!validos.has(k)) validos.set(k, cx.map((_, i) => i).filter((i) => cabe(onde, r, cx[i], cz[i])));
+    return validos.get(k)!;
+  };
+  const coberturas = new Map<number, Uint16Array>();
+  const cobertura = (R: number) => {
+    if (!coberturas.has(R)) {
+      const c = new Uint16Array(cx.length), R2 = R * R;
+      for (let i = 0; i < cx.length; i++) {
+        let n = 0;
+        for (let j = 0; j < sx.length; j++) if ((sx[j] - cx[i]) ** 2 + (sz[j] - cz[i]) ** 2 <= R2) n++;
+        c[i] = n;
+      }
+      coberturas.set(R, c);
+    }
+    return coberturas.get(R)!;
+  };
+
+  return {
+    temAgua: a.terreno_padrao === 'agua' || ras.includes(COD.agua),
+    terreno: (x, z) => NOME[codEm(x, z)],
+    cabe,
+    escolher(onde, raio, alcance, ocupados) {
+      const lugares = lugaresValidos(onde, raio);
+      const perto = alcance === null ? cobertura(30) : cobertura(alcance);
+      const longe = alcance === null ? cobertura(55) : null;
+      let melhor = -1, nota = -Infinity;
+      for (const i of lugares) {
+        if (ocupados.some((o) => (cx[i] - o.x) ** 2 + (cz[i] - o.z) ** 2 < (o.r + raio) ** 2)) continue;
+        // alcance infinito: fora do alcance de 30 da pista (deixa os lugares bons pros outros), mas não no canto do mapa
+        const n = alcance === null ? (perto[i] === 0 ? 100000 : 0) + longe![i] : perto[i];
+        if (n > nota) { nota = n; melhor = i; }
+      }
+      return melhor < 0 ? null : [cx[melhor], cz[melhor]];
+    },
+  };
+}

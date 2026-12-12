@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { MACACOS, MAPAS, RODADAS } from '../dados';
+import { MACACOS, MAPAS, MAPAS_COM_AREAS, RODADAS } from '../dados';
 import type { DificuldadeMapa, Mapa } from '../tipos';
 import { Botao, IconeTorre, Modal, Selo, Titulo } from '../componentes/ui';
 import MapaVisual, { type Marcador } from '../componentes/MapaVisual';
@@ -81,6 +81,7 @@ function DetalheMapa({ mapa, aoFechar }: { mapa: Mapa; aoFechar: () => void }) {
     <Modal aberto aoFechar={aoFechar}>
       <div className="flex flex-wrap items-center gap-3">
         <h2 className="texto-jogo text-4xl">{mapa.nome.pt}</h2>
+        {mapa.nome.en !== mapa.nome.pt && <span className="text-lg font-extrabold text-black/60">({mapa.nome.en})</span>}
         <span className="rounded-full border-2 border-black bg-yellow-300 px-3 py-0.5 font-extrabold">{NOME_DIF[mapa.dificuldade]} · XP {mapa.bonus_xp.toFixed(1).replace('.', ',')}×</span>
         <Selo item={mapa} />
       </div>
@@ -96,7 +97,7 @@ function DetalheMapa({ mapa, aoFechar }: { mapa: Mapa; aoFechar: () => void }) {
       {mapa.mecanica && <p className="mt-2 font-semibold">⚙️ {mapa.mecanica}</p>}
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_260px]">
-        <MapaVisual mapa={mapa} marcadores={marcas} aoClicar={clicar} celulaSelecionada={celula} />
+        <MapaVisual mapa={mapa} marcadores={marcas} aoClicar={clicar} celulaSelecionada={celula} areasInicial />
         <div className="painel-madeira p-3">
           <p className="texto-jogo-fino text-lg">Marcar posições</p>
           <p className="mb-2 text-xs font-bold text-white/90">Escolha o macaco e clique num quadrado do mapa. Clique de novo pra tirar. Fica salvo neste computador.</p>
@@ -147,7 +148,7 @@ export default function Mapas() {
                   <span className="truncate font-extrabold">{m.nome.pt}</span>
                   {m.update && <span className="rounded bg-pink-300 px-1 text-[10px] font-black">NOVO {m.update}</span>}
                 </div>
-                <div className="text-[11px] font-bold text-black/60">{m.agua ? '🌊 tem água' : 'sem água'} · {m.entradas ?? '?'} entrada(s){m.caminho ? ' · ✏️ caminho' : ''}</div>
+                <div className="text-[11px] font-bold text-black/60">{m.agua ? '🌊 tem água' : 'sem água'} · {m.entradas ?? '?'} entrada(s){MAPAS_COM_AREAS.has(m.id) ? ' · 🟩 áreas do jogo' : m.caminho ? ' · ✏️ caminho' : ''}</div>
               </button>
             ))}
           </div>

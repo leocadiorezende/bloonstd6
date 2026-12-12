@@ -42,8 +42,16 @@ Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 - Herói tem `onde_coloca` (Brickell = água). Mapa tem `agua_nota` (água com condição; Ravine = sem água pra macaco).
 - Posições: casas da grade perto da pista conforme alcance (mapa ≈ 300 unidades de largura). Só funciona em mapa com caminho traçado.
 
+## Áreas dos mapas (Etapa 2, dados do jogo)
+- O outro assistente do dono (mexe no jogo no PC dele) tira os dados dos arquivos do jogo e sobe em `BloonsTD6-mapas/` no branch: `dados-mapas.json` (caminhos, áreas pista/água/terra/proibido em polígonos e círculos, removíveis; coordenadas do jogo x -155..155, z -115..115) + `anotacoes.txt` + imagens. Roteiro do que pedir: `docs/roteiro-prints-mapas.md` e o texto em 5 partes combinado em 12/12 (dados gerais com raio dos macacos e velocidade dos balões → outros mapas → macacos/heróis → rodadas e ABR → Conhecimento Símio e poderes → como-extrair.txt).
+- `node scripts/montar-areas-mapas.mjs` gera `data/areas/<id>.json` (o site baixa só o do mapa aberto: `src/logica/carregarAreas.ts`), `data/areas-indice.json` (nome PT do jogo), e atualiza `caminho`/`nome.pt` no maps.json e em `scripts/caminhos-mapas.json` (linha simplificada). id: `nome_en` → slug; sem ele, `POR_ID_INTERNO` no script.
+- `src/logica/areas.ts`: mapa de terreno de 1 em 1 unidade, lugares de 2 em 2, macaco = círculo de raio `RAIO_PROVISORIO` (7) até chegar o raio de cada um. Escolhe o lugar livre (terra/água conforme `onde_coloca`, sem encostar em outro) que cobre mais pista no alcance; alcance infinito vai pra fora do alcance 30 da pista. Conversão pra imagem: x% = (x+155)/310, y% = (115−z)/230 (bate com as imagens do wiki).
+- Telas: botão "🟩 Onde pode colocar macaco" no mapa (abre ligado no detalhe do mapa); Desafio põe o macaco no ponto exato; ✓ na lista de mapas = tem áreas. Mapas sem áreas continuam com a grade antiga.
+- Teste: `.wiki-cache/t/teste.ts` seção 6 (0 fora de lugar, 0 encostando nos 3 mapas) e `ROTEIRO=areas` no testar-navegador.
+- Imagens: os 3 primeiros mapas subiram em PNG (36 MB). Pedi só `__3-areas` em JPG daqui pra frente.
+
 ## Pendências conhecidas
-- Caminhos: só Monkey Meadow traçado (retraçado em % da imagem do wiki e conferido sobrepondo a linha). Para traçar outro: ver `public/img/maps/<id>.png`, sobrepor com `.wiki-cache/overlay.html` + `ROTEIRO=foto URL_SITE=file://...` no teste, gravar em `scripts/caminhos-mapas.json` e no `maps.json`.
+- Caminhos e áreas: 3 mapas com dados do jogo (Campo dos Símios, No Loop, Ajuste da Caveira); os outros 86 chegam pelo outro assistente. Não traçar à mão.
 - Confirmar com o dono: print 2 = Spa Pits? print 3 = Castle Revenge ou Ravine?
 - "⚠ verificar": 465 itens antigos + 145 do knowledge.json (todos sem nome PT oficial; 11 do 58.0 também sem efeito/requisitos no wiki). Outros: 15 upgrades sem tipo de dano, 17 heróis (caps/stats), Bloonscrapper ($250 × $850); 89 mapas (nome PT, 88 sem caminho). Resolvidos em 12/12: filhos do DDT (4), RBE da Supercerâmica (68), Half Cash ($325).
 - Plano combinado com o dono (12/12/2026), parar no fim de cada etapa: 1) erros do motor ✅; 2) mapa de áreas (terra/água/bloqueado/removível, grade mais fina, tamanho de cada macaco) com mapa piloto; 3) os outros mapas, na ordem do jogo; 4) rodadas por modo (ABR, Reverso, velocidade por dificuldade: Médio ~1,1× e Difícil 1,25× do Fácil segundo a Blooncyclopedia, ⚠ conferir); 5) posição contando na força, poderes, herói subindo de nível; 6) `npm run atualizar`. Dono liberou `data/modos.json` e campos novos em maps/towers.

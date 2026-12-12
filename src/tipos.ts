@@ -117,6 +117,35 @@ export interface Mapa extends ComVerificar {
   fontes: string[];
 }
 
+/** Áreas do mapa tiradas dos arquivos do jogo (data/areas/<id>.json). Coordenadas do jogo: x -155..155, z -115..115. */
+export type TipoArea = 'pista' | 'agua' | 'terra' | 'proibido' | 'clicavel_easter_egg' | 'bloqueia_visao';
+export interface AreaMapa {
+  nome: string;
+  tipo: TipoArea;
+  desligada: boolean;
+  quando: string | null;
+  poligonos: [number, number][][];
+  circulos: [number, number, number][]; // [x, z, raio]
+}
+export interface CaminhoMapa {
+  nome: string;
+  ativo_no_inicio: boolean;
+  usado_por: string | null;
+  quando: string | null;
+  pontos: [number, number][];
+}
+export interface AreasMapa {
+  id: string;
+  id_interno: string;
+  numero_no_jogo: number;
+  nome_pt: string;
+  versao_jogo: string | null;
+  terreno_padrao: 'terra' | 'agua' | 'proibido';
+  caminhos: CaminhoMapa[];
+  areas: AreaMapa[];
+  removiveis: { nome: string; preco: number | null; easter_egg?: boolean }[];
+}
+
 export interface Rodada extends ComVerificar {
   rodada: number;
   texto_wiki: string;

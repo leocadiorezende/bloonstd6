@@ -1,9 +1,10 @@
 // Desafio do Dia: motor de estratégias + simulador rodada a rodada.
 // É um PLANEJADOR (dinheiro, cobertura e força estimada), não a física do jogo.
 // Tudo que é estimativa está explicado em AVISOS_SIMULADOR (aparece na tela).
-import type { Balao, Cap, Categoria, Dificuldade, EfeitoMK, Heroi, Macaco, Mapa } from '../tipos';
+import type { AreasMapa, Balao, Cap, Categoria, Dificuldade, EfeitoMK, Heroi, Macaco, Mapa } from '../tipos';
 import { HEROIS, MACACOS, MK, MK_ULTIMO, REGRAS_XP, RODADAS, balaoPorId, heroiPorId, macacoPorId, mapaPorId } from '../dados';
 import { CAPS, capsDe, crosspathValido, exigenciasCompletas, type Crosspath } from './torres';
+import { RAIO_PROVISORIO, celulaDe, criarPosicionador, type Ocupado, type Onde, type Posicionador } from './areas';
 
 /* ======================= Formulário ======================= */
 export type OpcaoMK = 'todos' | 'sem_ultimo_update' | 'nenhum' | 'personalizado';
@@ -101,6 +102,7 @@ export const AVISOS_SIMULADOR = [
   'Da rodada 81 em diante valem as regras de Freeplay (Bloons Wiki): Cerâmica vira Supercerâmica, balão comum solta só 1 filho, MOABs ganham vida (+2% por rodada até a 100, +5% da 101 à 124, +15% depois) e todos os balões ficam mais rápidos (+2% por rodada; na 101 pula pra 1,6×).',
   'Dinheiro: estouros + bônus de fim de rodada (100 + rodada) do rounds.json. Da rodada 51 em diante só os estouros pagam menos; o bônus continua cheio. Banana Farm e outras rendas não são usadas nas estratégias.',
   `Reserva: em cada rodada o plano guarda ${FOLGA_DINHEIRO * 100}% do dinheiro que tinha no começo dela, a não ser que falte algo JÁ naquela rodada.`,
+  `Posição: nos mapas com as áreas do jogo (✓ na lista), cada macaco vai num lugar livre de terra ou de água (conforme o macaco), sem encostar em pista, árvore, pedra ou outro macaco, onde o alcance dele pega o maior pedaço da pista. O tamanho de cada macaco ainda é provisório (círculo de raio ${RAIO_PROVISORIO}). Nos outros mapas a posição é só uma orientação.`,
 ];
 
 /* ======================= Regras de Freeplay (rodada 81+) ======================= */
@@ -138,6 +140,8 @@ const redondo5 = (n: number) => Math.round(n / 5) * 5;
 interface Contexto {
   d: Desafio; dif: Dificuldade; mapa: Mapa; efeitos: EfeitoMK[]; tempo: number; multRenda: number; semRenda: boolean;
   categorias: Categoria[] | null;
+  pos: Posicionador | null; // áreas do jogo (null = mapa ainda sem áreas: usa a grade)
+  agua: boolean | null; // se dá pra usar macaco de água (as áreas do jogo mandam; senão o maps.json)
 }
 
 function precoBase(ctx: Contexto, m: Macaco, primeiroDoTipo: boolean, primeiroDaCategoria: boolean): number {
@@ -302,6 +306,7 @@ export interface TorreSim {
   id: string;
   cp: Crosspath;
   celula: string | null;
+  pos: [number, number] | null; // ponto exato no mapa (coordenadas do jogo), quando o mapa tem as áreas do jogo
   posicao: string; // texto pra mostrar
   desde: number; // rodada em que foi colocado
 }
@@ -423,6 +428,7 @@ export interface Acao {
   preco: number;
   posicao: string;
   celula: string | null;
+  pos: [number, number] | null;
   dinheiroAntes: number;
   dinheiroDepois: number;
   motivo: string;
@@ -467,7 +473,7 @@ export interface Resultado {
 interface Variante { id: string; nome: string; descricao: string; foco: string | null; heroi: string | null }
 
 /** Monta o contexto (preços, MK, modo) a partir do formulário. */
-function contexto(d: Desafio): Contexto | string {
+function contexto(d: Desafio, areas: AreasMapa | null): Contexto | string {
   const mapa = mapaPorId(d.mapa);
   if (!mapa) return 'Escolha um mapa.';
   const modo = modoPorId(d.modo);
@@ -479,7 +485,9 @@ function contexto(d: Desafio): Contexto | string {
   if (modo.metade) mult *= 0.5;
   const efeitos = efeitosMK(pontosMKAtivos(d));
   const tempo = (mapa.comprimento_rbs || TEMPO_PADRAO_S) * (100 / Math.max(10, d.modificadores.velocidade_baloes_pct));
-  return { d, dif: d.dificuldade, mapa, efeitos, tempo, multRenda: mult, semRenda: !!modo.sem_renda, categorias: modo.categorias || null };
+  const pos = areas && areas.id === mapa.id ? criarPosicionador(areas) : null;
+  const agua = pos ? pos.temAgua && mapa.agua !== false : mapa.agua;
+  return { d, dif: d.dificuldade, mapa, efeitos, tempo, multRenda: mult, semRenda: !!modo.sem_renda, categorias: modo.categorias || null, pos, agua };
 }
 
 function macacosLiberados(ctx: Contexto): Macaco[] {
@@ -487,7 +495,7 @@ function macacosLiberados(ctx: Contexto): Macaco[] {
     const c = ctx.d.macacos[m.id];
     if (!c?.liberado) return false;
     if (ctx.categorias && !ctx.categorias.includes(m.categoria)) return false;
-    if (m.onde_coloca === 'agua' && ctx.mapa.agua === false) return false;
+    if (m.onde_coloca === 'agua' && ctx.agua === false) return false;
     if (m.id === 'banana-farm') return false; // renda: fora das estratégias (ver avisos)
     return true;
   });
@@ -511,11 +519,22 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
   const qtd = (id: string) => torres.filter((t) => t.tipo === 'macaco' && t.id === id).length;
   const tierMax = (id: string) => d.macacos[id]?.tier_max ?? [5, 5, 5];
 
-  const posicaoPara = (m: { onde_coloca?: string; stats: { alcance: number | string | null } }) => {
-    if (m.onde_coloca === 'agua') return { celula: null, texto: 'Na água (escolha um ponto na água perto da pista)' };
+  const ocupados: Ocupado[] = [];
+  const posicaoPara = (m: { onde_coloca?: string; stats: { alcance: number | string | null } }): { celula: string | null; pos: [number, number] | null; texto: string } => {
+    const onde = (m.onde_coloca || 'terra') as Onde;
+    if (ctx.pos) {
+      // mapa com as áreas do jogo: lugar livre de verdade, onde o alcance pega mais pista
+      const alcance = m.stats.alcance === 'infinito' ? null : num(m.stats.alcance);
+      const p = ctx.pos.escolher(onde, RAIO_PROVISORIO, alcance, ocupados);
+      if (!p) return { celula: null, pos: null, texto: onde === 'agua' ? 'Na água (não sobrou lugar livre na água)' : 'Sem lugar livre perto da pista' };
+      ocupados.push({ x: p[0], z: p[1], r: RAIO_PROVISORIO });
+      const c = celulaDe(p[0], p[1], ctx.mapa.grade);
+      return { celula: c, pos: p, texto: ctx.pos.terreno(p[0], p[1]) === 'agua' ? `${c} (na água)` : c };
+    }
+    if (onde === 'agua') return { celula: null, pos: null, texto: 'Na água (escolha um ponto na água perto da pista)' };
     const c = escolherCelula(ctx.mapa, m.stats.alcance, usadas, cache);
-    if (c) { usadas.add(c); return { celula: c, texto: c }; }
-    return { celula: null, texto: ctx.mapa.caminho ? 'Perto da pista (sem casa livre na grade)' : 'Perto da pista, no começo do caminho (mapa sem caminho traçado)' };
+    if (c) { usadas.add(c); return { celula: c, pos: null, texto: c }; }
+    return { celula: null, pos: null, texto: ctx.mapa.caminho ? 'Perto da pista (sem casa livre na grade)' : 'Perto da pista, no começo do caminho (mapa sem caminho traçado)' };
   };
 
   // passos: colocar / subir tier
@@ -523,10 +542,10 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
   const colocar = (rodada: number, m: Macaco, motivo: string, semFolga: boolean, gratis = false) => {
     const preco = gratis ? 0 : precoColocar(m);
     const pos = posicaoPara(m);
-    const t: TorreSim = { idx: torres.length + 1, tipo: 'macaco', id: m.id, cp: [0, 0, 0], celula: pos.celula, posicao: pos.texto, desde: rodada };
+    const t: TorreSim = { idx: torres.length + 1, tipo: 'macaco', id: m.id, cp: [0, 0, 0], celula: pos.celula, pos: pos.pos, posicao: pos.texto, desde: rodada };
     torres.push(t);
     categoriasCompradas.add(m.categoria);
-    acoes.push({ rodada, tipo: 'colocar', torre: t.idx, id: m.id, cpDepois: [0, 0, 0], preco, posicao: pos.texto, celula: pos.celula, dinheiroAntes: dinheiro, dinheiroDepois: dinheiro - preco, motivo, semFolga });
+    acoes.push({ rodada, tipo: 'colocar', torre: t.idx, id: m.id, cpDepois: [0, 0, 0], preco, posicao: pos.texto, celula: pos.celula, pos: pos.pos, dinheiroAntes: dinheiro, dinheiroDepois: dinheiro - preco, motivo, semFolga });
     dinheiro -= preco; gastoTotal += preco;
     return t;
   };
@@ -542,7 +561,7 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
     t.cp = [...t.cp] as Crosspath; t.cp[i]++;
     upgradesComprados.add(`${t.id}:${i}:${t.cp[i]}`);
     const u = m.caminhos[i].upgrades[t.cp[i] - 1];
-    acoes.push({ rodada, tipo: 'upgrade', torre: t.idx, id: t.id, caminho: i, tier: t.cp[i], nomeUpgrade: u.nome.pt, cpDepois: [...t.cp] as Crosspath, preco, posicao: t.posicao, celula: t.celula, dinheiroAntes: dinheiro, dinheiroDepois: dinheiro - preco, motivo, semFolga });
+    acoes.push({ rodada, tipo: 'upgrade', torre: t.idx, id: t.id, caminho: i, tier: t.cp[i], nomeUpgrade: u.nome.pt, cpDepois: [...t.cp] as Crosspath, preco, posicao: t.posicao, celula: t.celula, pos: t.pos, dinheiroAntes: dinheiro, dinheiroDepois: dinheiro - preco, motivo, semFolga });
     dinheiro -= preco; gastoTotal += preco;
   };
 
@@ -572,9 +591,9 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
       const p = precoHeroi(ctx, heroiPendente);
       if (cabe(p)) {
         const pos = posicaoPara(heroiPendente);
-        const t: TorreSim = { idx: torres.length + 1, tipo: 'heroi', id: heroiPendente.id, cp: [0, 0, 0], celula: pos.celula, posicao: pos.texto, desde: r };
+        const t: TorreSim = { idx: torres.length + 1, tipo: 'heroi', id: heroiPendente.id, cp: [0, 0, 0], celula: pos.celula, pos: pos.pos, posicao: pos.texto, desde: r };
         torres.push(t);
-        acoes.push({ rodada: r, tipo: 'heroi', torre: t.idx, id: heroiPendente.id, cpDepois: null, preco: p, posicao: pos.texto, celula: pos.celula, dinheiroAntes: dinheiro, dinheiroDepois: dinheiro - p, motivo: 'Herói da estratégia', semFolga: false });
+        acoes.push({ rodada: r, tipo: 'heroi', torre: t.idx, id: heroiPendente.id, cpDepois: null, preco: p, posicao: pos.texto, celula: pos.celula, pos: pos.pos, dinheiroAntes: dinheiro, dinheiroDepois: dinheiro - p, motivo: 'Herói da estratégia', semFolga: false });
         dinheiro -= p; gastoTotal += p;
         heroiPendente = null;
       }
@@ -667,7 +686,7 @@ function planejarCobertura(
         let custo = base ? 0 : m.preco[ctx.dif];
         for (let i = 0; i < 3; i++) for (let t = de[i]; t < alvo[i]; t++) custo += m.caminhos[i].upgrades[t].preco[ctx.dif];
         if (base && custo === 0) continue;
-        const teste: TorreSim = { idx: -1, tipo: 'macaco', id: m.id, cp: alvo, celula: null, posicao: '', desde: 0 };
+        const teste: TorreSim = { idx: -1, tipo: 'macaco', id: m.id, cp: alvo, celula: null, pos: null, posicao: '', desde: 0 };
         const resto = base ? torres.map((t) => (t === base ? teste : t)) : [...torres, teste];
         const resolve = faltandoAgora - faltasCobertura(ctx, resto, grupos).length;
         if (resolve <= 0) continue;
@@ -719,8 +738,9 @@ function melhorCompraDeForca(
 }
 
 /* ======================= Gerar e ordenar ======================= */
-export function gerarEstrategias(d: Desafio): Resultado {
-  const ctx = contexto(d);
+/** areas = data/areas/<id>.json do mapa (null se o mapa ainda não tem as áreas do jogo). */
+export function gerarEstrategias(d: Desafio, areas: AreasMapa | null = null): Resultado {
+  const ctx = contexto(d, areas);
   const mkAtivos = pontosMKAtivos(d);
   const base: Resultado = { estrategias: [], xpConta: 0, testadas: 0, avisos: [], mkAtivos, mkNoCalculo: MK.filter((p) => p.simulador && mkAtivos.includes(p.id)).map((p) => p.id) };
   if (typeof ctx === 'string') return { ...base, erro: ctx };
@@ -731,14 +751,16 @@ export function gerarEstrategias(d: Desafio): Resultado {
   const modo = modoPorId(d.modo);
   const avisos: string[] = [];
   if (modo.nota) avisos.push(modo.nota);
-  if (!ctx.mapa.caminho) avisos.push(`O mapa ${ctx.mapa.nome.pt} ainda não tem caminho traçado: as posições são só uma orientação (perto da pista).`);
+  if (ctx.pos) avisos.push(`Posições com as áreas do jogo (terra, água, pista, árvores e pedras). O tamanho de cada macaco ainda é provisório: se no jogo não couber, chegue um pouco pro lado.`);
+  else if (!ctx.mapa.caminho) avisos.push(`O mapa ${ctx.mapa.nome.pt} ainda não tem caminho traçado: as posições são só uma orientação (perto da pista).`);
+  else avisos.push(`O mapa ${ctx.mapa.nome.pt} ainda não tem as áreas do jogo: as casas sugeridas só fogem da pista (não sabem de árvore, pedra ou água).`);
   if (!ctx.mapa.comprimento_rbs) avisos.push(`O mapa não tem o tempo de travessia no maps.json: usei ${TEMPO_PADRAO_S} s.`);
   if (d.rodada_final >= FREEPLAY_DESDE) avisos.push(`Rodadas ${FREEPLAY_DESDE}+: contei as regras de Freeplay (Supercerâmica, MOABs com mais vida e balões mais rápidos). Mesmo assim é a parte mais difícil: deixe folga.`);
-  const herois = d.herois.map(heroiPorId).filter((h): h is Heroi => !!h && !(h.onde_coloca === 'agua' && ctx.mapa.agua === false));
+  const herois = d.herois.map(heroiPorId).filter((h): h is Heroi => !!h && !(h.onde_coloca === 'agua' && ctx.agua === false));
   const usaAgua = liberados.some((m) => m.onde_coloca === 'agua') || herois.some((h) => h.onde_coloca === 'agua');
-  if (usaAgua && ctx.mapa.agua === null) avisos.push('Não sei se esse mapa tem água: macacos de água podem não caber.');
+  if (usaAgua && ctx.agua === null) avisos.push('Não sei se esse mapa tem água: macacos de água podem não caber.');
   if (usaAgua && ctx.mapa.agua_nota) avisos.push(`Água neste mapa: ${ctx.mapa.agua_nota}`);
-  if (ctx.mapa.agua === false && d.herois.includes('admiral-brickell')) avisos.push('O Admiral Brickell fica de fora: ele só vai na água e este mapa não tem água pra macaco.');
+  if (ctx.agua === false && d.herois.includes('admiral-brickell')) avisos.push('O Admiral Brickell fica de fora: ele só vai na água e este mapa não tem água pra macaco.');
 
   // variantes: equilibrada, foco em cada um dos melhores atacantes, e com herói
   const atacantes = liberados

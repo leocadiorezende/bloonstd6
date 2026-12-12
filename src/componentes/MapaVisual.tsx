@@ -1,10 +1,13 @@
-import { useContext } from 'react';
-import type { Mapa } from '../tipos';
+import { useContext, useState } from 'react';
+import type { AreasMapa, Mapa } from '../tipos';
 import { IconeTorre, ImagensCtx, arquivo } from './ui';
-import { macacoPorId } from '../dados';
+import { MAPAS_COM_AREAS, macacoPorId } from '../dados';
+import { caminhosAtivos } from '../logica/areas';
+import { useAreas } from '../logica/carregarAreas';
 
 export interface Marcador {
   celula: string; // ex.: "C7"
+  pct?: [number, number]; // ponto exato em % da imagem (quando o mapa tem as áreas do jogo)
   macacoId: string;
   rotulo?: string; // ex.: "2-0-3"
   destaque?: boolean;
@@ -18,15 +21,45 @@ export function lerCelula(c: string): { col: number; lin: number } | null {
   return m ? { col: LETRAS.indexOf(m[1]), lin: Number(m[2]) - 1 } : null;
 }
 
+export const COR_TERRENO: Record<string, string> = { terra: '#22c55e', agua: '#2563eb', proibido: '#ef4444', pista: '#facc15' };
+export const NOME_TERRENO: Record<string, string> = { terra: 'Terra (pode macaco)', agua: 'Água (só macaco de água)', proibido: 'Proibido', pista: 'Pista dos balões' };
+const CAMADAS = [['terra', 'agua'], ['proibido'], ['pista']];
+const pts = (p: [number, number][]) => p.map(([x, z]) => `${x},${-z}`).join(' ');
+
+/** Áreas do jogo por cima da imagem (coordenadas do jogo: x -155..155, z -115..115; o eixo z sobe). */
+function CamadaAreas({ a }: { a: AreasMapa }) {
+  const ativas = a.areas.filter((ar) => !ar.desligada);
+  return (
+    <svg viewBox="-155 -115 310 230" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" aria-label="Onde pode colocar macaco">
+      <g opacity={0.42}>
+        <rect x={-155} y={-115} width={310} height={230} fill={COR_TERRENO[a.terreno_padrao]} />
+        {CAMADAS.map((tipos) => ativas.filter((ar) => tipos.includes(ar.tipo)).map((ar, i) => (
+          <g key={`${ar.nome}-${i}`} fill={COR_TERRENO[ar.tipo]}>
+            {ar.poligonos.map((p, j) => <polygon key={j} points={pts(p)} />)}
+            {ar.circulos.map(([x, z, r], j) => <circle key={`c${j}`} cx={x} cy={-z} r={r} />)}
+          </g>
+        )))}
+      </g>
+      {caminhosAtivos(a).map((c) => (
+        <polyline key={c.nome} points={pts(c.pontos)} fill="none" stroke="#fff" strokeWidth={2} strokeDasharray="6 4" vectorEffect="non-scaling-stroke" />
+      ))}
+    </svg>
+  );
+}
+
 /** Mapa com imagem (se existir) ou esquema do caminho, grade de coordenadas e macacos marcados. */
-export default function MapaVisual({ mapa, marcadores = [], aoClicar, celulaSelecionada, mostrarGrade = true, miniatura = false }: {
+export default function MapaVisual({ mapa, marcadores = [], aoClicar, celulaSelecionada, mostrarGrade = true, miniatura = false, areasInicial = false }: {
   mapa: Mapa;
   marcadores?: Marcador[];
   aoClicar?: (celula: string) => void;
   celulaSelecionada?: string | null;
   mostrarGrade?: boolean;
   miniatura?: boolean;
+  areasInicial?: boolean; // já abre mostrando onde pode colocar macaco
 }) {
+  const temAreas = !miniatura && MAPAS_COM_AREAS.has(mapa.id);
+  const [verAreas, setVerAreas] = useState(areasInicial);
+  const areas = useAreas(mapa.id, temAreas && verAreas);
   const imgs = useContext(ImagensCtx);
   const temImagem = imgs.maps?.includes(mapa.id);
   const { colunas, linhas } = mapa.grade;
@@ -69,6 +102,8 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, celulaSele
         </div>
       )}
 
+      {temAreas && verAreas && areas && <CamadaAreas a={areas} />}
+
       {/* grade */}
       {mostrarGrade && (
         <div className="absolute inset-0 grid" style={{ gridTemplateColumns: `repeat(${colunas}, 1fr)`, gridTemplateRows: `repeat(${linhas}, 1fr)` }}>
@@ -96,19 +131,37 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, celulaSele
       {/* macacos marcados */}
       {marcadores.map((mk, i) => {
         const c = lerCelula(mk.celula);
-        if (!c) return null;
+        const lugar = mk.pct ?? (c ? [((c.col + 0.5) / colunas) * 100, ((c.lin + 0.5) / linhas) * 100] : null);
+        if (!lugar) return null;
         const m = macacoPorId(mk.macacoId);
         return (
           <div
             key={`${mk.celula}-${mk.macacoId}-${i}`}
             className={`pointer-events-none absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center anima-pop ${mk.destaque ? 'z-10' : ''}`}
-            style={{ left: `${((c.col + 0.5) / colunas) * 100}%`, top: `${((c.lin + 0.5) / linhas) * 100}%` }}
+            style={{ left: `${lugar[0]}%`, top: `${lugar[1]}%` }}
           >
             <div className={mk.destaque ? 'anima-brilho rounded-full' : ''}><IconeTorre id={mk.macacoId} categoria={m?.categoria} tipo={mk.tipo} tamanho={34} /></div>
             {mk.rotulo && <span className="texto-jogo-fino -mt-1 rounded bg-black/50 px-1 text-[10px]">{mk.rotulo}</span>}
           </div>
         );
       })}
+
+      {temAreas && (
+        <div className="absolute right-2 top-2 z-20 flex flex-col items-end gap-1">
+          <button type="button" onClick={() => setVerAreas((v) => !v)} className="rounded-full border-2 border-black bg-white/90 px-2 py-0.5 text-xs font-black shadow transition-transform hover:scale-105 active:scale-95">
+            {verAreas ? '🙈 Esconder áreas' : '🟩 Onde pode colocar macaco'}
+          </button>
+          {verAreas && (
+            <div className="rounded-lg border-2 border-black/50 bg-white/90 p-1.5 text-[10px] font-extrabold leading-tight">
+              {Object.entries(NOME_TERRENO).map(([k, n]) => (
+                <div key={k} className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-sm border border-black/40" style={{ background: COR_TERRENO[k] }} />{n}</div>
+              ))}
+              <div className="flex items-center gap-1"><span className="inline-block w-3 border-t-2 border-dashed border-gray-500" />Caminho dos balões</div>
+              <div className="mt-0.5 text-black/50">Dados dos arquivos do jogo</div>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

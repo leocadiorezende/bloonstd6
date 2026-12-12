@@ -1,0 +1,17 @@
+{
+  "_sobre": "Mapas que têm as áreas do jogo em data/areas/<id>.json (gerado por scripts/montar-areas-mapas.mjs).",
+  "mapas": {
+    "monkey-meadow": {
+      "nome_pt": "Campo dos Símios",
+      "numero_no_jogo": 1
+    },
+    "in-the-loop": {
+      "nome_pt": "No Loop",
+      "numero_no_jogo": 2
+    },
+    "skull-tweak": {
+      "nome_pt": "Ajuste da Caveira",
+      "numero_no_jogo": 3
+    }
+  }
+}

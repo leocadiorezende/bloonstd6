@@ -98,12 +98,23 @@ if (roteiro.includes('mapas')) {
   await passo('cards de mapas', () => js(`document.querySelectorAll('section .anima-pop').length`));
   await passo('abrir guia de XP', () => clicarTexto('button', 'Ver tabela'));
   await foto('6-mapas.png');
-  await passo('abrir Monkey Meadow', () => clicarTexto('button', 'Monkey Meadow'));
+  await passo('abrir Campo dos Símios (Monkey Meadow)', () => clicarTexto('button', 'Campo dos Símios'));
   await passo('marcar C7 com o primeiro macaco', () => js(`(() => { const b = document.querySelector('.fundo-modal button[title="C7"]'); if (!b) return false; b.click(); return true; })()`));
   await passo('marcar K5', () => js(`(() => { const b = document.querySelector('.fundo-modal button[title="K5"]'); b.click(); return true; })()`));
   await passo('marcações salvas', () => js(`localStorage.getItem('btd6:marcacoes:monkey-meadow')`));
   await foto('7-monkey-meadow.png');
   await passo('fechar', () => clicarTexto('button[aria-label="Fechar"]', 'X'));
+}
+if (roteiro.includes('areas')) {
+  // mapas com as áreas do jogo: abre cada um com a camada "onde pode colocar macaco"
+  await passo('aba mapas', () => clicarTexto('nav button', 'Mapas'));
+  for (const [nome, arq] of [['Campo dos Símios', 'a1-campo-dos-simios'], ['No Loop', 'a2-no-loop'], ['Ajuste da Caveira', 'a3-ajuste-da-caveira']]) {
+    await passo('abrir ' + nome, () => clicarTexto('button', nome));
+    await sleep(1200);
+    await passo('camada de áreas desenhada', () => js(`document.querySelectorAll('svg[aria-label="Onde pode colocar macaco"] polygon, svg[aria-label="Onde pode colocar macaco"] circle').length`));
+    await foto(arq + '.png');
+    await passo('fechar', () => clicarTexto('button[aria-label="Fechar"]', 'X'));
+  }
 }
 if (roteiro.includes('desafio')) {
   await passo('aba desafio', () => clicarTexto('nav button', 'Desafio do Dia'));

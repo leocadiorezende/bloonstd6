@@ -5,6 +5,7 @@ import bloonsJson from '../data/bloons.json';
 import mapsJson from '../data/maps.json';
 import roundsJson from '../data/rounds.json';
 import knowledgeJson from '../data/knowledge.json';
+import areasIndiceJson from '../data/areas-indice.json';
 import type { Balao, Heroi, Macaco, Mapa, PontoMK, Propriedade, Rodada } from './tipos';
 
 export const MACACOS = (towersJson as unknown as { macacos: Macaco[] }).macacos;
@@ -14,6 +15,8 @@ export const PROPRIEDADES = (bloonsJson as unknown as { propriedades: Propriedad
 export const TIPOS_DANO = (bloonsJson as unknown as { tipos_dano: Record<string, Record<string, boolean> | string> }).tipos_dano;
 
 export const MAPAS = (mapsJson as unknown as { mapas: Mapa[] }).mapas;
+/** Mapas com as áreas do jogo (terra, água, proibido) em data/areas/<id>.json. */
+export const MAPAS_COM_AREAS = new Set(Object.keys((areasIndiceJson as { mapas: Record<string, unknown> }).mapas));
 export const RODADAS = (roundsJson as unknown as { rodadas: Rodada[] }).rodadas;
 export const REGRAS_XP = (roundsJson as unknown as { regras_xp: { bonus_mapa: Record<string, number> } }).regras_xp;
 export const rodada = (n: number) => RODADAS.find((r) => r.rodada === n);
