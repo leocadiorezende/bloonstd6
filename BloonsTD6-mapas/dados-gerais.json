@@ -2,7 +2,7 @@
  "versao_jogo": "58.2.12456",
  "como_ler": {
   "origem": "Tudo tirado dos arquivos do próprio jogo (exportação do GameModel com o BTD6 Mod Helper 3.6.14 + textos de localização do jogo).",
-  "unidades": "Mesmas unidades do dados-mapas.json: o mapa vai de x -150 a 150 e z -115 a 115 (mais ou menos).",
+  "unidades": "Mesmas unidades do dados-mapas.json. Pra converter coordenada em pixel das imagens use SEMPRE os limites do dados-mapas.json (x -155 a 155, z -115 a 115), que são os limites exatos em que as imagens foram cortadas. A área visível no jogo é um pouco menor nas laterais (cerca de x -150 a 150, medido num print do jogo; esse limite não vem dos arquivos).",
   "tamanho_no_chao": "Círculo (raio) ou retângulo (largura_x por largura_z, centrado no macaco). Dois macacos não podem se sobrepor, e o círculo/retângulo não pode encostar em área de pista, proibida ou do tipo errado (terra/água).",
   "onde_pode_colocar": "Tipos de área do dados-mapas.json: terra, agua, pista. \"terra e água\" = pode nos dois.",
   "preco_por_dificuldade": "preço base (Médio) x multiplicador da dificuldade, arredondado pro múltiplo de 5 mais próximo (empate vai pro par, igual o jogo). Multiplicadores: Fácil 0,85; Médio 1,0; Difícil 1,08; Impoppable 1,08 x 1,12 = 1,2096 (Impoppable e CHIMPS somam as regras do Difícil).",
