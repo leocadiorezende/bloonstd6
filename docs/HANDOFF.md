@@ -27,6 +27,12 @@ Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 - `muda` = stats do upgrade sozinho (dano, perfuracao, projeteis, recarga_s, alcance, tipo_dano), do quadro da página do upgrade.
 - Bloon `exige` + filhos → `exigenciasCompletas()` em `src/logica/torres.ts`.
 
+## Pedido em aberto: link online
+- O dono quer abrir o site por um link (muda a regra original "nunca publicado / sem deploy"). Esperando ele confirmar.
+- Plano: GitHub Pages (repositório é PÚBLICO, então é grátis), endereço https://leocadiorezende.github.io/bloonstd6/. Build estático no branch `gh-pages` + ativar Pages via `gh api`.
+- Ajustes: `base: '/bloonstd6/'` no Vite; trocar `/api/imagens` por uma lista gerada no build; caminhos `/img` e `/fonts` com a base; perguntas pra IA (Etapa 5) só funcionam rodando local (a chave não pode ir pro navegador); a busca local funciona no link.
+- Avisar: qualquer pessoa com o link vê o site; marcações ficam salvas por navegador.
+
 ## Pendências conhecidas
 - Caminhos dos mapas: só Monkey Meadow traçado, e em % do PRINT DO DONO (com UI), não da imagem do wiki (sem UI) → retraçar em % da imagem do wiki olhando `public/img/maps/<id>.png`. Necessário pro motor sugerir posições.
 - Confirmar com o dono: print 2 = Spa Pits? print 3 = Castle Revenge ou Ravine?
