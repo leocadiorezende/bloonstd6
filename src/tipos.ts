@@ -95,3 +95,34 @@ export interface Propriedade extends ComVerificar {
   exige: Cap[];
   multiplicador_vida?: number;
 }
+
+export type DificuldadeMapa = 'Beginner' | 'Intermediate' | 'Advanced' | 'Expert';
+export interface Mapa extends ComVerificar {
+  id: string;
+  nome: Nome;
+  dificuldade: DificuldadeMapa;
+  bonus_xp: number;
+  update: number | null;
+  agua: boolean | null;
+  entradas: number | null;
+  saidas: number | null;
+  comprimento_rbs: number | null;
+  detalhes_wiki: Record<string, string | null>;
+  mecanica: string | null;
+  grade: { colunas: number; linhas: number };
+  caminho: [number, number][][] | null;
+  caminho_fonte: string | null;
+  fontes: string[];
+}
+
+export interface Rodada extends ComVerificar {
+  rodada: number;
+  texto_wiki: string;
+  baloes: { id: string; qtd: number; props: string[] }[];
+  xp: number;
+  rbe: number | null;
+  dinheiro_estouros: number | null;
+  dinheiro_total: number | null;
+  ameacas: string[];
+  nota?: string;
+}

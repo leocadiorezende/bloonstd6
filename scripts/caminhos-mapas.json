@@ -1,0 +1,9 @@
+{
+  "_sobre": "Caminhos traçados à mão a partir de prints do jogo. Pontos [x, y] em % da imagem (print inteiro do jogo, com a barra de cima e a de torres embaixo). Uma trilha por entrada.",
+  "monkey-meadow": {
+    "fonte": "Traçado do print do Monkey Meadow enviado pelo dono do site (12/12/2026). A ordem foi inferida pelas setas verdes (entrada) e laranjas (saída).",
+    "trilhas": [
+      [[3.9, 37.0], [50.0, 37.0], [50.0, 17.5], [34.7, 17.5], [34.7, 69.8], [17.6, 69.8], [17.6, 50.3], [62.5, 50.3], [62.5, 30.0], [73.4, 30.0], [73.4, 61.5], [45.4, 61.5], [45.4, 85.2]]
+    ]
+  }
+}

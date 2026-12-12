@@ -75,7 +75,7 @@ export function limparWiki(s) {
 
 // Lê os campos "|chave = valor" do primeiro {{Infobox ...}}
 export function infobox(w) {
-  const i = w.search(/\{\{\s*Infobox[ _]/i);
+  const i = w.search(/\{\{\s*Infobox[ _/]/i);
   if (i < 0) return {};
   let nivel = 0, j = i;
   for (; j < w.length - 1; j++) {

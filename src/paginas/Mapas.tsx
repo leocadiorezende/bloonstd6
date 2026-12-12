@@ -1,0 +1,158 @@
+import { useEffect, useMemo, useState } from 'react';
+import { MACACOS, MAPAS, RODADAS } from '../dados';
+import type { DificuldadeMapa, Mapa } from '../tipos';
+import { Botao, IconeTorre, Modal, Selo, Titulo } from '../componentes/ui';
+import MapaVisual, { type Marcador } from '../componentes/MapaVisual';
+
+const DIFS: { id: DificuldadeMapa; nome: string; cor: string }[] = [
+  { id: 'Beginner', nome: 'Iniciante', cor: 'botao-verde' },
+  { id: 'Intermediate', nome: 'Intermediário', cor: 'botao-amarelo' },
+  { id: 'Advanced', nome: 'Avançado', cor: 'botao-vermelho' },
+  { id: 'Expert', nome: 'Expert', cor: 'botao-cinza' },
+];
+const NOME_DIF = Object.fromEntries(DIFS.map((d) => [d.id, d.nome])) as Record<DificuldadeMapa, string>;
+const BONUS: Record<DificuldadeMapa, number> = { Beginner: 1, Intermediate: 1.1, Advanced: 1.2, Expert: 1.3 };
+
+// Modos e rodadas (docs/regras-base.md, seção 7)
+const MODOS = [
+  { nome: 'Impoppable ou CHIMPS', de: 6, ate: 100 },
+  { nome: 'Difícil (Standard, Magic Only, Double HP, Half Cash, ABR)', de: 3, ate: 80 },
+  { nome: 'Médio (Standard, Military Only, Reverse, Apopalypse)', de: 1, ate: 60 },
+  { nome: 'Fácil (Standard, Primary Only)', de: 1, ate: 40 },
+];
+const xpModo = (de: number, ate: number) => RODADAS.filter((r) => r.rodada >= de && r.rodada <= ate).reduce((s, r) => s + r.xp, 0);
+
+function GuiaXP() {
+  const [aberto, setAberto] = useState(false);
+  return (
+    <div className="painel mb-5 p-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <h3 className="texto-jogo text-2xl">⭐ Guia de XP</h3>
+        <span className="font-semibold text-black/70">Quanto XP da conta cada partida dá (vencendo o mapa, sem Freeplay).</span>
+        <Botao cor="botao-amarelo" className="ml-auto text-sm" onClick={() => setAberto((v) => !v)}>{aberto ? 'Esconder' : 'Ver tabela'}</Botao>
+      </div>
+      {aberto && (
+        <div className="anima-subir mt-3 overflow-x-auto">
+          <table className="w-full border-separate border-spacing-1 text-center text-sm font-bold">
+            <thead>
+              <tr><th className="text-left">Modo (rodadas)</th>{DIFS.slice().reverse().map((d) => <th key={d.id}>{d.nome} ({BONUS[d.id].toFixed(1).replace('.', ',')}×)</th>)}</tr>
+            </thead>
+            <tbody>
+              {MODOS.map((m, i) => (
+                <tr key={m.nome}>
+                  <td className="rounded bg-white/70 px-2 text-left">{m.nome} <span className="text-black/50">({m.de}–{m.ate})</span></td>
+                  {DIFS.slice().reverse().map((d, j) => (
+                    <td key={d.id} className={`rounded px-2 py-1 ${i === 0 && j === 0 ? 'bg-yellow-300 anima-quicar' : 'bg-white/60'}`}>{Math.round(xpModo(m.de, m.ate) * BONUS[d.id]).toLocaleString('pt-BR')}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm font-semibold">
+            <li><b>Mais XP de conta:</b> Impoppable ou CHIMPS em mapa Expert (cerca de 300 mil XP por partida). Depois Advanced e Intermediate.</li>
+            <li><b>Evite o Freeplay</b> pra farmar: depois de vencer, o XP cai pra 30% e, depois da rodada 100, pra 10%.</li>
+            <li><b>Pra quem está começando (XP de macaco):</b> o XP de cada rodada é dividido entre os macacos pelo dinheiro gasto em cada um. Monte uma base barata que vença sozinha e gaste o resto no macaco que você quer upar — quase todo o XP vai pra ele. O herói não divide o XP.</li>
+            <li>O Monkey Knowledge <i>Monkey Education</i> dá +8% de XP pras torres.</li>
+          </ul>
+          <p className="mt-2 text-xs text-black/50">Fonte: regra de XP por rodada do Bloons Wiki (Experience Points) e docs/regras-base.md. A conta usa a soma das rodadas do modo × bônus do mapa.</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+const pt = (t: string | null | undefined) => (t ? t.replace(/^Yes\b/, 'Sim').replace(/^No\b/, 'Não').replace(/^None\b/, 'Nenhum') : '—');
+const chave = (id: string) => `btd6:marcacoes:${id}`;
+
+function DetalheMapa({ mapa, aoFechar }: { mapa: Mapa; aoFechar: () => void }) {
+  const [marcas, setMarcas] = useState<Marcador[]>(() => {
+    try { return JSON.parse(localStorage.getItem(chave(mapa.id)) || '[]'); } catch { return []; }
+  });
+  const [macaco, setMacaco] = useState(MACACOS[0].id);
+  const [celula, setCelula] = useState<string | null>(null);
+  useEffect(() => { localStorage.setItem(chave(mapa.id), JSON.stringify(marcas)); }, [marcas, mapa.id]);
+
+  const clicar = (c: string) => {
+    setCelula(c);
+    setMarcas((m) => (m.some((x) => x.celula === c) ? m.filter((x) => x.celula !== c) : [...m, { celula: c, macacoId: macaco }]));
+  };
+
+  return (
+    <Modal aberto aoFechar={aoFechar}>
+      <div className="flex flex-wrap items-center gap-3">
+        <h2 className="texto-jogo text-4xl">{mapa.nome.pt}</h2>
+        <span className="rounded-full border-2 border-black bg-yellow-300 px-3 py-0.5 font-extrabold">{NOME_DIF[mapa.dificuldade]} · XP {mapa.bonus_xp.toFixed(1).replace('.', ',')}×</span>
+        <Selo item={mapa} />
+      </div>
+      <div className="mt-2 flex flex-wrap gap-2 text-sm font-bold">
+        <span className="rounded-full border-2 border-black/30 bg-white/70 px-2 py-0.5">🌊 Água: {mapa.agua === null ? pt(mapa.detalhes_wiki.agua) : mapa.agua ? 'sim' : 'não'}</span>
+        <span className="rounded-full border-2 border-black/30 bg-white/70 px-2 py-0.5">🚪 Entradas: {mapa.detalhes_wiki.entradas || '—'}</span>
+        <span className="rounded-full border-2 border-black/30 bg-white/70 px-2 py-0.5">🏁 Saídas: {mapa.detalhes_wiki.saidas || '—'}</span>
+        <span className="rounded-full border-2 border-black/30 bg-white/70 px-2 py-0.5">🪨 Removíveis: {pt(mapa.detalhes_wiki.removiveis)}</span>
+        {mapa.comprimento_rbs && <span className="rounded-full border-2 border-black/30 bg-white/70 px-2 py-0.5">📏 Um vermelho leva {mapa.comprimento_rbs.toLocaleString('pt-BR')} s pra atravessar</span>}
+        {mapa.update && <span className="rounded-full border-2 border-black bg-pink-300 px-2 py-0.5">🆕 Update {mapa.update}</span>}
+      </div>
+      {mapa.mecanica && <p className="mt-2 font-semibold">⚙️ {mapa.mecanica}</p>}
+
+      <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_260px]">
+        <MapaVisual mapa={mapa} marcadores={marcas} aoClicar={clicar} celulaSelecionada={celula} />
+        <div className="painel-madeira p-3">
+          <p className="texto-jogo-fino text-lg">Marcar posições</p>
+          <p className="mb-2 text-xs font-bold text-white/90">Escolha o macaco e clique num quadrado do mapa. Clique de novo pra tirar. Fica salvo neste computador.</p>
+          <select value={macaco} onChange={(e) => setMacaco(e.target.value)} className="w-full rounded-lg border-2 border-black bg-[var(--color-creme)] px-2 py-1 font-bold">
+            {MACACOS.map((m) => <option key={m.id} value={m.id}>{m.nome.pt}</option>)}
+          </select>
+          <div className="rolagem mt-2 max-h-72 space-y-1 overflow-y-auto">
+            {marcas.length === 0 && <p className="text-sm font-bold text-white/80">Nenhuma marcação.</p>}
+            {marcas.map((mk) => (
+              <div key={mk.celula} className="anima-subir flex items-center gap-2 rounded-lg bg-white/80 px-2 py-1">
+                <IconeTorre id={mk.macacoId} tamanho={24} categoria={MACACOS.find((m) => m.id === mk.macacoId)?.categoria} />
+                <span className="font-jogo">{mk.celula}</span>
+                <span className="truncate text-xs font-bold">{MACACOS.find((m) => m.id === mk.macacoId)?.nome.pt}</span>
+                <button type="button" className="ml-auto font-black text-red-600" onClick={() => setMarcas((m) => m.filter((x) => x.celula !== mk.celula))}>X</button>
+              </div>
+            ))}
+          </div>
+          {marcas.length > 0 && <Botao cor="botao-vermelho" className="mt-2 w-full text-sm" onClick={() => setMarcas([])}>Limpar tudo</Botao>}
+        </div>
+      </div>
+      {mapa.caminho_fonte && <p className="mt-2 text-xs text-black/50">Caminho: {mapa.caminho_fonte}</p>}
+      <p className="mt-1 text-xs text-black/50">Fontes: {mapa.fontes.join(' · ')}</p>
+    </Modal>
+  );
+}
+
+export default function Mapas() {
+  const [filtro, setFiltro] = useState<DificuldadeMapa | 'todos'>('todos');
+  const [aberto, setAberto] = useState<Mapa | null>(null);
+  const grupos = useMemo(() => DIFS.filter((d) => filtro === 'todos' || filtro === d.id).map((d) => ({ ...d, mapas: MAPAS.filter((m) => m.dificuldade === d.id) })), [filtro]);
+
+  return (
+    <section className="anima-subir">
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <Titulo>Mapas ({MAPAS.length})</Titulo>
+        <Botao cor="botao-azul" ativo={filtro === 'todos'} onClick={() => setFiltro('todos')}>Todos</Botao>
+        {DIFS.map((d) => <Botao key={d.id} cor={d.cor} ativo={filtro === d.id} onClick={() => setFiltro(d.id)}>{d.nome}</Botao>)}
+      </div>
+      <GuiaXP />
+      {grupos.map((g) => (
+        <div key={g.id} className="painel-madeira mb-5 p-4">
+          <h3 className="texto-jogo-fino mb-3 text-2xl">{g.nome} <span className="text-base">({g.mapas.length} mapas · XP {BONUS[g.id].toFixed(1).replace('.', ',')}×)</span></h3>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            {g.mapas.map((m, i) => (
+              <button key={m.id} type="button" onClick={() => setAberto(m)} className="anima-pop group rounded-xl border-[3px] border-black/70 bg-[var(--color-creme)] p-1.5 text-left shadow-[0_4px_0_rgba(0,0,0,0.45)] transition-transform hover:-translate-y-1 hover:rotate-1 active:translate-y-1 active:scale-95" style={{ animationDelay: `${i * 15}ms` }}>
+                <div className="pointer-events-none"><MapaVisual mapa={m} mostrarGrade={false} miniatura /></div>
+                <div className="mt-1 flex items-center gap-1">
+                  <span className="truncate font-extrabold">{m.nome.pt}</span>
+                  {m.update && <span className="rounded bg-pink-300 px-1 text-[10px] font-black">NOVO {m.update}</span>}
+                </div>
+                <div className="text-[11px] font-bold text-black/60">{m.agua ? '🌊 tem água' : 'sem água'} · {m.entradas ?? '?'} entrada(s){m.caminho ? ' · ✏️ caminho' : ''}</div>
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+      {aberto && <DetalheMapa key={aberto.id} mapa={aberto} aoFechar={() => setAberto(null)} />}
+    </section>
+  );
+}

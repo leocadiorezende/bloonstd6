@@ -1,0 +1,4738 @@
+{
+  "_sobre": "Rodadas normais do Bloons TD 6 (modo Standard), da tabela \"Rounds (BTD6)\" do Bloons Wiki. dinheiro_estouros = dinheiro dos balões estourados (já com a taxa de fim de jogo). dinheiro_total = estouros + bônus de fim de rodada (100 + número da rodada). Na rodada 1 o wiki soma os $650 iniciais; aqui eles foram tirados. Depois da rodada 140 o jogo sorteia as rodadas, por isso elas não estão aqui. Rodadas alternativas (ABR) e Apopalypse não estão incluídas.",
+  "versao_jogo": "58.2",
+  "consultado_em": "2026-12-12",
+  "fonte": "https://bloons.fandom.com/wiki/Rounds_(BTD6)",
+  "regras_xp": {
+    "fonte": "https://bloons.fandom.com/wiki/Experience_Points",
+    "xp_rodada": "rodada 1 = 40; +20 por rodada até a 20; +40 por rodada da 21 à 50; +90 por rodada da 51 em diante",
+    "bonus_mapa": {
+      "Beginner": 1,
+      "Intermediate": 1.1,
+      "Advanced": 1.2,
+      "Expert": 1.3
+    },
+    "freeplay": "30% até a rodada 100, 10% depois (depois de vencer e continuar)",
+    "xp_torre": "o XP da rodada é dividido entre os macacos pelo dinheiro gasto em cada um (herói não conta)"
+  },
+  "regras_dinheiro": {
+    "bonus_fim_rodada": "100 + número da rodada",
+    "por_estouro": 1,
+    "taxa_por_estouro": [
+      {
+        "a_partir": 51,
+        "pct": 50
+      },
+      {
+        "a_partir": 61,
+        "pct": 20
+      },
+      {
+        "a_partir": 86,
+        "pct": 10
+      },
+      {
+        "a_partir": 101,
+        "pct": 5
+      },
+      {
+        "a_partir": 121,
+        "pct": 4
+      }
+    ]
+  },
+  "rodadas": [
+    {
+      "rodada": 1,
+      "texto_wiki": "20 Reds",
+      "baloes": [
+        {
+          "id": "red",
+          "qtd": 20,
+          "props": []
+        }
+      ],
+      "xp": 40,
+      "rbe": 20,
+      "dinheiro_estouros": 20,
+      "dinheiro_total": 121,
+      "ameacas": [],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 2,
+      "texto_wiki": "35 Reds",
+      "baloes": [
+        {
+          "id": "red",
+          "qtd": 35,
+          "props": []
+        }
+      ],
+      "xp": 60,
+      "rbe": 35,
+      "dinheiro_estouros": 35,
+      "dinheiro_total": 137,
+      "ameacas": [],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 3,
+      "texto_wiki": "25 Reds, 5 Blues",
+      "baloes": [
+        {
+          "id": "red",
+          "qtd": 25,
+          "props": []
+        },
+        {
+          "id": "blue",
+          "qtd": 5,
+          "props": []
+        }
+      ],
+      "xp": 80,
+      "rbe": 35,
+      "dinheiro_estouros": 35,
+      "dinheiro_total": 138,
+      "ameacas": [],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 4,
+      "texto_wiki": "35 Reds, 18 Blues",
+      "baloes": [
+        {
+          "id": "red",
+          "qtd": 35,
+          "props": []
+        },
+        {
+          "id": "blue",
+          "qtd": 18,
+          "props": []
+        }
+      ],
+      "xp": 100,
+      "rbe": 71,
+      "dinheiro_estouros": 71,
+      "dinheiro_total": 175,
+      "ameacas": [],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 5,
+      "texto_wiki": "5 Reds, 27 Blues",
+      "baloes": [
+        {
+          "id": "red",
+          "qtd": 5,
+          "props": []
+        },
+        {
+          "id": "blue",
+          "qtd": 27,
+          "props": []
+        }
+      ],
+      "xp": 120,
+      "rbe": 59,
+      "dinheiro_estouros": 59,
+      "dinheiro_total": 164,
+      "ameacas": [],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 6,
+      "texto_wiki": "15 Reds, 15 Blues, 4 Greens",
+      "baloes": [
+        {
+          "id": "red",
+          "qtd": 15,
+          "props": []
+        },
+        {
+          "id": "blue",
+          "qtd": 15,
+          "props": []
+        },
+        {
+          "id": "green",
+          "qtd": 4,
+          "props": []
+        }
+      ],
+      "xp": 140,
+      "rbe": 57,
+      "dinheiro_estouros": 57,
+      "dinheiro_total": 163,
+      "ameacas": [],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 7,
+      "texto_wiki": "20 Reds, 20 Blues, 5 Greens",
+      "baloes": [
+        {
+          "id": "red",
+          "qtd": 20,
+          "props": []
+        },
+        {
+          "id": "blue",
+          "qtd": 20,
+          "props": []
+        },
+        {
+          "id": "green",
+          "qtd": 5,
+          "props": []
+        }
+      ],
+      "xp": 160,
+      "rbe": 75,
+      "dinheiro_estouros": 75,
+      "dinheiro_total": 182,
+      "ameacas": [],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 8,
+      "texto_wiki": "10 Reds, 20 Blues, 14 Greens",
+      "baloes": [
+        {
+          "id": "red",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "blue",
+          "qtd": 20,
+          "props": []
+        },
+        {
+          "id": "green",
+          "qtd": 14,
+          "props": []
+        }
+      ],
+      "xp": 180,
+      "rbe": 92,
+      "dinheiro_estouros": 92,
+      "dinheiro_total": 200,
+      "ameacas": [],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 9,
+      "texto_wiki": "30 Greens",
+      "baloes": [
+        {
+          "id": "green",
+          "qtd": 30,
+          "props": []
+        }
+      ],
+      "xp": 200,
+      "rbe": 90,
+      "dinheiro_estouros": 90,
+      "dinheiro_total": 199,
+      "ameacas": [],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 10,
+      "texto_wiki": "102 Blues",
+      "baloes": [
+        {
+          "id": "blue",
+          "qtd": 102,
+          "props": []
+        }
+      ],
+      "xp": 220,
+      "rbe": 204,
+      "dinheiro_estouros": 204,
+      "dinheiro_total": 314,
+      "ameacas": [],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 11,
+      "texto_wiki": "10 Reds, 10 Blues, 12 Greens, 3 Yellows",
+      "baloes": [
+        {
+          "id": "red",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "blue",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "green",
+          "qtd": 12,
+          "props": []
+        },
+        {
+          "id": "yellow",
+          "qtd": 3,
+          "props": []
+        }
+      ],
+      "xp": 240,
+      "rbe": 78,
+      "dinheiro_estouros": 78,
+      "dinheiro_total": 189,
+      "ameacas": [],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 12,
+      "texto_wiki": "15 Blues, 10 Greens, 5 Yellows",
+      "baloes": [
+        {
+          "id": "blue",
+          "qtd": 15,
+          "props": []
+        },
+        {
+          "id": "green",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "yellow",
+          "qtd": 5,
+          "props": []
+        }
+      ],
+      "xp": 260,
+      "rbe": 80,
+      "dinheiro_estouros": 80,
+      "dinheiro_total": 192,
+      "ameacas": [],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 13,
+      "texto_wiki": "50 Blues, 23 Greens",
+      "baloes": [
+        {
+          "id": "blue",
+          "qtd": 50,
+          "props": []
+        },
+        {
+          "id": "green",
+          "qtd": 23,
+          "props": []
+        }
+      ],
+      "xp": 280,
+      "rbe": 169,
+      "dinheiro_estouros": 169,
+      "dinheiro_total": 282,
+      "ameacas": [],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 14,
+      "texto_wiki": "49 Reds, 15 Blues, 10 Greens, 9 Yellows",
+      "baloes": [
+        {
+          "id": "red",
+          "qtd": 49,
+          "props": []
+        },
+        {
+          "id": "blue",
+          "qtd": 15,
+          "props": []
+        },
+        {
+          "id": "green",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "yellow",
+          "qtd": 9,
+          "props": []
+        }
+      ],
+      "xp": 300,
+      "rbe": 145,
+      "dinheiro_estouros": 145,
+      "dinheiro_total": 259,
+      "ameacas": [],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 15,
+      "texto_wiki": "20 Reds, 15 Blues, 12 Greens, 10 Yellows, 5 Pinks",
+      "baloes": [
+        {
+          "id": "red",
+          "qtd": 20,
+          "props": []
+        },
+        {
+          "id": "blue",
+          "qtd": 15,
+          "props": []
+        },
+        {
+          "id": "green",
+          "qtd": 12,
+          "props": []
+        },
+        {
+          "id": "yellow",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "pink",
+          "qtd": 5,
+          "props": []
+        }
+      ],
+      "xp": 320,
+      "rbe": 151,
+      "dinheiro_estouros": 151,
+      "dinheiro_total": 266,
+      "ameacas": [],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 16,
+      "texto_wiki": "40 Greens, 8 Yellows",
+      "baloes": [
+        {
+          "id": "green",
+          "qtd": 40,
+          "props": []
+        },
+        {
+          "id": "yellow",
+          "qtd": 8,
+          "props": []
+        }
+      ],
+      "xp": 340,
+      "rbe": 152,
+      "dinheiro_estouros": 152,
+      "dinheiro_total": 268,
+      "ameacas": [],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 17,
+      "texto_wiki": "12 Regrow Yellows",
+      "baloes": [
+        {
+          "id": "yellow",
+          "qtd": 12,
+          "props": [
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 360,
+      "rbe": 48,
+      "dinheiro_estouros": 48,
+      "dinheiro_total": 165,
+      "ameacas": [
+        "regrow"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 18,
+      "texto_wiki": "80 Greens",
+      "baloes": [
+        {
+          "id": "green",
+          "qtd": 80,
+          "props": []
+        }
+      ],
+      "xp": 380,
+      "rbe": 240,
+      "dinheiro_estouros": 240,
+      "dinheiro_total": 358,
+      "ameacas": [],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 19,
+      "texto_wiki": "10 Greens, 4 Yellows, 5 Regrow Yellows, 15 Pinks",
+      "baloes": [
+        {
+          "id": "green",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "yellow",
+          "qtd": 4,
+          "props": []
+        },
+        {
+          "id": "yellow",
+          "qtd": 5,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "pink",
+          "qtd": 15,
+          "props": []
+        }
+      ],
+      "xp": 400,
+      "rbe": 141,
+      "dinheiro_estouros": 141,
+      "dinheiro_total": 260,
+      "ameacas": [
+        "regrow"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 20,
+      "texto_wiki": "6 Blacks",
+      "baloes": [
+        {
+          "id": "black",
+          "qtd": 6,
+          "props": []
+        }
+      ],
+      "xp": 420,
+      "rbe": 66,
+      "dinheiro_estouros": 66,
+      "dinheiro_total": 186,
+      "ameacas": [
+        "black"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 21,
+      "texto_wiki": "40 Yellows, 14 Pinks",
+      "baloes": [
+        {
+          "id": "yellow",
+          "qtd": 40,
+          "props": []
+        },
+        {
+          "id": "pink",
+          "qtd": 14,
+          "props": []
+        }
+      ],
+      "xp": 460,
+      "rbe": 230,
+      "dinheiro_estouros": 230,
+      "dinheiro_total": 351,
+      "ameacas": [],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 22,
+      "texto_wiki": "16 Whites",
+      "baloes": [
+        {
+          "id": "white",
+          "qtd": 16,
+          "props": []
+        }
+      ],
+      "xp": 500,
+      "rbe": 176,
+      "dinheiro_estouros": 176,
+      "dinheiro_total": 298,
+      "ameacas": [
+        "white"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 23,
+      "texto_wiki": "7 Blacks, 7 Whites",
+      "baloes": [
+        {
+          "id": "black",
+          "qtd": 7,
+          "props": []
+        },
+        {
+          "id": "white",
+          "qtd": 7,
+          "props": []
+        }
+      ],
+      "xp": 540,
+      "rbe": 154,
+      "dinheiro_estouros": 154,
+      "dinheiro_total": 277,
+      "ameacas": [
+        "black",
+        "white"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 24,
+      "texto_wiki": "20 Blues, Camo Green",
+      "baloes": [
+        {
+          "id": "blue",
+          "qtd": 20,
+          "props": []
+        },
+        {
+          "id": "green",
+          "qtd": 1,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 580,
+      "rbe": 43,
+      "dinheiro_estouros": 43,
+      "dinheiro_total": 167,
+      "ameacas": [
+        "camo"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 25,
+      "texto_wiki": "25 Regrow Yellows, 10 Purples",
+      "baloes": [
+        {
+          "id": "yellow",
+          "qtd": 25,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "purple",
+          "qtd": 10,
+          "props": []
+        }
+      ],
+      "xp": 620,
+      "rbe": 210,
+      "dinheiro_estouros": 210,
+      "dinheiro_total": 335,
+      "ameacas": [
+        "regrow",
+        "purple"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 26,
+      "texto_wiki": "23 Pinks, 4 Zebras",
+      "baloes": [
+        {
+          "id": "pink",
+          "qtd": 23,
+          "props": []
+        },
+        {
+          "id": "zebra",
+          "qtd": 4,
+          "props": []
+        }
+      ],
+      "xp": 660,
+      "rbe": 207,
+      "dinheiro_estouros": 207,
+      "dinheiro_total": 333,
+      "ameacas": [
+        "black",
+        "white"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 27,
+      "texto_wiki": "100 Reds, 60 Blues, 45 Greens, 45 Yellows",
+      "baloes": [
+        {
+          "id": "red",
+          "qtd": 100,
+          "props": []
+        },
+        {
+          "id": "blue",
+          "qtd": 60,
+          "props": []
+        },
+        {
+          "id": "green",
+          "qtd": 45,
+          "props": []
+        },
+        {
+          "id": "yellow",
+          "qtd": 45,
+          "props": []
+        }
+      ],
+      "xp": 700,
+      "rbe": 535,
+      "dinheiro_estouros": 535,
+      "dinheiro_total": 662,
+      "ameacas": [],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 28,
+      "texto_wiki": "6 Leads",
+      "baloes": [
+        {
+          "id": "lead",
+          "qtd": 6,
+          "props": []
+        }
+      ],
+      "xp": 740,
+      "rbe": 138,
+      "dinheiro_estouros": 138,
+      "dinheiro_total": 266,
+      "ameacas": [
+        "lead",
+        "black"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 29,
+      "texto_wiki": "50 Yellows, 15 Regrow Yellows",
+      "baloes": [
+        {
+          "id": "yellow",
+          "qtd": 50,
+          "props": []
+        },
+        {
+          "id": "yellow",
+          "qtd": 15,
+          "props": [
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 780,
+      "rbe": 260,
+      "dinheiro_estouros": 260,
+      "dinheiro_total": 389,
+      "ameacas": [
+        "regrow"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 30,
+      "texto_wiki": "9 Leads",
+      "baloes": [
+        {
+          "id": "lead",
+          "qtd": 9,
+          "props": []
+        }
+      ],
+      "xp": 820,
+      "rbe": 207,
+      "dinheiro_estouros": 207,
+      "dinheiro_total": 337,
+      "ameacas": [
+        "lead",
+        "black"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 31,
+      "texto_wiki": "8 Blacks, 8 Whites, 8 Zebras, 2 Regrow Zebras",
+      "baloes": [
+        {
+          "id": "black",
+          "qtd": 8,
+          "props": []
+        },
+        {
+          "id": "white",
+          "qtd": 8,
+          "props": []
+        },
+        {
+          "id": "zebra",
+          "qtd": 8,
+          "props": []
+        },
+        {
+          "id": "zebra",
+          "qtd": 2,
+          "props": [
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 860,
+      "rbe": 406,
+      "dinheiro_estouros": 406,
+      "dinheiro_total": 537,
+      "ameacas": [
+        "black",
+        "white",
+        "regrow"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 32,
+      "texto_wiki": "15 Blacks, 20 Whites, 10 Purples",
+      "baloes": [
+        {
+          "id": "black",
+          "qtd": 15,
+          "props": []
+        },
+        {
+          "id": "white",
+          "qtd": 20,
+          "props": []
+        },
+        {
+          "id": "purple",
+          "qtd": 10,
+          "props": []
+        }
+      ],
+      "xp": 900,
+      "rbe": 495,
+      "dinheiro_estouros": 495,
+      "dinheiro_total": 627,
+      "ameacas": [
+        "black",
+        "white",
+        "purple"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 33,
+      "texto_wiki": "20 Camo Reds, 13 Camo Yellows",
+      "baloes": [
+        {
+          "id": "red",
+          "qtd": 20,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "yellow",
+          "qtd": 13,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 940,
+      "rbe": 72,
+      "dinheiro_estouros": 72,
+      "dinheiro_total": 205,
+      "ameacas": [
+        "camo"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 34,
+      "texto_wiki": "160 Yellows, 6 Zebras",
+      "baloes": [
+        {
+          "id": "yellow",
+          "qtd": 160,
+          "props": []
+        },
+        {
+          "id": "zebra",
+          "qtd": 6,
+          "props": []
+        }
+      ],
+      "xp": 980,
+      "rbe": 778,
+      "dinheiro_estouros": 778,
+      "dinheiro_total": 912,
+      "ameacas": [
+        "black",
+        "white"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 35,
+      "texto_wiki": "35 Pinks, 30 Blacks, 25 Whites, 5 Rainbows",
+      "baloes": [
+        {
+          "id": "pink",
+          "qtd": 35,
+          "props": []
+        },
+        {
+          "id": "black",
+          "qtd": 30,
+          "props": []
+        },
+        {
+          "id": "white",
+          "qtd": 25,
+          "props": []
+        },
+        {
+          "id": "rainbow",
+          "qtd": 5,
+          "props": []
+        }
+      ],
+      "xp": 1020,
+      "rbe": 1015,
+      "dinheiro_estouros": 1015,
+      "dinheiro_total": 1150,
+      "ameacas": [
+        "black",
+        "white"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 36,
+      "texto_wiki": "140 Pinks, 20 Camo Regrow Greens",
+      "baloes": [
+        {
+          "id": "pink",
+          "qtd": 140,
+          "props": []
+        },
+        {
+          "id": "green",
+          "qtd": 20,
+          "props": [
+            "camo",
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 1060,
+      "rbe": 760,
+      "dinheiro_estouros": 760,
+      "dinheiro_total": 896,
+      "ameacas": [
+        "camo",
+        "regrow"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 37,
+      "texto_wiki": "25 Blacks, 25 Whites, 7 Camo Whites, 10 Zebras, 15 Leads",
+      "baloes": [
+        {
+          "id": "black",
+          "qtd": 25,
+          "props": []
+        },
+        {
+          "id": "white",
+          "qtd": 25,
+          "props": []
+        },
+        {
+          "id": "white",
+          "qtd": 7,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "zebra",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "lead",
+          "qtd": 15,
+          "props": []
+        }
+      ],
+      "xp": 1100,
+      "rbe": 1202,
+      "dinheiro_estouros": 1202,
+      "dinheiro_total": 1339,
+      "ameacas": [
+        "black",
+        "white",
+        "camo",
+        "lead"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 38,
+      "texto_wiki": "42 Pinks, 17 Whites, 10 Zebras, 14 Leads, 2 Ceramics",
+      "baloes": [
+        {
+          "id": "pink",
+          "qtd": 42,
+          "props": []
+        },
+        {
+          "id": "white",
+          "qtd": 17,
+          "props": []
+        },
+        {
+          "id": "zebra",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "lead",
+          "qtd": 14,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 2,
+          "props": []
+        }
+      ],
+      "xp": 1140,
+      "rbe": 1157,
+      "dinheiro_estouros": 1139,
+      "dinheiro_total": 1277,
+      "ameacas": [
+        "white",
+        "black",
+        "lead",
+        "ceramic"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 39,
+      "texto_wiki": "10 Blacks, 10 Whites, 20 Zebras, 18 Rainbows, 2 Regrow Rainbows",
+      "baloes": [
+        {
+          "id": "black",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "white",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "zebra",
+          "qtd": 20,
+          "props": []
+        },
+        {
+          "id": "rainbow",
+          "qtd": 18,
+          "props": []
+        },
+        {
+          "id": "rainbow",
+          "qtd": 2,
+          "props": [
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 1180,
+      "rbe": 1620,
+      "dinheiro_estouros": 1620,
+      "dinheiro_total": 1759,
+      "ameacas": [
+        "black",
+        "white",
+        "regrow"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 40,
+      "texto_wiki": "MOAB (On Easy mode the MOAB spawns with only 2/3 of its health)",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 1,
+          "props": []
+        }
+      ],
+      "xp": 1220,
+      "rbe": 616,
+      "dinheiro_estouros": 381,
+      "dinheiro_total": 521,
+      "ameacas": [
+        "black",
+        "white",
+        "moab"
+      ],
+      "nota": "On Easy mode the MOAB spawns with only 2/3 of its health",
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 41,
+      "texto_wiki": "60 Blacks, 60 Zebras",
+      "baloes": [
+        {
+          "id": "black",
+          "qtd": 60,
+          "props": []
+        },
+        {
+          "id": "zebra",
+          "qtd": 60,
+          "props": []
+        }
+      ],
+      "xp": 1260,
+      "rbe": 2040,
+      "dinheiro_estouros": 2040,
+      "dinheiro_total": 2181,
+      "ameacas": [
+        "black",
+        "white"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 42,
+      "texto_wiki": "6 Regrow Rainbows, 5 Camo Rainbows",
+      "baloes": [
+        {
+          "id": "rainbow",
+          "qtd": 6,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "rainbow",
+          "qtd": 5,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 1300,
+      "rbe": 517,
+      "dinheiro_estouros": 517,
+      "dinheiro_total": 659,
+      "ameacas": [
+        "regrow",
+        "black",
+        "white",
+        "camo"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 43,
+      "texto_wiki": "10 Rainbows, 7 Ceramics",
+      "baloes": [
+        {
+          "id": "rainbow",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 7,
+          "props": []
+        }
+      ],
+      "xp": 1340,
+      "rbe": 1198,
+      "dinheiro_estouros": 1135,
+      "dinheiro_total": 1278,
+      "ameacas": [
+        "black",
+        "white",
+        "ceramic"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 44,
+      "texto_wiki": "50 Zebras",
+      "baloes": [
+        {
+          "id": "zebra",
+          "qtd": 50,
+          "props": []
+        }
+      ],
+      "xp": 1380,
+      "rbe": 1150,
+      "dinheiro_estouros": 1150,
+      "dinheiro_total": 1294,
+      "ameacas": [
+        "black",
+        "white"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 45,
+      "texto_wiki": "180 Pinks, 10 Camo Purples, 4 Fortified Leads, 25 Rainbows",
+      "baloes": [
+        {
+          "id": "pink",
+          "qtd": 180,
+          "props": []
+        },
+        {
+          "id": "purple",
+          "qtd": 10,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "lead",
+          "qtd": 4,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "rainbow",
+          "qtd": 25,
+          "props": []
+        }
+      ],
+      "xp": 1420,
+      "rbe": 2289,
+      "dinheiro_estouros": 2277,
+      "dinheiro_total": 2422,
+      "ameacas": [
+        "camo",
+        "purple",
+        "fortified",
+        "lead",
+        "black",
+        "white"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 46,
+      "texto_wiki": "6 Fortified Ceramics",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 6,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 1460,
+      "rbe": 684,
+      "dinheiro_estouros": 570,
+      "dinheiro_total": 716,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "ceramic"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 47,
+      "texto_wiki": "70 Camo Pinks, 12 Ceramics",
+      "baloes": [
+        {
+          "id": "pink",
+          "qtd": 70,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 12,
+          "props": []
+        }
+      ],
+      "xp": 1500,
+      "rbe": 1598,
+      "dinheiro_estouros": 1490,
+      "dinheiro_total": 1637,
+      "ameacas": [
+        "camo",
+        "black",
+        "white",
+        "ceramic"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 48,
+      "texto_wiki": "40 Regrow Pinks, 30 Camo Regrow Purples, 40 Rainbows, 3 Fortified Ceramics",
+      "baloes": [
+        {
+          "id": "pink",
+          "qtd": 40,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "purple",
+          "qtd": 30,
+          "props": [
+            "camo",
+            "regrow"
+          ]
+        },
+        {
+          "id": "rainbow",
+          "qtd": 40,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 3,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 1540,
+      "rbe": 2752,
+      "dinheiro_estouros": 2695,
+      "dinheiro_total": 2843,
+      "ameacas": [
+        "regrow",
+        "camo",
+        "purple",
+        "black",
+        "white",
+        "fortified",
+        "ceramic"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 49,
+      "texto_wiki": "343 Greens, 20 Zebras, 20 Rainbows, 10 Regrow Rainbows, 18 Ceramics",
+      "baloes": [
+        {
+          "id": "green",
+          "qtd": 343,
+          "props": []
+        },
+        {
+          "id": "zebra",
+          "qtd": 20,
+          "props": []
+        },
+        {
+          "id": "rainbow",
+          "qtd": 20,
+          "props": []
+        },
+        {
+          "id": "rainbow",
+          "qtd": 10,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 18,
+          "props": []
+        }
+      ],
+      "xp": 1580,
+      "rbe": 4771,
+      "dinheiro_estouros": 4609,
+      "dinheiro_total": 4758,
+      "ameacas": [
+        "black",
+        "white",
+        "regrow",
+        "ceramic"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 50,
+      "texto_wiki": "20 Reds, 8 Fortified Leads, 20 Ceramics, 2 MOABs",
+      "baloes": [
+        {
+          "id": "red",
+          "qtd": 20,
+          "props": []
+        },
+        {
+          "id": "lead",
+          "qtd": 8,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 20,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 2,
+          "props": []
+        }
+      ],
+      "xp": 1620,
+      "rbe": 3540,
+      "dinheiro_estouros": 2866,
+      "dinheiro_total": 3016,
+      "ameacas": [
+        "fortified",
+        "lead",
+        "black",
+        "white",
+        "ceramic",
+        "moab"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 51,
+      "texto_wiki": "10 Regrow Rainbows, 15 Camo Ceramics",
+      "baloes": [
+        {
+          "id": "rainbow",
+          "qtd": 10,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 15,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 1710,
+      "rbe": 2030,
+      "dinheiro_estouros": 947,
+      "dinheiro_total": 1023,
+      "ameacas": [
+        "regrow",
+        "black",
+        "white",
+        "camo",
+        "ceramic"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 52,
+      "texto_wiki": "25 Rainbows, 10 Ceramics, 2 MOABs",
+      "baloes": [
+        {
+          "id": "rainbow",
+          "qtd": 25,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 2,
+          "props": []
+        }
+      ],
+      "xp": 1800,
+      "rbe": 3447,
+      "dinheiro_estouros": 1443,
+      "dinheiro_total": 1519,
+      "ameacas": [
+        "black",
+        "white",
+        "ceramic",
+        "moab"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 53,
+      "texto_wiki": "80 Camo Pinks, 3 MOABs",
+      "baloes": [
+        {
+          "id": "pink",
+          "qtd": 80,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 3,
+          "props": []
+        }
+      ],
+      "xp": 1890,
+      "rbe": 2248,
+      "dinheiro_estouros": 771,
+      "dinheiro_total": 848,
+      "ameacas": [
+        "camo",
+        "black",
+        "white",
+        "moab"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 54,
+      "texto_wiki": "35 Ceramics, 2 MOABs",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 35,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 2,
+          "props": []
+        }
+      ],
+      "xp": 1980,
+      "rbe": 4872,
+      "dinheiro_estouros": 2043,
+      "dinheiro_total": 2120,
+      "ameacas": [
+        "black",
+        "white",
+        "ceramic",
+        "moab"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 55,
+      "texto_wiki": "45 Ceramics, MOAB",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 45,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 1,
+          "props": []
+        }
+      ],
+      "xp": 2070,
+      "rbe": 5296,
+      "dinheiro_estouros": 2328,
+      "dinheiro_total": 2405,
+      "ameacas": [
+        "black",
+        "white",
+        "ceramic",
+        "moab"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 56,
+      "texto_wiki": "40 Camo Rainbows, MOAB",
+      "baloes": [
+        {
+          "id": "rainbow",
+          "qtd": 40,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 1,
+          "props": []
+        }
+      ],
+      "xp": 2160,
+      "rbe": 2496,
+      "dinheiro_estouros": 1130,
+      "dinheiro_total": 1208,
+      "ameacas": [
+        "camo",
+        "black",
+        "white",
+        "moab"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 57,
+      "texto_wiki": "40 Rainbows, 4 MOABs",
+      "baloes": [
+        {
+          "id": "rainbow",
+          "qtd": 40,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 4,
+          "props": []
+        }
+      ],
+      "xp": 2250,
+      "rbe": 4344,
+      "dinheiro_estouros": 1702,
+      "dinheiro_total": 1780,
+      "ameacas": [
+        "black",
+        "white",
+        "moab"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 58,
+      "texto_wiki": "15 Ceramics, 10 Fortified Ceramics, 5 MOABs",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 15,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 10,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 5,
+          "props": []
+        }
+      ],
+      "xp": 2340,
+      "rbe": 5780,
+      "dinheiro_estouros": 2140,
+      "dinheiro_total": 2219,
+      "ameacas": [
+        "black",
+        "white",
+        "ceramic",
+        "fortified",
+        "moab"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 59,
+      "texto_wiki": "50 Camo Leads, 20 Ceramics, 10 Regrow Ceramics",
+      "baloes": [
+        {
+          "id": "lead",
+          "qtd": 50,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 20,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 10,
+          "props": [
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 2430,
+      "rbe": 4270,
+      "dinheiro_estouros": 2000,
+      "dinheiro_total": 2079,
+      "ameacas": [
+        "camo",
+        "lead",
+        "black",
+        "white",
+        "ceramic",
+        "regrow"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 60,
+      "texto_wiki": "BFB",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 1,
+          "props": []
+        }
+      ],
+      "xp": 2520,
+      "rbe": 3164,
+      "dinheiro_estouros": 762,
+      "dinheiro_total": 842,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 61,
+      "texto_wiki": "150 Regrow Zebras, 5 MOABs",
+      "baloes": [
+        {
+          "id": "zebra",
+          "qtd": 150,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 5,
+          "props": []
+        }
+      ],
+      "xp": 2610,
+      "rbe": 6530,
+      "dinheiro_estouros": 1071,
+      "dinheiro_total": 1103,
+      "ameacas": [
+        "regrow",
+        "black",
+        "white",
+        "moab"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 62,
+      "texto_wiki": "250 Purples, 15 Camo Regrow Rainbows, 5 MOABs, 2 Fortified MOABs",
+      "baloes": [
+        {
+          "id": "purple",
+          "qtd": 250,
+          "props": []
+        },
+        {
+          "id": "rainbow",
+          "qtd": 15,
+          "props": [
+            "camo",
+            "regrow"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 5,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 2,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 2700,
+      "rbe": 8247,
+      "dinheiro_estouros": 1224,
+      "dinheiro_total": 1256,
+      "ameacas": [
+        "purple",
+        "camo",
+        "regrow",
+        "black",
+        "white",
+        "moab",
+        "fortified"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 63,
+      "texto_wiki": "75 Leads, 122 Ceramics",
+      "baloes": [
+        {
+          "id": "lead",
+          "qtd": 75,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 122,
+          "props": []
+        }
+      ],
+      "xp": 2790,
+      "rbe": 14413,
+      "dinheiro_estouros": 2663,
+      "dinheiro_total": 2695,
+      "ameacas": [
+        "lead",
+        "black",
+        "white",
+        "ceramic"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 64,
+      "texto_wiki": "6 MOABs, 3 Fortified MOABs",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 6,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 3,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 2880,
+      "rbe": 6264,
+      "dinheiro_estouros": 685,
+      "dinheiro_total": 718,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "fortified"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 65,
+      "texto_wiki": "100 Zebras, 70 Rainbows, 50 Ceramics, 3 MOABs, 2 BFBs",
+      "baloes": [
+        {
+          "id": "zebra",
+          "qtd": 100,
+          "props": []
+        },
+        {
+          "id": "rainbow",
+          "qtd": 70,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 50,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 3,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 2,
+          "props": []
+        }
+      ],
+      "xp": 2970,
+      "rbe": 18966,
+      "dinheiro_estouros": 2906,
+      "dinheiro_total": 2939,
+      "ameacas": [
+        "black",
+        "white",
+        "ceramic",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 66,
+      "texto_wiki": "8 MOABs, 3 Fortified MOABs",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 8,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 3,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 3060,
+      "rbe": 7496,
+      "dinheiro_estouros": 838,
+      "dinheiro_total": 871,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "fortified"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 67,
+      "texto_wiki": "13 Camo Regrow Fortified Ceramics, 8 MOABs",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 13,
+          "props": [
+            "camo",
+            "regrow",
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 8,
+          "props": []
+        }
+      ],
+      "xp": 3150,
+      "rbe": 6410,
+      "dinheiro_estouros": 856,
+      "dinheiro_total": 890,
+      "ameacas": [
+        "camo",
+        "fortified",
+        "regrow",
+        "black",
+        "white",
+        "ceramic",
+        "moab"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 68,
+      "texto_wiki": "4 MOABs, BFB",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 4,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 1,
+          "props": []
+        }
+      ],
+      "xp": 3240,
+      "rbe": 5628,
+      "dinheiro_estouros": 609,
+      "dinheiro_total": 643,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 69,
+      "texto_wiki": "40 Regrow Blacks, 40 Fortified Leads, 50 Ceramics",
+      "baloes": [
+        {
+          "id": "black",
+          "qtd": 40,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "lead",
+          "qtd": 40,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 50,
+          "props": []
+        }
+      ],
+      "xp": 3330,
+      "rbe": 6680,
+      "dinheiro_estouros": 1222,
+      "dinheiro_total": 1255,
+      "ameacas": [
+        "regrow",
+        "black",
+        "fortified",
+        "lead",
+        "white",
+        "ceramic"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 70,
+      "texto_wiki": "120 Camo Regrow Whites, 200 Rainbows, 4 MOABs",
+      "baloes": [
+        {
+          "id": "white",
+          "qtd": 120,
+          "props": [
+            "camo",
+            "regrow"
+          ]
+        },
+        {
+          "id": "rainbow",
+          "qtd": 200,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 4,
+          "props": []
+        }
+      ],
+      "xp": 3420,
+      "rbe": 13184,
+      "dinheiro_estouros": 2448,
+      "dinheiro_total": 2482,
+      "ameacas": [
+        "camo",
+        "regrow",
+        "white",
+        "black",
+        "moab"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 71,
+      "texto_wiki": "30 Ceramics, 10 MOABs",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 30,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 10,
+          "props": []
+        }
+      ],
+      "xp": 3510,
+      "rbe": 9280,
+      "dinheiro_estouros": 1332,
+      "dinheiro_total": 1366,
+      "ameacas": [
+        "black",
+        "white",
+        "ceramic",
+        "moab"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 72,
+      "texto_wiki": "38 Regrow Ceramics, 2 BFBs",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 38,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 2,
+          "props": []
+        }
+      ],
+      "xp": 3600,
+      "rbe": 10280,
+      "dinheiro_estouros": 1332,
+      "dinheiro_total": 1366,
+      "ameacas": [
+        "regrow",
+        "black",
+        "white",
+        "ceramic",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 73,
+      "texto_wiki": "8 MOABs, 2 BFBs",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 8,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 2,
+          "props": []
+        }
+      ],
+      "xp": 3690,
+      "rbe": 11256,
+      "dinheiro_estouros": 1219,
+      "dinheiro_total": 1254,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 74,
+      "texto_wiki": "50 Ceramics, 60 Fortified Ceramics, 25 Camo Regrow Fortified Ceramics, BFB",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 50,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 60,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 25,
+          "props": [
+            "camo",
+            "regrow",
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 1,
+          "props": []
+        }
+      ],
+      "xp": 3780,
+      "rbe": 18054,
+      "dinheiro_estouros": 2870,
+      "dinheiro_total": 2904,
+      "ameacas": [
+        "black",
+        "white",
+        "ceramic",
+        "fortified",
+        "camo",
+        "regrow",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 75,
+      "texto_wiki": "14 Leads, 14 Fortified Leads, 3 Fortified MOABs, 7 BFBs",
+      "baloes": [
+        {
+          "id": "lead",
+          "qtd": 14,
+          "props": []
+        },
+        {
+          "id": "lead",
+          "qtd": 14,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 3,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 7,
+          "props": []
+        }
+      ],
+      "xp": 3870,
+      "rbe": 25402,
+      "dinheiro_estouros": 2492,
+      "dinheiro_total": 2527,
+      "ameacas": [
+        "lead",
+        "black",
+        "fortified",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 76,
+      "texto_wiki": "60 Regrow Ceramics",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 60,
+          "props": [
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 3960,
+      "rbe": 6240,
+      "dinheiro_estouros": 1140,
+      "dinheiro_total": 1175,
+      "ameacas": [
+        "regrow",
+        "black",
+        "white",
+        "ceramic"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 77,
+      "texto_wiki": "11 MOABs, 5 BFBs",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 11,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 5,
+          "props": []
+        }
+      ],
+      "xp": 4050,
+      "rbe": 22596,
+      "dinheiro_estouros": 2363,
+      "dinheiro_total": 2398,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 78,
+      "texto_wiki": "80 Purples, 150 Rainbows, 75 Ceramics, 72 Camo Ceramics, BFB",
+      "baloes": [
+        {
+          "id": "purple",
+          "qtd": 80,
+          "props": []
+        },
+        {
+          "id": "rainbow",
+          "qtd": 150,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 75,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 72,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 1,
+          "props": []
+        }
+      ],
+      "xp": 4140,
+      "rbe": 26382,
+      "dinheiro_estouros": 4684,
+      "dinheiro_total": 4719,
+      "ameacas": [
+        "purple",
+        "black",
+        "white",
+        "ceramic",
+        "camo",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 79,
+      "texto_wiki": "500 Regrow Rainbows, 4 BFBs, 2 Fortified BFBs",
+      "baloes": [
+        {
+          "id": "rainbow",
+          "qtd": 500,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 4,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 2,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 4230,
+      "rbe": 45804,
+      "dinheiro_estouros": 6530,
+      "dinheiro_total": 6565,
+      "ameacas": [
+        "regrow",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "fortified"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 80,
+      "texto_wiki": "ZOMG",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 1,
+          "props": []
+        }
+      ],
+      "xp": 4320,
+      "rbe": 16656,
+      "dinheiro_estouros": 1220,
+      "dinheiro_total": 1256,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 81,
+      "texto_wiki": "17 BFBs",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 17,
+          "props": []
+        }
+      ],
+      "xp": 4410,
+      "rbe": 44506,
+      "dinheiro_estouros": 5185,
+      "dinheiro_total": 5221,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 82,
+      "texto_wiki": "10 BFBs, 5 Fortified BFBs",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 5,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 4500,
+      "rbe": 52320,
+      "dinheiro_estouros": 4575,
+      "dinheiro_total": 4611,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "fortified"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 83,
+      "texto_wiki": "40 Ceramics, 40 Regrow Ceramics, 40 Fortified Ceramics, 30 MOABs",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 40,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 40,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 40,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 30,
+          "props": []
+        }
+      ],
+      "xp": 4590,
+      "rbe": 25080,
+      "dinheiro_estouros": 4566,
+      "dinheiro_total": 4602,
+      "ameacas": [
+        "black",
+        "white",
+        "super_ceramic",
+        "regrow",
+        "fortified",
+        "moab"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 84,
+      "texto_wiki": "50 MOABs, 10 BFBs",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 50,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 10,
+          "props": []
+        }
+      ],
+      "xp": 4680,
+      "rbe": 51480,
+      "dinheiro_estouros": 6860,
+      "dinheiro_total": 6896,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 85,
+      "texto_wiki": "2 ZOMGs",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 2,
+          "props": []
+        }
+      ],
+      "xp": 4770,
+      "rbe": 30704,
+      "dinheiro_estouros": 2440,
+      "dinheiro_total": 2477,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 86,
+      "texto_wiki": "5 Fortified BFBs",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 5,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 4860,
+      "rbe": 27040,
+      "dinheiro_estouros": 762,
+      "dinheiro_total": 781,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 87,
+      "texto_wiki": "4 ZOMGs",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 4,
+          "props": []
+        }
+      ],
+      "xp": 4950,
+      "rbe": 63008,
+      "dinheiro_estouros": 2440,
+      "dinheiro_total": 2459,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 88,
+      "texto_wiki": "18 MOABs, 8 BFBs, 2 ZOMGs",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 18,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 8,
+          "props": []
+        },
+        {
+          "id": "zomg",
+          "qtd": 2,
+          "props": []
+        }
+      ],
+      "xp": 5040,
+      "rbe": 63600,
+      "dinheiro_estouros": 3126,
+      "dinheiro_total": 3144,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 89,
+      "texto_wiki": "20 Fortified MOABs, 8 Fortified BFBs",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 20,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 8,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 5130,
+      "rbe": 64384,
+      "dinheiro_estouros": 1982,
+      "dinheiro_total": 2000,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 90,
+      "texto_wiki": "50 Camo Regrow Fortified Leads, 3 DDTs",
+      "baloes": [
+        {
+          "id": "lead",
+          "qtd": 50,
+          "props": [
+            "camo",
+            "regrow",
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 3,
+          "props": []
+        }
+      ],
+      "xp": 5220,
+      "rbe": 2756,
+      "dinheiro_estouros": 149,
+      "dinheiro_total": 168,
+      "ameacas": [
+        "camo",
+        "fortified",
+        "regrow",
+        "lead",
+        "black",
+        "moab",
+        "ddt"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 91,
+      "texto_wiki": "100 Fortified Ceramics, 20 BFBs",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 100,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 20,
+          "props": []
+        }
+      ],
+      "xp": 5310,
+      "rbe": 71160,
+      "dinheiro_estouros": 4000,
+      "dinheiro_total": 4019,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "super_ceramic",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 92,
+      "texto_wiki": "50 Fortified MOABs, 4 ZOMGs",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 50,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 4,
+          "props": []
+        }
+      ],
+      "xp": 5400,
+      "rbe": 117408,
+      "dinheiro_estouros": 4345,
+      "dinheiro_total": 4364,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 93,
+      "texto_wiki": "10 Fortified BFBs, 6 DDTs",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 10,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 6,
+          "props": []
+        }
+      ],
+      "xp": 5490,
+      "rbe": 62936,
+      "dinheiro_estouros": 1753,
+      "dinheiro_total": 1772,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "camo",
+        "lead",
+        "ddt"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 94,
+      "texto_wiki": "25 BFBs, 6 ZOMGs",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 25,
+          "props": []
+        },
+        {
+          "id": "zomg",
+          "qtd": 6,
+          "props": []
+        }
+      ],
+      "xp": 5580,
+      "rbe": 178112,
+      "dinheiro_estouros": 7473,
+      "dinheiro_total": 7492,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 95,
+      "texto_wiki": "500 Camo Regrow Purples, 250 Camo Regrow Fortified Leads, 50 Fortified MOABs, 30 DDTs",
+      "baloes": [
+        {
+          "id": "purple",
+          "qtd": 500,
+          "props": [
+            "camo",
+            "regrow"
+          ]
+        },
+        {
+          "id": "lead",
+          "qtd": 250,
+          "props": [
+            "camo",
+            "regrow",
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 50,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 30,
+          "props": []
+        }
+      ],
+      "xp": 5670,
+      "rbe": 80860,
+      "dinheiro_estouros": 3523,
+      "dinheiro_total": 3542,
+      "ameacas": [
+        "camo",
+        "regrow",
+        "purple",
+        "fortified",
+        "lead",
+        "black",
+        "white",
+        "moab",
+        "ddt"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 96,
+      "texto_wiki": "40 Fortified MOABs, 30 BFBs, 6 ZOMGs",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 40,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 30,
+          "props": []
+        },
+        {
+          "id": "zomg",
+          "qtd": 6,
+          "props": []
+        }
+      ],
+      "xp": 5760,
+      "rbe": 238952,
+      "dinheiro_estouros": 9759,
+      "dinheiro_total": 9779,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 97,
+      "texto_wiki": "2 Fortified ZOMGs",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 2,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 5850,
+      "rbe": 69984,
+      "dinheiro_estouros": 1220,
+      "dinheiro_total": 1239,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 98,
+      "texto_wiki": "30 Fortified BFBs, 8 ZOMGs",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 30,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 8,
+          "props": []
+        }
+      ],
+      "xp": 5940,
+      "rbe": 327456,
+      "dinheiro_estouros": 9455,
+      "dinheiro_total": 9475,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 99,
+      "texto_wiki": "60 MOABs, 9 Fortified DDTs",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 60,
+          "props": []
+        },
+        {
+          "id": "ddt",
+          "qtd": 9,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 6030,
+      "rbe": 47424,
+      "dinheiro_estouros": 2628,
+      "dinheiro_total": 2648,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "camo",
+        "fortified",
+        "lead",
+        "ddt"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 100,
+      "texto_wiki": "BAD",
+      "baloes": [
+        {
+          "id": "bad",
+          "qtd": 1,
+          "props": []
+        }
+      ],
+      "xp": 6120,
+      "rbe": 67200,
+      "dinheiro_estouros": 1334,
+      "dinheiro_total": 1354,
+      "ameacas": [
+        "camo",
+        "lead",
+        "moab",
+        "bfb",
+        "zomg",
+        "ddt",
+        "bad"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 101,
+      "texto_wiki": "450 Purples, 50 Fortified Ceramics, 10 Fortified MOABs",
+      "baloes": [
+        {
+          "id": "purple",
+          "qtd": 450,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 50,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 10,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 6210,
+      "rbe": 20020,
+      "dinheiro_estouros": 563,
+      "dinheiro_total": 573,
+      "ameacas": [
+        "purple",
+        "fortified",
+        "black",
+        "white",
+        "super_ceramic",
+        "moab"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 102,
+      "texto_wiki": "3 BFBs, 3 Fortified BFBs, ZOMG, 3 Fortified ZOMGs, 18 DDTs, 12 Fortified DDTs",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 3,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 3,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 1,
+          "props": []
+        },
+        {
+          "id": "zomg",
+          "qtd": 3,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 18,
+          "props": []
+        },
+        {
+          "id": "ddt",
+          "qtd": 12,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 6300,
+      "rbe": 199826,
+      "dinheiro_estouros": 2249,
+      "dinheiro_total": 2259,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "fortified",
+        "zomg",
+        "camo",
+        "lead",
+        "ddt"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 103,
+      "texto_wiki": "198 Purples, 100 MOABs, 50 Fortified MOABs, 10 Fortified ZOMGs",
+      "baloes": [
+        {
+          "id": "purple",
+          "qtd": 198,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 100,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 50,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 10,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 6390,
+      "rbe": 507908,
+      "dinheiro_estouros": 5967,
+      "dinheiro_total": 5977,
+      "ameacas": [
+        "purple",
+        "black",
+        "white",
+        "moab",
+        "fortified",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 104,
+      "texto_wiki": "200 Purples, 200 Fortified Leads, 200 Ceramics, 25 MOABs, 150 Fortified MOABs, 25 BFBs, 14 Fortified BFBs",
+      "baloes": [
+        {
+          "id": "purple",
+          "qtd": 200,
+          "props": []
+        },
+        {
+          "id": "lead",
+          "qtd": 200,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 200,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 25,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 150,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 25,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 14,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 6480,
+      "rbe": 387472,
+      "dinheiro_estouros": 7387,
+      "dinheiro_total": 7397,
+      "ameacas": [
+        "purple",
+        "fortified",
+        "lead",
+        "black",
+        "white",
+        "super_ceramic",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 105,
+      "texto_wiki": "25 Fortified Leads, 100 Ceramics, 300 Fortified Ceramics, 30 BFBs",
+      "baloes": [
+        {
+          "id": "lead",
+          "qtd": 25,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 100,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 300,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 30,
+          "props": []
+        }
+      ],
+      "xp": 6570,
+      "rbe": 152340,
+      "dinheiro_estouros": 4196,
+      "dinheiro_total": 4206,
+      "ameacas": [
+        "fortified",
+        "lead",
+        "black",
+        "white",
+        "super_ceramic",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 106,
+      "texto_wiki": "66 DDTs, 27 Fortified DDTs",
+      "baloes": [
+        {
+          "id": "ddt",
+          "qtd": 66,
+          "props": []
+        },
+        {
+          "id": "ddt",
+          "qtd": 27,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 6660,
+      "rbe": 113376,
+      "dinheiro_estouros": 1771,
+      "dinheiro_total": 1781,
+      "ameacas": [
+        "camo",
+        "lead",
+        "moab",
+        "ddt",
+        "fortified"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 107,
+      "texto_wiki": "444 Camo Purples, 100 Fortified Ceramics, 10 Fortified ZOMGs",
+      "baloes": [
+        {
+          "id": "purple",
+          "qtd": 444,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 100,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 10,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 6750,
+      "rbe": 447384,
+      "dinheiro_estouros": 3658,
+      "dinheiro_total": 3669,
+      "ameacas": [
+        "camo",
+        "purple",
+        "fortified",
+        "black",
+        "white",
+        "super_ceramic",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 108,
+      "texto_wiki": "9 ZOMGs, 10 Fortified ZOMGs",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 9,
+          "props": []
+        },
+        {
+          "id": "zomg",
+          "qtd": 10,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 6840,
+      "rbe": 643088,
+      "dinheiro_estouros": 5795,
+      "dinheiro_total": 5806,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "fortified"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 109,
+      "texto_wiki": "15 Purples, 30 Fortified MOABs, 15 BFBs, 15 Fortified BFBs, 15 ZOMGs",
+      "baloes": [
+        {
+          "id": "purple",
+          "qtd": 15,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 30,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 15,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 15,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 15,
+          "props": []
+        }
+      ],
+      "xp": 6930,
+      "rbe": 552345,
+      "dinheiro_estouros": 7439,
+      "dinheiro_total": 7449,
+      "ameacas": [
+        "purple",
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 110,
+      "texto_wiki": "25 BFBs, 18 DDTs, 12 Fortified DDTs",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 25,
+          "props": []
+        },
+        {
+          "id": "ddt",
+          "qtd": 18,
+          "props": []
+        },
+        {
+          "id": "ddt",
+          "qtd": 12,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 7020,
+      "rbe": 141410,
+      "dinheiro_estouros": 2477,
+      "dinheiro_total": 2488,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "camo",
+        "lead",
+        "ddt",
+        "fortified"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 111,
+      "texto_wiki": "22 ZOMGs, 9 Fortified ZOMGs",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 22,
+          "props": []
+        },
+        {
+          "id": "zomg",
+          "qtd": 9,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 7110,
+      "rbe": 949472,
+      "dinheiro_estouros": 9456,
+      "dinheiro_total": 9467,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "fortified"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 112,
+      "texto_wiki": "27 Fortified BFBs, 21 Fortified DDTs",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 27,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 21,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 7200,
+      "rbe": 261648,
+      "dinheiro_estouros": 2458,
+      "dinheiro_total": 2469,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "camo",
+        "lead",
+        "ddt"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 113,
+      "texto_wiki": "42 Camo Ceramics, 42 Fortified Ceramics, 75 Fortified MOABs, 15 Fortified BFBs",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 42,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 42,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 75,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 15,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 7290,
+      "rbe": 231102,
+      "dinheiro_estouros": 2971,
+      "dinheiro_total": 2982,
+      "ameacas": [
+        "camo",
+        "black",
+        "white",
+        "super_ceramic",
+        "fortified",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 114,
+      "texto_wiki": "24 MOABs, 36 Fortified MOABs, 12 BFBs, 8 Fortified BFBs, 5 ZOMGs, 3 Fortified ZOMGs, 9 DDTs, 6 Fortified DDTs",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 24,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 36,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 12,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 8,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 5,
+          "props": []
+        },
+        {
+          "id": "zomg",
+          "qtd": 3,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 9,
+          "props": []
+        },
+        {
+          "id": "ddt",
+          "qtd": 6,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 7380,
+      "rbe": 483416,
+      "dinheiro_estouros": 5394,
+      "dinheiro_total": 5404,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "fortified",
+        "bfb",
+        "zomg",
+        "camo",
+        "lead",
+        "ddt"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 115,
+      "texto_wiki": "24 MOABs, 36 Fortified MOABs, 12 BFBs, 8 Fortified BFBs, 5 ZOMGs, 3 Fortified ZOMGs, 9 DDTs, 6 Fortified DDTs",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 24,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 36,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 12,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 8,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 5,
+          "props": []
+        },
+        {
+          "id": "zomg",
+          "qtd": 3,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 9,
+          "props": []
+        },
+        {
+          "id": "ddt",
+          "qtd": 6,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 7470,
+      "rbe": 492396,
+      "dinheiro_estouros": 5394,
+      "dinheiro_total": 5404,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "fortified",
+        "bfb",
+        "zomg",
+        "camo",
+        "lead",
+        "ddt"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 116,
+      "texto_wiki": "400 Purples, 18 Fortified BFBs, 8 Fortified ZOMGs",
+      "baloes": [
+        {
+          "id": "purple",
+          "qtd": 400,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 18,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 8,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 7560,
+      "rbe": 575600,
+      "dinheiro_estouros": 3932,
+      "dinheiro_total": 3943,
+      "ameacas": [
+        "purple",
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 117,
+      "texto_wiki": "250 Leads, 27 DDTs, 18 Fortified DDTs",
+      "baloes": [
+        {
+          "id": "lead",
+          "qtd": 250,
+          "props": []
+        },
+        {
+          "id": "ddt",
+          "qtd": 27,
+          "props": []
+        },
+        {
+          "id": "ddt",
+          "qtd": 18,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 7650,
+      "rbe": 75010,
+      "dinheiro_estouros": 944,
+      "dinheiro_total": 955,
+      "ameacas": [
+        "lead",
+        "black",
+        "camo",
+        "moab",
+        "ddt",
+        "fortified"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 118,
+      "texto_wiki": "12 ZOMGs, 30 Fortified DDTs",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 12,
+          "props": []
+        },
+        {
+          "id": "ddt",
+          "qtd": 30,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 7740,
+      "rbe": 398784,
+      "dinheiro_estouros": 4232,
+      "dinheiro_total": 4243,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "camo",
+        "fortified",
+        "lead",
+        "ddt"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 119,
+      "texto_wiki": "3 BADs",
+      "baloes": [
+        {
+          "id": "bad",
+          "qtd": 3,
+          "props": []
+        }
+      ],
+      "xp": 7830,
+      "rbe": 319020,
+      "dinheiro_estouros": 2001,
+      "dinheiro_total": 2012,
+      "ameacas": [
+        "camo",
+        "lead",
+        "moab",
+        "bfb",
+        "zomg",
+        "ddt",
+        "bad"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 120,
+      "texto_wiki": "24 Fortified MOABs, 12 BFBs, 12 ZOMGs",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 24,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 12,
+          "props": []
+        },
+        {
+          "id": "zomg",
+          "qtd": 12,
+          "props": []
+        }
+      ],
+      "xp": 7920,
+      "rbe": 431808,
+      "dinheiro_estouros": 5032,
+      "dinheiro_total": 5043,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 121,
+      "texto_wiki": "14 Fortified BFBs, 28 Fortified MOABs, 6 Fortified ZOMGs",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 14,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 28,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 6,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 8010,
+      "rbe": 516500,
+      "dinheiro_estouros": 1372,
+      "dinheiro_total": 1376,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 122,
+      "texto_wiki": "20 Fortified BFBs, 40 BFBs, 225 Fortified Leads",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 20,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 40,
+          "props": []
+        },
+        {
+          "id": "lead",
+          "qtd": 225,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 8100,
+      "rbe": 386730,
+      "dinheiro_estouros": 1861,
+      "dinheiro_total": 1865,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "lead"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 123,
+      "texto_wiki": "200 MOABs, 8 Fortified ZOMGs",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 200,
+          "props": []
+        },
+        {
+          "id": "zomg",
+          "qtd": 8,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 8190,
+      "rbe": 629936,
+      "dinheiro_estouros": 2500,
+      "dinheiro_total": 2504,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "fortified",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 124,
+      "texto_wiki": "75 Fortified BFBs",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 75,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 8280,
+      "rbe": 738600,
+      "dinheiro_estouros": 2287,
+      "dinheiro_total": 2291,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 125,
+      "texto_wiki": "21 ZOMGs, 42 BFBs, 63 MOABs",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 21,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 42,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 63,
+          "props": []
+        }
+      ],
+      "xp": 8370,
+      "rbe": 939624,
+      "dinheiro_estouros": 4323,
+      "dinheiro_total": 4327,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 126,
+      "texto_wiki": "Camo Regrow Fortified Lead, 99 DDTs",
+      "baloes": [
+        {
+          "id": "lead",
+          "qtd": 1,
+          "props": [
+            "camo",
+            "regrow",
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 99,
+          "props": []
+        }
+      ],
+      "xp": 8460,
+      "rbe": 141778,
+      "dinheiro_estouros": 754,
+      "dinheiro_total": 759,
+      "ameacas": [
+        "camo",
+        "fortified",
+        "regrow",
+        "lead",
+        "black",
+        "moab",
+        "ddt"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 127,
+      "texto_wiki": "48 MOABs, 24 BFBs",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 48,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 24,
+          "props": []
+        }
+      ],
+      "xp": 8550,
+      "rbe": 178248,
+      "dinheiro_estouros": 1097,
+      "dinheiro_total": 1102,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 128,
+      "texto_wiki": "39 Fortified DDTs, 200 Camo Fortified Ceramics, 30 BFBs",
+      "baloes": [
+        {
+          "id": "ddt",
+          "qtd": 39,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 200,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 30,
+          "props": []
+        }
+      ],
+      "xp": 8640,
+      "rbe": 322048,
+      "dinheiro_estouros": 1592,
+      "dinheiro_total": 1596,
+      "ameacas": [
+        "camo",
+        "fortified",
+        "lead",
+        "moab",
+        "ddt",
+        "black",
+        "white",
+        "super_ceramic",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 129,
+      "texto_wiki": "7 Fortified ZOMGs, 77 Camo Fortified Leads, 77 Camo Purples, 77 Camo Ceramics, 7 ZOMGs, 18 DDTs",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 7,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "lead",
+          "qtd": 77,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        },
+        {
+          "id": "purple",
+          "qtd": 77,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 77,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 7,
+          "props": []
+        },
+        {
+          "id": "ddt",
+          "qtd": 18,
+          "props": []
+        }
+      ],
+      "xp": 8730,
+      "rbe": 826792,
+      "dinheiro_estouros": 2011,
+      "dinheiro_total": 2016,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "camo",
+        "lead",
+        "purple",
+        "super_ceramic",
+        "ddt"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 130,
+      "texto_wiki": "84 MOABs, 66 Fortified MOABs, 48 DDTs, 6 Fortified DDTs",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 84,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 66,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 48,
+          "props": []
+        },
+        {
+          "id": "ddt",
+          "qtd": 6,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 8820,
+      "rbe": 307968,
+      "dinheiro_estouros": 1554,
+      "dinheiro_total": 1559,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "fortified",
+        "camo",
+        "lead",
+        "ddt"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 131,
+      "texto_wiki": "18 Fortified ZOMGs",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 18,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 8910,
+      "rbe": 1461456,
+      "dinheiro_estouros": 2196,
+      "dinheiro_total": 2200,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 132,
+      "texto_wiki": "18 ZOMGs, 6 Fortified ZOMGs, 200 Camo Purples",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 18,
+          "props": []
+        },
+        {
+          "id": "zomg",
+          "qtd": 6,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "purple",
+          "qtd": 200,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 9000,
+      "rbe": 1268688,
+      "dinheiro_estouros": 2952,
+      "dinheiro_total": 2957,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "fortified",
+        "camo",
+        "purple"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 133,
+      "texto_wiki": "12 Fortified MOABs, 12 Fortified BFBs, 4 Fortified ZOMGs, 27 MOABs, 27 BFBs, 9 ZOMGs",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 12,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 12,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 4,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 27,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 27,
+          "props": []
+        },
+        {
+          "id": "zomg",
+          "qtd": 9,
+          "props": []
+        }
+      ],
+      "xp": 9090,
+      "rbe": 1153341,
+      "dinheiro_estouros": 3072,
+      "dinheiro_total": 3077,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 134,
+      "texto_wiki": "12 Fortified BFBs, 28 BFBs",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 12,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 28,
+          "props": []
+        }
+      ],
+      "xp": 9180,
+      "rbe": 374840,
+      "dinheiro_estouros": 1220,
+      "dinheiro_total": 1224,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 135,
+      "texto_wiki": "21 Fortified DDTs, 14 Fortified ZOMGs",
+      "baloes": [
+        {
+          "id": "ddt",
+          "qtd": 21,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 14,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 9270,
+      "rbe": 1386840,
+      "dinheiro_estouros": 1868,
+      "dinheiro_total": 1873,
+      "ameacas": [
+        "camo",
+        "fortified",
+        "lead",
+        "moab",
+        "ddt",
+        "black",
+        "white",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 136,
+      "texto_wiki": "96 Fortified MOABs, 24 BFBs",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 96,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 24,
+          "props": []
+        }
+      ],
+      "xp": 9360,
+      "rbe": 402624,
+      "dinheiro_estouros": 1463,
+      "dinheiro_total": 1468,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 137,
+      "texto_wiki": "18 ZOMGs, 24 BFBs, 48 MOABs",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 18,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 24,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 48,
+          "props": []
+        }
+      ],
+      "xp": 9450,
+      "rbe": 1143984,
+      "dinheiro_estouros": 3294,
+      "dinheiro_total": 3298,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 138,
+      "texto_wiki": "81 Fortified DDTs, 45 DDTs",
+      "baloes": [
+        {
+          "id": "ddt",
+          "qtd": 81,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 45,
+          "props": []
+        }
+      ],
+      "xp": 9540,
+      "rbe": 442872,
+      "dinheiro_estouros": 960,
+      "dinheiro_total": 964,
+      "ameacas": [
+        "camo",
+        "fortified",
+        "lead",
+        "moab",
+        "ddt"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 139,
+      "texto_wiki": "181 MOABs, 72 Fortified MOABs",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 181,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 72,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 9630,
+      "rbe": 401346,
+      "dinheiro_estouros": 1927,
+      "dinheiro_total": 1932,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "fortified"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 140,
+      "texto_wiki": "Fortified BAD, BAD",
+      "baloes": [
+        {
+          "id": "bad",
+          "qtd": 1,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bad",
+          "qtd": 1,
+          "props": []
+        }
+      ],
+      "xp": 9720,
+      "rbe": 645440,
+      "dinheiro_estouros": 533,
+      "dinheiro_total": 538,
+      "ameacas": [
+        "camo",
+        "fortified",
+        "lead",
+        "moab",
+        "bfb",
+        "zomg",
+        "ddt",
+        "bad"
+      ],
+      "verificar": false,
+      "verificar_campos": []
+    }
+  ]
+}

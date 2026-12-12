@@ -4,6 +4,7 @@ import { DIFICULDADES, DificuldadeCtx, ImagensCtx, useImagens } from './componen
 import { VERSOES } from './dados';
 import Macacos from './paginas/Macacos';
 import Baloes from './paginas/Baloes';
+import Mapas from './paginas/Mapas';
 
 type Aba = 'macacos' | 'baloes' | 'mapas' | 'desafio' | 'perguntas';
 const ABAS: { id: Aba; nome: string; emoji: string; cor: string }[] = [
@@ -56,7 +57,7 @@ export default function App() {
           <main key={aba} className="mt-5">
             {aba === 'macacos' && <Macacos />}
             {aba === 'baloes' && <Baloes />}
-            {aba === 'mapas' && <EmBreve etapa={3} texto="Todos os mapas com dificuldade, esquema do caminho e grade de coordenadas." />}
+            {aba === 'mapas' && <Mapas />}
             {aba === 'desafio' && <EmBreve etapa={4} texto="Formulário do desafio do dia, motor de estratégias e simulador rodada a rodada." />}
             {aba === 'perguntas' && <EmBreve etapa={5} texto="Perguntas respondidas pelos dados do site e, se precisar, pela IA." />}
           </main>

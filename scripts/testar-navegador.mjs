@@ -69,6 +69,18 @@ if (roteiro.includes('baloes')) {
   await passo('quem dá conta (qtd de cards)', () => js(`document.querySelectorAll('.fundo-modal .anima-subir').length`));
   await foto('5-ddt.png');
 }
+if (roteiro.includes('mapas')) {
+  await passo('aba mapas', () => clicarTexto('nav button', 'Mapas'));
+  await passo('cards de mapas', () => js(`document.querySelectorAll('section .anima-pop').length`));
+  await passo('abrir guia de XP', () => clicarTexto('button', 'Ver tabela'));
+  await foto('6-mapas.png');
+  await passo('abrir Monkey Meadow', () => clicarTexto('button', 'Monkey Meadow'));
+  await passo('marcar C7 com o primeiro macaco', () => js(`(() => { const b = document.querySelector('.fundo-modal button[title="C7"]'); if (!b) return false; b.click(); return true; })()`));
+  await passo('marcar K5', () => js(`(() => { const b = document.querySelector('.fundo-modal button[title="K5"]'); b.click(); return true; })()`));
+  await passo('marcações salvas', () => js(`localStorage.getItem('btd6:marcacoes:monkey-meadow')`));
+  await foto('7-monkey-meadow.png');
+  await passo('fechar', () => clicarTexto('button[aria-label="Fechar"]', 'X'));
+}
 for (const extra of (process.env.EXTRA || '').split(',').filter(Boolean)) {
   await passo('aba ' + extra, () => clicarTexto('nav button', extra));
   await foto(`x-${extra.replace(/\W+/g, '_')}.png`);

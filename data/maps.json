@@ -1,0 +1,3443 @@
+{
+  "_sobre": "Mapas do Bloons TD 6. A lista e a dificuldade vêm do docs/regras-base.md e foram conferidas com o Bloons Wiki. \"caminho\" = lista de trilhas; cada trilha é uma lista de pontos [x, y] em % da imagem do mapa (0 a 100, da esquerda pra direita e de cima pra baixo), na ordem em que os balões andam. Mapas sem caminho mostram só a grade. A grade tem 20 colunas (A a T) e 12 linhas (1 a 12). Imagem do mapa: public/img/maps/<id>.png (você coloca o print). comprimento_rbs = quantos segundos um balão vermelho leva pra atravessar o mapa (wiki).",
+  "versao_jogo": "58.2",
+  "consultado_em": "2026-12-12",
+  "mapas": [
+    {
+      "id": "monkey-meadow",
+      "nome": {
+        "en": "Monkey Meadow",
+        "pt": "Monkey Meadow"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": false,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 32.75,
+      "detalhes_wiki": {
+        "agua": "No",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Grass",
+        "tipo": "Single-lane, intersecting, straight"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": [
+        [
+          [
+            3.9,
+            37
+          ],
+          [
+            50,
+            37
+          ],
+          [
+            50,
+            17.5
+          ],
+          [
+            34.7,
+            17.5
+          ],
+          [
+            34.7,
+            69.8
+          ],
+          [
+            17.6,
+            69.8
+          ],
+          [
+            17.6,
+            50.3
+          ],
+          [
+            62.5,
+            50.3
+          ],
+          [
+            62.5,
+            30
+          ],
+          [
+            73.4,
+            30
+          ],
+          [
+            73.4,
+            61.5
+          ],
+          [
+            45.4,
+            61.5
+          ],
+          [
+            45.4,
+            85.2
+          ]
+        ]
+      ],
+      "caminho_fonte": "Traçado do print do Monkey Meadow enviado pelo dono do site (12/12/2026). A ordem foi inferida pelas setas verdes (entrada) e laranjas (saída).",
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Monkey_Meadow"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ]
+    },
+    {
+      "id": "in-the-loop",
+      "nome": {
+        "en": "In the Loop",
+        "pt": "In the Loop"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 44.39,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Leafy",
+        "tipo": "Single-lane, multiple circular loops"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/In_The_Loop"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "tree-stump",
+      "nome": {
+        "en": "Tree Stump",
+        "pt": "Tree Stump"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": false,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 44.27,
+      "detalhes_wiki": {
+        "agua": "No",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Grassy",
+        "tipo": "Single-lane, intersecting, moderate obstacles, low open space"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Tree_Stump"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "town-center",
+      "nome": {
+        "en": "Town Center",
+        "pt": "Town Center"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 34.65,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Town",
+        "tipo": "Single-lane, intersecting, moderate obstacles, low water"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Town_Center"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "cubism",
+      "nome": {
+        "en": "Cubism",
+        "pt": "Cubism"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 49.22,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Brick",
+        "tipo": "Single-lane, multi-intersecting, diagonal-heavy"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Cubism"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "four-circles",
+      "nome": {
+        "en": "Four Circles",
+        "pt": "Four Circles"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 41.42,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Track and Field",
+        "tipo": "Single-lane, multiple circular loops, intersecting"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Four_Circles"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "hedge",
+      "nome": {
+        "en": "Hedge",
+        "pt": "Hedge"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": false,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 43.78,
+      "detalhes_wiki": {
+        "agua": "No",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Grass",
+        "tipo": "Single-lane, enclosed obstacles, close-proximity"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Hedge"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "end-of-the-road",
+      "nome": {
+        "en": "End of the Road",
+        "pt": "End of the Road"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 30.05,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Sand",
+        "tipo": "Single-lane, close-proximity, wide open space"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/End_of_the_Road"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "logs",
+      "nome": {
+        "en": "Logs",
+        "pt": "Logs"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 60.33,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Grass",
+        "tipo": "Single-lane, intersecting, low open space"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Logs"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "frozen-over",
+      "nome": {
+        "en": "Frozen Over",
+        "pt": "Frozen Over"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 40.37,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Ice",
+        "tipo": "Single-lane, multi-intersecting, moderate open space"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Frozen_Over"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "alpine-run",
+      "nome": {
+        "en": "Alpine Run",
+        "pt": "Alpine Run"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": false,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 36.55,
+      "detalhes_wiki": {
+        "agua": "No",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Snow",
+        "tipo": "Single-lane, diagonal-heavy, moderate open space"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Alpine_Run"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "park-path",
+      "nome": {
+        "en": "Park Path",
+        "pt": "Park Path"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 40.22,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Grassy",
+        "tipo": "Single-lane, close-proximity, moderate open space"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Park_Path_(BTD6)"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "carved",
+      "nome": {
+        "en": "Carved",
+        "pt": "Carved"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 44.67,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Bare dirt",
+        "tipo": "Single-lane, intersecting, low open space"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Carved"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "winter-park",
+      "nome": {
+        "en": "Winter Park",
+        "pt": "Winter Park"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 41.05,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Snow",
+        "tipo": "Single-lane, intersecting, low open space"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Winter_Park"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "candy-falls",
+      "nome": {
+        "en": "Candy Falls",
+        "pt": "Candy Falls"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 47.92,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "TBA",
+        "tipo": "Single-lane, intersecting, low open space"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Candy_Falls"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "lotus-island",
+      "nome": {
+        "en": "Lotus Island",
+        "pt": "Lotus Island"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 37.2,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Island",
+        "tipo": "Single-lane, open water, moderate obstacles"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Lotus_Island"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "skates",
+      "nome": {
+        "en": "Skates",
+        "pt": "Skates"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 42.98,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "Yes",
+        "terreno": "Snow",
+        "tipo": "Single-lane, intersecting, low open space"
+      },
+      "mecanica": "Libera água depois.",
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Skates"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "resort",
+      "nome": {
+        "en": "Resort",
+        "pt": "Resort"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 54.33,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Beach",
+        "tipo": "Single-lane, strongly intersecting"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Resort"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "the-cabin",
+      "nome": {
+        "en": "The Cabin",
+        "pt": "The Cabin"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 34.47,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "Yes",
+        "terreno": "Spooky",
+        "tipo": "Single-lane, non-intersecting, low open space"
+      },
+      "mecanica": "Tem objetos removíveis (ex.: carro por $500).",
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/The_Cabin"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "scrapyard",
+      "nome": {
+        "en": "Scrapyard",
+        "pt": "Scrapyard"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": false,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 60,
+      "detalhes_wiki": {
+        "agua": "No",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Junk",
+        "tipo": "Single-lane, intersecting, dense obstacles"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Scrapyard"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "one-two-tree",
+      "nome": {
+        "en": "One Two Tree",
+        "pt": "One Two Tree"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 43,
+      "detalhes_wiki": {
+        "agua": "Yes (Round 4+)",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "None (Trees are removed automatically)",
+        "terreno": "Snow",
+        "tipo": "Single-lane, non-intersecting, terrain-modifying"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/One_Two_Tree"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "middle-of-the-road",
+      "nome": {
+        "en": "Middle of the Road",
+        "pt": "Middle of the Road"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 45.2,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Desert",
+        "tipo": "Single-lane, moderate obstacles, far and close proximity"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Middle_of_the_Road"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "tinkerton",
+      "nome": {
+        "en": "Tinkerton",
+        "pt": "Tinkerton"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 36.8,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Factory pipe and grass",
+        "tipo": "Single-lane, mixed close-proximity and far distance"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Tinkerton"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "spa-pits",
+      "nome": {
+        "en": "Spa Pits",
+        "pt": "Spa Pits"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": 48,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 57,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1 (5 with hidden mechanic)",
+        "saidas": "1 (5 with hidden mechanic)",
+        "removiveis": "No",
+        "terreno": "Pool",
+        "tipo": "Long loops with some overlapping"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Spa_Pits"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "three-mines-round",
+      "nome": {
+        "en": "Three Mines 'Round",
+        "pt": "Three Mines 'Round"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": 51,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 48,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "Yes",
+        "terreno": "Rocky dirt",
+        "tipo": "Single-lane, multiple converging loops"
+      },
+      "mecanica": "Dá pra minerar cristais por dinheiro.",
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Three_Mines_'Round"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "skull-tweak",
+      "nome": {
+        "en": "Skull Tweak",
+        "pt": "Skull Tweak"
+      },
+      "dificuldade": "Beginner",
+      "bonus_xp": 1,
+      "update": 55,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 41,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "Normal | 1 | Easter egg | 2",
+        "saidas": "Normal | 1 | Easter egg | 2",
+        "removiveis": "No",
+        "terreno": "Stone",
+        "tipo": "???"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Skull_Tweak"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "cracked",
+      "nome": {
+        "en": "Cracked",
+        "pt": "Cracked"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 37.77,
+      "detalhes_wiki": {
+        "agua": "Yes (if rock is removed)",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "Yes",
+        "terreno": "Badlands",
+        "tipo": "Single-lane, multiple bends, expensive water"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Cracked"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "streambed",
+      "nome": {
+        "en": "Streambed",
+        "pt": "Streambed"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 30.8,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "Yes",
+        "terreno": "Rock and Bones",
+        "tipo": "Single-lane, multiple wide and tight bends"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Streambed"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "chutes",
+      "nome": {
+        "en": "Chutes",
+        "pt": "Chutes"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": 18.26,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "Yes",
+        "terreno": "Concrete or Brick",
+        "tipo": "Alternating lanes, straightline lanes"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Chutes"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "rake",
+      "nome": {
+        "en": "Rake",
+        "pt": "Rake"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": 17.75,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "Yes",
+        "terreno": "Garden",
+        "tipo": "Simultaneous lanes, separate intersections"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Rake"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "spice-islands",
+      "nome": {
+        "en": "Spice Islands",
+        "pt": "Spice Islands"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 27.1,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "Yes",
+        "terreno": "Grass and Sand",
+        "tipo": "Single-lane, open water, small land"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Spice_Islands"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "firing-range",
+      "nome": {
+        "en": "Firing Range",
+        "pt": "Firing Range"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": 33.8,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "Yes",
+        "terreno": "Muddy",
+        "tipo": "Simultaneous lanes, partially interweaving, open space"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Firing_Range"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "downstream",
+      "nome": {
+        "en": "Downstream",
+        "pt": "Downstream"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 29.97,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "Yes",
+        "terreno": "River",
+        "tipo": "Single-lane, partially looped, slight placement restriction"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Downstream_(BTD6)"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "haunted",
+      "nome": {
+        "en": "Haunted",
+        "pt": "Haunted"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": 21.14,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "Yes",
+        "terreno": "Swampy",
+        "tipo": "Simultaneous overlapping lanes"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Haunted"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "moon-landing",
+      "nome": {
+        "en": "Moon Landing",
+        "pt": "Moon Landing"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": false,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 40.37,
+      "detalhes_wiki": {
+        "agua": "No",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Moon",
+        "tipo": "Single-lane, circular pathing, cylindrical obstacles"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Moon_Landing"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "kartsndarts",
+      "nome": {
+        "en": "KartsNDarts",
+        "pt": "KartsNDarts"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": false,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 37.14,
+      "detalhes_wiki": {
+        "agua": "No",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "Yes",
+        "terreno": "Grass",
+        "tipo": "Single-lane, tunneled"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/KartsNDarts"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "spring-spring",
+      "nome": {
+        "en": "Spring Spring",
+        "pt": "Spring Spring"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": 28.11,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "No",
+        "terreno": "Lake",
+        "tipo": "Simultaneous entrance-splitting lanes, far-distance"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Spring_Spring"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "adoras-temple",
+      "nome": {
+        "en": "Adora's Temple",
+        "pt": "Adora's Temple"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": 34.27,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "No",
+        "terreno": "Temple",
+        "tipo": "Posterior-interweaving, far distance"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Adora's_Temple"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "bazaar",
+      "nome": {
+        "en": "Bazaar",
+        "pt": "Bazaar"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": 23.18,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "Yes (4x $500)",
+        "terreno": "Desert",
+        "tipo": "Non-intersecting lanes, tightly packed"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Bazaar"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "encrypted",
+      "nome": {
+        "en": "Encrypted",
+        "pt": "Encrypted"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": 32.77,
+      "detalhes_wiki": {
+        "agua": "YesThe water in the Military altar is only compatible with Military Monkeys, even when frozen. The bodies of water outside of the altar allows placement of towers of any class.",
+        "entradas": "2There are in fact two entrances that just happen to overlap at the very beginning, unlike the actual path splits in Ravine. Blowing bloons backwards towards the entrance that had travelled down the left side of the map will never make them move to the right side of the map, and vice versa. Also, bloons popped before the \"split\" on Encrypted cannot take separate paths across the rest of the map.",
+        "saidas": "2",
+        "removiveis": "Yes",
+        "terreno": "Halloween",
+        "tipo": "Simultaneous lanes, interweaving, obstacle-heavy"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Encrypted"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "balance",
+      "nome": {
+        "en": "Balance",
+        "pt": "Balance"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 8,
+      "saidas": 2,
+      "comprimento_rbs": 1,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "8 (2 active)",
+        "saidas": "2",
+        "removiveis": "No",
+        "terreno": "Garden",
+        "tipo": "Interweaving lanes, converging loop"
+      },
+      "mecanica": "8 entradas, 2 ativas por vez.",
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Balance"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "bloonarius-prime",
+      "nome": {
+        "en": "Bloonarius Prime",
+        "pt": "Bloonarius Prime"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 2,
+      "comprimento_rbs": 24.24,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "2",
+        "removiveis": null,
+        "terreno": "Swamp",
+        "tipo": "Alternating lanes, far-distance, memory maths"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Bloonarius_Prime"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "quiet-street",
+      "nome": {
+        "en": "Quiet Street",
+        "pt": "Quiet Street"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 3,
+      "saidas": 3,
+      "comprimento_rbs": 28.89,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "3",
+        "saidas": "3",
+        "removiveis": "Yes",
+        "terreno": "Snow",
+        "tipo": "Multi-lane, far-distance, interweaving lanes"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Quiet_Street"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "quarry",
+      "nome": {
+        "en": "Quarry",
+        "pt": "Quarry"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 41.63,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1 (Rounds 1-38) | 2 (Rounds 39+)",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Quarry",
+        "tipo": "Multi-entrance, fast-tracked lanes"
+      },
+      "mecanica": "Ganha uma segunda entrada a partir da rodada 39.",
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Quarry"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "covered-garden",
+      "nome": {
+        "en": "Covered Garden",
+        "pt": "Covered Garden"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 19.7,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Garden",
+        "tipo": "Single-lane, restrictive terrain"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Covered_Garden"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "polyphemus",
+      "nome": {
+        "en": "Polyphemus",
+        "pt": "Polyphemus"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": 21.94,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "Yes",
+        "terreno": "Island",
+        "tipo": "Simultaneous interweaving lanes, far distance"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Polyphemus"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "water-park",
+      "nome": {
+        "en": "Water Park",
+        "pt": "Water Park"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": 21.29,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "No",
+        "terreno": "Water",
+        "tipo": "Alternating lane, separate curves and loops"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Water_Park"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "sulfur-springs",
+      "nome": {
+        "en": "Sulfur Springs",
+        "pt": "Sulfur Springs"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 37.25,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Volcanic River",
+        "tipo": "Single-lane, wide and short loops, moderate open space"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Sulfur_Springs"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "luminous-cove",
+      "nome": {
+        "en": "Luminous Cove",
+        "pt": "Luminous Cove"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": 32.2,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "No",
+        "terreno": "Underwater Cave",
+        "tipo": "Alternating lane, separate curves and loops"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Luminous_Cove"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "ancient-portal",
+      "nome": {
+        "en": "Ancient Portal",
+        "pt": "Ancient Portal"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 2,
+      "comprimento_rbs": 19.38,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1 + 1 Boss-exclusive entrance",
+        "saidas": "2",
+        "removiveis": "No",
+        "terreno": "Night forest with stone paths",
+        "tipo": null
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Ancient_Portal"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "lost-crevasse",
+      "nome": {
+        "en": "Lost Crevasse",
+        "pt": "Lost Crevasse"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": 50,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": 18.91,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "No",
+        "terreno": "Ice",
+        "tipo": "Slowed lanes that oppose and split"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Lost_Crevasse"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "scrapyard-derby",
+      "nome": {
+        "en": "Scrapyard Derby",
+        "pt": "Scrapyard Derby"
+      },
+      "dificuldade": "Intermediate",
+      "bonus_xp": 1.1,
+      "update": 58,
+      "agua": false,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 41.9,
+      "detalhes_wiki": {
+        "agua": "No",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "Yes",
+        "terreno": "Junk",
+        "tipo": "Junkyard"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Scrapyard_Derby"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "off-the-coast",
+      "nome": {
+        "en": "Off the Coast",
+        "pt": "Off the Coast"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 21.97,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Sand",
+        "tipo": "Single-lane, curved wide loops, split land and water"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Off_The_Coast"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "cornfield",
+      "nome": {
+        "en": "Cornfield",
+        "pt": "Cornfield"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": null,
+      "agua": false,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 27.39,
+      "detalhes_wiki": {
+        "agua": "No",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "Yes",
+        "terreno": "Dirt/Garden",
+        "tipo": "Single-lane, obstacle-heavy"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Cornfield"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "underground",
+      "nome": {
+        "en": "Underground",
+        "pt": "Underground"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": null,
+      "agua": false,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": 15.09,
+      "detalhes_wiki": {
+        "agua": "No",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "No",
+        "terreno": "Rock",
+        "tipo": "Simultaneous lanes, opposing curved pathing"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Underground"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "high-finance",
+      "nome": {
+        "en": "High Finance",
+        "pt": "High Finance"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": null,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": 31.19,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "Yes",
+        "terreno": "City",
+        "tipo": "Land-building, tight terrain, alternating lanes"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/High_Finance"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "another-brick",
+      "nome": {
+        "en": "Another Brick",
+        "pt": "Another Brick"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 22.31,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "Yes",
+        "terreno": "Brick/Pavement",
+        "tipo": "Single-lane, central wall, straight pathing"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Another_Brick"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "peninsula",
+      "nome": {
+        "en": "Peninsula",
+        "pt": "Peninsula"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 16.16,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "Yes",
+        "terreno": "Oceanic",
+        "tipo": "Single-lane, large central obstacle, water-heavy"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Peninsula"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "pats-pond",
+      "nome": {
+        "en": "Pat's Pond",
+        "pt": "Pat's Pond"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": null,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": 15.6,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "Yes",
+        "terreno": "Pond",
+        "tipo": "Repelling splitting lanes with opposing entrances and exits"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Pat's_Pond"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "cargo",
+      "nome": {
+        "en": "Cargo",
+        "pt": "Cargo"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 15.86,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1 (Rounds 1-38) | 2 (Rounds 39+)",
+        "saidas": "1 (Rounds 1-38) | 2 (Rounds 39+)",
+        "removiveis": "Yes (Unlocks Round 39+)",
+        "terreno": "Port",
+        "tipo": "Separated blimp/bloon lanes"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Cargo"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "spillway",
+      "nome": {
+        "en": "Spillway",
+        "pt": "Spillway"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": null,
+      "agua": true,
+      "entradas": 4,
+      "saidas": 4,
+      "comprimento_rbs": 25.3,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "4",
+        "saidas": "4",
+        "removiveis": "Yes",
+        "terreno": "Toxic Waste Dump",
+        "tipo": "Simultaneous temporarily intersecting lanes, centrally obstacled, central loop"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Spillway"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "geared",
+      "nome": {
+        "en": "Geared",
+        "pt": "Geared"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": null,
+      "agua": false,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 15.79,
+      "detalhes_wiki": {
+        "agua": "No",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Gears",
+        "tipo": "Land rotation, single-lane map"
+      },
+      "mecanica": "O terreno gira.",
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Geared"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "mesa",
+      "nome": {
+        "en": "Mesa",
+        "pt": "Mesa"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": null,
+      "agua": false,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": 16.41,
+      "detalhes_wiki": {
+        "agua": "No",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "Yes",
+        "terreno": "Badlands",
+        "tipo": "Simultaneous lanes, uneven lane length, varied elevation"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Mesa"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "x-factor",
+      "nome": {
+        "en": "X Factor",
+        "pt": "X Factor"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": null,
+      "agua": false,
+      "entradas": 4,
+      "saidas": 4,
+      "comprimento_rbs": 23.825,
+      "detalhes_wiki": {
+        "agua": "No",
+        "entradas": "4",
+        "saidas": "4",
+        "removiveis": "Yes",
+        "terreno": "Grassland",
+        "tipo": "Central void, partially interweaving, simultaneous and alternating lanes"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/X_Factor"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "sunken-columns",
+      "nome": {
+        "en": "Sunken Columns",
+        "pt": "Sunken Columns"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": null,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": null,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "Yes",
+        "terreno": "Rocky",
+        "tipo": "Partially interweaving, simultaneous lanes"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Sunken_Columns"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "midnight-mansion",
+      "nome": {
+        "en": "Midnight Mansion",
+        "pt": "Midnight Mansion"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": null,
+      "agua": false,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": 19,
+      "detalhes_wiki": {
+        "agua": "No",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "Yes",
+        "terreno": "Carpet",
+        "tipo": "Insufficient land, enclosed, partially interweaving lanes"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Midnight_Mansion"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "erosion",
+      "nome": {
+        "en": "Erosion",
+        "pt": "Erosion"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": null,
+      "agua": true,
+      "entradas": 6,
+      "saidas": 6,
+      "comprimento_rbs": 8.6,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "6",
+        "saidas": "6",
+        "removiveis": "No",
+        "terreno": "Glacier",
+        "tipo": "Falling land, round-shifting active lanes"
+      },
+      "mecanica": "A borda cai na água e leva as torres junto.",
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Erosion"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "dark-path",
+      "nome": {
+        "en": "Dark Path",
+        "pt": "Dark Path"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": null,
+      "agua": false,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 21.5,
+      "detalhes_wiki": {
+        "agua": "No",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "Yes",
+        "terreno": "Frozen Wasteland",
+        "tipo": "Single-lane, heavily obstacled, central loop"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Dark_Path"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "castle-revenge",
+      "nome": {
+        "en": "Castle Revenge",
+        "pt": "Castle Revenge"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": null,
+      "agua": true,
+      "entradas": 4,
+      "saidas": 2,
+      "comprimento_rbs": null,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "4",
+        "saidas": "2",
+        "removiveis": "No",
+        "terreno": "Moving Castle",
+        "tipo": "Simultaneous split pathing, far distance"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Castle_Revenge"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "last-resort",
+      "nome": {
+        "en": "Last Resort",
+        "pt": "Last Resort"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 21.41,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "Yes",
+        "terreno": "Snow",
+        "tipo": "Alternating-lane, speed-adjusting"
+      },
+      "mecanica": "As pistas trocam a cada rodada.",
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Last_Resort"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "enchanted-glade",
+      "nome": {
+        "en": "Enchanted Glade",
+        "pt": "Enchanted Glade"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": null,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 1,
+      "comprimento_rbs": null,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "2",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Enchanted forest river",
+        "tipo": null
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Enchanted_Glade"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "sunset-gulch",
+      "nome": {
+        "en": "Sunset Gulch",
+        "pt": "Sunset Gulch"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": 49,
+      "agua": false,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 23.44,
+      "detalhes_wiki": {
+        "agua": "No",
+        "entradas": "1 (Rounds 1-38) | 2 (Rounds 39+)",
+        "saidas": "1 (Rounds 1-38) | 2 (Rounds 39+)",
+        "removiveis": "TBA",
+        "terreno": "Canyon",
+        "tipo": "Separated blimp/bloon lanes"
+      },
+      "mecanica": "Ganha uma segunda entrada a partir da rodada 39.",
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Sunset_Gulch"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "party-parade",
+      "nome": {
+        "en": "Party Parade",
+        "pt": "Party Parade"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": 53,
+      "agua": false,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": null,
+      "detalhes_wiki": {
+        "agua": "No",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "No",
+        "terreno": "Garden",
+        "tipo": null
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Party_Parade"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "mushroom-grotto",
+      "nome": {
+        "en": "Mushroom Grotto",
+        "pt": "Mushroom Grotto"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": 54,
+      "agua": false,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": null,
+      "detalhes_wiki": {
+        "agua": "No",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "Yes",
+        "terreno": "Garden",
+        "tipo": "TBA"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Mushroom_Grotto"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "ascent",
+      "nome": {
+        "en": "Ascent",
+        "pt": "Ascent"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": 56,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": null,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "No",
+        "terreno": "Garden",
+        "tipo": null
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Ascent"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "ship-capture",
+      "nome": {
+        "en": "Ship Capture",
+        "pt": "Ship Capture"
+      },
+      "dificuldade": "Advanced",
+      "bonus_xp": 1.2,
+      "update": 57,
+      "agua": true,
+      "entradas": 4,
+      "saidas": 2,
+      "comprimento_rbs": null,
+      "detalhes_wiki": {
+        "agua": "Yes (requires removing the hatch)",
+        "entradas": "4 (2 or 4 simultaneous, depending on round)",
+        "saidas": "2 (1 or 2 simultaneous)",
+        "removiveis": "Yes",
+        "terreno": "Pirate Ship",
+        "tipo": null
+      },
+      "mecanica": "Libera água depois (abrindo a escotilha).",
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Ship_Capture"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "flooded-valley",
+      "nome": {
+        "en": "Flooded Valley",
+        "pt": "Flooded Valley"
+      },
+      "dificuldade": "Expert",
+      "bonus_xp": 1.3,
+      "update": null,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": 10.12,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "Yes (secret)",
+        "terreno": "Dam",
+        "tipo": "Intersecting simultaneous lanes, plenty of water, lack of land"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Flooded_Valley"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "infernal",
+      "nome": {
+        "en": "Infernal",
+        "pt": "Infernal"
+      },
+      "dificuldade": "Expert",
+      "bonus_xp": 1.3,
+      "update": null,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 2,
+      "comprimento_rbs": 21.98,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "2",
+        "saidas": "2",
+        "removiveis": "No",
+        "terreno": "Volcano",
+        "tipo": "Far distance between land and track, alternating lanes, very scarce land"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Infernal"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "bloody-puddles",
+      "nome": {
+        "en": "Bloody Puddles",
+        "pt": "Bloody Puddles"
+      },
+      "dificuldade": "Expert",
+      "bonus_xp": 1.3,
+      "update": null,
+      "agua": true,
+      "entradas": 5,
+      "saidas": 5,
+      "comprimento_rbs": 10.17,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "5",
+        "saidas": "5",
+        "removiveis": "Yes",
+        "terreno": "Mud",
+        "tipo": "Far-distance simultaneous and alternating lanes"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Bloody_Puddles"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "workshop",
+      "nome": {
+        "en": "Workshop",
+        "pt": "Workshop"
+      },
+      "dificuldade": "Expert",
+      "bonus_xp": 1.3,
+      "update": null,
+      "agua": false,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 7.72,
+      "detalhes_wiki": {
+        "agua": "No",
+        "entradas": "1 (Rounds 1-39) | 2 (Rounds 40+)",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Factory",
+        "tipo": "Fast-tracking, gimmick-assisting single-exit map"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Workshop_(BTD6)"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "quad",
+      "nome": {
+        "en": "Quad",
+        "pt": "Quad"
+      },
+      "dificuldade": "Expert",
+      "bonus_xp": 1.3,
+      "update": null,
+      "agua": true,
+      "entradas": 4,
+      "saidas": 4,
+      "comprimento_rbs": 12.68,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "4",
+        "saidas": "4",
+        "removiveis": "Yes",
+        "terreno": "Garden",
+        "tipo": "Multiple overlapping simultaneous lanes"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Quad"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "dark-castle",
+      "nome": {
+        "en": "Dark Castle",
+        "pt": "Dark Castle"
+      },
+      "dificuldade": "Expert",
+      "bonus_xp": 1.3,
+      "update": null,
+      "agua": true,
+      "entradas": 4,
+      "saidas": 1,
+      "comprimento_rbs": 11.56,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "4",
+        "saidas": "1",
+        "removiveis": "Yes",
+        "terreno": "Grass",
+        "tipo": "Alternating lanes, far distances per lane"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Dark_Castle"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "muddy-puddles",
+      "nome": {
+        "en": "Muddy Puddles",
+        "pt": "Muddy Puddles"
+      },
+      "dificuldade": "Expert",
+      "bonus_xp": 1.3,
+      "update": null,
+      "agua": true,
+      "entradas": 4,
+      "saidas": 4,
+      "comprimento_rbs": 10.89,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "4",
+        "saidas": "4",
+        "removiveis": "No",
+        "terreno": "Mud",
+        "tipo": "Alternating lanes, far distances per lane"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Muddy_Puddles"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "ouch",
+      "nome": {
+        "en": "#Ouch",
+        "pt": "#Ouch"
+      },
+      "dificuldade": "Expert",
+      "bonus_xp": 1.3,
+      "update": null,
+      "agua": true,
+      "entradas": 4,
+      "saidas": 4,
+      "comprimento_rbs": 4.52,
+      "detalhes_wiki": {
+        "agua": "Yes (Removable)",
+        "entradas": "4",
+        "saidas": "4",
+        "removiveis": "Yes",
+        "terreno": "Asphalt",
+        "tipo": "Short simultaneous straight lanes"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Ouch"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "glacial-trail",
+      "nome": {
+        "en": "Glacial Trail",
+        "pt": "Glacial Trail"
+      },
+      "dificuldade": "Expert",
+      "bonus_xp": 1.3,
+      "update": null,
+      "agua": true,
+      "entradas": 1,
+      "saidas": 1,
+      "comprimento_rbs": 20.57,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "1",
+        "saidas": "1",
+        "removiveis": "No",
+        "terreno": "Glacier",
+        "tipo": "Tower-freezing, single-lane map, lack of central space"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Glacial_Trail"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "dark-dungeons",
+      "nome": {
+        "en": "Dark Dungeons",
+        "pt": "Dark Dungeons"
+      },
+      "dificuldade": "Expert",
+      "bonus_xp": 1.3,
+      "update": null,
+      "agua": true,
+      "entradas": 4,
+      "saidas": 4,
+      "comprimento_rbs": 13.13,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "4",
+        "saidas": "4",
+        "removiveis": "Yes/No (not exactly a removable object it's more like an enableable trap)",
+        "terreno": "Interior dungeon",
+        "tipo": "Separate simultaneous lanes, enclosed obstacles"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Dark_Dungeons"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "sanctuary",
+      "nome": {
+        "en": "Sanctuary",
+        "pt": "Sanctuary"
+      },
+      "dificuldade": "Expert",
+      "bonus_xp": 1.3,
+      "update": null,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 4,
+      "comprimento_rbs": 12.44,
+      "detalhes_wiki": {
+        "agua": "Yes",
+        "entradas": "2",
+        "saidas": "4",
+        "removiveis": "No",
+        "terreno": "Temple",
+        "tipo": "Simultaneous lanes, far distances, moving land"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Sanctuary"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "ravine",
+      "nome": {
+        "en": "Ravine",
+        "pt": "Ravine"
+      },
+      "dificuldade": "Expert",
+      "bonus_xp": 1.3,
+      "update": null,
+      "agua": true,
+      "entradas": 2,
+      "saidas": 4,
+      "comprimento_rbs": 13.76,
+      "detalhes_wiki": {
+        "agua": "Yes (fully blocked)",
+        "entradas": "2",
+        "saidas": "4",
+        "removiveis": "Yes (Sword in the stone). Does not affect line of sight",
+        "terreno": "River",
+        "tipo": "Far-distance simultaneous and alternating lanes, scattered intrusive obstacles"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Ravine"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    },
+    {
+      "id": "tricky-tracks",
+      "nome": {
+        "en": "Tricky Tracks",
+        "pt": "Tricky Tracks"
+      },
+      "dificuldade": "Expert",
+      "bonus_xp": 1.3,
+      "update": 52,
+      "agua": false,
+      "entradas": 6,
+      "saidas": 6,
+      "comprimento_rbs": null,
+      "detalhes_wiki": {
+        "agua": "No",
+        "entradas": "6",
+        "saidas": "6",
+        "removiveis": "No",
+        "terreno": "Train Station",
+        "tipo": "Simultaneous decelerating and accelerating lanes"
+      },
+      "mecanica": null,
+      "grade": {
+        "colunas": 20,
+        "linhas": 12
+      },
+      "caminho": null,
+      "caminho_fonte": null,
+      "fontes": [
+        "docs/regras-base.md",
+        "https://bloons.fandom.com/wiki/Tricky_Tracks"
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "caminho"
+      ]
+    }
+  ]
+}
