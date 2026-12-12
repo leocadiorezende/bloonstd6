@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import listaImagens from 'virtual:imagens';
 import type { Categoria, ComVerificar, Dificuldade } from '../tipos';
 
 /* ---------- Dificuldade escolhida (vale pro site todo) ---------- */
@@ -15,12 +16,10 @@ export const useDificuldade = () => useContext(DificuldadeCtx);
 /* ---------- Quais imagens existem em public/img (pra não pedir arquivo que não existe) ---------- */
 export const ImagensCtx = createContext<Record<string, string[]>>({});
 export function useImagens() {
-  const [imgs, setImgs] = useState<Record<string, string[]>>({});
-  useEffect(() => {
-    fetch('/api/imagens').then((r) => (r.ok ? r.json() : {})).then(setImgs).catch(() => setImgs({}));
-  }, []);
-  return imgs;
+  return listaImagens;
 }
+/** Caminho de um arquivo de public/ (funciona local e no link do GitHub Pages). */
+export const arquivo = (caminho: string) => import.meta.env.BASE_URL + caminho.replace(/^\//, '');
 
 /* ---------- Cores e ícones por categoria (só decoração) ---------- */
 export const COR_CATEGORIA: Record<Categoria, string> = {
@@ -42,7 +41,7 @@ export function IconeTorre({ id, categoria, tamanho = 64, tipo = 'towers' }: { i
   const imgs = useContext(ImagensCtx);
   const temImagem = imgs[tipo]?.includes(id);
   if (temImagem) {
-    return <img src={`/img/${tipo}/${id}.png`} alt="" width={tamanho} height={tamanho} className="object-contain drop-shadow-[0_3px_0_rgba(0,0,0,0.4)]" />;
+    return <img src={arquivo(`img/${tipo}/${id}.png`)} alt="" width={tamanho} height={tamanho} className="object-contain drop-shadow-[0_3px_0_rgba(0,0,0,0.4)]" />;
   }
   const cor = categoria ? COR_CATEGORIA[categoria] : '#f4b400';
   return (

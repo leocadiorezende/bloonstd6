@@ -3,8 +3,6 @@
 import express from 'express';
 import { createServer as criarVite } from 'vite';
 import { exec } from 'node:child_process';
-import fs from 'node:fs';
-import path from 'node:path';
 
 // Lê a chave da IA do arquivo .env (se existir). A chave fica só aqui no servidor.
 try {
@@ -21,19 +19,7 @@ app.get('/api/status', (_req, res) => {
   res.json({ ia_configurada: Boolean(process.env.ANTHROPIC_API_KEY) });
 });
 
-// Lista as imagens que você colocou em public/img/<tipo>/<id>.png
-// (assim o site só pede imagens que existem e usa o ícone colorido nas outras)
-app.get('/api/imagens', (_req, res) => {
-  const base = path.resolve('public/img');
-  const out = {};
-  for (const tipo of ['towers', 'heroes', 'bloons', 'maps']) {
-    const pasta = path.join(base, tipo);
-    out[tipo] = fs.existsSync(pasta)
-      ? fs.readdirSync(pasta).filter((f) => f.toLowerCase().endsWith('.png')).map((f) => f.slice(0, -4))
-      : [];
-  }
-  res.json(out);
-});
+// A lista de imagens agora vem do vite.config.js ("virtual:imagens"), igual local e no link.
 
 const vite = await criarVite({ server: { middlewareMode: true }, appType: 'spa' });
 app.use(vite.middlewares);

@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "node server/index.js",
     "build": "tsc -b && vite build",
-    "checar": "tsc -b --noEmit"
+    "checar": "tsc -b --noEmit",
+    "publicar": "node scripts/publicar.mjs"
   },
   "engines": {
     "node": ">=20.12"

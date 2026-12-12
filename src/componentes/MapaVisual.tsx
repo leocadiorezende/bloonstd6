@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 import type { Mapa } from '../tipos';
-import { IconeTorre, ImagensCtx } from './ui';
+import { IconeTorre, ImagensCtx, arquivo } from './ui';
 import { macacoPorId } from '../dados';
 
 export interface Marcador {
@@ -33,7 +33,7 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, celulaSele
   return (
     <div className="relative w-full overflow-hidden rounded-2xl border-4 border-[var(--color-madeira-escura)] shadow-[0_6px_0_rgba(60,30,5,0.5)]" style={temImagem ? undefined : { aspectRatio: '1024 / 716' }}>
       {temImagem ? (
-        <img src={`/img/maps/${mapa.id}.png`} alt={mapa.nome.pt} className="block h-auto w-full" />
+        <img src={arquivo(`img/maps/${mapa.id}.png`)} alt={mapa.nome.pt} className="block h-auto w-full" />
       ) : (
         <div className="absolute inset-0" style={{ background: 'radial-gradient(circle at 30% 30%, #8fe05a, #5fb534 70%, #4b9a2a)' }} />
       )}
