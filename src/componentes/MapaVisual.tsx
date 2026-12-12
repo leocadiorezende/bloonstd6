@@ -8,6 +8,7 @@ export interface Marcador {
   macacoId: string;
   rotulo?: string; // ex.: "2-0-3"
   destaque?: boolean;
+  tipo?: string; // 'towers' (padrão) ou 'heroes'
 }
 
 const LETRAS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -103,7 +104,7 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, celulaSele
             className={`pointer-events-none absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center anima-pop ${mk.destaque ? 'z-10' : ''}`}
             style={{ left: `${((c.col + 0.5) / colunas) * 100}%`, top: `${((c.lin + 0.5) / linhas) * 100}%` }}
           >
-            <div className={mk.destaque ? 'anima-brilho rounded-full' : ''}><IconeTorre id={mk.macacoId} categoria={m?.categoria} tamanho={34} /></div>
+            <div className={mk.destaque ? 'anima-brilho rounded-full' : ''}><IconeTorre id={mk.macacoId} categoria={m?.categoria} tipo={mk.tipo} tamanho={34} /></div>
             {mk.rotulo && <span className="texto-jogo-fino -mt-1 rounded bg-black/50 px-1 text-[10px]">{mk.rotulo}</span>}
           </div>
         );

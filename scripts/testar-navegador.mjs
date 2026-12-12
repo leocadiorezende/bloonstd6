@@ -47,6 +47,7 @@ const passos = [];
 const passo = async (nome, fn) => { const r = await fn(); passos.push(`${nome}: ${JSON.stringify(r)}`); await sleep(700); };
 
 const roteiro = (process.env.ROTEIRO || 'macacos').split(',');
+if (roteiro.includes('foto')) await foto('foto.png'); // só tira um print da página aberta (URL_SITE)
 if (roteiro.includes('macacos')) {
   await passo('cards de macacos', () => js(`document.querySelectorAll('.card-torre').length`));
   await foto('1-macacos.png');
@@ -80,6 +81,24 @@ if (roteiro.includes('mapas')) {
   await passo('marcações salvas', () => js(`localStorage.getItem('btd6:marcacoes:monkey-meadow')`));
   await foto('7-monkey-meadow.png');
   await passo('fechar', () => clicarTexto('button[aria-label="Fechar"]', 'X'));
+}
+if (roteiro.includes('desafio')) {
+  await passo('aba desafio', () => clicarTexto('nav button', 'Desafio do Dia'));
+  await passo('carregar desafio de teste', () => clicarTexto('button', 'Desafio de teste'));
+  await passo('macacos liberados', () => js(`[...document.querySelectorAll('h3')].map(h=>h.textContent).find(t=>t.includes('liberados'))`));
+  await foto('8-desafio-form.png');
+  await passo('gerar', () => clicarTexto('button', 'Gerar estratégias'));
+  await sleep(2500);
+  await passo('XP de conta', () => js(`[...document.querySelectorAll('.texto-jogo')].map(e=>e.textContent).find(t=>t.includes('XP de conta'))`));
+  await passo('estratégias mostradas', () => js(`[...document.querySelectorAll('button .texto-jogo')].map(e=>e.textContent).filter(t=>/^\\dº/.test(t))`));
+  await passo('linhas da cobertura (uma por rodada)', () => js(`document.querySelectorAll('tbody tr').length`));
+  await passo('rodadas por cor', () => js(`(() => { const c = {}; document.querySelectorAll('tbody tr').forEach(tr => { const s = tr.lastElementChild.textContent.split(':')[0]; c[s] = (c[s]||0)+1; }); return c; })()`));
+  await passo('rodadas na linha do tempo', () => js(`[...document.querySelectorAll('button')].filter(b=>/^Rodada \\d+ · /.test(b.textContent)).length`));
+  await passo('ir pra rodada 40', () => js(`(() => { const b = [...document.querySelectorAll('[aria-label="Rodadas"] button')].find(b => b.textContent === '40'); if (!b) return false; b.click(); return true; })()`));
+  await passo('macacos no mapa na rodada 40', () => js(`document.querySelectorAll('.anima-pop.absolute').length`));
+  await js(`window.scrollTo(0, [...document.querySelectorAll('h3')].find(h=>h.textContent.includes('º')||h.closest('.painel')&&h.textContent.length<60&&h.parentElement.querySelector('[aria-label="Rodadas"]'))?.getBoundingClientRect().top + window.scrollY - 80 || 0)`);
+  await sleep(600);
+  await foto('9-desafio-resultado.png');
 }
 for (const extra of (process.env.EXTRA || '').split(',').filter(Boolean)) {
   await passo('aba ' + extra, () => clicarTexto('nav button', extra));

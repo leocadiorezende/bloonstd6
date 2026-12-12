@@ -1,9 +1,23 @@
 {
-  "_sobre": "Caminhos traçados à mão a partir de prints do jogo. Pontos [x, y] em % da imagem (print inteiro do jogo, com a barra de cima e a de torres embaixo). Uma trilha por entrada.",
+  "_sobre": "Caminhos traçados à mão. Pontos [x, y] em % da imagem do wiki em public/img/maps/<id>.png (sem a interface do jogo). Uma trilha por entrada.",
   "monkey-meadow": {
-    "fonte": "Traçado do print do Monkey Meadow enviado pelo dono do site (12/12/2026). A ordem foi inferida pelas setas verdes (entrada) e laranjas (saída).",
+    "fonte": "Retraçado em 12/12/2026 sobre a imagem do wiki (public/img/maps/monkey-meadow.png, sem a interface do jogo), conferido sobrepondo a linha na imagem. Ordem: entra pela esquerda, sai por baixo.",
     "trilhas": [
-      [[3.9, 37.0], [50.0, 37.0], [50.0, 17.5], [34.7, 17.5], [34.7, 69.8], [17.6, 69.8], [17.6, 50.3], [62.5, 50.3], [62.5, 30.0], [73.4, 30.0], [73.4, 61.5], [45.4, 61.5], [45.4, 85.2]]
+      [
+        [0, 41.7],
+        [50, 41.7],
+        [50, 19],
+        [32.7, 19],
+        [32.7, 80],
+        [16.3, 80],
+        [16.3, 58.3],
+        [63.5, 58.3],
+        [63.5, 34.2],
+        [75, 34.2],
+        [75, 72.4],
+        [44.4, 72.4],
+        [44.4, 100]
+      ]
     ]
   }
 }

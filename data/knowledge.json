@@ -1,0 +1,3789 @@
+{
+  "_sobre": "Pontos de Monkey Knowledge (Conhecimento Símio). \"simulador\" diz como o ponto entra na conta do Desafio do Dia (null = não entra). Gerado por scripts/montar-knowledge.mjs.",
+  "versao_jogo": "58.2",
+  "consultado_em": "2026-12-12",
+  "fonte": "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)",
+  "ultimo_update": {
+    "versao": "58.0",
+    "data": "2026-12-01",
+    "pontos_novos": [
+      "comortarated-strike",
+      "explosive-entry",
+      "coral-sharpening",
+      "make-a-splash",
+      "the-oceans-chosen",
+      "degrees-of-insight",
+      "laser-beam-sharks",
+      "philosoraptors",
+      "suns-enlightenment",
+      "the-early-bird",
+      "united-in-our-differences"
+    ]
+  },
+  "pontos": [
+    {
+      "id": "fast-tack-attacks",
+      "nome": {
+        "en": "Fast Tack Attacks",
+        "pt": "Fast Tack Attacks"
+      },
+      "arvore": "Primary",
+      "requisitos": [],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Tack Shooter attack speed increased by 8%.",
+      "nota_wiki": null,
+      "adicionado_em": null,
+      "efeito": "Tack Shooter ataca 8% mais rápido.",
+      "simulador": {
+        "tipo": "velocidade",
+        "torres": [
+          "tack-shooter"
+        ],
+        "pct": 8
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "increased-lifespan",
+      "nome": {
+        "en": "Increased Lifespan",
+        "pt": "Increased Lifespan"
+      },
+      "arvore": "Primary",
+      "requisitos": [],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Longer projectile lifespan for Dart Monkey, Bomb Shooter, Tack Shooter, and Glue Gunner.",
+      "nota_wiki": "Does not apply to Ice Monkey's higher Path-3 upgrades, such as Cryo Cannon.",
+      "adicionado_em": null,
+      "efeito": "Longer projectile lifespan for Dart Monkey, Bomb Shooter, Tack Shooter, and Glue Gunner.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "extra-dart-pops",
+      "nome": {
+        "en": "Extra Dart Pops",
+        "pt": "Extra Dart Pops"
+      },
+      "arvore": "Primary",
+      "requisitos": [],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Dart Monkeys get +1 pierce to all shots.",
+      "nota_wiki": "Base pierce increased from 2 to 3.",
+      "adicionado_em": null,
+      "efeito": "Macaco Dardo: +1 de perfuração em todos os tiros.",
+      "simulador": {
+        "tipo": "perfuracao",
+        "torres": [
+          "dart-monkey"
+        ],
+        "valor": 1
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "poppy-blades",
+      "nome": {
+        "en": "Poppy Blades",
+        "pt": "Poppy Blades"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "hard-tacks"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Blade Shooter upgrade gets +2 pierce.",
+      "nota_wiki": "Blade Shooter pops 10 bloons per shot instead of 8, also affect Blade Maelstrom or Super Maelstrom ability.",
+      "adicionado_em": null,
+      "efeito": "Blade Shooter upgrade gets +2 pierce.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "hard-tacks",
+      "nome": {
+        "en": "Hard Tacks",
+        "pt": "Hard Tacks"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "fast-tack-attacks"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Tack Shooter tacks can pop Frozen Bloons.",
+      "nota_wiki": "Allows all Tack Shooter projectiles to pop Frozen Bloons. Therefore, frozen-popping is no longer limited to Hot Shots and above or Super Maelstrom.",
+      "adicionado_em": null,
+      "efeito": "Tack Shooter estoura balões congelados.",
+      "simulador": {
+        "tipo": "capacidade",
+        "torres": [
+          "tack-shooter"
+        ],
+        "cap": "frozen"
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "fast-glue",
+      "nome": {
+        "en": "Fast Glue",
+        "pt": "Fast Glue"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "fast-tack-attacks"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Glue Gunner 10% increased attack speed.",
+      "nota_wiki": null,
+      "adicionado_em": null,
+      "efeito": "Glue Gunner ataca 10% mais rápido.",
+      "simulador": {
+        "tipo": "velocidade",
+        "torres": [
+          "glue-gunner"
+        ],
+        "pct": 10
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "fraggy-frags",
+      "nome": {
+        "en": "Fraggy Frags",
+        "pt": "Fraggy Frags"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "increased-lifespan"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Frag bombs get 2 extra frags.",
+      "nota_wiki": "Increases number of frags per bomb from 8 to 10. 3-0-2 from 10 to 12, 4-0-2 and 5-0-2 from 16 to 18.",
+      "adicionado_em": null,
+      "efeito": "Frag bombs get 2 extra frags.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "cheap-rangs",
+      "nome": {
+        "en": "Cheap 'Rangs",
+        "pt": "Cheap 'Rangs"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "increased-lifespan"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Base cost of Boomerang Thrower reduced by 50.",
+      "nota_wiki": "Discount is applied after price multiplier for other difficulties: the cost will always be $50 less than normal regardless of the difficulty.",
+      "adicionado_em": null,
+      "efeito": "Boomerangue custa $50 a menos (em qualquer dificuldade).",
+      "simulador": {
+        "tipo": "desconto_base",
+        "torres": [
+          "boomerang-monkey"
+        ],
+        "valor": 50
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "crossbow-reach",
+      "nome": {
+        "en": "Crossbow Reach",
+        "pt": "Crossbow Reach"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "extra-dart-pops"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Crossbow range increased.",
+      "nota_wiki": "Increases range of the Crossbow and its upgrades by 3 (from 56 to 59 for the Crossbow and the Sharp Shooter and from 76 to 79 for the Crossbow Master).",
+      "adicionado_em": null,
+      "efeito": "Crossbow range increased.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "big-inferno",
+      "nome": {
+        "en": "Big Inferno",
+        "pt": "Big Inferno"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "poppy-blades"
+      ],
+      "pontos_na_arvore": 5,
+      "custo_mm": 0,
+      "efeito_wiki": "Inferno Ring upgrade gets +3 burst radius.",
+      "nota_wiki": "Base Inferno Ring range increases from 34.5 to 37.5.",
+      "adicionado_em": null,
+      "efeito": "Inferno Ring upgrade gets +3 burst radius.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "icy-chill",
+      "nome": {
+        "en": "Icy Chill",
+        "pt": "Icy Chill"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "hard-tacks"
+      ],
+      "pontos_na_arvore": 5,
+      "custo_mm": 0,
+      "efeito_wiki": "Freeze radius slightly increased.",
+      "nota_wiki": "Increases range by +3, a small range increase that can be compared to a weaker version of adding the Larger Radius upgrade.",
+      "adicionado_em": null,
+      "efeito": "Freeze radius slightly increased.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "more-splatty-glue",
+      "nome": {
+        "en": "More Splatty Glue",
+        "pt": "More Splatty Glue"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "fast-glue"
+      ],
+      "pontos_na_arvore": 5,
+      "custo_mm": 0,
+      "efeito_wiki": "Glue Splatter can affect up to 8 Bloons per shot.",
+      "nota_wiki": "Increases Glue Splatter pierce by 2, from 5 to 7.",
+      "adicionado_em": null,
+      "efeito": "Glue Splatter can affect up to 8 Bloons per shot.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "budget-clusters",
+      "nome": {
+        "en": "Budget Clusters",
+        "pt": "Budget Clusters"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "fraggy-frags"
+      ],
+      "pontos_na_arvore": 5,
+      "custo_mm": 0,
+      "efeito_wiki": "Bomb Shooter's Cluster Bombs cost reduced by 100.",
+      "nota_wiki": "Discount is applied after price multiplier for other difficulties: the cost will always be $100 less than normal regardless of the difficulty.",
+      "adicionado_em": null,
+      "efeito": "Cluster Bombs (3º tier de baixo do Bomb Shooter) custa $100 a menos.",
+      "simulador": {
+        "tipo": "desconto_upgrade",
+        "torre": "bomb-shooter",
+        "caminho": 2,
+        "tier": 3,
+        "valor": 100
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "extra-bounce",
+      "nome": {
+        "en": "Extra Bounce",
+        "pt": "Extra Bounce"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "cheap-rangs"
+      ],
+      "pontos_na_arvore": 5,
+      "custo_mm": 0,
+      "efeito_wiki": "Increase Boomerang Ricochet to bounce up to 80 times.",
+      "nota_wiki": "Increases the pierce of ricocheting Glaives, including M.O.A.R Glaives and Glaive Lord, by 30.",
+      "adicionado_em": null,
+      "efeito": "Increase Boomerang Ricochet to bounce up to 80 times.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "recurring-rangs",
+      "nome": {
+        "en": "Recurring 'Rangs",
+        "pt": "Recurring 'Rangs"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "extra-bounce"
+      ],
+      "pontos_na_arvore": 5,
+      "custo_mm": 0,
+      "efeito_wiki": "Boomerangs that return to the Boomerang Monkey will be thrown a second time.",
+      "nota_wiki": "Added in Version 22.0. | Replaced Ambidextrous 'Rangs, which is now a built-in feature for the Boomerang Monkey.",
+      "adicionado_em": null,
+      "efeito": "Boomerangs that return to the Boomerang Monkey will be thrown a second time.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "4-and-4",
+      "nome": {
+        "en": "4 And 4",
+        "pt": "4 And 4"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "crossbow-reach"
+      ],
+      "pontos_na_arvore": 5,
+      "custo_mm": 0,
+      "efeito_wiki": "Dart Monkey's triple shot gets 4 darts every 4th shot.",
+      "nota_wiki": null,
+      "adicionado_em": null,
+      "efeito": "Dart Monkey's triple shot gets 4 darts every 4th shot.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "force-vs-force",
+      "nome": {
+        "en": "Force vs Force",
+        "pt": "Force vs Force"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "crossbow-reach"
+      ],
+      "pontos_na_arvore": 5,
+      "custo_mm": 0,
+      "efeito_wiki": "Juggernaut does +2 damage per shot to MOAB-Class Bloons.",
+      "nota_wiki": "Increases MOAB-class damage by +2, from 2 to 4. Also applies to sub-projectiles from the Ultra-Juggernaut.",
+      "adicionado_em": null,
+      "efeito": "Juggernaut does +2 damage per shot to MOAB-Class Bloons.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "so-cold",
+      "nome": {
+        "en": "So... Cold...",
+        "pt": "So... Cold..."
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "icy-chill"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 250,
+      "efeito_wiki": "Ice Monkey's Permafrost upgrade slows by 60%.",
+      "nota_wiki": "Increases effect from 50% to 60%.",
+      "adicionado_em": null,
+      "efeito": "Ice Monkey's Permafrost upgrade slows by 60%.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "aviation-grade-glue",
+      "nome": {
+        "en": "Aviation Grade Glue",
+        "pt": "Aviation Grade Glue"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "more-splatty-glue"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 250,
+      "efeito_wiki": "MOAB Glue slows more than normal.",
+      "nota_wiki": "MOAB Glue and Relentless Glue slowdown effect for MOAB-class bloons increases from 37.5% slowdown to 45% slowdown, or MOAB-class bloons slow down to 55% speed instead of 62.5% speed.",
+      "adicionado_em": null,
+      "efeito": "MOAB Glue slows more than normal.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "mega-mauler",
+      "nome": {
+        "en": "Mega Mauler",
+        "pt": "Mega Mauler"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "aviation-grade-glue",
+        "hard-press"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 250,
+      "efeito_wiki": "MOAB Mauler does more damage per hit.",
+      "nota_wiki": "Increases MOAB-class damage of main explosives from MOAB Mauler and above by 2. MOAB Maulers will deal 18 damage to MOAB-class instead of 16, non-ability MOAB Assassins will deal 33 damage instead of 31, while non-ability MOAB Eliminators will deal 102 damage instead of 100. Does not affect fragments or ability secondary explosions.",
+      "adicionado_em": null,
+      "efeito": "MOAB Mauler does more damage per hit.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "hard-press",
+      "nome": {
+        "en": "Hard Press",
+        "pt": "Hard Press"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "extra-bounce"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 250,
+      "efeito_wiki": "MOAB Press special knockback boomerangs push back 30% further.",
+      "nota_wiki": null,
+      "adicionado_em": null,
+      "efeito": "MOAB Press special knockback boomerangs push back 30% further.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "master-double-cross",
+      "nome": {
+        "en": "Master Double Cross",
+        "pt": "Master Double Cross"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "4-and-4"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 250,
+      "efeito_wiki": "Allows you to have TWO Crossbow Masters.",
+      "nota_wiki": "Allows for the purchase of two Crossbow Masters on the same map.",
+      "adicionado_em": null,
+      "efeito": "Allows you to have TWO Crossbow Masters.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "big-cryo-blast",
+      "nome": {
+        "en": "Big Cryo Blast",
+        "pt": "Big Cryo Blast"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "so-cold"
+      ],
+      "pontos_na_arvore": 10,
+      "custo_mm": 500,
+      "efeito_wiki": "Cryo Cannon gets increased blast radius.",
+      "nota_wiki": "Increases blast radius by 12%.",
+      "adicionado_em": null,
+      "efeito": "Cryo Cannon gets increased blast radius.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "hypothermia",
+      "nome": {
+        "en": "Hypothermia",
+        "pt": "Hypothermia"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "so-cold"
+      ],
+      "pontos_na_arvore": 10,
+      "custo_mm": 500,
+      "efeito_wiki": "Snowstorm freezes Bloons for longer.",
+      "nota_wiki": "Snowstorm ability freezes bloons for 1 second longer. Also affects Absolute Zero and its global Ice Monkey buff.",
+      "adicionado_em": null,
+      "efeito": "Snowstorm freezes Bloons for longer.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "cheaper-solution",
+      "nome": {
+        "en": "Cheaper Solution",
+        "pt": "Cheaper Solution"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "aviation-grade-glue"
+      ],
+      "pontos_na_arvore": 10,
+      "custo_mm": 500,
+      "efeito_wiki": "Bloon Liquifier cost reduced by 1000.",
+      "nota_wiki": "Discount is applied after price multiplier for other difficulties: the cost will always be $1000 less than normal regardless of the difficulty.",
+      "adicionado_em": null,
+      "efeito": "Bloon Liquefier (4º tier de cima do Glue Gunner) custa $1.000 a menos.",
+      "simulador": {
+        "tipo": "desconto_upgrade",
+        "torre": "glue-gunner",
+        "caminho": 0,
+        "tier": 4,
+        "valor": 1000
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "violent-impact",
+      "nome": {
+        "en": "Violent Impact",
+        "pt": "Violent Impact"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "budget-clusters"
+      ],
+      "pontos_na_arvore": 10,
+      "custo_mm": 500,
+      "efeito_wiki": "Bomb Shooter's Bloon Impact stuns for 25% longer.",
+      "nota_wiki": "Increases effect from 1.4 seconds to 1.75 seconds for Bloon Impact. Does not affect Bloon Crush.",
+      "adicionado_em": null,
+      "efeito": "Bomb Shooter's Bloon Impact stuns for 25% longer.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "long-turbo",
+      "nome": {
+        "en": "Long Turbo",
+        "pt": "Long Turbo"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "hard-press"
+      ],
+      "pontos_na_arvore": 10,
+      "custo_mm": 500,
+      "efeito_wiki": "Boomerang Turbo Charge ability lasts 15 seconds.",
+      "nota_wiki": "Increases effect by 5 seconds. Also affects Perma Charge's ability.",
+      "adicionado_em": null,
+      "efeito": "Boomerang Turbo Charge ability lasts 15 seconds.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "bionic-augmentation",
+      "nome": {
+        "en": "Bionic Augmentation",
+        "pt": "Bionic Augmentation"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "long-turbo"
+      ],
+      "pontos_na_arvore": 10,
+      "custo_mm": 500,
+      "efeito_wiki": "While Turbo Charge is active, Bionic Boomerang is able to target Camo Bloons",
+      "nota_wiki": "Added in 30.0",
+      "adicionado_em": null,
+      "efeito": "While Turbo Charge is active, Bionic Boomerang is able to target Camo Bloons",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "come-on-everybody",
+      "nome": {
+        "en": "Come On Everybody!",
+        "pt": "Come On Everybody!"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "master-double-cross"
+      ],
+      "pontos_na_arvore": 10,
+      "custo_mm": 500,
+      "efeito_wiki": "Primary towers attack 5% faster if all are below tier 3, and cost 5% less if all are tier 3 or 4.",
+      "nota_wiki": "Added in Version 15.0. | The 5% attack speed bonus will be voided once any of the Primary Monkeys are upgraded to Tier 3 or above until the conditions are met again. Likewise, the 5% discount will be voided if any of the Primary Monkeys are below Tier 3 or are upgraded to Tier 5, until the conditions are met again.",
+      "adicionado_em": null,
+      "efeito": "Primary towers attack 5% faster if all are below tier 3, and cost 5% less if all are tier 3 or 4.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "bonus-monkey",
+      "nome": {
+        "en": "Bonus Monkey!",
+        "pt": "Bonus Monkey!"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "come-on-everybody"
+      ],
+      "pontos_na_arvore": 10,
+      "custo_mm": 1000,
+      "efeito_wiki": "Start each game with a free Dart Monkey!",
+      "nota_wiki": "Each game starts with a Free Dart Monkey, a similar effect to the Monkey City upgrade. May only choose a single free Monkey Tower per game.",
+      "adicionado_em": null,
+      "efeito": "Começa a partida com um Macaco Dardo de graça (só 1 macaco grátis por partida).",
+      "simulador": {
+        "tipo": "torre_gratis",
+        "torre": "dart-monkey"
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "bonus-glue-gunner",
+      "nome": {
+        "en": "Bonus Glue Gunner",
+        "pt": "Bonus Glue Gunner"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "cheaper-solution"
+      ],
+      "pontos_na_arvore": 10,
+      "custo_mm": 1000,
+      "efeito_wiki": "Start each game with 1 free Glue Gunner! (Only 1 free Monkey Tower per game)",
+      "nota_wiki": "Added in 30.0. | Each game starts with a free Glue Gunner. May only choose a single free Monkey Tower per game.",
+      "adicionado_em": null,
+      "efeito": "Começa a partida com um Atirador de Cola de graça (só 1 macaco grátis por partida).",
+      "simulador": {
+        "tipo": "torre_gratis",
+        "torre": "glue-gunner"
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "more-cash",
+      "nome": {
+        "en": "More Cash",
+        "pt": "More Cash"
+      },
+      "arvore": "Primary",
+      "requisitos": [
+        "cheaper-solution",
+        "bonus-monkey"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 1000,
+      "efeito_wiki": "Increase starting cash by 200.*",
+      "nota_wiki": "This means that the player will start with $850 on all game modes except Half Cash where players only get $425, and CHIMPS where players get $650, as Monkey Knowledge is turned off there. This is also applied before the effects of Double Cash mode, meaning that the $200 bonus becomes a $400 bonus ($200 bonus instead of $100 bonus in Half Cash). As of 18.0, this +$200 extra starting cash is split among all players evenly (+$100 for two-player, +~$66 for three-player, and $50 for four-player).",
+      "adicionado_em": null,
+      "efeito": "Começa a partida com $200 a mais.",
+      "simulador": {
+        "tipo": "dinheiro_inicial",
+        "valor": 200
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "naval-upgrades",
+      "nome": {
+        "en": "Naval Upgrades",
+        "pt": "Naval Upgrades"
+      },
+      "arvore": "Military",
+      "requisitos": [],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Monkey Buccaneer and Monkey Sub get +1 pierce per shot.",
+      "nota_wiki": "Every Monkey Buccaneer or Monkey Sub attack has +1 pierce. Increases pierce of each Monkey Buccaneer dart from 4 to 5. Increases Monkey Sub default dart pierce from 2 to 3.",
+      "adicionado_em": null,
+      "efeito": "Monkey Sub e Monkey Buccaneer: +1 de perfuração por tiro.",
+      "simulador": {
+        "tipo": "perfuracao",
+        "torres": [
+          "monkey-sub",
+          "monkey-buccaneer"
+        ],
+        "valor": 1
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "airforce-upgrades",
+      "nome": {
+        "en": "Airforce Upgrades",
+        "pt": "Airforce Upgrades"
+      },
+      "arvore": "Military",
+      "requisitos": [],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Monkey Ace and Heli Pilot get +1 pierce per shot.",
+      "nota_wiki": "Increases pierce of all Monkey Aces and Heli Pilots by +1. The default dart pierce of Monkey Ace is increased from 5 to 6 per dart, while default Heli Pilot dart pierce is increased from 3 to 4.",
+      "adicionado_em": null,
+      "efeito": "Monkey Ace e Heli Pilot: +1 de perfuração por tiro (desde o 41.0 só tier 3 pra cima).",
+      "simulador": {
+        "tipo": "perfuracao",
+        "torres": [
+          "monkey-ace",
+          "heli-pilot"
+        ],
+        "valor": 1,
+        "tier_min": 3
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "elite-military-training",
+      "nome": {
+        "en": "Elite Military Training",
+        "pt": "Elite Military Training"
+      },
+      "arvore": "Military",
+      "requisitos": [],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "All Military Monkeys get a one-off +1000 XP and earn XP in-game 5% faster permanently.",
+      "nota_wiki": "All Military Monkeys will earn the one-off 1000 XP bonus immediately upon starting a game, provided that this Monkey Knowledge is active. |",
+      "adicionado_em": null,
+      "efeito": "All Military Monkeys get a one-off +1000 XP and earn XP in-game 5% faster permanently.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "emergency-unlock",
+      "nome": {
+        "en": "Emergency Unlock",
+        "pt": "Emergency Unlock"
+      },
+      "arvore": "Military",
+      "requisitos": [],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Activated ability: unlocks locked Dartling Gunners and boost their swivel speed for a short time.",
+      "nota_wiki": "Added in Version 22.0. | When at least one Dartling Gunner is locked to shoot in one direction, an ability will appear that allows the player to automatically unlock ALL Dartling Gunners to shoot at the targeted location. Dartling Gunners also spin faster by 50% for 15.0s.",
+      "adicionado_em": null,
+      "efeito": "Activated ability: unlocks locked Dartling Gunners and boost their swivel speed for a short time.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "big-bunch",
+      "nome": {
+        "en": "Big Bunch",
+        "pt": "Big Bunch"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "naval-upgrades"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Grape Shot shoots 6 grapes.",
+      "nota_wiki": "Shoots 6 grapes instead of 5 grapes. Also applies to Hot Shot grapes. When interacting with 2-1-0 crosspathing, grapes increased from 6 to 7.",
+      "adicionado_em": null,
+      "efeito": "Grape Shot shoots 6 grapes.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "accelerated-aerodarts",
+      "nome": {
+        "en": "Accelerated Aerodarts",
+        "pt": "Accelerated Aerodarts"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "airforce-upgrades"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Darts from Monkey Aces fly faster.",
+      "nota_wiki": "Darts fly 50% faster.",
+      "adicionado_em": null,
+      "efeito": "Darts from Monkey Aces fly faster.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "ceramic-shock",
+      "nome": {
+        "en": "Ceramic Shock",
+        "pt": "Ceramic Shock"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "elite-military-training"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Sniper hits on Ceramic Bloons slow them down briefly.",
+      "nota_wiki": "Any hits by Sniper Monkeys on Ceramic Bloons will cause them -70% speed for 0.6 seconds. Slow effect is the same for all calibres of Path 1. Slow effect can also be applied to Ceramics hit with Shrapnel Shot projectiles.",
+      "adicionado_em": null,
+      "efeito": "Sniper hits on Ceramic Bloons slow them down briefly.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "breaking-ballistic",
+      "nome": {
+        "en": "Breaking Ballistic",
+        "pt": "Breaking Ballistic"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "naval-upgrades"
+      ],
+      "pontos_na_arvore": 4,
+      "custo_mm": 0,
+      "efeito_wiki": "Ballistic Missiles do more damage to Ceramic Bloons.",
+      "nota_wiki": "Deals +1 damage to Ceramic Bloons, from 5 to 6. Also affects Pre-Emptive Strike.",
+      "adicionado_em": null,
+      "efeito": "Ballistic Missiles do more damage to Ceramic Bloons.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "faster-takedowns",
+      "nome": {
+        "en": "Faster Takedowns",
+        "pt": "Faster Takedowns"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "big-bunch"
+      ],
+      "pontos_na_arvore": 4,
+      "custo_mm": 0,
+      "efeito_wiki": "MOAB Takedown Ability has 5 second faster cooldown.",
+      "nota_wiki": "Ability cooldown of Monkey Pirates and Pirate Lord decreases from 50 seconds and 30 seconds to 45 seconds and 25 seconds, respectively.",
+      "adicionado_em": null,
+      "efeito": "MOAB Takedown Ability has 5 second faster cooldown.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "targeted-pineapples",
+      "nome": {
+        "en": "Targeted Pineapples",
+        "pt": "Targeted Pineapples"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "accelerated-aerodarts"
+      ],
+      "pontos_na_arvore": 4,
+      "custo_mm": 0,
+      "efeito_wiki": "Pineapples are only dropped near tracks.",
+      "nota_wiki": "Drops Pineapples only near tracks, similar to Bomber Ace's bombs.",
+      "adicionado_em": null,
+      "efeito": "Pineapples are only dropped near tracks.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "rapid-razors",
+      "nome": {
+        "en": "Rapid Razors",
+        "pt": "Rapid Razors"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "airforce-upgrades"
+      ],
+      "pontos_na_arvore": 4,
+      "custo_mm": 0,
+      "efeito_wiki": "Razor Rotors pop Bloons faster.",
+      "nota_wiki": "Pops 25% faster than normal.",
+      "adicionado_em": null,
+      "efeito": "Razor Rotors pop Bloons faster.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "extra-burny-stuff",
+      "nome": {
+        "en": "Extra Burny Stuff",
+        "pt": "Extra Burny Stuff"
+      },
+      "arvore": "Military",
+      "requisitos": [],
+      "pontos_na_arvore": 4,
+      "custo_mm": 0,
+      "efeito_wiki": "Burny Stuff pops every second.",
+      "nota_wiki": "Added in Version 6.0. | Napalm from Burny Stuff now burns every 1.0 seconds, rather than 1.25 seconds. Blooncineration is also affected by Extra Burny Stuff, but instead pops Bloons every 0.5s instead of every 0.75s. Shell Shock and above with Burny Stuff burns every 0.375s instead of 0.625s.",
+      "adicionado_em": null,
+      "efeito": "Burny Stuff pops every second.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "cheaper-maiming",
+      "nome": {
+        "en": "Cheaper Maiming",
+        "pt": "Cheaper Maiming"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "ceramic-shock"
+      ],
+      "pontos_na_arvore": 4,
+      "custo_mm": 0,
+      "efeito_wiki": "Maim MOAB cost reduced by 1000.",
+      "nota_wiki": "Discount is applied after price multiplier for other difficulties: the cost will always be $1000 less than normal regardless of the difficulty.",
+      "adicionado_em": null,
+      "efeito": "Maim MOAB (4º tier de cima do Sniper) custa $1.000 a menos.",
+      "simulador": {
+        "tipo": "desconto_upgrade",
+        "torre": "sniper-monkey",
+        "caminho": 0,
+        "tier": 4,
+        "valor": 1000
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "gorgon-storm",
+      "nome": {
+        "en": "Gorgon Storm",
+        "pt": "Gorgon Storm"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "emergency-unlock"
+      ],
+      "pontos_na_arvore": 4,
+      "custo_mm": 0,
+      "efeito_wiki": "Hydra Rocket Storm stuns damaged Bloons for a short time.",
+      "nota_wiki": "Added in Version 22.0. Rockets spawned from the Rocket Storm ability can stun any bloon including MOAB-class. Stuns bloons for 0.5s per rocket, or 0.1s for MOAB-class. The same applies to M.A.D.",
+      "adicionado_em": null,
+      "efeito": "Hydra Rocket Storm stuns damaged Bloons for a short time.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "quad-burst",
+      "nome": {
+        "en": "Quad Burst",
+        "pt": "Quad Burst"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "breaking-ballistic"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 250,
+      "efeito_wiki": "Airburst Darts split into 4 instead of 3.",
+      "nota_wiki": "With the Airburst Darts upgrade, any main darts that split into airburst darts will split into 4 instead of 3. Also applies for Triple Guns, Armor Piercing Darts, and Sub Commander.",
+      "adicionado_em": null,
+      "efeito": "Airburst Darts split into 4 instead of 3.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "trade-agreements",
+      "nome": {
+        "en": "Trade Agreements",
+        "pt": "Trade Agreements"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "faster-takedowns"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 250,
+      "efeito_wiki": "Merchantman generates +$20 per round.",
+      "nota_wiki": "Increased income per round from $200 to $220. Also stacks with percentage income bonuses from Central Market and Monkey City. Bonus +$20 per round also applies to Favored Trades, Trade Empire, and Navarch of the Seas.",
+      "adicionado_em": null,
+      "efeito": "Merchantman generates +$20 per round.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "gun-coolant",
+      "nome": {
+        "en": "Gun Coolant",
+        "pt": "Gun Coolant"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "targeted-pineapples"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 250,
+      "efeito_wiki": "Monkey Aces attack 10% faster.",
+      "nota_wiki": null,
+      "adicionado_em": null,
+      "efeito": "Monkey Ace ataca 10% mais rápido.",
+      "simulador": {
+        "tipo": "velocidade",
+        "torres": [
+          "monkey-ace"
+        ],
+        "pct": 10
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "paint-stripper",
+      "nome": {
+        "en": "Paint Stripper",
+        "pt": "Paint Stripper"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "extra-burny-stuff"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 250,
+      "efeito_wiki": "Mortar shattering shells removes Fortification from DDT Bloons.",
+      "nota_wiki": "Introduced in Version 6.0. | Allows the Shattering Shells upgrade to remove DDT fortification. | Before Version 33.0, it also allowed Signal Flare upgrade to remove camo from DDTs.",
+      "adicionado_em": null,
+      "efeito": "Mortar shattering shells removes Fortification from DDT Bloons.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "cross-the-streams",
+      "nome": {
+        "en": "Cross the Streams",
+        "pt": "Cross the Streams"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "gorgon-storm"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 250,
+      "efeito_wiki": "Where Plasma or Doom beams cross on the track they create temporary plasma pools.",
+      "nota_wiki": "Introduced in Version 22.0. | Where two Plasma Accelerator or Ray of Doom beams meet, they will create a temporary pool of plasma similar to the Alchemist's Acid Pool. These pools have a special Damage Over Time effect, but deals extremely low damage.",
+      "adicionado_em": null,
+      "efeito": "Where Plasma or Doom beams cross on the track they create temporary plasma pools.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "flanking-maneuvers",
+      "nome": {
+        "en": "Flanking Maneuvers",
+        "pt": "Flanking Maneuvers"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "quad-burst",
+        "trade-agreements"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 500,
+      "efeito_wiki": "Sniper, Monkey Sub & Monkey Buccaneer attack 10% faster when set to 'Last' targeting priority.",
+      "nota_wiki": "Introduced in Version 22.0. | Any Military Monkey set on Last targeting will attack 10% faster. Setting it to any other target priority will remove this bonus until reverted back to Last.",
+      "adicionado_em": null,
+      "efeito": "Sniper, Monkey Sub & Monkey Buccaneer attack 10% faster when set to 'Last' targeting priority.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "wingmonkey",
+      "nome": {
+        "en": "Wingmonkey",
+        "pt": "Wingmonkey"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "aeronautic-subsidy"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 500,
+      "efeito_wiki": "Advanced flight pathing that coordinates multiple Monkey Aces on staggered attack runs.",
+      "nota_wiki": "Introduced in Version 15.0. | Adds a new flight path called \"Wingmonkey\" to all Monkey Aces. When a Monkey Ace is set to Wingmonkey, it will fly in a similar way to the Aircraft Carrier's planes.",
+      "adicionado_em": null,
+      "efeito": "Advanced flight pathing that coordinates multiple Monkey Aces on staggered attack runs.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "aeronautic-subsidy",
+      "nome": {
+        "en": "Aeronautic Subsidy",
+        "pt": "Aeronautic Subsidy"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "gun-coolant"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 500,
+      "efeito_wiki": "Monkey Ace tier 5 upgrades cost 10% less.",
+      "nota_wiki": "Sky Shredder, Tsar Bomba, and Flying Fortress will cost $37,350, $27,000 and $76,500, respectively, down from $41,500, $30,000, and $85,000 on Medium.",
+      "adicionado_em": null,
+      "efeito": "Monkey Ace tier 5 upgrades cost 10% less.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "charged-chinooks",
+      "nome": {
+        "en": "Charged Chinooks",
+        "pt": "Charged Chinooks"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "rapid-razors"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 500,
+      "efeito_wiki": "Chinook Activated Abilities give 25% more lives and cash.",
+      "nota_wiki": "Allows the Support Chinook to drop $2,250 and 12 lives. Also affects Special Poperations as well, to $5,625 and 31 lives.",
+      "adicionado_em": null,
+      "efeito": "Chinook Activated Abilities give 25% more lives and cash.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "budget-battery",
+      "nome": {
+        "en": "Budget Battery",
+        "pt": "Budget Battery"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "paint-stripper"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 500,
+      "efeito_wiki": "Artillery Battery cost reduced by 600.",
+      "nota_wiki": "Introduced in Version 6.0. Discount is applied after price multiplier for other difficulties: the cost will always be $600 less than normal regardless of the difficulty.",
+      "adicionado_em": null,
+      "efeito": "Artillery Battery (4º tier do meio do Mortar) custa $600 a menos.",
+      "simulador": {
+        "tipo": "desconto_upgrade",
+        "torre": "mortar-monkey",
+        "caminho": 1,
+        "tier": 4,
+        "valor": 600
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "master-defender",
+      "nome": {
+        "en": "Master Defender",
+        "pt": "Master Defender"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "cheaper-maiming"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 500,
+      "efeito_wiki": "Elite Defender has no cooldown.",
+      "nota_wiki": "Elite Defender will no longer have a cooldown for its 4x attack speed ability; it will now always trigger the 4x attack speed ability if any lives were lost within the past 7 seconds.",
+      "adicionado_em": null,
+      "efeito": "Elite Defender has no cooldown.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "sub-admiral",
+      "nome": {
+        "en": "Sub Admiral",
+        "pt": "Sub Admiral"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "flanking-maneuvers"
+      ],
+      "pontos_na_arvore": 14,
+      "custo_mm": 1000,
+      "efeito_wiki": "Sub Commander affects all Monkey Subs on screen.",
+      "nota_wiki": "Sub Commander grants its +4 pierce and double damage buff to all Monkey Subs on screen.",
+      "adicionado_em": null,
+      "efeito": "Sub Commander affects all Monkey Subs on screen.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "military-conscription",
+      "nome": {
+        "en": "Military Conscription",
+        "pt": "Military Conscription"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "trade-agreements"
+      ],
+      "pontos_na_arvore": 14,
+      "custo_mm": 1000,
+      "efeito_wiki": "Purchase price of first Military Monkey each game is two thirds the normal.",
+      "nota_wiki": "Purchase price of first Military Monkey in each game is discounted by 33%. Once any Military Monkey is purchased, all the other price bonuses are voided, even if that specific tower was not used. Will subsequently cost $235 Sniper Monkey, $220 Monkey Sub, $370 Monkey Buccaneer, $535 Monkey Ace, $1070 Heli Pilot, $500 Mortar Monkey, and $570 Dartling Gunner on Medium difficulty. Can stack with the Advanced Logistic effect.",
+      "adicionado_em": null,
+      "efeito": "O primeiro macaco Militar da partida custa 2/3 do preço.",
+      "simulador": {
+        "tipo": "desconto_primeiro_pct",
+        "categoria": "Military",
+        "pct": 33.33
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "door-gunner",
+      "nome": {
+        "en": "Door Gunner",
+        "pt": "Door Gunner"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "charged-chinooks"
+      ],
+      "pontos_na_arvore": 14,
+      "custo_mm": 1000,
+      "efeito_wiki": "Special Poperations Heli allows tier 4 and below Monkey Towers to attack Bloons while in transit.",
+      "nota_wiki": "Introduced in Version 17.0. | Allows towers that are Tier 4 or lower to attack bloons while carried by the Heli Pilot. They will continue being carried along with the Heli Pilot until placed down with the Door Gunner ability. Then the carried tower can be repositioned to anywhere on the map. | When the Door Gunner ability is active, it also consumes the Redeploy Tower ability. Likewise, using the Redeploy Tower ability consumes the Door Gunner ability. As such, cooldown for Door Gunner is exactly the same as the Redeploy Tower ability. Cooldown for Door Gunner starts once the tower has been placed onto a new spot.",
+      "adicionado_em": null,
+      "efeito": "Special Poperations Heli allows tier 4 and below Monkey Towers to attack Bloons while in transit.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "advanced-logistics",
+      "nome": {
+        "en": "Advanced Logistics",
+        "pt": "Advanced Logistics"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "aeronautic-subsidy",
+        "door-gunner"
+      ],
+      "pontos_na_arvore": 14,
+      "custo_mm": 1000,
+      "efeito_wiki": "All Military Monkeys base costs reduced by 5%.",
+      "nota_wiki": "Base costs on Medium difficulty are now $330 for the Sniper Monkey, $310 for the Monkey Sub, $520 for the Monkey Buccaneer, $760 for the Monkey Ace, $1,520 for the Heli Pilot, $710 for the Mortar Monkey, and $810 for the Dartling Gunner. Stackable with the Military Conscription benefit, though the 5% discount is applied after Military Conscription discount.",
+      "adicionado_em": null,
+      "efeito": "Preço base de todos os macacos Militares 5% menor.",
+      "simulador": {
+        "tipo": "desconto_base_pct",
+        "categoria": "Military",
+        "pct": 5
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "big-bloon-sabotage",
+      "nome": {
+        "en": "Big Bloon Sabotage",
+        "pt": "Big Bloon Sabotage"
+      },
+      "arvore": "Military",
+      "requisitos": [
+        "sub-admiral",
+        "master-defender"
+      ],
+      "pontos_na_arvore": 14,
+      "custo_mm": 1000,
+      "efeito_wiki": "All MOAB-Class Bloons spawn in a partially damaged state.",
+      "nota_wiki": "Decreases the health of all newly-spawned MOAB-Class Bloons by 10%.",
+      "adicionado_em": null,
+      "efeito": "All MOAB-Class Bloons spawn in a partially damaged state.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "super-range",
+      "nome": {
+        "en": "SUPER Range",
+        "pt": "SUPER Range"
+      },
+      "arvore": "Magic",
+      "requisitos": [],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Increased range for the Super Range upgrade",
+      "nota_wiki": "Increases range by 3.",
+      "adicionado_em": null,
+      "efeito": "Increased range for the Super Range upgrade",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "lingering-magic",
+      "nome": {
+        "en": "Lingering Magic",
+        "pt": "Lingering Magic"
+      },
+      "arvore": "Magic",
+      "requisitos": [],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Longer projectile lifespan for Wizard Monkey, Super Monkey, Ninja Monkey, and Druid.",
+      "nota_wiki": "Projectiles from all Magic Monkeys except Alchemists last for 20% longer. | More notably, this MK increases lifespan of Wall of Fire from 4.5s to 5.4s.",
+      "adicionado_em": null,
+      "efeito": "Longer projectile lifespan for Wizard Monkey, Super Monkey, Ninja Monkey, and Druid.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "magic-tricks",
+      "nome": {
+        "en": "Magic Tricks",
+        "pt": "Magic Tricks"
+      },
+      "arvore": "Magic",
+      "requisitos": [],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Guided Magic and Intense Magic cost 25 less.",
+      "nota_wiki": "Discount is applied after price multiplier for other difficulties: the costs will always be $25 less than normal regardless of the difficulty.",
+      "adicionado_em": null,
+      "efeito": "Guided Magic e Intense Magic (Wizard) custam $25 a menos.",
+      "simulador": [
+        {
+          "tipo": "desconto_upgrade",
+          "torre": "wizard-monkey",
+          "caminho": 0,
+          "tier": 1,
+          "valor": 25
+        },
+        {
+          "tipo": "desconto_upgrade",
+          "torre": "wizard-monkey",
+          "caminho": 2,
+          "tier": 1,
+          "valor": 25
+        }
+      ],
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "cheaper-doubles",
+      "nome": {
+        "en": "Cheaper Doubles",
+        "pt": "Cheaper Doubles"
+      },
+      "arvore": "Magic",
+      "requisitos": [
+        "super-range"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Ninja Double Shot cost reduced by 100.",
+      "nota_wiki": "Discount is applied after price multiplier for other difficulties: the costs will always be $100 less than normal regardless of the difficulty.",
+      "adicionado_em": null,
+      "efeito": "Double Shot (3º tier de cima do Ninja) custa $100 a menos.",
+      "simulador": {
+        "tipo": "desconto_upgrade",
+        "torre": "ninja-monkey",
+        "caminho": 0,
+        "tier": 3,
+        "valor": 100
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "heavy-knockback",
+      "nome": {
+        "en": "Heavy Knockback",
+        "pt": "Heavy Knockback"
+      },
+      "arvore": "Magic",
+      "requisitos": [
+        "super-range"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Bloons hit by Knockback from Super Monkey are knocked back slightly harder.",
+      "nota_wiki": "Increases knockback potency by 5%. (normal bloons move backward at 30% speed instead of 25%, leads and ceramics slowed to 5% speed for Dark Knight, move backward at 5% speed for Dark Champion and Legend Of the Night. MOAB-class are slowed to 65% speed)",
+      "adicionado_em": null,
+      "efeito": "Bloons hit by Knockback from Super Monkey are knocked back slightly harder.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "hot-magic",
+      "nome": {
+        "en": "Hot Magic",
+        "pt": "Hot Magic"
+      },
+      "arvore": "Magic",
+      "requisitos": [
+        "lingering-magic"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "All Magic type towers can pop Frozen Bloons.",
+      "nota_wiki": "All Magic Monkeys can pop Frozen Bloons, regardless of types of attack. Mainly affects Druids, Super Monkeys, and Ninja Monkeys. | For Druids, Hard Thorns is no longer required to pop Frozen. Laser Blasts or Tier 4 Super Monkey upgrades are no longer required for Super Monkeys to pop Frozen. Ninja Monkey shurikens can now damage Frozen without needing MIB. Most other main attacks for Magic Monkeys already can pop Frozen by default.",
+      "adicionado_em": null,
+      "efeito": "Todos os macacos Mágicos estouram balões congelados.",
+      "simulador": {
+        "tipo": "capacidade",
+        "categoria": "Magic",
+        "cap": "frozen"
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "speedy-brewing",
+      "nome": {
+        "en": "Speedy Brewing",
+        "pt": "Speedy Brewing"
+      },
+      "arvore": "Magic",
+      "requisitos": [
+        "magic-tricks"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "All Alchemist's potions have 5% faster reload time.",
+      "nota_wiki": "Increases attack speed of Alchemist by 5%. Applies to all potions, including support potions. Stacks multiplicatively with the Faster Throwing upgrade.",
+      "adicionado_em": null,
+      "efeito": "All Alchemist's potions have 5% faster reload time.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "mo-monkey-money",
+      "nome": {
+        "en": "Mo' Monkey Money",
+        "pt": "Mo' Monkey Money"
+      },
+      "arvore": "Magic",
+      "requisitos": [
+        "speedy-brewing"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Earn 10% extra Monkey Money from game wins on any difficulty.",
+      "nota_wiki": "Increases Monkey Money rewards for first time completion, replay completion and Daily Challenges. Daily Challenge bonus reward only applies to the original map reward; the Monkey Money reward for a Daily Challenge is the new original map reward plus unchanged Daily Challenge reward. For Advanced Challenges, the increased Monkey Money reward is calculated from the original Monkey Money reward (e.g. an AC that rewards 120 rewards 132 instead). | Bonus Monkey Money is also rounded down if its value would not be an integer (225, for example, becomes 247, not 248). | These special Monkey Money bonuses do not apply to CHIMPS or any Advanced Challenges where MK is turned off.",
+      "adicionado_em": null,
+      "efeito": "Earn 10% extra Monkey Money from game wins on any difficulty.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "diversion-tactics",
+      "nome": {
+        "en": "Diversion Tactics",
+        "pt": "Diversion Tactics"
+      },
+      "arvore": "Magic",
+      "requisitos": [
+        "cheaper-doubles"
+      ],
+      "pontos_na_arvore": 4,
+      "custo_mm": 0,
+      "efeito_wiki": "Increased chance to distract Bloons from Distraction upgrade.",
+      "nota_wiki": "Increases chance of Distraction effect occurring by an additional 2.5%.",
+      "adicionado_em": null,
+      "efeito": "Increased chance to distract Bloons from Distraction upgrade.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "strike-down-the-false",
+      "nome": {
+        "en": "Strike Down The False",
+        "pt": "Strike Down The False"
+      },
+      "arvore": "Magic",
+      "requisitos": [
+        "heavy-knockback"
+      ],
+      "pontos_na_arvore": 4,
+      "custo_mm": 0,
+      "efeito_wiki": "Sun Avatar can pop Purple Bloons.",
+      "nota_wiki": "Bonus only applies to Sun Avatar, as Sun Temple and True Sun God can pop Purple Bloons naturally.",
+      "adicionado_em": null,
+      "efeito": "Sun Avatar can pop Purple Bloons.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "warm-oak",
+      "nome": {
+        "en": "Warm Oak",
+        "pt": "Warm Oak"
+      },
+      "arvore": "Magic",
+      "requisitos": [
+        "hot-magic"
+      ],
+      "pontos_na_arvore": 4,
+      "custo_mm": 0,
+      "efeito_wiki": "Heart of Oak cost reduced by 100.",
+      "nota_wiki": "Discount is applied after price multiplier for other difficulties: the costs will always be $100 less than normal regardless of the difficulty.",
+      "adicionado_em": null,
+      "efeito": "Heart of Oak (2º tier do meio do Druid) custa $100 a menos.",
+      "simulador": {
+        "tipo": "desconto_upgrade",
+        "torre": "druid",
+        "caminho": 1,
+        "tier": 2,
+        "valor": 100
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "flame-jet",
+      "nome": {
+        "en": "Flame Jet",
+        "pt": "Flame Jet"
+      },
+      "arvore": "Magic",
+      "requisitos": [
+        "hot-magic"
+      ],
+      "pontos_na_arvore": 4,
+      "custo_mm": 0,
+      "efeito_wiki": "Dragon's Breath flame projectiles move much faster.",
+      "nota_wiki": "Dragon's Breath flame projectiles fly 50% faster.",
+      "adicionado_em": null,
+      "efeito": "Dragon's Breath flame projectiles move much faster.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "strong-tonic",
+      "nome": {
+        "en": "Strong Tonic",
+        "pt": "Strong Tonic"
+      },
+      "arvore": "Magic",
+      "requisitos": [
+        "speedy-brewing"
+      ],
+      "pontos_na_arvore": 4,
+      "custo_mm": 0,
+      "efeito_wiki": "Transforming Tonic lasts longer.",
+      "nota_wiki": "Increases duration from 20 seconds to 24 seconds. Also applies to Total Transformation.",
+      "adicionado_em": null,
+      "efeito": "Transforming Tonic lasts longer.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "cold-front",
+      "nome": {
+        "en": "Cold Front",
+        "pt": "Cold Front"
+      },
+      "arvore": "Magic",
+      "requisitos": [
+        "warm-oak"
+      ],
+      "pontos_na_arvore": 4,
+      "custo_mm": 250,
+      "efeito_wiki": "Ball Lightning's additional lightning bolts also freeze Bloons.",
+      "nota_wiki": "Freeze chance is 100%.",
+      "adicionado_em": null,
+      "efeito": "Ball Lightning's additional lightning bolts also freeze Bloons.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "arcane-impale",
+      "nome": {
+        "en": "Arcane Impale",
+        "pt": "Arcane Impale"
+      },
+      "arvore": "Magic",
+      "requisitos": [
+        "flame-jet"
+      ],
+      "pontos_na_arvore": 4,
+      "custo_mm": 250,
+      "efeito_wiki": "Arcane Spike does extra damage to MOAB-Class and Ceramic Bloons.",
+      "nota_wiki": "Deals 17 damage instead of 16 to MOAB-Class Bloons. Deals 7 damage instead of 6 to Ceramic Bloons. Also affect Archmage.",
+      "adicionado_em": null,
+      "efeito": "Arcane Spike does extra damage to MOAB-Class and Ceramic Bloons.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "acid-stability",
+      "nome": {
+        "en": "Acid Stability",
+        "pt": "Acid Stability"
+      },
+      "arvore": "Magic",
+      "requisitos": [
+        "strong-tonic"
+      ],
+      "pontos_na_arvore": 4,
+      "custo_mm": 250,
+      "efeito_wiki": "Alchemists' acid pools last 5 second longer.",
+      "nota_wiki": "Acid pools now last 12 seconds each instead of 7.",
+      "adicionado_em": null,
+      "efeito": "Alchemists' acid pools last 5 second longer.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "x-ray-ultra",
+      "nome": {
+        "en": "X-Ray Ultra",
+        "pt": "X-Ray Ultra"
+      },
+      "arvore": "Magic",
+      "requisitos": [
+        "strike-down-the-false"
+      ],
+      "pontos_na_arvore": 4,
+      "custo_mm": 250,
+      "efeito_wiki": "Ultravision allows Super Monkeys to see through and fire through blocking objects",
+      "nota_wiki": "Added in 30.0",
+      "adicionado_em": null,
+      "efeito": "Ultravision allows Super Monkeys to see through and fire through blocking objects",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "deadly-tranquility",
+      "nome": {
+        "en": "Deadly Tranquility",
+        "pt": "Deadly Tranquility"
+      },
+      "arvore": "Magic",
+      "requisitos": [
+        "diversion-tactics"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 500,
+      "efeito_wiki": "Bloonjitsu and Grandmaster Ninja get an extra shuriken per throw.*",
+      "nota_wiki": "Increases Bloonjitsu shuriken count to 6. Increases Grandmaster Ninja and Ascended Shadow shuriken count to 9. | Also, perhaps unintentionally, the number of flash bombs and blue mini-Shurikens fired by the Ascended Shadow is increased by 1.",
+      "adicionado_em": null,
+      "efeito": "Bloonjitsu and Grandmaster Ninja get an extra shuriken per throw.*",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "there-can-be-only-one",
+      "nome": {
+        "en": "There Can Be Only One",
+        "pt": "There Can Be Only One"
+      },
+      "arvore": "Magic",
+      "requisitos": [
+        "x-ray-ultra"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 500,
+      "efeito_wiki": "There can be only one.",
+      "nota_wiki": "Added in Version 3.0. | A newly upgraded True Sun God with maximized sacrifices while with the other Tier 5 Super Monkeys (The Anti-Bloon and Legend of the Night) present outside of the sacrifice range, will also sacrifice the other two Tier 5 Super Monkeys to become a Vengeful True Sun God. Triples the main attack and at least doubles supplementary attacks of the True Sun God. | Does not work in Sandbox. Anti-Bloon and Legend of the Night cannot be re-bought unless Vengeful True Sun God is sold. Only one Vengeful True Sun God can be present in Co-op.",
+      "adicionado_em": null,
+      "efeito": "There can be only one.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "vine-rupture",
+      "nome": {
+        "en": "Vine Rupture",
+        "pt": "Vine Rupture"
+      },
+      "arvore": "Magic",
+      "requisitos": [
+        "cold-front"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 500,
+      "efeito_wiki": "Grants Spirit of the Forest Druid a new ability to burst all track vines, doing big damage to all non-lead Bloons. New vines will regrow after each Rupture.",
+      "nota_wiki": "Added in Version 17.0. | Grants the Spirit of the Forest with a second \"Vine Rupture\" ability. When the \"Vine Rupture\" ability is activated, all non-Lead Bloons (unless the Spirit of the Forest is nearby an MIB or similar) take 150 damage and are stunned for 10 seconds. Cooldown of 60 seconds.",
+      "adicionado_em": null,
+      "efeito": "Grants Spirit of the Forest Druid a new ability to burst all track vines, doing big damage to all non-lead Bloons. New vines will regrow after each Rupture.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "tiny-tornadoes",
+      "nome": {
+        "en": "Tiny Tornadoes",
+        "pt": "Tiny Tornadoes"
+      },
+      "arvore": "Magic",
+      "requisitos": [
+        "deadly-tranquility",
+        "vine-rupture"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 1000,
+      "efeito_wiki": "Druid tornadoes spawn 3 smaller tornadoes when they expire.",
+      "nota_wiki": "Added in Version 15.0. From Version 17.0 onward, requires \"Vine Rupture\" as a prerequisite upgrade. | Druid mini-tornadoes split between 120° from each other, and their projectile lifespans are as long as the main tornadoes. Currently does not affect the Superstorm's super tornadoes.",
+      "adicionado_em": null,
+      "efeito": "Druid tornadoes spawn 3 smaller tornadoes when they expire.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "mana-shield",
+      "nome": {
+        "en": "Mana Shield",
+        "pt": "Mana Shield"
+      },
+      "arvore": "Magic",
+      "requisitos": [
+        "arcane-impale"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 1000,
+      "efeito_wiki": "Creates a special shield that absorbs up to 25 lives for free. Recharges slowly each round if no Bloons leak.",
+      "nota_wiki": "Gives the player up 25 extra lives, which are spent before their normal lives. This shield regenerates 5 lives for each round where no bloons leaked. Unusable in Impoppable Mode.",
+      "adicionado_em": null,
+      "efeito": "Creates a special shield that absorbs up to 25 lives for free. Recharges slowly each round if no Bloons leak.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "flat-pack-buildings",
+      "nome": {
+        "en": "Flat Pack Buildings",
+        "pt": "Flat Pack Buildings"
+      },
+      "arvore": "Support",
+      "requisitos": [],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Banana Farms and Monkey Village cost 2% less and sell for 2% more.",
+      "nota_wiki": "Discount and sell values are additive, making the sellback 72% of the original cost of the tower and all upgrades.",
+      "adicionado_em": null,
+      "efeito": "Banana Farm e Monkey Village custam 2% menos.",
+      "simulador": {
+        "tipo": "desconto_base_pct",
+        "torres": [
+          "banana-farm",
+          "monkey-village"
+        ],
+        "pct": 2
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "one-more-spike",
+      "nome": {
+        "en": "One More Spike",
+        "pt": "One More Spike"
+      },
+      "arvore": "Support",
+      "requisitos": [],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Spike Factory stacks get +1 spike.",
+      "nota_wiki": "Spike stacks can pop up to 6 bloons instead of 5, Bigger Stacks from 10 to 11, Spiked Balls/Spiked Mines/Super Mines from 14 to 15, and Perma-Spike from 50 (90) to 51 (91).",
+      "adicionado_em": null,
+      "efeito": "Spike Factory stacks get +1 spike.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "insider-trades",
+      "nome": {
+        "en": "Insider Trades",
+        "pt": "Insider Trades"
+      },
+      "arvore": "Support",
+      "requisitos": [
+        "flat-pack-buildings"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Monkey Business discount increases by 2%",
+      "nota_wiki": "Increases discount via the Monkey Business bonus from 10% to 12%.",
+      "adicionado_em": null,
+      "efeito": "Monkey Business discount increases by 2%",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "more-valuable-bananas",
+      "nome": {
+        "en": "More Valuable Bananas",
+        "pt": "More Valuable Bananas"
+      },
+      "arvore": "Support",
+      "requisitos": [
+        "flat-pack-buildings"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Valuable Bananas upgrade increases to 30%.",
+      "nota_wiki": "This is a 5% increase from what the upgrade usually provides, granting $26 per banana with this upgrade opposed to the usual $25. Banana Research Facility crates plus Valuable Bananas will earn $390 instead of $375. Banana Central's own crates plus Valuable Bananas will earn $1530 instead of $1500 ($1170 instead of $1125 before Version 11.0).",
+      "adicionado_em": null,
+      "efeito": "Valuable Bananas upgrade increases to 30%.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "first-last-line-of-defense",
+      "nome": {
+        "en": "First Last Line of Defense",
+        "pt": "First Last Line of Defense"
+      },
+      "arvore": "Support",
+      "requisitos": [
+        "one-more-spike"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Purchased price of first Spike Factory each game is $150 less.",
+      "nota_wiki": "Introduced in Version 22.0. Applies after difficulty discounts. The first Spike Factory will cost $700 on Easy, $850 on Medium, $930 on Hard, and $1050 on Impoppable.",
+      "adicionado_em": null,
+      "efeito": "A primeira Spike Factory da partida custa $150 a menos.",
+      "simulador": {
+        "tipo": "desconto_primeiro",
+        "torres": [
+          "spike-factory"
+        ],
+        "valor": 150
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "bigger-banks",
+      "nome": {
+        "en": "Bigger Banks",
+        "pt": "Bigger Banks"
+      },
+      "arvore": "Support",
+      "requisitos": [
+        "insider-trades"
+      ],
+      "pontos_na_arvore": 3,
+      "custo_mm": 0,
+      "efeito_wiki": "Monkey Banks can hold 2500 extra money.",
+      "nota_wiki": "Increases maximum capacity to $9,500 for Banks. Increases maximum capacity of IMF Loan and Monkey-Nomics to $12,500.",
+      "adicionado_em": null,
+      "efeito": "Monkey Banks can hold 2500 extra money.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "farm-subsidy",
+      "nome": {
+        "en": "Farm Subsidy",
+        "pt": "Farm Subsidy"
+      },
+      "arvore": "Support",
+      "requisitos": [
+        "more-valuable-bananas"
+      ],
+      "pontos_na_arvore": 3,
+      "custo_mm": 0,
+      "efeito_wiki": "First Banana Farm each game costs 100 less.",
+      "nota_wiki": "Once first Banana Farm is bought, this discount will be voided. The cost decrease by $100 applies to Medium Difficulty cost; difficulty multipliers are applied after.",
+      "adicionado_em": null,
+      "efeito": "A primeira Banana Farm da partida custa $100 a menos.",
+      "simulador": {
+        "tipo": "desconto_primeiro",
+        "torres": [
+          "banana-farm"
+        ],
+        "valor": 100
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "vigilant-sentries",
+      "nome": {
+        "en": "Vigilant Sentries",
+        "pt": "Vigilant Sentries"
+      },
+      "arvore": "Support",
+      "requisitos": [
+        "one-more-spike"
+      ],
+      "pontos_na_arvore": 3,
+      "custo_mm": 0,
+      "efeito_wiki": "Sentry Turrets last longer than normal",
+      "nota_wiki": "Increases Sentry Gun lifespan from 25 seconds to 30 seconds. Applies to all Sentries, including from Sentry Expert and Sentry Champion.",
+      "adicionado_em": null,
+      "efeito": "Sentry Turrets last longer than normal",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "monkey-education",
+      "nome": {
+        "en": "Monkey Education",
+        "pt": "Monkey Education"
+      },
+      "arvore": "Support",
+      "requisitos": [],
+      "pontos_na_arvore": 3,
+      "custo_mm": 0,
+      "efeito_wiki": "All Monkeys XP earn rate increased by 8%.",
+      "nota_wiki": "Applies to Experience for tower upgrades and Heroes in-game level ups.",
+      "adicionado_em": null,
+      "efeito": "All Monkeys XP earn rate increased by 8%.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "backroom-deals",
+      "nome": {
+        "en": "Backroom Deals",
+        "pt": "Backroom Deals"
+      },
+      "arvore": "Support",
+      "requisitos": [
+        "bigger-banks"
+      ],
+      "pontos_na_arvore": 3,
+      "custo_mm": 250,
+      "efeito_wiki": "IMF Loan grants $1000 more and repay rate is 40%.",
+      "nota_wiki": "The increase in profit also applies to Monkey-Nomics.",
+      "adicionado_em": null,
+      "efeito": "IMF Loan grants $1000 more and repay rate is 40%.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "inland-revenue-streams",
+      "nome": {
+        "en": "Inland Revenue Streams",
+        "pt": "Inland Revenue Streams"
+      },
+      "arvore": "Support",
+      "requisitos": [
+        "farm-subsidy"
+      ],
+      "pontos_na_arvore": 3,
+      "custo_mm": 250,
+      "efeito_wiki": "Monkey Town cash bonus increased by 10%.",
+      "nota_wiki": "Increases cash bonus for bloon pops from 50% to 60%",
+      "adicionado_em": null,
+      "efeito": "Monkey Town cash bonus increased by 10%.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "thicker-foams",
+      "nome": {
+        "en": "Thicker Foams",
+        "pt": "Thicker Foams"
+      },
+      "arvore": "Support",
+      "requisitos": [
+        "vigilant-sentries"
+      ],
+      "pontos_na_arvore": 3,
+      "custo_mm": 250,
+      "efeito_wiki": "Cleansing Foam can hit 3 more Bloons before expiring.",
+      "nota_wiki": "Increases pierce of each base cleansing foam blob from 10 to 13. With Oversize Nails, cleansing foam blobs increase pierce from 15 to 18.",
+      "adicionado_em": null,
+      "efeito": "Cleansing Foam can hit 3 more Bloons before expiring.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "very-shreddy",
+      "nome": {
+        "en": "Very Shreddy",
+        "pt": "Very Shreddy"
+      },
+      "arvore": "Support",
+      "requisitos": [
+        "first-last-line-of-defense"
+      ],
+      "pontos_na_arvore": 3,
+      "custo_mm": 250,
+      "efeito_wiki": "MOAB-SHREDR spikes deal +1 extra damage to MOAB-Class Bloons.",
+      "nota_wiki": "Increases damage dealt to MOAB-class bloons by +1, from 9 to 10.",
+      "adicionado_em": null,
+      "efeito": "MOAB-SHREDR spikes deal +1 extra damage to MOAB-Class Bloons.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "to-arms",
+      "nome": {
+        "en": "To ARMS!",
+        "pt": "To ARMS!"
+      },
+      "arvore": "Support",
+      "requisitos": [
+        "monkey-education"
+      ],
+      "pontos_na_arvore": 3,
+      "custo_mm": 250,
+      "efeito_wiki": "Call to Arms duration increased by 3 seconds.",
+      "nota_wiki": "Increases duration by 3 seconds, from 15 seconds to 18 seconds. Also applies to Homeland Defense.",
+      "adicionado_em": null,
+      "efeito": "Call to Arms duration increased by 3 seconds.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "better-sell-deals",
+      "nome": {
+        "en": "Better Sell Deals",
+        "pt": "Better Sell Deals"
+      },
+      "arvore": "Support",
+      "requisitos": [
+        "backroom-deals"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 500,
+      "efeito_wiki": "All Monkeys sell for 5% more.",
+      "nota_wiki": "Increases sell potency from 70% to 75%. Better Sell Deals will increase sell potency of Banana Farms and Monkey Villages from 72% to 77% instead, since Flat Pack Buildings is already unlocked before unlocking Better Sell Deals. If this knowledge is active, less is needed to reach the 95% sellback cap, currently only possible with a Farm with Banana Salvage and a nearby Favored Trades, bringing it up to aforementioned cap.",
+      "adicionado_em": null,
+      "efeito": "All Monkeys sell for 5% more.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "healthy-bananas",
+      "nome": {
+        "en": "Healthy Bananas",
+        "pt": "Healthy Bananas"
+      },
+      "arvore": "Support",
+      "requisitos": [
+        "inland-revenue-streams"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 500,
+      "efeito_wiki": "Marketplaces now produce 1 life per round and Central Markets produce 3.",
+      "nota_wiki": "Added in Version 15.0.",
+      "adicionado_em": null,
+      "efeito": "Marketplaces now produce 1 life per round and Central Markets produce 3.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "big-traps",
+      "nome": {
+        "en": "Big Traps",
+        "pt": "Big Traps"
+      },
+      "arvore": "Support",
+      "requisitos": [
+        "thicker-foams"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 500,
+      "efeito_wiki": "Bloon Trap can hold up to 530 RBE.",
+      "nota_wiki": "Increased from 500 RBE to 530 RBE. Can also affect XXXL Traps, although too insignificant to make a difference.",
+      "adicionado_em": null,
+      "efeito": "Bloon Trap can hold up to 530 RBE.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "hi-value-mines",
+      "nome": {
+        "en": "Hi-Value Mines",
+        "pt": "Hi-Value Mines"
+      },
+      "arvore": "Support",
+      "requisitos": [
+        "very-shreddy"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 500,
+      "efeito_wiki": "Spiked Mines cost reduced by 1500.",
+      "nota_wiki": "Discount is applied after price multiplier for other difficulties: the costs will always be $1500 less than normal regardless of the difficulty.",
+      "adicionado_em": null,
+      "efeito": "Spiked Mines (4º tier de cima da Spike Factory) custa $1.500 a menos.",
+      "simulador": {
+        "tipo": "desconto_upgrade",
+        "torre": "spike-factory",
+        "caminho": 0,
+        "tier": 4,
+        "valor": 1500
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "veteran-monkey-training",
+      "nome": {
+        "en": "Veteran Monkey Training",
+        "pt": "Veteran Monkey Training"
+      },
+      "arvore": "Support",
+      "requisitos": [
+        "to-arms"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 500,
+      "efeito_wiki": "All Monkeys reload time reduced by 3%.",
+      "nota_wiki": "Attack cooldown of all towers are decreased by 0.97x. Therefore, attack speed of all towers becomes increased by approximately 3% (specifically by 3.09%).",
+      "adicionado_em": null,
+      "efeito": "Todos os macacos recarregam 3% mais rápido.",
+      "simulador": {
+        "tipo": "velocidade",
+        "todas": true,
+        "pct": 3
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "global-ability-cooldowns",
+      "nome": {
+        "en": "Global Ability Cooldowns",
+        "pt": "Global Ability Cooldowns"
+      },
+      "arvore": "Support",
+      "requisitos": [
+        "to-arms"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 500,
+      "efeito_wiki": "All Ability cooldowns for all Monkeys reduced by 3%.",
+      "nota_wiki": "Reduces cooldowns of all abilities by 3% of their usual cooldown. Can stack with other cooldown reduction benefits.",
+      "adicionado_em": null,
+      "efeito": "All Ability cooldowns for all Monkeys reduced by 3%.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "bank-deposits",
+      "nome": {
+        "en": "Bank Deposits",
+        "pt": "Bank Deposits"
+      },
+      "arvore": "Support",
+      "requisitos": [
+        "better-sell-deals"
+      ],
+      "pontos_na_arvore": 14,
+      "custo_mm": 1000,
+      "efeito_wiki": "Tier 4 and above Monkey Banks can take deposits from available in game cash.",
+      "nota_wiki": "Added in Version 18.0. | Allows IMF Loans and above (Monkey Banks and above until Version 27.0) to deposit a sum of money into the account via a new \"deposit\" button in the in-game tower menu. Deposits up to half its remaining capacity per deposit. Can deposit as many times as possible in a single bank, but all deposits require a delay of one round before they count as interest.",
+      "adicionado_em": null,
+      "efeito": "Tier 4 and above Monkey Banks can take deposits from available in game cash.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "paragon-of-power",
+      "nome": {
+        "en": "Paragon of Power",
+        "pt": "Paragon of Power"
+      },
+      "arvore": "Support",
+      "requisitos": [
+        "veteran-monkey-training"
+      ],
+      "pontos_na_arvore": 14,
+      "custo_mm": 1000,
+      "efeito_wiki": "Paragons attack faster if there are no Tier 5 of the same tower.",
+      "nota_wiki": "Added in Version 39.0. | Increases attack speed of Paragon by ~20% if no T5 of the same tower type is on screen.",
+      "adicionado_em": null,
+      "efeito": "Paragons attack faster if there are no Tier 5 of the same tower.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "heroic-reach",
+      "nome": {
+        "en": "Heroic Reach",
+        "pt": "Heroic Reach"
+      },
+      "arvore": "Heroes",
+      "requisitos": [],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "All heroes get slightly increased range.",
+      "nota_wiki": "Adds approximately +3 range for all Heroes.",
+      "adicionado_em": null,
+      "efeito": "All heroes get slightly increased range.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "more-splody",
+      "nome": {
+        "en": "More 'Splody",
+        "pt": "More 'Splody"
+      },
+      "arvore": "Heroes",
+      "requisitos": [],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Heroes' explosives get +2 pierce per shot.",
+      "nota_wiki": "Applies only to explosions, benefiting Striker Jones and Captain Churchill much more than other heroes.",
+      "adicionado_em": null,
+      "efeito": "Heroes' explosives get +2 pierce per shot.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "ability-discipline",
+      "nome": {
+        "en": "Ability Discipline",
+        "pt": "Ability Discipline"
+      },
+      "arvore": "Heroes",
+      "requisitos": [],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Hero level 10 Ability cooldowns reduced by 10%.",
+      "nota_wiki": null,
+      "adicionado_em": null,
+      "efeito": "Hero level 10 Ability cooldowns reduced by 10%.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "heroic-velocity",
+      "nome": {
+        "en": "Heroic Velocity",
+        "pt": "Heroic Velocity"
+      },
+      "arvore": "Heroes",
+      "requisitos": [
+        "heroic-reach"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "All Heroes' projectile speeds increased slightly.",
+      "nota_wiki": null,
+      "adicionado_em": null,
+      "efeito": "All Heroes' projectile speeds increased slightly.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "scholarships",
+      "nome": {
+        "en": "Scholarships",
+        "pt": "Scholarships"
+      },
+      "arvore": "Heroes",
+      "requisitos": [
+        "more-splody"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Hero training costs reduced by 10%.",
+      "nota_wiki": "Applies only to the amount of money needed to instantly level a hero up, not the heroes' base cost.",
+      "adicionado_em": null,
+      "efeito": "Hero training costs reduced by 10%.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "quick-hands",
+      "nome": {
+        "en": "Quick Hands",
+        "pt": "Quick Hands"
+      },
+      "arvore": "Heroes",
+      "requisitos": [
+        "heroic-velocity"
+      ],
+      "pontos_na_arvore": 3,
+      "custo_mm": 0,
+      "efeito_wiki": "Makes all heroes attack 4% faster.",
+      "nota_wiki": null,
+      "adicionado_em": null,
+      "efeito": "Todos os heróis atacam 4% mais rápido.",
+      "simulador": {
+        "tipo": "velocidade",
+        "herois": true,
+        "pct": 4
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "self-taught-heroes",
+      "nome": {
+        "en": "Self Taught Heroes",
+        "pt": "Self Taught Heroes"
+      },
+      "arvore": "Heroes",
+      "requisitos": [
+        "scholarships"
+      ],
+      "pontos_na_arvore": 3,
+      "custo_mm": 0,
+      "efeito_wiki": "Heroes earn XP 10% faster.",
+      "nota_wiki": null,
+      "adicionado_em": null,
+      "efeito": "Heroes earn XP 10% faster.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "ability-mastery",
+      "nome": {
+        "en": "Ability Mastery",
+        "pt": "Ability Mastery"
+      },
+      "arvore": "Heroes",
+      "requisitos": [
+        "ability-discipline"
+      ],
+      "pontos_na_arvore": 3,
+      "custo_mm": 0,
+      "efeito_wiki": "At level 20, Heroes' level 3 Ability cooldown reduced by 30%.",
+      "nota_wiki": "Was 40% before Version 22.0.",
+      "adicionado_em": null,
+      "efeito": "At level 20, Heroes' level 3 Ability cooldown reduced by 30%.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "hero-favors",
+      "nome": {
+        "en": "Hero Favors",
+        "pt": "Hero Favors"
+      },
+      "arvore": "Heroes",
+      "requisitos": [
+        "quick-hands",
+        "self-taught-heroes"
+      ],
+      "pontos_na_arvore": 3,
+      "custo_mm": 250,
+      "efeito_wiki": "Heroes' base cost reduced by 10%.",
+      "nota_wiki": "Will subsequentially cost $485 Quincy, $655 Gwendolin, $675 Striker Jones, $585 Obyn Greenfoot, $1800 Captain Churchill, $1080 Benjamin, $540 Ezili, $720 Pat Fusty, $900 Adora, $810 Admiral Brickell, $765 Etienne, $540 Sauda, $900 Psi, $640 Geraldo, and $830 Corvus on Medium Difficulty.",
+      "adicionado_em": null,
+      "efeito": "Preço base dos heróis 10% menor.",
+      "simulador": {
+        "tipo": "desconto_base_pct",
+        "herois": true,
+        "pct": 10
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "empowered-heroes",
+      "nome": {
+        "en": "Empowered Heroes",
+        "pt": "Empowered Heroes"
+      },
+      "arvore": "Heroes",
+      "requisitos": [
+        "hero-favors"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 500,
+      "efeito_wiki": "Heroes start each game at level 3.",
+      "nota_wiki": null,
+      "adicionado_em": null,
+      "efeito": "Heróis começam a partida no nível 3.",
+      "simulador": {
+        "tipo": "heroi_nivel_inicial",
+        "nivel": 3
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "big-bloon-blueprints",
+      "nome": {
+        "en": "Big Bloon Blueprints",
+        "pt": "Big Bloon Blueprints"
+      },
+      "arvore": "Heroes",
+      "requisitos": [
+        "ability-mastery"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 500,
+      "efeito_wiki": "Heroes do +1 extra damage to MOAB-Class Bloons with their base attack.",
+      "nota_wiki": "Applies to base projectiles, benefiting Level 8+ Gwendolin, Level 6+ Quincy and Level 4+ Adora much more than other heroes.",
+      "adicionado_em": null,
+      "efeito": "Heroes do +1 extra damage to MOAB-Class Bloons with their base attack.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "monkeys-together-strong",
+      "nome": {
+        "en": "Monkeys Together Strong",
+        "pt": "Monkeys Together Strong"
+      },
+      "arvore": "Heroes",
+      "requisitos": [
+        "empowered-heroes"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 1000,
+      "efeito_wiki": "Heroes receive 5% more experience per each Hero placed.",
+      "nota_wiki": "Added in Version 22.0. | Can work on any game mode including non-Co-Op games, and can also apply if there's just one hero on the screen. In the case where there's only one Hero on screen, the MK only provides +5%. More heroes increases the increased XP gain to +10%, +15%, and +20% Hero XP, although split among all other heroes.",
+      "adicionado_em": null,
+      "efeito": "Heroes receive 5% more experience per each Hero placed.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "weak-point",
+      "nome": {
+        "en": "Weak Point",
+        "pt": "Weak Point"
+      },
+      "arvore": "Heroes",
+      "requisitos": [
+        "big-bloon-blueprints",
+        "monkeys-together-strong"
+      ],
+      "pontos_na_arvore": 8,
+      "custo_mm": 1000,
+      "efeito_wiki": "All Heroes deal +1 damage to Ceramic & Fortified Bloons.",
+      "nota_wiki": "Added in Version 15.0. | Applies to all projectiles, benefiting Level 8+ Gwendolin, Level 6+ Quincy, Level 4+ Adora and Level 5+ Captain Churchill much more than other heroes.",
+      "adicionado_em": null,
+      "efeito": "All Heroes deal +1 damage to Ceramic & Fortified Bloons.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "bigger-camo-trap",
+      "nome": {
+        "en": "Bigger Camo Trap",
+        "pt": "Bigger Camo Trap"
+      },
+      "arvore": "Powers",
+      "requisitos": [],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Camo Trap lasts for 600 Bloons.",
+      "nota_wiki": "Camo Trap increases from 500 to 600. Formerly 100 to 200, until Version 2.0 buffs to the original Camo Trap (along with the respective Knowledge).",
+      "adicionado_em": null,
+      "efeito": "Camo Trap lasts for 600 Bloons.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "just-one-more",
+      "nome": {
+        "en": "Just One More",
+        "pt": "Just One More"
+      },
+      "arvore": "Powers",
+      "requisitos": [],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Road Spike piles have 21 spikes in them.",
+      "nota_wiki": "Allows each spike pile to pop 1 extra bloon (from 20 to 21)",
+      "adicionado_em": null,
+      "efeito": "Road Spike piles have 21 spikes in them.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "cheaper-lakes",
+      "nome": {
+        "en": "Cheaper Lakes",
+        "pt": "Cheaper Lakes"
+      },
+      "arvore": "Powers",
+      "requisitos": [],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Portable Lake costs 40 Monkey Money.",
+      "nota_wiki": "Costs 40 instead of 50. Will still cost the original amount if Monkey Knowledge is turned off while at the Powers store.",
+      "adicionado_em": null,
+      "efeito": "Portable Lake costs 40 Monkey Money.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "mauling-moab-mines",
+      "nome": {
+        "en": "Mauling MOAB Mines",
+        "pt": "Mauling MOAB Mines"
+      },
+      "arvore": "Powers",
+      "requisitos": [
+        "bigger-camo-trap"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "MOAB mine does extra damage.",
+      "nota_wiki": "Increases damage from MOAB-Class Bloon 5000 to 6250 and Boss Bloon 500 to 625.",
+      "adicionado_em": null,
+      "efeito": "MOAB mine does extra damage.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "longer-time-stop",
+      "nome": {
+        "en": "Longer Time Stop",
+        "pt": "Longer Time Stop"
+      },
+      "arvore": "Powers",
+      "requisitos": [
+        "just-one-more"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Time Stop lasts longer than normal.",
+      "nota_wiki": "Increases effect from 10 seconds to 15 seconds.",
+      "adicionado_em": null,
+      "efeito": "Time Stop lasts longer than normal.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "budget-pontoons",
+      "nome": {
+        "en": "Budget Pontoons",
+        "pt": "Budget Pontoons"
+      },
+      "arvore": "Powers",
+      "requisitos": [
+        "cheaper-lakes"
+      ],
+      "pontos_na_arvore": 0,
+      "custo_mm": 0,
+      "efeito_wiki": "Pontoon costs 40 Monkey Money.",
+      "nota_wiki": "Costs 40 instead of 50. Will still cost the original amount if Monkey Knowledge is turned off while at the Powers store.",
+      "adicionado_em": null,
+      "efeito": "Pontoon costs 40 Monkey Money.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "supersize-glue-trap",
+      "nome": {
+        "en": "Supersize Glue Trap",
+        "pt": "Supersize Glue Trap"
+      },
+      "arvore": "Powers",
+      "requisitos": [
+        "mauling-moab-mines"
+      ],
+      "pontos_na_arvore": 3,
+      "custo_mm": 0,
+      "efeito_wiki": "Glue Trap can slow MOAB-Class Bloons, though the bigger the bloon, the more glue is used up.",
+      "nota_wiki": "A MOAB consumes 10, a BFB consumes 20, a ZOMG consumes 50, a DDT consumes 20. BADs or Bosses cannot consume Glue Traps, as the Glue Trap has no effect on them.",
+      "adicionado_em": null,
+      "efeito": "Glue Trap can slow MOAB-Class Bloons, though the bigger the bloon, the more glue is used up.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "longer-boosts",
+      "nome": {
+        "en": "Longer Boosts",
+        "pt": "Longer Boosts"
+      },
+      "arvore": "Powers",
+      "requisitos": [
+        "longer-time-stop"
+      ],
+      "pontos_na_arvore": 3,
+      "custo_mm": 0,
+      "efeito_wiki": "Monkey Boost lasts longer.",
+      "nota_wiki": "Increases effect from 15 seconds to 18 seconds.",
+      "adicionado_em": null,
+      "efeito": "Monkey Boost lasts longer.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "powerful-monkey-storm",
+      "nome": {
+        "en": "Powerful Monkey Storm",
+        "pt": "Powerful Monkey Storm"
+      },
+      "arvore": "Powers",
+      "requisitos": [
+        "budget-pontoons",
+        "longer-boosts"
+      ],
+      "pontos_na_arvore": 3,
+      "custo_mm": 0,
+      "efeito_wiki": "Super Monkey Storm does more damage.",
+      "nota_wiki": "Increases damage by 300, from 2,000 to 2,300.",
+      "adicionado_em": null,
+      "efeito": "Super Monkey Storm does more damage.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "ambush-tech",
+      "nome": {
+        "en": "Ambush Tech",
+        "pt": "Ambush Tech"
+      },
+      "arvore": "Powers",
+      "requisitos": [
+        "supersize-glue-trap"
+      ],
+      "pontos_na_arvore": 3,
+      "custo_mm": 250,
+      "efeito_wiki": "Tech Bot gains a targeting option to trigger only when Bloons enter a specific track area.",
+      "nota_wiki": "Added in Version 17.0. | Tech Bot gains a target priority button that allows it to only activate when bloons reach a certain area. De-linking Tech Bot from the selected tower deactivates its target map location.",
+      "adicionado_em": null,
+      "efeito": "Tech Bot gains a targeting option to trigger only when Bloons enter a specific track area.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "pre-game-prep",
+      "nome": {
+        "en": "Pre-Game Prep",
+        "pt": "Pre-Game Prep"
+      },
+      "arvore": "Powers",
+      "requisitos": [
+        "longer-boosts"
+      ],
+      "pontos_na_arvore": 3,
+      "custo_mm": 250,
+      "efeito_wiki": "Start each game with a pile of permanent Road Spikes at the end of the track.",
+      "nota_wiki": "This perk is able to add more than one pile of Road Spikes, adding a single pile for each exit available. e.g. 4 piles of spikes for #Ouch, one for each track. | Each of these Road Spikes contains 21 spikes in them by default (because of the Just One More MK), allowing one Road Spike pile to fully tank Round 1 with just one spike left over.",
+      "adicionado_em": null,
+      "efeito": "Start each game with a pile of permanent Road Spikes at the end of the track.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "fit-farmers",
+      "nome": {
+        "en": "Fit Farmers",
+        "pt": "Fit Farmers"
+      },
+      "arvore": "Powers",
+      "requisitos": [
+        "powerful-monkey-storm"
+      ],
+      "pontos_na_arvore": 3,
+      "custo_mm": 250,
+      "efeito_wiki": "Monkey Farmers have larger radius.",
+      "nota_wiki": "Increases Monkey Farmer's range by 20%.",
+      "adicionado_em": null,
+      "efeito": "Monkey Farmers have larger radius.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "budget-cash-drops",
+      "nome": {
+        "en": "Budget Cash Drops",
+        "pt": "Budget Cash Drops"
+      },
+      "arvore": "Powers",
+      "requisitos": [
+        "fit-farmers"
+      ],
+      "pontos_na_arvore": 3,
+      "custo_mm": 500,
+      "efeito_wiki": "Cash Drops cost 20 Monkey Money less.",
+      "nota_wiki": "Cash Drops are now 180 each. Will still cost the original amount if Monkey Knowledge is turned off while at the Powers store.",
+      "adicionado_em": null,
+      "efeito": "Cash Drops cost 20 Monkey Money less.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "supa-thrive",
+      "nome": {
+        "en": "Supa-Thrive",
+        "pt": "Supa-Thrive"
+      },
+      "arvore": "Powers",
+      "requisitos": [
+        "fit-farmers"
+      ],
+      "pontos_na_arvore": 3,
+      "custo_mm": 500,
+      "efeito_wiki": "Thrive adds 30% instead of 25%.",
+      "nota_wiki": null,
+      "adicionado_em": null,
+      "efeito": "Thrive adds 30% instead of 25%.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "grand-prix-spree",
+      "nome": {
+        "en": "Grand Prix Spree",
+        "pt": "Grand Prix Spree"
+      },
+      "arvore": "Powers",
+      "requisitos": [
+        "budget-cash-drops"
+      ],
+      "pontos_na_arvore": 10,
+      "custo_mm": 1000,
+      "efeito_wiki": "Monkey Money cost to enter Races is reduced by 10%.",
+      "nota_wiki": "Added in Version 22.0. | Average saving is 10 per additional race attempt.",
+      "adicionado_em": null,
+      "efeito": "Monkey Money cost to enter Races is reduced by 10%.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "comortarated-strike",
+      "nome": {
+        "en": "Comortarated Strike",
+        "pt": "Comortarated Strike"
+      },
+      "arvore": "Military",
+      "requisitos": [],
+      "pontos_na_arvore": null,
+      "custo_mm": null,
+      "efeito_wiki": "Comortarated Strike is a Military Monkey Knowledge Point added in Version 58.0, as part of 10 additional Monkey Knowledge added ever since Version 39.0.",
+      "nota_wiki": null,
+      "adicionado_em": "58.0",
+      "efeito": "Ponto Militar novo do 58.0. O wiki ainda não diz o que faz.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "efeito",
+        "requisitos"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "explosive-entry",
+      "nome": {
+        "en": "Explosive Entry",
+        "pt": "Explosive Entry"
+      },
+      "arvore": "Military",
+      "requisitos": [],
+      "pontos_na_arvore": null,
+      "custo_mm": null,
+      "efeito_wiki": "Explosive Entry is a Military Monkey Knowledge Point added in Version 58.0, as part of 10 additional Monkey Knowledge added ever since Version 39.0.",
+      "nota_wiki": null,
+      "adicionado_em": "58.0",
+      "efeito": "Ponto Militar novo do 58.0. O wiki ainda não diz o que faz.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "efeito",
+        "requisitos"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "coral-sharpening",
+      "nome": {
+        "en": "Coral Sharpening",
+        "pt": "Coral Sharpening"
+      },
+      "arvore": "Magic",
+      "requisitos": [],
+      "pontos_na_arvore": null,
+      "custo_mm": null,
+      "efeito_wiki": "Coral Sharpening is a Magic Monkey Knowledge Point added in Version 58.0, as part of 10 additional Monkey Knowledge added ever since Version 39.0. It is the replacement for the percentage pierce buffs that were provided by Abyss Dweller and above. Abyss Dweller gives +10% pierce, Abyssal Warrior gives +20% pierce, and Lord of the Abyss gives +40% pierce.",
+      "nota_wiki": null,
+      "adicionado_em": "58.0",
+      "efeito": "Substitui o bônus de perfuração que vinha do Abyss Dweller (+10%), Abyssal Warrior (+20%) e Lord of the Abyss (+40%). Requisitos e custo ainda não estão no wiki.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "efeito",
+        "requisitos"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "make-a-splash",
+      "nome": {
+        "en": "Make a Splash",
+        "pt": "Make a Splash"
+      },
+      "arvore": "Magic",
+      "requisitos": [],
+      "pontos_na_arvore": null,
+      "custo_mm": null,
+      "efeito_wiki": "Make a Splash is a Magic Monkey Knowledge Point added in Version 58.0, as part of 10 additional Monkey Knowledge added ever since Version 39.0.",
+      "nota_wiki": null,
+      "adicionado_em": "58.0",
+      "efeito": "Ponto Mágico novo do 58.0. O wiki ainda não diz o que faz.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "efeito",
+        "requisitos"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "the-oceans-chosen",
+      "nome": {
+        "en": "The Ocean's Chosen",
+        "pt": "The Ocean's Chosen"
+      },
+      "arvore": "Magic",
+      "requisitos": [],
+      "pontos_na_arvore": null,
+      "custo_mm": null,
+      "efeito_wiki": "The Ocean's Chosen is a Magic Monkey Knowledge Point added in Version 58.0, as part of 10 additional Monkey Knowledge added ever since Version 39.0.",
+      "nota_wiki": null,
+      "adicionado_em": "58.0",
+      "efeito": "Ponto Mágico novo do 58.0. O wiki ainda não diz o que faz.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "efeito",
+        "requisitos"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "degrees-of-insight",
+      "nome": {
+        "en": "Degrees Of Insight",
+        "pt": "Degrees Of Insight"
+      },
+      "arvore": "Support",
+      "requisitos": [],
+      "pontos_na_arvore": null,
+      "custo_mm": null,
+      "efeito_wiki": "Degrees of Insight is a Monkey Knowledge point in the support tree added in version 58.0 in Bloons TD 6. This monkey knowledge allows the player to see the degree of the paragon that will be created. However, the predictor only goes as high as the highest degree obtained by the player. As a result, the higher degree previously obtained, the higher the prediction can be. This point requires 14 points in the support tree, Hi-Value Mines in the support tree, and a one time cost of 1,000 monkey money.",
+      "nota_wiki": null,
+      "adicionado_em": "58.0",
+      "efeito": "Mostra o grau que o Paragon vai ter antes de criar. Pede 14 pontos na árvore Support, Hi-Value Mines e 1.000 de Monkey Money.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "efeito",
+        "requisitos"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "laser-beam-sharks",
+      "nome": {
+        "en": "Laser Beam Sharks",
+        "pt": "Laser Beam Sharks"
+      },
+      "arvore": "Support",
+      "requisitos": [],
+      "pontos_na_arvore": null,
+      "custo_mm": null,
+      "efeito_wiki": "Descrição no jogo: \"One simple request: sharks with laser beams attached to their heads!\" Laser Beam Sharks is a Support Monkey Knowledge Point added in Version 58.0, as part of 10 additional Monkey Knowledge added ever since Version 39.0. It gives Great Whites and higher-tier aquatic beasts some frickin' laser beams attached to their heads. The frickin' laser beams only trigger while thrashing at Bloons. Each laser deals 2 damage and has 5 pierce and behaves just like a Laser Cannon's projectile without the Laser Shock benefits and attacks every half a second (which can be improved with external attack speed modifiers).",
+      "nota_wiki": null,
+      "adicionado_em": "58.0",
+      "efeito": "Great White e feras aquáticas maiores ganham lasers (2 de dano, 5 de perfuração, a cada 0,5 s) enquanto atacam. Requisitos e custo ainda não estão no wiki.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "efeito",
+        "requisitos"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "philosoraptors",
+      "nome": {
+        "en": "Philosoraptors",
+        "pt": "Philosoraptors"
+      },
+      "arvore": "Support",
+      "requisitos": [],
+      "pontos_na_arvore": null,
+      "custo_mm": null,
+      "efeito_wiki": "Descrição no jogo: \"+1 to all Velociraptor intelligence rolls! Also if all Dinos are the same tier and unmerged, they attack 10% faster for each extra placed up to 30%.\" thumb|MK icon Philosoraptors is a Support Monkey Knowledge Point added in Version 58.0, as part of 10 additional Monkey Knowledge added ever since Version 39.0. It adds a buff that increases attack speed of all unmerged dinosaurs of at least Velociraptor if all of them are the same tier. The buff increases their attack speed by +10% up to +30% with 3 of the same tier of dinosaur.",
+      "nota_wiki": null,
+      "adicionado_em": "58.0",
+      "efeito": "Velociraptors e dinos maiores, todos no mesmo tier e sem juntar: +10% de velocidade por dino extra (até +30%). Requisitos e custo ainda não estão no wiki.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "efeito",
+        "requisitos"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "suns-enlightenment",
+      "nome": {
+        "en": "Sun's Enlightenment",
+        "pt": "Sun's Enlightenment"
+      },
+      "arvore": "Support",
+      "requisitos": [],
+      "pontos_na_arvore": null,
+      "custo_mm": null,
+      "efeito_wiki": "Sun's Enlightenment is an upgrade in the Support Monkey Knowledge tree, It allows players to see the exact sacrifice contributions into Sun Temples, True Sun Gods, and the pre-transformation of Vengeful True Sun Gods.",
+      "nota_wiki": null,
+      "adicionado_em": "58.0",
+      "efeito": "Mostra quanto cada sacrifício contribui pro Sun Temple e True Sun God. Requisitos e custo ainda não estão no wiki.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "efeito",
+        "requisitos"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "the-early-bird",
+      "nome": {
+        "en": "The Early Bird",
+        "pt": "The Early Bird"
+      },
+      "arvore": "Support",
+      "requisitos": [],
+      "pontos_na_arvore": null,
+      "custo_mm": null,
+      "efeito_wiki": "The Early Bird is a Support Monkey Knowledge Point added in Version 58.0, as part of 10 additional Monkey Knowledge added ever since Version 39.0. It decreases the cost of the first Golden Eagle by $300, regardless of game difficulty.",
+      "nota_wiki": null,
+      "adicionado_em": "58.0",
+      "efeito": "A primeira Golden Eagle (3º tier de baixo do Beast Handler) custa $300 a menos.",
+      "simulador": {
+        "tipo": "desconto_upgrade",
+        "torre": "beast-handler",
+        "caminho": 2,
+        "tier": 3,
+        "valor": 300,
+        "so_primeiro": true
+      },
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "efeito",
+        "requisitos"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    },
+    {
+      "id": "united-in-our-differences",
+      "nome": {
+        "en": "United In Our Differences",
+        "pt": "United In Our Differences"
+      },
+      "arvore": "Support",
+      "requisitos": [],
+      "pontos_na_arvore": null,
+      "custo_mm": null,
+      "efeito_wiki": "Descrição no jogo: \"While only 1 of any Monkey is placed, all placed Monkeys attack 1% faster.\" United In Our Differences is a Support Monkey Knowledge Point added in Version 58.0, as part of 10 additional Monkey Knowledge added ever since Version 39.0. It gives +1% attack speed for all towers, including Heroes, if and only if there's one of each tower and Hero, with a maximum of +25% attack speed with at least 25 unique towers.",
+      "nota_wiki": null,
+      "adicionado_em": "58.0",
+      "efeito": "Se só houver 1 de cada macaco, todos atacam 1% mais rápido por macaco diferente (máximo 25%). Requisitos e custo ainda não estão no wiki.",
+      "simulador": null,
+      "verificar": true,
+      "verificar_campos": [
+        "nome.pt",
+        "efeito",
+        "requisitos"
+      ],
+      "fontes": [
+        "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
+      ]
+    }
+  ]
+}

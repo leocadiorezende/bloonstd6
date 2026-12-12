@@ -126,3 +126,29 @@ export interface Rodada extends ComVerificar {
   ameacas: string[];
   nota?: string;
 }
+
+export type EfeitoMK =
+  | { tipo: 'dinheiro_inicial'; valor: number }
+  | { tipo: 'torre_gratis'; torre: string }
+  | { tipo: 'desconto_base'; torres: string[]; valor: number }
+  | { tipo: 'desconto_base_pct'; torres?: string[]; categoria?: Categoria; herois?: boolean; pct: number }
+  | { tipo: 'desconto_upgrade'; torre: string; caminho: number; tier: number; valor: number; so_primeiro?: boolean }
+  | { tipo: 'desconto_primeiro'; torres: string[]; valor: number }
+  | { tipo: 'desconto_primeiro_pct'; categoria: Categoria; pct: number }
+  | { tipo: 'perfuracao'; torres: string[]; valor: number; tier_min?: number }
+  | { tipo: 'velocidade'; torres?: string[]; todas?: boolean; herois?: boolean; pct: number }
+  | { tipo: 'capacidade'; torres?: string[]; categoria?: Categoria; cap: Cap }
+  | { tipo: 'heroi_nivel_inicial'; nivel: number };
+
+export interface PontoMK extends ComVerificar {
+  id: string;
+  nome: Nome;
+  arvore: 'Primary' | 'Military' | 'Magic' | 'Support' | 'Heroes' | 'Powers';
+  requisitos: string[];
+  pontos_na_arvore: number | null;
+  custo_mm: number | null;
+  efeito: string;
+  efeito_wiki: string;
+  adicionado_em: string | null;
+  simulador: EfeitoMK | EfeitoMK[] | null;
+}

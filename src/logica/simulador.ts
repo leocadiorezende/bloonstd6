@@ -1,0 +1,743 @@
+// Desafio do Dia: motor de estratégias + simulador rodada a rodada.
+// É um PLANEJADOR (dinheiro, cobertura e força estimada), não a física do jogo.
+// Tudo que é estimativa está explicado em AVISOS_SIMULADOR (aparece na tela).
+import type { Balao, Cap, Categoria, Dificuldade, EfeitoMK, Heroi, Macaco, Mapa } from '../tipos';
+import { HEROIS, MACACOS, MK, MK_ULTIMO, REGRAS_XP, RODADAS, balaoPorId, heroiPorId, macacoPorId, mapaPorId } from '../dados';
+import { CAPS, capsDe, crosspathValido, exigenciasCompletas, type Crosspath } from './torres';
+
+/* ======================= Formulário ======================= */
+export type OpcaoMK = 'todos' | 'sem_ultimo_update' | 'nenhum' | 'personalizado';
+export interface ConfigMacaco { liberado: boolean; tier_max: Crosspath; limite: number | null }
+export interface Desafio {
+  mapa: string;
+  dificuldade: Dificuldade;
+  modo: string;
+  rodada_inicial: number;
+  rodada_final: number;
+  dinheiro_inicial: number;
+  vidas: number;
+  macacos: Record<string, ConfigMacaco>;
+  herois: string[];
+  modificadores: {
+    dinheiro_dobro: boolean;
+    monkey_knowledge: OpcaoMK;
+    monkey_knowledge_pontos: string[];
+    poderes: boolean;
+    vender: boolean;
+    renda_extra: boolean;
+    velocidade_baloes_pct: number;
+    vida_baloes_pct: number;
+    vida_ceramica_pct: number;
+    vida_moab_pct: number;
+  };
+}
+
+export interface Modo {
+  id: string; nome: string; dif: Dificuldade; ini: number; fim: number; vidas: number; dinheiro: number;
+  categorias?: Categoria[]; sem_renda?: boolean; metade?: boolean; moab_pct?: number; chimps?: boolean; nota?: string; indisponivel?: string;
+}
+// Valores de docs/regras-base.md (seção 7) e do Bloons Wiki (páginas de cada modo).
+export const MODOS: Modo[] = [
+  { id: 'easy-standard', nome: 'Fácil · Padrão', dif: 'easy', ini: 1, fim: 40, vidas: 200, dinheiro: 650 },
+  { id: 'primary-only', nome: 'Fácil · Só Primários', dif: 'easy', ini: 1, fim: 40, vidas: 200, dinheiro: 650, categorias: ['Primary'] },
+  { id: 'deflation', nome: 'Fácil · Deflação', dif: 'easy', ini: 31, fim: 60, vidas: 200, dinheiro: 20000, sem_renda: true, nota: 'Começa com $20.000 e não ganha mais dinheiro.' },
+  { id: 'medium-standard', nome: 'Médio · Padrão', dif: 'medium', ini: 1, fim: 60, vidas: 150, dinheiro: 650 },
+  { id: 'military-only', nome: 'Médio · Só Militares', dif: 'medium', ini: 1, fim: 60, vidas: 150, dinheiro: 650, categorias: ['Military'] },
+  { id: 'reverse', nome: 'Médio · Reverso', dif: 'medium', ini: 1, fim: 60, vidas: 150, dinheiro: 650, nota: 'Os balões vêm pelo caminho ao contrário: as posições sugeridas continuam valendo, mas a "entrada" vira a saída.' },
+  { id: 'apopalypse', nome: 'Médio · Apopalypse', dif: 'medium', ini: 1, fim: 60, vidas: 150, dinheiro: 650, nota: 'As rodadas vêm sem pausa: o simulador conta como rodadas normais, então compre antes.' },
+  { id: 'hard-standard', nome: 'Difícil · Padrão', dif: 'hard', ini: 3, fim: 80, vidas: 100, dinheiro: 650 },
+  { id: 'magic-only', nome: 'Difícil · Só Mágicos', dif: 'hard', ini: 3, fim: 80, vidas: 100, dinheiro: 650, categorias: ['Magic'] },
+  { id: 'double-hp-moabs', nome: 'Difícil · MOABs com vida dobrada', dif: 'hard', ini: 3, fim: 80, vidas: 100, dinheiro: 650, moab_pct: 200 },
+  { id: 'half-cash', nome: 'Difícil · Metade do dinheiro', dif: 'hard', ini: 3, fim: 80, vidas: 100, dinheiro: 650, metade: true, nota: 'Todo o dinheiro ganho é cortado pela metade. Confira o dinheiro inicial no jogo.' },
+  { id: 'abr', nome: 'Difícil · ABR (rodadas alternativas)', dif: 'hard', ini: 3, fim: 80, vidas: 100, dinheiro: 650, indisponivel: 'As rodadas alternativas (ABR) não estão no rounds.json. Escolha outro modo.' },
+  { id: 'impoppable', nome: 'Impoppable', dif: 'impoppable', ini: 6, fim: 100, vidas: 1, dinheiro: 650 },
+  { id: 'chimps', nome: 'CHIMPS', dif: 'hard', ini: 6, fim: 100, vidas: 1, dinheiro: 650, chimps: true, nota: 'Sem renda extra, sem Conhecimento Símio, sem poderes, sem vender. Preços do Difícil.' },
+  { id: 'desafio', nome: 'Desafio do Dia (personalizado)', dif: 'medium', ini: 1, fim: 40, vidas: 150, dinheiro: 650 },
+];
+export const modoPorId = (id: string) => MODOS.find((m) => m.id === id) || MODOS[0];
+
+export function desafioPadrao(): Desafio {
+  const macacos: Record<string, ConfigMacaco> = {};
+  for (const m of MACACOS) macacos[m.id] = { liberado: true, tier_max: [5, 5, 5], limite: null };
+  return {
+    mapa: 'monkey-meadow', dificuldade: 'medium', modo: 'medium-standard', rodada_inicial: 1, rodada_final: 60, dinheiro_inicial: 650, vidas: 150,
+    macacos, herois: HEROIS.map((h) => h.id),
+    modificadores: {
+      dinheiro_dobro: false, monkey_knowledge: 'todos', monkey_knowledge_pontos: [], poderes: true, vender: true, renda_extra: true,
+      velocidade_baloes_pct: 100, vida_baloes_pct: 100, vida_ceramica_pct: 100, vida_moab_pct: 100,
+    },
+  };
+}
+
+/** O desafio de teste da especificação: só Dart + Boomerang + Ninja, tier máximo 3, dinheiro em dobro. */
+export function desafioDeTeste(): Desafio {
+  const d = desafioPadrao();
+  for (const id of Object.keys(d.macacos)) {
+    const ok = ['dart-monkey', 'boomerang-monkey', 'ninja-monkey'].includes(id);
+    d.macacos[id] = { liberado: ok, tier_max: [3, 3, 3], limite: null };
+  }
+  d.herois = [];
+  d.modo = 'desafio';
+  d.dinheiro_inicial = 1300;
+  d.modificadores.dinheiro_dobro = true;
+  return d;
+}
+
+/* ======================= Constantes da estimativa ======================= */
+export const FOLGA_DINHEIRO = 0.15; // nunca gastar abaixo de 15% do dinheiro que tem
+export const FOLGA_FORCA = 1.5; // força ≥ 1,5× a vida da rodada
+export const PERFURACAO_MAX = 6; // um tiro raramente pega mais que isso de uma vez
+const TEMPO_PADRAO_S = 30; // mapa sem "comprimento_rbs"
+export const PESO_SEM_NUMERO = 0.5; // upgrade sem número no towers.json
+export const MAX_COPIAS_PADRAO = 4; // quando o desafio não limita, no máximo 4 do mesmo macaco
+
+export const AVISOS_SIMULADOR = [
+  'Tudo aqui é ESTIMATIVA, não garantia: o simulador não joga a partida, ele faz contas rodada a rodada.',
+  `Força = estouros por segundo da defesa × tempo que um balão vermelho leva pra atravessar o mapa. Cada tiro conta no máximo ${PERFURACAO_MAX} balões. Contra MOABs conta só o dano por tiro (perfuração não ajuda).`,
+  'O alcance e a posição dos macacos não entram na força. Habilidades, buffs de outros macacos e ataques extras de alguns upgrades também não.',
+  `Os números de cada upgrade vêm do campo "muda" do towers.json. Upgrade sem número (171 de 405) conta como ${PESO_SEM_NUMERO * 100}% do que o macaco já rendia por dólar gasto.`,
+  `Quando o desafio não limita, a estratégia usa no máximo ${MAX_COPIAS_PADRAO} do mesmo macaco (pra caber no mapa e ficar simples).`,
+  'Herói entra no nível 1 (ou 3 com o Conhecimento "Empowered Heroes"): no jogo ele sobe de nível e fica mais forte.',
+  'Da rodada 81 em diante os MOABs ganham vida extra no jogo; o simulador não conta isso.',
+  'Dinheiro: estouros + bônus de fim de rodada (100 + rodada) do rounds.json. Banana Farm e outras rendas não são usadas nas estratégias.',
+];
+
+/* ======================= Conhecimento Símio ativo ======================= */
+export function pontosMKAtivos(d: Desafio): string[] {
+  if (modoPorId(d.modo).chimps) return [];
+  switch (d.modificadores.monkey_knowledge) {
+    case 'todos': return MK.map((p) => p.id);
+    case 'sem_ultimo_update': return MK.filter((p) => !MK_ULTIMO.pontos_novos.includes(p.id)).map((p) => p.id);
+    case 'nenhum': return [];
+    case 'personalizado': return d.modificadores.monkey_knowledge_pontos;
+  }
+}
+function efeitosMK(ids: string[]): EfeitoMK[] {
+  const set = new Set(ids);
+  return MK.filter((p) => set.has(p.id) && p.simulador).flatMap((p) => (Array.isArray(p.simulador) ? p.simulador : [p.simulador!]));
+}
+
+/* ======================= Preços ======================= */
+const redondo5 = (n: number) => Math.round(n / 5) * 5;
+interface Contexto {
+  d: Desafio; dif: Dificuldade; mapa: Mapa; efeitos: EfeitoMK[]; tempo: number; multRenda: number; semRenda: boolean;
+  categorias: Categoria[] | null;
+}
+
+function precoBase(ctx: Contexto, m: Macaco, primeiroDoTipo: boolean, primeiroDaCategoria: boolean): number {
+  let p = m.preco[ctx.dif];
+  for (const e of ctx.efeitos) {
+    if (e.tipo === 'desconto_base' && e.torres.includes(m.id)) p -= e.valor;
+    if (e.tipo === 'desconto_base_pct' && !e.herois && (e.torres?.includes(m.id) || e.categoria === m.categoria)) p = redondo5(p * (1 - e.pct / 100));
+    if (e.tipo === 'desconto_primeiro' && primeiroDoTipo && e.torres.includes(m.id)) p -= e.valor;
+    if (e.tipo === 'desconto_primeiro_pct' && primeiroDaCategoria && e.categoria === m.categoria) p = redondo5(p * (1 - e.pct / 100));
+  }
+  return Math.max(0, p);
+}
+function precoUpgrade(ctx: Contexto, m: Macaco, caminho: number, tier: number, primeiroDesseUpgrade: boolean): number {
+  let p = m.caminhos[caminho].upgrades[tier - 1].preco[ctx.dif];
+  for (const e of ctx.efeitos) {
+    if (e.tipo === 'desconto_upgrade' && e.torre === m.id && e.caminho === caminho && e.tier === tier && (!e.so_primeiro || primeiroDesseUpgrade)) p -= e.valor;
+  }
+  return Math.max(0, p);
+}
+function precoHeroi(ctx: Contexto, h: Heroi): number {
+  let p = h.preco[ctx.dif];
+  for (const e of ctx.efeitos) if (e.tipo === 'desconto_base_pct' && e.herois) p = redondo5(p * (1 - e.pct / 100));
+  return p;
+}
+
+/* ======================= Força de um macaco ======================= */
+const num = (v: unknown): number | null => {
+  if (typeof v === 'number' && Number.isFinite(v)) return v;
+  if (typeof v === 'string') { const m = v.replace(',', '.').match(/\d+(\.\d+)?/); return m ? Number(m[0]) : null; }
+  return null;
+};
+export interface Forca { normal: number; moab: number } // estouros por segundo / dano por segundo em MOAB
+
+function forcaMacaco(ctx: Contexto, m: Macaco, cp: Crosspath): Forca {
+  const s = { dano: num(m.stats.dano), perf: num(m.stats.perfuracao), proj: num(m.stats.projeteis) ?? 1, rec: num(m.stats.recarga_s) };
+  let perfExtra = 0, vel = 1;
+  const maiorTier = Math.max(...cp);
+  for (const e of ctx.efeitos) {
+    if (e.tipo === 'perfuracao' && e.torres.includes(m.id) && maiorTier >= (e.tier_min ?? 0)) perfExtra += e.valor;
+    if (e.tipo === 'velocidade' && (e.todas || e.torres?.includes(m.id))) vel *= 1 + e.pct / 100;
+  }
+  const calc = (): Forca => {
+    if (!s.dano || !s.rec) return { normal: 0, moab: 0 };
+    const tiros = vel / s.rec;
+    return { normal: s.dano * Math.min((s.perf ?? 1) + perfExtra, PERFURACAO_MAX) * s.proj * tiros, moab: s.dano * s.proj * tiros };
+  };
+  // aplica os tiers comprados: caminhos secundários primeiro, o principal por último (ele manda nos números)
+  let investido = m.preco[ctx.dif];
+  const extra = { normal: 0, moab: 0 };
+  const ordem = [0, 1, 2].sort((a, b) => cp[a] - cp[b]);
+  for (const i of ordem) {
+    for (let t = 0; t < cp[i]; t++) {
+      const u = m.caminhos[i].upgrades[t];
+      const mu = u.muda;
+      const d = num(mu.dano), p = mu.perfuracao === 'infinito' ? 999 : num(mu.perfuracao), pr = num(mu.projeteis), r = num(mu.recarga_s);
+      if (d !== null) s.dano = d;
+      if (p !== null) s.perf = p;
+      if (pr !== null) s.proj = pr;
+      if (r !== null && r > 0) s.rec = r;
+      const preco = u.preco[ctx.dif];
+      if (d === null && p === null && pr === null && r === null) {
+        // upgrade sem número: conta metade do que o macaco já rende por dólar (ver AVISOS_SIMULADOR)
+        const f = calc();
+        const porDolarN = (f.normal + extra.normal) / investido, porDolarM = (f.moab + extra.moab) / investido;
+        extra.normal += porDolarN * preco * PESO_SEM_NUMERO;
+        extra.moab += porDolarM * preco * PESO_SEM_NUMERO;
+      }
+      investido += preco;
+    }
+  }
+  const f = calc();
+  return { normal: f.normal + extra.normal, moab: f.moab + extra.moab };
+}
+
+function forcaHeroi(ctx: Contexto, h: Heroi): Forca {
+  const dano = num(h.stats.dano), perf = num(h.stats.perfuracao) ?? 1, proj = num(h.stats.projeteis) ?? 1, rec = num(h.stats.recarga_s);
+  if (!dano || !rec) return { normal: 0, moab: 0 };
+  let vel = 1;
+  for (const e of ctx.efeitos) if (e.tipo === 'velocidade' && (e.todas || e.herois)) vel *= 1 + e.pct / 100;
+  return { normal: dano * Math.min(perf, PERFURACAO_MAX) * proj * vel / rec, moab: dano * proj * vel / rec };
+}
+
+function capsMacaco(ctx: Contexto, m: Macaco, cp: Crosspath) {
+  const c = capsDe(m, cp);
+  for (const e of ctx.efeitos) if (e.tipo === 'capacidade' && (e.torres?.includes(m.id) || e.categoria === m.categoria)) c.proprias.add(e.cap);
+  return c;
+}
+function nivelHeroi(ctx: Contexto) {
+  let n = 1;
+  for (const e of ctx.efeitos) if (e.tipo === 'heroi_nivel_inicial') n = Math.max(n, e.nivel);
+  return n;
+}
+function capsHeroi(ctx: Contexto, h: Heroi) {
+  const proprias = new Set<string>(CAPS.filter((k) => h.capacidades[k]));
+  if (h.capacidades.lead_e_preto) proprias.add('lead_e_preto');
+  const apoio = new Set<string>();
+  for (const nv of h.niveis) if (nv.nivel <= nivelHeroi(ctx)) for (const g of nv.ganha) (g.startsWith('apoio_') ? apoio : proprias).add(g);
+  return { proprias, apoio };
+}
+
+/* ======================= Rodadas: vida e exigências ======================= */
+interface Grupo { balao: Balao; qtd: number; props: string[]; req: Set<Cap> }
+interface InfoRodada { rodada: number; grupos: Grupo[]; vidaNormal: number; vidaMoab: number; renda: number; ameacas: string[] }
+
+function vidaBalao(ctx: Contexto, b: Balao, props: string[]): { normal: number; moab: number } {
+  const md = ctx.d.modificadores;
+  const modo = modoPorId(ctx.d.modo);
+  let v = props.includes('fortified') && b.vida_fortified ? b.vida_fortified : b.vida;
+  v *= md.vida_baloes_pct / 100;
+  if (b.id === 'ceramic' || b.id === 'super-ceramic') v *= md.vida_ceramica_pct / 100;
+  if (b.classe === 'moab') v *= (md.vida_moab_pct / 100) * ((modo.moab_pct ?? 100) / 100);
+  const out = b.classe === 'moab' ? { normal: 0, moab: v } : { normal: v, moab: 0 };
+  // filhos herdam camo e regrow (fortified não passa pros filhos)
+  const herda = props.filter((p) => p !== 'fortified');
+  for (const f of b.filhos) {
+    const fb = balaoPorId(f.id);
+    if (!fb) continue;
+    const sub = vidaBalao(ctx, fb, [...herda, ...(f.props || [])]);
+    out.normal += sub.normal * f.qtd;
+    out.moab += sub.moab * f.qtd;
+  }
+  return out;
+}
+
+function infoRodadas(ctx: Contexto): Map<number, InfoRodada> {
+  const out = new Map<number, InfoRodada>();
+  for (const r of RODADAS) {
+    if (r.rodada < ctx.d.rodada_inicial || r.rodada > ctx.d.rodada_final) continue;
+    const grupos: Grupo[] = [];
+    let vn = 0, vm = 0;
+    for (const g of r.baloes) {
+      const b = balaoPorId(g.id);
+      if (!b) continue;
+      const req = exigenciasCompletas(b, g.props);
+      if (g.props.includes('camo')) req.add('camo');
+      grupos.push({ balao: b, qtd: g.qtd, props: g.props, req });
+      const v = vidaBalao(ctx, b, g.props);
+      vn += v.normal * g.qtd;
+      vm += v.moab * g.qtd;
+    }
+    const bonus = 100 + r.rodada;
+    const estouros = r.dinheiro_estouros ?? (r.dinheiro_total !== null ? r.dinheiro_total - bonus : 0);
+    const renda = ctx.semRenda ? 0 : Math.round((estouros + bonus) * ctx.multRenda);
+    out.set(r.rodada, { rodada: r.rodada, grupos, vidaNormal: vn, vidaMoab: vm, renda, ameacas: r.ameacas });
+  }
+  return out;
+}
+
+/* ======================= Defesa ======================= */
+export interface TorreSim {
+  idx: number; // número do macaco na estratégia (1, 2, 3...)
+  tipo: 'macaco' | 'heroi';
+  id: string;
+  cp: Crosspath;
+  celula: string | null;
+  posicao: string; // texto pra mostrar
+  desde: number; // rodada em que foi colocado
+}
+
+function capsTorre(ctx: Contexto, t: TorreSim) {
+  if (t.tipo === 'heroi') return capsHeroi(ctx, heroiPorId(t.id)!);
+  return capsMacaco(ctx, macacoPorId(t.id)!, t.cp);
+}
+function forcaTorre(ctx: Contexto, t: TorreSim): Forca {
+  if (t.tipo === 'heroi') return forcaHeroi(ctx, heroiPorId(t.id)!);
+  return forcaMacaco(ctx, macacoPorId(t.id)!, t.cp);
+}
+
+const NOME_REQ: Record<string, string> = {
+  camo: 'Camo', lead: 'Chumbo', purple: 'Roxo', black: 'Preto', white: 'Branco', frozen: 'Congelado', moab: 'MOAB', lead_e_preto: 'Chumbo + Preto no mesmo ataque',
+};
+
+/** Quais grupos de balões a defesa NÃO dá conta, com o motivo. */
+function faltasCobertura(ctx: Contexto, torres: TorreSim[], grupos: Grupo[]): { grupo: Grupo; falta: string[] }[] {
+  const caps = torres.map((t) => capsTorre(ctx, t));
+  const ataca = torres.map((t) => { const f = forcaTorre(ctx, t); return f.normal > 0 || f.moab > 0; });
+  const apoio = new Set<string>();
+  caps.forEach((c) => c.apoio.forEach((a) => apoio.add(a)));
+  // quem tira camo (e enxerga camo) deixa os balões visíveis pra todo mundo
+  const camoGlobal = apoio.has('apoio_camo') || caps.some((c) => c.proprias.has('remove_camo') && c.proprias.has('camo'));
+  const efetivas = caps.map((c, i) => {
+    const s = new Set(c.proprias);
+    if (apoio.has('apoio_camo')) s.add('camo');
+    if (apoio.has('apoio_lead')) s.add('lead');
+    if (apoio.has('apoio_todos')) ['lead', 'purple', 'black', 'white', 'frozen', 'lead_e_preto'].forEach((k) => s.add(k));
+    return ataca[i] ? s : null;
+  });
+  const out: { grupo: Grupo; falta: string[] }[] = [];
+  for (const g of grupos) {
+    const precisaCamo = g.req.has('camo') && !camoGlobal;
+    const candidatas = efetivas.filter((s): s is Set<string> => s !== null && (!precisaCamo || s.has('camo')));
+    const falta: string[] = [];
+    if (candidatas.length === 0) falta.push(precisaCamo ? 'Camo' : 'nenhum macaco que ataca');
+    else for (const r of g.req) if (r !== 'camo' && !candidatas.some((s) => s.has(r))) falta.push(NOME_REQ[r] + (precisaCamo ? ' (num macaco que vê Camo)' : ''));
+    if (falta.length) out.push({ grupo: g, falta });
+  }
+  return out;
+}
+
+function forcaDefesa(ctx: Contexto, torres: TorreSim[]): Forca {
+  const f = { normal: 0, moab: 0 };
+  for (const t of torres) { const x = forcaTorre(ctx, t); f.normal += x.normal; f.moab += x.moab; }
+  return f;
+}
+/** Quantas vezes a força passa a vida da rodada (o menor entre balões normais e MOABs). */
+function folgaForca(ctx: Contexto, f: Forca, r: InfoRodada): number {
+  const a = r.vidaNormal > 0 ? (f.normal * ctx.tempo) / r.vidaNormal : Infinity;
+  const b = r.vidaMoab > 0 ? (f.moab * ctx.tempo) / r.vidaMoab : Infinity;
+  return Math.min(a, b);
+}
+
+/* ======================= Posições no mapa ======================= */
+const LETRAS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const LARGURA_JOGO = 300; // o mapa do BTD6 tem ~300 unidades de largura (alcance do Dart = 32)
+
+function distSeg(px: number, py: number, ax: number, ay: number, bx: number, by: number) {
+  const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy;
+  const t = l ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l)) : 0;
+  return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+}
+interface Celula { nome: string; x: number; y: number; dist: number }
+function celulasDoMapa(mapa: Mapa): { celulas: Celula[]; pontos: [number, number][] } | null {
+  if (!mapa.caminho) return null;
+  const { colunas, linhas } = mapa.grade;
+  const segs: [number, number, number, number][] = [];
+  const pontos: [number, number][] = [];
+  for (const tr of mapa.caminho) {
+    const p = tr.map(([x, y]) => [(x / 100) * colunas, (y / 100) * linhas] as [number, number]);
+    for (let i = 0; i + 1 < p.length; i++) {
+      segs.push([p[i][0], p[i][1], p[i + 1][0], p[i + 1][1]]);
+      const n = Math.ceil(Math.hypot(p[i + 1][0] - p[i][0], p[i + 1][1] - p[i][1]) / 0.1);
+      for (let k = 0; k < n; k++) pontos.push([p[i][0] + ((p[i + 1][0] - p[i][0]) * k) / n, p[i][1] + ((p[i + 1][1] - p[i][1]) * k) / n]);
+    }
+  }
+  const celulas: Celula[] = [];
+  for (let c = 0; c < colunas; c++) for (let l = 0; l < linhas; l++) {
+    const x = c + 0.5, y = l + 0.5;
+    const dist = Math.min(...segs.map((s) => distSeg(x, y, ...s)));
+    celulas.push({ nome: `${LETRAS[c]}${l + 1}`, x, y, dist });
+  }
+  return { celulas, pontos };
+}
+
+function escolherCelula(mapa: Mapa, alcance: number | string | null, usadas: Set<string>, cache: ReturnType<typeof celulasDoMapa>): string | null {
+  if (!cache) return null;
+  const livres = cache.celulas.filter((c) => c.dist >= 0.75 && !usadas.has(c.nome));
+  if (!livres.length) return null;
+  const a = num(alcance);
+  if (alcance === 'infinito' || a === null) {
+    // alcance infinito: qualquer lugar serve, deixa os lugares bons pros outros
+    const longe = livres.filter((c) => c.dist >= 2).sort((x, y) => x.dist - y.dist);
+    return (longe[0] || livres[livres.length - 1]).nome;
+  }
+  const raio = Math.max(1.2, (a / LARGURA_JOGO) * mapa.grade.colunas);
+  let melhor = livres[0], nota = -1;
+  for (const c of livres) {
+    const n = cache.pontos.filter(([x, y]) => Math.hypot(x - c.x, y - c.y) <= raio).length;
+    if (n > nota) { nota = n; melhor = c; }
+  }
+  return melhor.nome;
+}
+
+/* ======================= Estratégia ======================= */
+export type TipoAcao = 'colocar' | 'upgrade' | 'heroi';
+export interface Acao {
+  rodada: number;
+  tipo: TipoAcao;
+  torre: number; // idx da torre
+  id: string;
+  caminho?: number;
+  tier?: number;
+  nomeUpgrade?: string;
+  cpDepois: Crosspath | null;
+  preco: number;
+  posicao: string;
+  celula: string | null;
+  dinheiroAntes: number;
+  dinheiroDepois: number;
+  motivo: string;
+  semFolga: boolean;
+}
+export type Status = 'verde' | 'amarelo' | 'vermelho';
+export interface RodadaSim {
+  rodada: number;
+  dinheiroInicio: number;
+  gasto: number;
+  dinheiroFim: number; // depois de gastar, antes da renda
+  renda: number;
+  forca: number; // folga de força (× vida)
+  vidaNormal: number;
+  vidaMoab: number;
+  status: Status;
+  motivos: string[];
+  ameacas: string[];
+}
+export interface Estrategia {
+  id: string;
+  nome: string;
+  descricao: string;
+  acoes: Acao[];
+  rodadas: RodadaSim[];
+  torres: TorreSim[];
+  vermelhas: number;
+  amarelas: number;
+  tiposDiferentes: number;
+  gastoTotal: number;
+}
+export interface Resultado {
+  estrategias: Estrategia[];
+  xpConta: number;
+  testadas: number;
+  avisos: string[];
+  mkAtivos: string[];
+  mkNoCalculo: string[];
+  erro?: string;
+}
+
+interface Variante { id: string; nome: string; descricao: string; foco: string | null; heroi: string | null }
+
+/** Monta o contexto (preços, MK, modo) a partir do formulário. */
+function contexto(d: Desafio): Contexto | string {
+  const mapa = mapaPorId(d.mapa);
+  if (!mapa) return 'Escolha um mapa.';
+  const modo = modoPorId(d.modo);
+  if (modo.indisponivel) return modo.indisponivel;
+  if (d.rodada_final < d.rodada_inicial) return 'A rodada final tem que ser maior ou igual à inicial.';
+  if (d.rodada_inicial < 1 || d.rodada_final > 140) return 'As rodadas vão de 1 a 140 (depois disso o jogo sorteia as rodadas).';
+  let mult = 1;
+  if (d.modificadores.dinheiro_dobro) mult *= 2;
+  if (modo.metade) mult *= 0.5;
+  const efeitos = efeitosMK(pontosMKAtivos(d));
+  const tempo = (mapa.comprimento_rbs || TEMPO_PADRAO_S) * (100 / Math.max(10, d.modificadores.velocidade_baloes_pct));
+  return { d, dif: d.dificuldade, mapa, efeitos, tempo, multRenda: mult, semRenda: !!modo.sem_renda, categorias: modo.categorias || null };
+}
+
+function macacosLiberados(ctx: Contexto): Macaco[] {
+  return MACACOS.filter((m) => {
+    const c = ctx.d.macacos[m.id];
+    if (!c?.liberado) return false;
+    if (ctx.categorias && !ctx.categorias.includes(m.categoria)) return false;
+    if (m.onde_coloca === 'agua' && ctx.mapa.agua === false) return false;
+    if (m.id === 'banana-farm') return false; // renda: fora das estratégias (ver avisos)
+    return true;
+  });
+}
+
+function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): Estrategia {
+  const d = ctx.d;
+  const liberados = macacosLiberados(ctx);
+  const torres: TorreSim[] = [];
+  const acoes: Acao[] = [];
+  const linhas: RodadaSim[] = [];
+  const usadas = new Set<string>();
+  const cache = celulasDoMapa(ctx.mapa);
+  const upgradesComprados = new Set<string>();
+  const categoriasCompradas = new Set<string>();
+  let dinheiro = d.dinheiro_inicial;
+  for (const e of ctx.efeitos) if (e.tipo === 'dinheiro_inicial') dinheiro += e.valor;
+  let gastoTotal = 0;
+
+  const limite = (id: string) => d.macacos[id]?.limite ?? MAX_COPIAS_PADRAO;
+  const qtd = (id: string) => torres.filter((t) => t.tipo === 'macaco' && t.id === id).length;
+  const tierMax = (id: string) => d.macacos[id]?.tier_max ?? [5, 5, 5];
+
+  const posicaoPara = (m: { onde_coloca?: string; stats: { alcance: number | string | null } }) => {
+    if (m.onde_coloca === 'agua') return { celula: null, texto: 'Na água (escolha um ponto na água perto da pista)' };
+    const c = escolherCelula(ctx.mapa, m.stats.alcance, usadas, cache);
+    if (c) { usadas.add(c); return { celula: c, texto: c }; }
+    return { celula: null, texto: ctx.mapa.caminho ? 'Perto da pista (sem casa livre na grade)' : 'Perto da pista, no começo do caminho (mapa sem caminho traçado)' };
+  };
+
+  // passos: colocar / subir tier
+  const precoColocar = (m: Macaco) => precoBase(ctx, m, qtd(m.id) === 0, !categoriasCompradas.has(m.categoria));
+  const colocar = (rodada: number, m: Macaco, motivo: string, semFolga: boolean, gratis = false) => {
+    const preco = gratis ? 0 : precoColocar(m);
+    const pos = posicaoPara(m);
+    const t: TorreSim = { idx: torres.length + 1, tipo: 'macaco', id: m.id, cp: [0, 0, 0], celula: pos.celula, posicao: pos.texto, desde: rodada };
+    torres.push(t);
+    categoriasCompradas.add(m.categoria);
+    acoes.push({ rodada, tipo: 'colocar', torre: t.idx, id: m.id, cpDepois: [0, 0, 0], preco, posicao: pos.texto, celula: pos.celula, dinheiroAntes: dinheiro, dinheiroDepois: dinheiro - preco, motivo, semFolga });
+    dinheiro -= preco; gastoTotal += preco;
+    return t;
+  };
+  const precoSubir = (t: TorreSim, i: number) => precoUpgrade(ctx, macacoPorId(t.id)!, i, t.cp[i] + 1, !upgradesComprados.has(`${t.id}:${i}:${t.cp[i] + 1}`));
+  const podeSubir = (t: TorreSim, i: number) => {
+    if (t.tipo !== 'macaco') return false;
+    const novo = [...t.cp] as Crosspath; novo[i]++;
+    return novo[i] <= 5 && novo[i] <= tierMax(t.id)[i] && crosspathValido(novo);
+  };
+  const subir = (rodada: number, t: TorreSim, i: number, motivo: string, semFolga: boolean) => {
+    const m = macacoPorId(t.id)!;
+    const preco = precoSubir(t, i);
+    t.cp = [...t.cp] as Crosspath; t.cp[i]++;
+    upgradesComprados.add(`${t.id}:${i}:${t.cp[i]}`);
+    const u = m.caminhos[i].upgrades[t.cp[i] - 1];
+    acoes.push({ rodada, tipo: 'upgrade', torre: t.idx, id: t.id, caminho: i, tier: t.cp[i], nomeUpgrade: u.nome.pt, cpDepois: [...t.cp] as Crosspath, preco, posicao: t.posicao, celula: t.celula, dinheiroAntes: dinheiro, dinheiroDepois: dinheiro - preco, motivo, semFolga });
+    dinheiro -= preco; gastoTotal += preco;
+  };
+
+  // macaco grátis do Conhecimento Símio (só 1 por partida)
+  const gratis = ctx.efeitos.find((e) => e.tipo === 'torre_gratis' && liberados.some((m) => m.id === e.torre)) as { torre: string } | undefined;
+  if (gratis) colocar(d.rodada_inicial, macacoPorId(gratis.torre)!, 'Macaco grátis do Conhecimento Símio', false, true);
+
+  let heroiPendente = v.heroi ? heroiPorId(v.heroi) : null;
+  // plano de cobertura em andamento: torre-alvo e crosspath-alvo
+  let plano: { torre: TorreSim | null; macaco: Macaco; alvo: Crosspath; motivo: string } | null = null;
+
+  const fim = d.rodada_final;
+  for (let r = d.rodada_inicial; r <= fim; r++) {
+    const info = rodadas.get(r);
+    if (!info) continue;
+    const inicio = dinheiro;
+    const proximas = [info, rodadas.get(r + 1)].filter((x): x is InfoRodada => !!x);
+    const gruposJanela = proximas.flatMap((x) => x.grupos);
+    let gastouSemFolga = false;
+    let guard = 0;
+
+    // 1) herói (se a variante usa um): coloca assim que der
+    if (heroiPendente) {
+      const p = precoHeroi(ctx, heroiPendente);
+      if (p <= dinheiro * (1 - FOLGA_DINHEIRO)) {
+        const pos = posicaoPara(heroiPendente);
+        const t: TorreSim = { idx: torres.length + 1, tipo: 'heroi', id: heroiPendente.id, cp: [0, 0, 0], celula: pos.celula, posicao: pos.texto, desde: r };
+        torres.push(t);
+        acoes.push({ rodada: r, tipo: 'heroi', torre: t.idx, id: heroiPendente.id, cpDepois: null, preco: p, posicao: pos.texto, celula: pos.celula, dinheiroAntes: dinheiro, dinheiroDepois: dinheiro - p, motivo: 'Herói da estratégia', semFolga: false });
+        dinheiro -= p; gastoTotal += p;
+        heroiPendente = null;
+      }
+    }
+
+    // 2) cobertura: detectar/estourar tudo desta rodada e da próxima
+    while (guard++ < 40) {
+      const faltas = faltasCobertura(ctx, torres, gruposJanela);
+      if (!faltas.length) { plano = null; break; }
+      if (!plano) plano = planejarCobertura(ctx, liberados, torres, gruposJanela, faltas.length, limite, qtd);
+      if (!plano) break;
+      // executa o próximo passo do plano
+      const urgente = faltasCobertura(ctx, torres, info.grupos).length > 0; // falta já nesta rodada
+      const passo = proximoPasso(plano);
+      if (!passo) { plano = null; continue; }
+      const preco = passo.tipo === 'colocar' ? precoColocar(plano.macaco) : precoSubir(plano.torre!, passo.caminho!);
+      const cabeComFolga = preco <= dinheiro * (1 - FOLGA_DINHEIRO);
+      if (!(cabeComFolga || (urgente && preco <= dinheiro))) break;
+      if (!cabeComFolga) gastouSemFolga = true;
+      if (passo.tipo === 'colocar') plano.torre = colocar(r, plano.macaco, plano.motivo, !cabeComFolga);
+      else subir(r, plano.torre!, passo.caminho!, plano.motivo, !cabeComFolga);
+    }
+
+    // 3) força: chegar a 1,5× a vida desta rodada e da próxima
+    while (guard++ < 80) {
+      const alvo = Math.min(...proximas.map((x) => folgaForca(ctx, forcaDefesa(ctx, torres), x)));
+      if (alvo >= FOLGA_FORCA) break;
+      const urgente = folgaForca(ctx, forcaDefesa(ctx, torres), info) < 1;
+      const melhor = melhorCompraDeForca(ctx, v, liberados, torres, proximas, limite, qtd, podeSubir, precoSubir, precoColocar);
+      if (!melhor) break;
+      const cabeComFolga = melhor.preco <= dinheiro * (1 - FOLGA_DINHEIRO);
+      if (!(cabeComFolga || (urgente && melhor.preco <= dinheiro))) break;
+      if (!cabeComFolga) gastouSemFolga = true;
+      const motivo = 'Mais força pra ' + (proximas.some((x) => x.vidaMoab > 0) ? 'MOABs e balões' : 'estourar os balões');
+      if (melhor.tipo === 'colocar') colocar(r, melhor.macaco!, motivo, !cabeComFolga);
+      else subir(r, melhor.torre!, melhor.caminho!, motivo, !cabeComFolga);
+    }
+
+    // 4) checagem da rodada
+    const faltas = faltasCobertura(ctx, torres, info.grupos);
+    const folga = folgaForca(ctx, forcaDefesa(ctx, torres), info);
+    const motivos: string[] = [];
+    for (const f of faltas) motivos.push(`${f.grupo.qtd}× ${nomeGrupo(f.grupo)}: falta ${f.falta.join(', ')}`);
+    if (folga < 1) motivos.push(`Força estimada abaixo da vida da rodada (${fmtX(folga)})`);
+    let status: Status = faltas.length || folga < 1 ? 'vermelho' : 'verde';
+    if (status === 'verde' && folga < FOLGA_FORCA) { status = 'amarelo'; motivos.push(`Pouca folga de força (${fmtX(folga)}, o ideal é ${FOLGA_FORCA}×)`); }
+    if (status === 'verde' && gastouSemFolga) { status = 'amarelo'; motivos.push('Teve que gastar quase todo o dinheiro (menos de 15% de reserva)'); }
+    const gasto = inicio - dinheiro;
+    linhas.push({ rodada: r, dinheiroInicio: inicio, gasto, dinheiroFim: dinheiro, renda: info.renda, forca: folga, vidaNormal: info.vidaNormal, vidaMoab: info.vidaMoab, status, motivos, ameacas: info.ameacas });
+    dinheiro += info.renda;
+  }
+
+  const vermelhas = linhas.filter((l) => l.status === 'vermelho').length;
+  const amarelas = linhas.filter((l) => l.status === 'amarelo').length;
+  return {
+    id: v.id, nome: v.nome, descricao: v.descricao, acoes, rodadas: linhas, torres,
+    vermelhas, amarelas, tiposDiferentes: new Set(torres.map((t) => t.id)).size, gastoTotal,
+  };
+}
+
+const fmtX = (x: number) => (Number.isFinite(x) ? x.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '×' : '∞');
+function nomeGrupo(g: Grupo) {
+  const p = g.props.map((x) => ({ camo: 'Camo', regrow: 'Regrow', fortified: 'Fortificado' }[x] || x));
+  return [g.balao.nome.pt, ...p].join(' ');
+}
+
+function proximoPasso(plano: { torre: TorreSim | null; alvo: Crosspath }): { tipo: 'colocar' | 'upgrade'; caminho?: number } | null {
+  if (!plano.torre) return { tipo: 'colocar' };
+  const cp = plano.torre.cp;
+  // sobe primeiro o caminho que vai mais longe (é onde costuma estar a detecção nova)
+  const ordem = [0, 1, 2].filter((i) => cp[i] < plano.alvo[i]).sort((a, b) => plano.alvo[b] - plano.alvo[a]);
+  return ordem.length ? { tipo: 'upgrade', caminho: ordem[0] } : null;
+}
+
+/** Escolhe o jeito mais barato de cobrir o que falta: macaco novo num crosspath ou upgrade num que já está no mapa. */
+function planejarCobertura(
+  ctx: Contexto, liberados: Macaco[], torres: TorreSim[], grupos: Grupo[], faltandoAgora: number,
+  limite: (id: string) => number, qtd: (id: string) => number,
+): { torre: TorreSim | null; macaco: Macaco; alvo: Crosspath; motivo: string } | null {
+  let melhor: { torre: TorreSim | null; macaco: Macaco; alvo: Crosspath; custo: number; resolve: number } | null = null;
+  for (const m of liberados) {
+    const max = ctx.d.macacos[m.id].tier_max;
+    const existentes = torres.filter((t) => t.tipo === 'macaco' && t.id === m.id);
+    const opcoesBase: (TorreSim | null)[] = [...existentes, ...(qtd(m.id) < limite(m.id) ? [null] : [])];
+    for (const base of opcoesBase) {
+      const de = base ? base.cp : ([0, 0, 0] as Crosspath);
+      for (let a = de[0]; a <= max[0]; a++) for (let b = de[1]; b <= max[1]; b++) for (let c = de[2]; c <= max[2]; c++) {
+        const alvo: Crosspath = [a, b, c];
+        if (!crosspathValido(alvo)) continue;
+        let custo = base ? 0 : m.preco[ctx.dif];
+        for (let i = 0; i < 3; i++) for (let t = de[i]; t < alvo[i]; t++) custo += m.caminhos[i].upgrades[t].preco[ctx.dif];
+        if (base && custo === 0) continue;
+        const teste: TorreSim = { idx: -1, tipo: 'macaco', id: m.id, cp: alvo, celula: null, posicao: '', desde: 0 };
+        const resto = base ? torres.map((t) => (t === base ? teste : t)) : [...torres, teste];
+        const resolve = faltandoAgora - faltasCobertura(ctx, resto, grupos).length;
+        if (resolve <= 0) continue;
+        if (!melhor || resolve > melhor.resolve || (resolve === melhor.resolve && custo < melhor.custo)) melhor = { torre: base, macaco: m, alvo, custo, resolve };
+      }
+    }
+  }
+  if (!melhor) return null;
+  const faltas = faltasCobertura(ctx, torres, grupos).flatMap((f) => f.falta);
+  return { torre: melhor.torre, macaco: melhor.macaco, alvo: melhor.alvo, motivo: 'Precisa de ' + [...new Set(faltas)].join(', ') };
+}
+
+function melhorCompraDeForca(
+  ctx: Contexto, v: Variante, liberados: Macaco[], torres: TorreSim[], proximas: InfoRodada[],
+  limite: (id: string) => number, qtd: (id: string) => number,
+  podeSubir: (t: TorreSim, i: number) => boolean, precoSubir: (t: TorreSim, i: number) => number, precoColocar: (m: Macaco) => number,
+): { tipo: 'colocar' | 'upgrade'; macaco?: Macaco; torre?: TorreSim; caminho?: number; preco: number } | null {
+  const atual = forcaDefesa(ctx, torres);
+  const precisaN = Math.max(...proximas.map((x) => x.vidaNormal)) * FOLGA_FORCA / ctx.tempo;
+  const precisaM = Math.max(...proximas.map((x) => x.vidaMoab)) * FOLGA_FORCA / ctx.tempo;
+  const nota = (f: Forca) => {
+    const ganhoN = precisaN > 0 ? Math.min(f.normal, Math.max(0, precisaN - atual.normal)) / precisaN : 0;
+    const ganhoM = precisaM > 0 ? Math.min(f.moab, Math.max(0, precisaM - atual.moab)) / precisaM : 0;
+    return ganhoN + ganhoM * 1.5;
+  };
+  let melhor: { tipo: 'colocar' | 'upgrade'; macaco?: Macaco; torre?: TorreSim; caminho?: number; preco: number; valor: number } | null = null;
+  const pode = (id: string) => !v.foco || v.foco === id;
+  for (const t of torres) {
+    if (t.tipo !== 'macaco' || !pode(t.id)) continue;
+    const m = macacoPorId(t.id)!;
+    const antes = forcaMacaco(ctx, m, t.cp);
+    for (let i = 0; i < 3; i++) {
+      if (!podeSubir(t, i)) continue;
+      const novo = [...t.cp] as Crosspath; novo[i]++;
+      const depois = forcaMacaco(ctx, m, novo);
+      const ganho = nota({ normal: depois.normal - antes.normal, moab: depois.moab - antes.moab });
+      const preco = precoSubir(t, i);
+      if (ganho > 0 && (!melhor || ganho / Math.max(1, preco) > melhor.valor)) melhor = { tipo: 'upgrade', torre: t, caminho: i, preco, valor: ganho / Math.max(1, preco) };
+    }
+  }
+  for (const m of liberados) {
+    if (!pode(m.id) || qtd(m.id) >= limite(m.id)) continue;
+    const ganho = nota(forcaMacaco(ctx, m, [0, 0, 0]));
+    const preco = precoColocar(m);
+    // macaco novo vale um pouco menos que upgrade (estratégia mais simples)
+    if (ganho > 0 && (!melhor || (ganho / Math.max(1, preco)) * 0.85 > melhor.valor)) melhor = { tipo: 'colocar', macaco: m, preco, valor: (ganho / Math.max(1, preco)) * 0.85 };
+  }
+  return melhor;
+}
+
+/* ======================= Gerar e ordenar ======================= */
+export function gerarEstrategias(d: Desafio): Resultado {
+  const ctx = contexto(d);
+  const mkAtivos = pontosMKAtivos(d);
+  const base: Resultado = { estrategias: [], xpConta: 0, testadas: 0, avisos: [], mkAtivos, mkNoCalculo: MK.filter((p) => p.simulador && mkAtivos.includes(p.id)).map((p) => p.id) };
+  if (typeof ctx === 'string') return { ...base, erro: ctx };
+  const liberados = macacosLiberados(ctx);
+  if (!liberados.length) return { ...base, erro: 'Nenhum macaco liberado pode ser usado (confira a lista, o modo e se o mapa tem água).' };
+
+  const rodadas = infoRodadas(ctx);
+  const modo = modoPorId(d.modo);
+  const avisos: string[] = [];
+  if (modo.nota) avisos.push(modo.nota);
+  if (!ctx.mapa.caminho) avisos.push(`O mapa ${ctx.mapa.nome.pt} ainda não tem caminho traçado: as posições são só uma orientação (perto da pista).`);
+  if (!ctx.mapa.comprimento_rbs) avisos.push(`O mapa não tem o tempo de travessia no maps.json: usei ${TEMPO_PADRAO_S} s.`);
+  if (d.rodada_final > 80) avisos.push('Rodadas acima de 80: MOABs no jogo têm vida extra que o simulador não conta.');
+  if (liberados.some((m) => m.onde_coloca === 'agua') && ctx.mapa.agua === null) avisos.push('Não sei se esse mapa tem água: macacos de água podem não caber.');
+
+  // variantes: equilibrada, foco em cada um dos melhores atacantes, e com herói
+  const atacantes = liberados
+    .map((m) => { const f = forcaMacaco(ctx, m, [0, 0, 0]); return { m, valor: (f.normal + f.moab) / m.preco[ctx.dif] }; })
+    .filter((x) => x.valor > 0)
+    .sort((a, b) => b.valor - a.valor);
+  const variantes: Variante[] = [{ id: 'equilibrada', nome: 'Equilibrada', descricao: 'Usa o macaco que der mais força pelo preço em cada momento.', foco: null, heroi: null }];
+  for (const { m } of atacantes.slice(0, 4)) variantes.push({ id: 'foco-' + m.id, nome: 'Foco em ' + m.nome.pt, descricao: `A força vem do ${m.nome.pt}; os outros macacos só entram pra detectar/estourar o que falta.`, foco: m.id, heroi: null });
+  const herois = d.herois.map(heroiPorId).filter((h): h is Heroi => !!h);
+  const heroisBons = herois
+    .map((h) => { const f = forcaHeroi(ctx, h); return { h, valor: (f.normal + f.moab) / h.preco[ctx.dif] }; })
+    .sort((a, b) => b.valor - a.valor).slice(0, 3);
+  for (const { h } of heroisBons) {
+    variantes.push({ id: 'heroi-' + h.id, nome: 'Equilibrada + ' + h.nome.pt, descricao: `Coloca o herói ${h.nome.pt} assim que der e completa com o melhor macaco pelo preço.`, foco: null, heroi: h.id });
+    if (atacantes[0]) variantes.push({ id: `heroi-${h.id}-foco-${atacantes[0].m.id}`, nome: `${h.nome.pt} + ${atacantes[0].m.nome.pt}`, descricao: `Herói ${h.nome.pt} e força vinda do ${atacantes[0].m.nome.pt}.`, foco: atacantes[0].m.id, heroi: h.id });
+  }
+
+  const todas = variantes.map((v) => simular(ctx, v, rodadas));
+  // ordem: menos rodadas vermelhas, menos amarelas (folga), depois a mais simples
+  todas.sort((a, b) => a.vermelhas - b.vermelhas || a.amarelas - b.amarelas || a.tiposDiferentes - b.tiposDiferentes || a.acoes.length - b.acoes.length || a.gastoTotal - b.gastoTotal);
+  const vistas = new Set<string>();
+  const unicas = todas.filter((e) => {
+    const chave = e.acoes.map((a) => `${a.rodada}${a.tipo}${a.id}${a.caminho ?? ''}`).join('|');
+    if (vistas.has(chave)) return false;
+    vistas.add(chave);
+    return true;
+  });
+
+  let xp = 0;
+  for (const r of RODADAS) if (r.rodada >= d.rodada_inicial && r.rodada <= d.rodada_final) xp += r.xp;
+  xp = Math.round(xp * (REGRAS_XP.bonus_mapa[ctx.mapa.dificuldade] ?? 1));
+  return { ...base, estrategias: unicas.slice(0, 3), xpConta: xp, testadas: variantes.length, avisos };
+}
+

@@ -4,7 +4,8 @@ import heroesJson from '../data/heroes.json';
 import bloonsJson from '../data/bloons.json';
 import mapsJson from '../data/maps.json';
 import roundsJson from '../data/rounds.json';
-import type { Balao, Heroi, Macaco, Mapa, Propriedade, Rodada } from './tipos';
+import knowledgeJson from '../data/knowledge.json';
+import type { Balao, Heroi, Macaco, Mapa, PontoMK, Propriedade, Rodada } from './tipos';
 
 export const MACACOS = (towersJson as unknown as { macacos: Macaco[] }).macacos;
 export const HEROIS = (heroesJson as unknown as { herois: Heroi[] }).herois;
@@ -17,6 +18,9 @@ export const RODADAS = (roundsJson as unknown as { rodadas: Rodada[] }).rodadas;
 export const REGRAS_XP = (roundsJson as unknown as { regras_xp: { bonus_mapa: Record<string, number> } }).regras_xp;
 export const rodada = (n: number) => RODADAS.find((r) => r.rodada === n);
 
+export const MK = (knowledgeJson as unknown as { pontos: PontoMK[] }).pontos;
+export const MK_ULTIMO = (knowledgeJson as unknown as { ultimo_update: { versao: string; data: string; pontos_novos: string[] } }).ultimo_update;
+
 export const VERSOES = {
   towers: (towersJson as { versao_jogo: string }).versao_jogo,
   heroes: (heroesJson as { versao_jogo: string }).versao_jogo,
@@ -24,4 +28,6 @@ export const VERSOES = {
 };
 
 export const macacoPorId = (id: string) => MACACOS.find((m) => m.id === id);
+export const heroiPorId = (id: string) => HEROIS.find((h) => h.id === id);
+export const mapaPorId = (id: string) => MAPAS.find((m) => m.id === id);
 export const balaoPorId = (id: string) => BALOES.find((b) => b.id === id);

@@ -32,60 +32,60 @@
       "caminho": [
         [
           [
-            3.9,
-            37
+            0,
+            41.7
           ],
           [
             50,
-            37
+            41.7
           ],
           [
             50,
-            17.5
+            19
           ],
           [
-            34.7,
-            17.5
+            32.7,
+            19
           ],
           [
-            34.7,
-            69.8
+            32.7,
+            80
           ],
           [
-            17.6,
-            69.8
+            16.3,
+            80
           ],
           [
-            17.6,
-            50.3
+            16.3,
+            58.3
           ],
           [
-            62.5,
-            50.3
+            63.5,
+            58.3
           ],
           [
-            62.5,
-            30
+            63.5,
+            34.2
           ],
           [
-            73.4,
-            30
+            75,
+            34.2
           ],
           [
-            73.4,
-            61.5
+            75,
+            72.4
           ],
           [
-            45.4,
-            61.5
+            44.4,
+            72.4
           ],
           [
-            45.4,
-            85.2
+            44.4,
+            100
           ]
         ]
       ],
-      "caminho_fonte": "Traçado do print do Monkey Meadow enviado pelo dono do site (12/12/2026). A ordem foi inferida pelas setas verdes (entrada) e laranjas (saída).",
+      "caminho_fonte": "Retraçado em 12/12/2026 sobre a imagem do wiki (public/img/maps/monkey-meadow.png, sem a interface do jogo), conferido sobrepondo a linha na imagem. Ordem: entra pela esquerda, sai por baixo.",
       "fontes": [
         "docs/regras-base.md",
         "https://bloons.fandom.com/wiki/Monkey_Meadow"
