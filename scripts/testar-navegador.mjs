@@ -63,6 +63,28 @@ if (roteiro.includes('macacos')) {
   await foto('3-heroi.png');
   await passo('fechar', () => clicarTexto('button[aria-label="Fechar"]', 'X'));
 }
+if (roteiro.includes('galeria')) {
+  await passo('aba macacos', () => clicarTexto('nav button', 'Macacos'));
+  await passo('abrir Dart Monkey', () => clicarTexto('.card-torre', 'Macaco Dardo'));
+  await sleep(800);
+  await passo('ícones de upgrade nos botões', () => js(`document.querySelectorAll('.fundo-modal img[src*="img/upgrades/dart-monkey/"]').length`));
+  await passo('cartões da galeria (base + 15)', () => js(`document.querySelectorAll('.fundo-modal figure').length`));
+  await passo('imagens de aparência quebradas', () => js(`(async () => { const imgs = [...document.querySelectorAll('.fundo-modal img')]; for (const i of imgs) { i.loading = 'eager'; } await new Promise(r => setTimeout(r, 2500)); return imgs.filter(i => !i.complete || i.naturalWidth === 0).map(i => i.getAttribute('src')); })()`));
+  await passo('clicar Juggernaut', () => clicarTexto('.fundo-modal button', 'Juggernaut'));
+  await js(`document.querySelector('.fundo-modal').scrollTo(0, 0)`);
+  await foto('11-dart-com-imagens.png');
+  await js(`(() => { const h = [...document.querySelectorAll('.fundo-modal h3')].find(h => h.textContent.includes('Como fica')); h.scrollIntoView(); })()`);
+  await sleep(1500);
+  await foto('12-dart-galeria.png');
+  await passo('fechar', () => clicarTexto('button[aria-label="Fechar"]', 'X'));
+  await passo('aba todos os upgrades', () => clicarTexto('button', 'Todos os upgrades com imagem'));
+  await sleep(1000);
+  await passo('macacos na galeria', () => js(`document.querySelectorAll('main section.painel').length`));
+  await passo('cartões no total (27 × 16)', () => js(`document.querySelectorAll('main section.painel figure').length`));
+  await passo('cenas de crosspath no total', () => js(`document.querySelectorAll('main img[src*="-crosspaths"]').length`));
+  await passo('imagens que não existem (src sem arquivo)', () => js(`(async () => { const srcs = [...new Set([...document.querySelectorAll('main img')].map(i => i.src))]; const ruins = []; for (const s of srcs) { const r = await fetch(s, { method: 'HEAD' }); if (!r.ok) ruins.push(s); } return { testadas: srcs.length, ruins }; })()`));
+  await foto('13-todos-upgrades.png');
+}
 if (roteiro.includes('baloes')) {
   await passo('aba balões', () => clicarTexto('nav button', 'Balões'));
   await foto('4-baloes.png');

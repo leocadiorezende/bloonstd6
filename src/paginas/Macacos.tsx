@@ -4,6 +4,7 @@ import type { Categoria, Heroi, Macaco } from '../tipos';
 import { Botao, COR_CATEGORIA, IconeTorre, NOME_CATEGORIA, Selo, useDificuldade, Titulo } from '../componentes/ui';
 import { fmtDinheiro } from '../logica/torres';
 import DetalheMacaco from './DetalheMacaco';
+import { GaleriaMacaco } from '../componentes/ImagensUpgrade';
 import DetalheHeroi from './DetalheHeroi';
 
 const CATEGORIAS: Categoria[] = ['Primary', 'Military', 'Magic', 'Support'];
@@ -11,7 +12,7 @@ const tirarAcento = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g
 
 export default function Macacos() {
   const { dif } = useDificuldade();
-  const [aba, setAba] = useState<'macacos' | 'herois'>('macacos');
+  const [aba, setAba] = useState<'macacos' | 'galeria' | 'herois'>('macacos');
   const [cat, setCat] = useState<Categoria | 'todas'>('todas');
   const [busca, setBusca] = useState('');
   const [aberto, setAberto] = useState<Macaco | null>(null);
@@ -29,9 +30,10 @@ export default function Macacos() {
   return (
     <section className="anima-subir">
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <Titulo>{aba === 'macacos' ? 'Macacos' : 'Heróis'}</Titulo>
+        <Titulo>{aba === 'macacos' ? 'Macacos' : aba === 'galeria' ? 'Todos os upgrades' : 'Heróis'}</Titulo>
         <div className="flex gap-2">
           <Botao cor="botao-azul" ativo={aba === 'macacos'} onClick={() => setAba('macacos')}>🐵 Macacos ({MACACOS.length})</Botao>
+          <Botao cor="botao-verde" ativo={aba === 'galeria'} onClick={() => setAba('galeria')}>📸 Todos os upgrades com imagem</Botao>
           <Botao cor="botao-amarelo" ativo={aba === 'herois'} onClick={() => setAba('herois')}>⭐ Heróis ({HEROIS.length})</Botao>
         </div>
         <input
@@ -41,6 +43,30 @@ export default function Macacos() {
           className="ml-auto w-full max-w-xs rounded-xl border-[3px] border-[var(--color-madeira-escura)] bg-[var(--color-creme)] px-3 py-2 font-semibold shadow-[0_4px_0_rgba(60,30,5,0.45)] outline-none focus:ring-4 focus:ring-yellow-300 sm:w-72"
         />
       </div>
+
+      {aba === 'galeria' && (
+        <>
+          <div className="mb-4 flex flex-wrap gap-2">
+            <Botao cor="botao-cinza" ativo={cat === 'todas'} onClick={() => setCat('todas')}>Todos</Botao>
+            {CATEGORIAS.map((c) => (
+              <button key={c} type="button" onClick={() => setCat(c)} className={`botao-jogo ${cat === c ? 'apertado ring-4 ring-yellow-300' : ''}`} style={{ background: COR_CATEGORIA[c] }}>
+                {NOME_CATEGORIA[c]}
+              </button>
+            ))}
+          </div>
+          <p className="texto-jogo-fino mb-3 text-lg">Cada macaco com a aparência sem upgrade, os 15 upgrades (ícone, como fica, nome em português e inglês, preço e o que ganha) e as cenas de crosspath. Clique no nome do macaco pra abrir os detalhes.</p>
+          {lista.map((m) => (
+            <section key={m.id} className="painel mb-5 p-4">
+              <button type="button" onClick={() => setAberto(m)} className="mb-3 flex items-center gap-3 text-left transition-transform hover:scale-[1.02]">
+                <IconeTorre id={m.id} categoria={m.categoria} tamanho={52} />
+                <span><span className="texto-jogo block text-3xl leading-none">{m.nome.pt}</span><span className="text-sm font-bold text-black/60">{m.nome.en} · {NOME_CATEGORIA[m.categoria]}</span></span>
+              </button>
+              <GaleriaMacaco m={m} dif={dif} compacta />
+            </section>
+          ))}
+          {lista.length === 0 && <p className="texto-jogo-fino p-6 text-center text-xl">Nenhum macaco encontrado.</p>}
+        </>
+      )}
 
       {aba === 'macacos' && (
         <>

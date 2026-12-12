@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Macaco, Upgrade } from '../tipos';
 import { Cap, COR_CATEGORIA, DIFICULDADES, IconeTorre, Modal, NOME_CATEGORIA, Selo, mostra, useDificuldade } from '../componentes/ui';
+import { Aparencia, GaleriaMacaco, IconeUpgrade, chaveAparencia } from '../componentes/ImagensUpgrade';
 import { CAPS, capsDe, crosspathValido, fmtCrosspath, fmtDinheiro, precoTotal, type Crosspath } from '../logica/torres';
 
 const NOMES_CAMINHO = ['Caminho de cima', 'Caminho do meio', 'Caminho de baixo'];
@@ -113,7 +114,10 @@ export default function DetalheMacaco({ macaco: m, aoFechar }: { macaco: Macaco;
                       comprado ? 'border-black bg-gradient-to-b from-lime-300 to-green-500 shadow-[0_4px_0_#14530f]' : 'border-black/70 bg-gradient-to-b from-sky-200 to-sky-400 shadow-[0_4px_0_#0c2c4a]'
                     } ${ativo ? 'ring-4 ring-yellow-300' : ''}`}
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-black bg-white font-jogo text-lg">{u.tier}</span>
+                    <span className="relative shrink-0">
+                      <IconeUpgrade id={m.id} c={ci} t={u.tier} tamanho={44} />
+                      <span className="absolute -bottom-1 -left-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-black bg-white font-jogo text-[11px]">{u.tier}</span>
+                    </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-extrabold leading-tight">{nome(u.nome)}</span>
                       <span className="block truncate text-[11px] font-semibold text-black/60">{ingles ? u.nome.pt : u.nome.en}</span>
@@ -134,6 +138,7 @@ export default function DetalheMacaco({ macaco: m, aoFechar }: { macaco: Macaco;
       {/* Resultado da montagem */}
       <div key={piscar} className="mt-4 rounded-2xl border-4 border-black bg-gradient-to-r from-yellow-200 to-amber-300 p-3 shadow-[0_5px_0_#000] anima-pop">
         <div className="flex flex-wrap items-center gap-3">
+          <Aparencia id={m.id} chave={chaveAparencia(m.id, cp)} tamanho={110} className="anima-pop" />
           <span className="texto-jogo text-3xl">{fmtCrosspath(cp)}</span>
           <span className="font-extrabold">Custo total ({DIFICULDADES.find((d) => d.id === dif)?.nome}): <span className="font-jogo text-xl">{fmtDinheiro(precoTotal(m, cp, dif))}</span></span>
           <button type="button" className="botao-jogo botao-cinza ml-auto text-sm" onClick={() => { setCp([0, 0, 0]); setSel(null); }}>Zerar</button>
@@ -149,6 +154,10 @@ export default function DetalheMacaco({ macaco: m, aoFechar }: { macaco: Macaco;
       {/* Detalhe do upgrade clicado */}
       {upSel && sel && (
         <div key={`${sel.c}-${sel.t}`} className="anima-subir mt-4 rounded-2xl border-[3px] border-[var(--color-madeira-escura)] bg-white/80 p-4">
+          <div className="float-right ml-3 flex items-end gap-2">
+            <IconeUpgrade id={m.id} c={sel.c} t={sel.t} tamanho={72} />
+            <Aparencia id={m.id} chave={chaveAparencia(m.id, [0, 1, 2].map((i) => (i === sel.c ? sel.t : 0)) as Crosspath)} tamanho={150} />
+          </div>
           <div className="flex flex-wrap items-baseline gap-2">
             <h4 className="texto-jogo text-2xl">{nome(upSel.nome)}</h4>
             <span className="font-bold text-black/60">({ingles ? upSel.nome.pt : upSel.nome.en}) · {NOMES_CAMINHO[sel.c]}, tier {upSel.tier}</span>
@@ -187,9 +196,15 @@ export default function DetalheMacaco({ macaco: m, aoFechar }: { macaco: Macaco;
               <p className="mt-1">{upSel.efeito_wiki}</p>
             </details>
           )}
-          <p className="mt-2 text-[11px] text-black/50">Os números são do upgrade sozinho (sem os outros caminhos), segundo o Bloons Wiki.</p>
+          <p className="mt-2 clear-both text-[11px] text-black/50">Os números são do upgrade sozinho (sem os outros caminhos), segundo o Bloons Wiki.</p>
         </div>
       )}
+
+      {/* Galeria com todas as aparências */}
+      <div className="mt-6">
+        <h3 className="texto-jogo mb-2 text-2xl">📸 Como fica em cada upgrade</h3>
+        <GaleriaMacaco m={m} dif={dif} ingles={ingles} aoEscolher={(c, t) => clicarTier(c, t)} />
+      </div>
 
       <p className="mt-4 text-xs text-black/50">Fontes: {m.fontes.join(' · ')}</p>
     </Modal>
