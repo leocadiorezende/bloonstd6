@@ -3,14 +3,14 @@
 Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 
 ## Estado
-- Etapas 1 a 4 prontas. **Próxima: Etapa 5** (Perguntas: busca local + IA). Esperando o OK do dono.
+- Etapas 1 a 5 prontas + imagens de todos os upgrades (pedido extra). **Próxima: Etapa 6** (`COMO-USAR.md`). Esperando o OK do dono.
 - Código no branch `etapa-2-macacos-baloes` (é o branch padrão do repositório), PR #1 aberto pra `main` (https://github.com/leocadiorezende/bloonstd6/pull/1). Continue commitando no mesmo branch e atualize o corpo do PR com prints novos (`docs/prints/etapa-N/`).
 
 ## Link online (aprovado pelo dono em 12/12/2026)
 - https://leocadiorezende.github.io/bloonstd6/ (GitHub Pages, branch `gh-pages`, ativado sozinho no primeiro push).
 - Publicar de novo: `node scripts/publicar.mjs` (= `npm run publicar`): faz o build, copia `dist/` pro worktree `.wiki-cache/gh-pages` e dá push normal (sem force).
 - `vite.config.js`: `base` = `/bloonstd6/` no build e no preview, `/` no local. Lista de imagens = módulo `virtual:imagens` (plugin no vite.config; a rota `/api/imagens` foi removida). Caminhos de `public/` via `arquivo()` em `src/componentes/ui.tsx`.
-- **IA no link (aprovada, fazer na Etapa 5):** sem login. Tela "Configurar IA" onde o dono cola a chave UMA vez; fica só no localStorage do navegador dele e a chamada vai direto pra API da Anthropic (header `anthropic-dangerous-direct-browser-access: true`). Visitante sem chave = só busca local. Chave nunca no código/GitHub. Rodando local, continua valendo o `.env` no servidor (`/api/status`).
+- **IA no link (feita na Etapa 5):** sem login. Tela "Configurar IA" onde o dono cola a chave UMA vez; fica só no localStorage do navegador dele e a chamada vai direto pra API da Anthropic (header `anthropic-dangerous-direct-browser-access: true`). Visitante sem chave = só busca local. Chave nunca no código/GitHub. Rodando local, continua valendo o `.env` no servidor (`/api/status`).
 - Avisado: qualquer pessoa com o link vê o site; marcações e desafio ficam salvos por navegador.
 
 ## Estrutura
@@ -19,7 +19,17 @@ Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
   - `knowledge.json` (145 pontos: 134 das tabelas do wiki + 11 do 58.0 das páginas próprias, que são stubs) ← `scripts/montar-knowledge.mjs` + `scripts/knowledge-extra.json` (efeito PT, `simulador` de 30 pontos, apelidos de requisitos com erro de digitação no wiki).
 - Cache do wiki: `.wiki-cache/` (ignorado; foi perdido entre sessões e baixado de novo só o necessário). `scripts/wiki.mjs` usa `api.php?action=parse`.
 - Front: `src/App.tsx` (abas), `src/paginas/{Macacos,DetalheMacaco,DetalheHeroi,Baloes,Mapas,Desafio}.tsx`, `src/componentes/{ui,MapaVisual}.tsx`, `src/logica/{torres,simulador}.ts`, `src/dados.ts`, `src/tipos.ts`.
-- Servidor: `server/index.js` (Express + Vite, porta 5173, só 127.0.0.1; `/api/status`). Rota de perguntas = Etapa 5.
+- Servidor: `server/index.js` (Express + Vite, porta 5173, só 127.0.0.1; `/api/status`, `POST /api/perguntar`). `server/ia.js` (+ `ia.d.ts`) monta o pedido pra API de Messages e é usado também pelo navegador (`src/logica/ia.ts`). Modelos: claude-sonnet-5-5 (padrão), haiku-5-5, opus-5-5 (conferido na doc da Anthropic em 12/12/2026).
+
+## Perguntas (Etapa 5)
+- `src/logica/perguntas.ts`: busca local por intenção (quem detecta/estoura X, como estourar balão, macaco/montagem x-y-z, upgrade, herói, rodada, mapa, Conhecimento Símio, XP). `confianca` ≥ 0,7 = resposta boa; abaixo disso (ou palavras de opinião: melhor, vale a pena...) pergunta pra IA sozinho se tiver IA. Também monta o contexto (até 90 mil caracteres) que vai pra IA.
+- Fonte da IA: servidor local com `.env` → senão chave no localStorage (`btd6:ia-chave`, tela "Configurar IA"). No link (`BASE_URL` ≠ `/`) não procura servidor.
+- Testado com chave falsa (401 → mensagem em PT) nos dois caminhos. Falta testar com chave real (o dono não passou chave).
+
+## Imagens dos upgrades (pedido extra do dono)
+- `scripts/baixar-imagens-upgrades.mjs` → `public/img/upgrades/<macaco>/<caminho>-<tier>.png` (ícone), `public/img/aparencia/<macaco>/<x-y-z>.png` (0-0-0 + 15 tiers) e `<x-y-z>-crosspaths.png` (cenas do wiki com várias combinações). Lista em `data/imagens-upgrades.json`. 1.019 imagens, 0 falhas (~25 MB).
+- Telas: ícones nos botões de tier, aparência da montagem e do upgrade, galeria "📸 Como fica em cada upgrade" no detalhe do macaco e aba "📸 Todos os upgrades com imagem" em Macacos (`src/componentes/ImagensUpgrade.tsx`).
+- O wiki não tem imagem de TODA combinação de crosspath (ex.: 2-0-3 sozinho): só as cenas agrupadas. Visual da montagem = caminho com tier mais alto.
 
 ## Motor do Desafio (`src/logica/simulador.ts`)
 - Planejador rodada a rodada (não física). Por rodada: compra o que falta de cobertura (rodada atual + próxima), depois força até 1,5× a vida; só gasta deixando 15% do dinheiro, a não ser que falte cobertura/força JÁ na rodada (aí marca amarelo "pouca reserva").
@@ -38,7 +48,7 @@ Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 
 ## Como testar (sem dependências extras)
 - Tipos: `npx tsc -p tsconfig.json` (se faltar `node_modules`: `npm ci`).
-- Navegador local: `(NAO_ABRIR=1 timeout 90 node server/index.js > .wiki-cache/dev.log 2>&1 &) ; sleep 4; ROTEIRO=desafio,macacos,baloes,mapas timeout 80 node scripts/testar-navegador.mjs`
+- Navegador local: `(NAO_ABRIR=1 timeout 150 node server/index.js > .wiki-cache/dev.log 2>&1 &) ; sleep 5; ROTEIRO=galeria,perguntas,desafio,macacos,baloes,mapas timeout 140 node scripts/testar-navegador.mjs` (`CHAVE_FALSA=1` testa o erro da IA; apague `.wiki-cache/chrome-perfil` se o navegador de teste usar arquivo velho do cache)
 - No link: `URL_SITE=https://leocadiorezende.github.io/bloonstd6/ ROTEIRO=desafio timeout 80 node scripts/testar-navegador.mjs`
 - Build com a base do link: `npx vite build` e `(timeout 90 npx vite preview > .wiki-cache/preview.log 2>&1 &)` → `URL_SITE=http://localhost:4173/bloonstd6/` (não escreva a palavra "port" no comando: o ambiente bloqueia).
 - Motor sem navegador: `npx rolldown ./.wiki-cache/t/teste.ts --file .wiki-cache/t/teste.mjs --format esm --platform node && node .wiki-cache/t/teste.mjs` (arquivo de teste em `.wiki-cache/t/`, recriar se sumir).
