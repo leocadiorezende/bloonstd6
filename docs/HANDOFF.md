@@ -3,7 +3,7 @@
 Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 
 ## Estado
-- Etapas 1 a 5 prontas + imagens de todos os upgrades (pedido extra). **Próxima: Etapa 6** (`COMO-USAR.md`). Esperando o OK do dono.
+- **Todas as 6 etapas prontas** + imagens de todos os upgrades (pedido extra). Guia do dono: `COMO-USAR.md` (raiz). Próximos passos possíveis: traçar caminhos de outros mapas, conferir os "⚠ verificar" (699: 565 só nome PT), testar a IA com chave real.
 - Código no branch `etapa-2-macacos-baloes` (é o branch padrão do repositório), PR #1 aberto pra `main` (https://github.com/leocadiorezende/bloonstd6/pull/1). Continue commitando no mesmo branch e atualize o corpo do PR com prints novos (`docs/prints/etapa-N/`).
 
 ## Link online (aprovado pelo dono em 12/12/2026)

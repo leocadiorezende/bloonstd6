@@ -65,6 +65,7 @@ if (roteiro.includes('macacos')) {
 }
 if (roteiro.includes('galeria')) {
   await passo('aba macacos', () => clicarTexto('nav button', 'Macacos'));
+  await passo('lista de macacos', () => clicarTexto('button', 'Macacos ('));
   await passo('abrir Dart Monkey', () => clicarTexto('.card-torre', 'Macaco Dardo'));
   await sleep(800);
   await passo('ícones de upgrade nos botões', () => js(`document.querySelectorAll('.fundo-modal img[src*="img/upgrades/dart-monkey/"]').length`));
