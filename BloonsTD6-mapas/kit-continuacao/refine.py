@@ -1,6 +1,8 @@
 import json,sys,numpy as np,cv2
 from scipy.optimize import minimize
-def polys_of(o,types=(0,)):
+import os
+def polys_of(o,types=None):
+    types=types or tuple(int(t) for t in os.environ.get('TYPES','0').split(','))
     return [p for a in o['areas'] if a['type'] in types and not a['disabled'] and a['active'] for p in a['polys']]
 def score_fn(o,img,W=768):
     h,w=img.shape[:2]; s=W/w

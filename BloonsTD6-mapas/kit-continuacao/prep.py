@@ -37,6 +37,9 @@ def prep(key,outdir='/home/claude/w/out'):
         if tex.m_Width!=4096:
             k=tex.m_Width/4096; info['fit']=[v*k for v in info['fit']] if info['fit_src']=='padrao' else info['fit']
         img.convert('RGB').save(f'{outdir}/{key}_tex.png'); info['tex']=f'{outdir}/{key}_tex.png'; info['texname']=tex.m_Name; info['texsize']=tex.m_Width
+    else:
+        from PIL import Image
+        Image.new('RGB',(4096,4096),(70,70,70)).save(f'{outdir}/{key}_tex.png'); info['tex']=f'{outdir}/{key}_tex.png'; info['texname']=None; info['texsize']=4096; info['sem_textura']=True
     json.dump(info,open(f'{outdir}/{key}_info.json','w'))
     return info
 if __name__=='__main__':

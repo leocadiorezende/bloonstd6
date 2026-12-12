@@ -320,3 +320,215 @@ Objetos removíveis: nenhum.
 Muda alguma coisa no meio da partida?
   - Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).
 Imagem: 26-fim-da-estrada__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+27 — Derby do Ferro-Velho (Scrapyard Derby) — Intermediário
+============================================================
+Os balões entram pela esquerda, na parte de cima e saem pela direita, na parte de baixo.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: NÃO.
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - GuardRail (5) (no centro): $425 / $500 / $540 / $605 — depois vira: terra (100%)
+  - GuardRail (2) (em cima, no centro): $425 / $500 / $540 / $605 — depois vira: terra (100%)
+  - GuardRail (1) (em cima, esquerda): $425 / $500 / $540 / $605 — depois vira: terra (100%)
+  - GuardRail (6) (no meio, direita): $425 / $500 / $540 / $605 — depois vira: terra (100%)
+  - GuardRail (4) (no centro): $425 / $500 / $540 / $605 — depois vira: terra (100%)
+  - GuardRail (3) (em cima, no centro): $425 / $500 / $540 / $605 — depois vira: terra (100%)
+Muda alguma coisa no meio da partida?
+  - As 6 grades de proteção ("GuardRail") podem ser removidas. A primeira custa $500 (Médio) e o jogo marca que o preço aumenta a cada grade removida (modificador 1,0 nos dados). Depois de tirar, o lugar vira terra.
+Imagem: 27-derby-do-ferro-velho__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+28 — Fenda Perdida (Lost Crevasse) — Intermediário
+============================================================
+Pista 1: Os balões entram por cima, um pouco à direita do meio e saem por baixo, à direita.
+Pista 2: Os balões entram por cima, um pouco à esquerda do meio e saem por baixo, à esquerda.
+Quantidade de pistas no início: 2
+Ordem das pistas: Os balões (menos chefões) se revezam um a um entre: Path1, Path2.
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Duas pistas (Path1 e Path2): os balões se revezam um a um entre elas. Os chefões usam uma pista própria (BossPath).
+  - Nada muda durante a partida.
+Imagem: 28-fenda-perdida__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+29 — Enseada Luminosa (Luminous Cove) — Intermediário
+============================================================
+Pista 1: Os balões entram por cima, à direita e saem pela esquerda, na parte de baixo.
+Pista 2: Os balões entram por cima, à esquerda e saem pela direita, na parte de baixo.
+Quantidade de pistas no início: 2
+Ordem das pistas: As pistas se revezam por rodada: PathLeftStart, PathRightStart (1 rodada(s) cada, e depois recomeça).
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Duas entradas: as pistas se revezam por RODADA (uma rodada a esquerda, a outra a direita, e assim por diante).
+  - Caverna secreta do meio: depois de ter no mapa os três Mermonkeys de nível 5 (5-0-0, 0-5-0 e 0-0-5) e de clicar nos destroços, a porta da caverna fica clicável. Clicando nela, a área proibida da porta e da caverna some (dá pra colocar macaco lá dentro).
+  - As áreas altas (plataformas) ficam numa altura maior que o fundo: ver "altura" e a regra do como_ler.
+Imagem: 29-enseada-luminosa__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+30 — Portal Antigo (Ancient Portal) — Intermediário
+============================================================
+Pista 1: Os balões entram por baixo, no meio e saem pela direita, na parte de baixo.
+Pista 2: Os balões entram por cima, à direita e saem por baixo, à direita.
+Quantidade de pistas no início: 2
+Ordem das pistas: Um lado de cada vez: o interruptor do portal escolhe se os balões descem pela direita ou pela esquerda.
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Os balões entram em cima à esquerda e, no portal, seguem por UM dos dois lados (direita ou esquerda). No começo é o lado direito.
+  - Interruptor "Realinhar portal": clicar nele (grátis) troca o lado que os balões usam. Depois de trocar, precisa esperar 10 segundos de rodada pra poder trocar de novo.
+  - Bomba do mapa: ela carrega com os balões estourados perto dela (num raio de 70). Depois de 15.000 balões estourados ali, ela fica clicável: ao clicar, acerta TODOS os balões da tela com 50 de dano e paralisa eles por 9 segundos. Depois a contagem recomeça.
+  - No modo Reverso a escolha de lado também vale (o interruptor troca o caminho de volta).
+Imagem: 30-portal-antigo__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+31 — Fontes Sulfúricas (Sulfur Springs) — Intermediário
+============================================================
+Os balões entram por cima, à direita e saem por baixo, à esquerda.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+O terreno padrão é PROIBIDO: só dá pra pôr macaco nas áreas marcadas como terra/água.
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - O terreno padrão é PROIBIDO (lava). Só dá pra pôr macaco nas ilhas e nos penhascos marcados como terra, e na água das fontes.
+  - Os penhascos são terreno alto: a terra de cima fica logo acima da área que bloqueia a visão (ver "altura" e "regra_tallland" no como_ler).
+  - Tem uma sequência de cliques secreta (código Morse) que não muda o jogo.
+  - Este mapa não tem uma textura única do chão nos arquivos do jogo, então a imagem __3-areas é desenhada sobre fundo cinza.
+Imagem: 31-fontes-sulfuricas__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+32 — Parque Aquático (Water Park) — Intermediário
+============================================================
+Pista 1: Os balões entram por cima, à direita e saem pela esquerda, na parte de baixo.
+Pista 2: Os balões entram pela esquerda, na parte de cima e saem por baixo, à direita.
+Quantidade de pistas no início: 2
+Ordem das pistas: As pistas se revezam por rodada: Path2, Path1 (1 rodada(s) cada, e depois recomeça).
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Duas pistas que se revezam por RODADA (uma rodada numa, a próxima na outra).
+  - Nada mais muda durante a partida.
+Imagem: 32-parque-aquatico__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+33 — Polifemo (Polyphemus) — Intermediário
+============================================================
+Pista 1: Os balões entram pela direita, na parte de cima e saem pela direita, na parte de baixo.
+Pista 2: Os balões entram pela direita, na parte de baixo e saem pela direita, na parte de cima.
+Quantidade de pistas no início: 2
+Ordem das pistas: Os balões (menos chefões) se revezam um a um entre: PathStandard, PathStandard (1).
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+O terreno padrão é ÁGUA: fora das ilhas/áreas marcadas, só macaco de água.
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - UnplaceableTrees6-1 (embaixo, esquerda): $425 / $500 / $540 / $605 — depois vira: terra (71%), proibido (29%), água (1%)
+  - UnplaceableTrees4 (em cima, esquerda): $425 / $500 / $540 / $605 — depois vira: terra (94%), proibido (6%), água (1%)
+  - UnplaceableTrees1 (em cima, direita): $425 / $500 / $540 / $605 — depois vira: terra (95%), proibido (5%), água (1%)
+  - UnplaceableTrees9 (embaixo, direita): $425 / $500 / $540 / $605 — depois vira: terra (91%), proibido (6%), água (3%)
+  - UnplaceableTrees2 (em cima, no centro): $425 / $500 / $540 / $605 — depois vira: terra (72%), proibido (25%), água (3%)
+  - UnplaceableTrees3 (em cima, no centro): $425 / $500 / $540 / $605 — depois vira: terra (88%), proibido (11%), água (1%)
+  - UnplaceableTrees8 (embaixo, no centro): $425 / $500 / $540 / $605 — depois vira: terra (82%), proibido (16%), água (3%)
+  - UnplaceableTrees7-1 (embaixo, no centro): $425 / $500 / $540 / $605 — depois vira: terra (63%), proibido (31%), água (5%)
+  - UnplaceableTrees5-1 (no meio, esquerda): $850 / $1.000 / $1.080 / $1.210 — depois vira: proibido (48%), terra (45%), água (7%)
+Muda alguma coisa no meio da partida?
+  - O olho do gigante FECHA depois da rodada 6 e de novo a cada 10 rodadas (16, 26, 36...). Enquanto ele está fechado, os macacos que estão na ÁGUA ficam parados (não atacam).
+  - Pra abrir o olho de novo você paga (clica nele): é de graça até a rodada 15; a partir da rodada 16 custa +$500 a cada 10 rodadas (preço Médio).
+  - As 8 moitas de árvores ("RemovableTreeGroup") custam $500 cada (Médio) pra remover. Tem mais uma ("NRTreeGroup5", $1.000) que começa desligada e nenhum evento liga.
+  - Duas pistas: os balões se revezam um a um entre elas. Os chefões usam a pista própria.
+Imagem: 33-polifemo__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+34 — Jardim Coberto (Covered Garden) — Intermediário
+============================================================
+Os balões entram pela esquerda, na parte de baixo e saem pela direita, no meio.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - As 4 janelas do telhado têm áreas proibidas que ligam e desligam em revezamento, mudando a cada rodada (os dados marcam o revezamento como "invertido": a área da vez é a que fica desligada).
+Imagem: 34-jardim-coberto__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+35 — Pedreira (Quarry) — Intermediário
+============================================================
+Os balões entram pela esquerda, na parte de cima e saem pela direita, na parte de baixo.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - A pista dos MOABs abre depois da rodada 39 ou quando vai nascer o primeiro MOAB (o que acontecer primeiro): a área proibida "Removable" some e os MOABs (e os chefões) passam a usar a pista própria deles (PathMoab).
+  - Clicar nos fósseis e nas rachaduras só faz animação.
+  - Este mapa não tem uma textura única do chão de cima nos arquivos do jogo, então a imagem __3-areas é desenhada sobre fundo cinza.
+Imagem: 35-pedreira__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+36 — Rua Quieta (Quiet Street) — Intermediário
+============================================================
+Pista 1: Os balões entram por baixo, à esquerda e saem por cima, à esquerda.
+Pista 2: Os balões entram por cima, à esquerda e saem por baixo, à esquerda.
+Quantidade de pistas no início: 2
+Ordem das pistas: Os balões comuns se revezam um a um entre: PathStandard, PathStandard (1).
+Água onde dá pra colocar macaco: NÃO.
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - RemovableCarE (embaixo, no centro): $210 / $250 / $270 / $300 — depois vira: terra (95%), proibido (5%)
+  - RemovableCarD (embaixo, direita): $210 / $250 / $270 / $300 — depois vira: terra (94%), proibido (6%)
+  - RemovableIceTop (em cima, no centro): $425 / $500 / $540 / $605 — depois vira: água (100%)
+  - RemovableCarC (no meio, direita): $210 / $250 / $270 / $300 — depois vira: terra (82%), proibido (18%)
+  - RemovableCarA (em cima, no centro): $210 / $250 / $270 / $300 — depois vira: terra (95%), proibido (5%)
+  - RemovableCarB (em cima, direita): $210 / $250 / $270 / $300 — depois vira: terra (95%), proibido (5%)
+  - RemovableIceBottom (embaixo, esquerda): $425 / $500 / $540 / $605 — depois vira: água (100%)
+Muda alguma coisa no meio da partida?
+  - 5 carros estacionados ("RemovableCar") custam $250 cada (Médio): depois de tirar, o lugar vira área livre.
+  - 2 blocos de gelo ("RemovableIce") custam $500 cada (Médio): depois de tirar, aparece ÁGUA no lugar (dá pra pôr macaco de água).
+  - Duas pistas normais (os balões revezam um a um), mais uma pista só pros MOABs e outra pros chefões.
+Imagem: 36-rua-quieta__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+37 — Bloonarius Prime (Bloonarius Prime) — Intermediário
+============================================================
+Os balões entram por cima, à esquerda e saem por baixo, no meio.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Nas rodadas de número PRIMO (2, 3, 5, 7, 11, 13...) os balões fazem um desvio pelo redemoinho (pistas PathPrime1/PathPrime2). Nas outras rodadas usam a pista normal (PathStandard). Esse desvio só passa a existir depois da rodada 2.
+  - Os chefões usam a pista própria deles (PathBoss).
+Imagem: 37-bloonarius-prime__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+38 — Equilíbrio (Balance) — Intermediário
+============================================================
+Pista 1: Os balões entram pela direita, no meio e saem pela esquerda, no meio.
+Pista 2: Os balões entram por baixo, à esquerda e saem por baixo, à direita.
+Pista 3: Os balões entram pela direita, no meio e saem por baixo, à direita.
+Pista 4: Os balões entram por baixo, à direita e saem por baixo, à esquerda.
+Pista 5: Os balões entram pela esquerda, no meio e saem por baixo, à esquerda.
+Pista 6: Os balões entram por baixo, à direita e saem pela direita, no meio.
+Pista 7: Os balões entram por baixo, à esquerda e saem pela esquerda, no meio.
+Quantidade de pistas no início: 7
+Ordem das pistas: Os balões se revezam um a um entre: PathRHStart, PathLHStart. Os balões se revezam um a um entre: PathRHSplit1, PathRHSplit2, PathRHSplit3, PathRHSplit4. Os balões se revezam um a um entre: PathLHSplit1, PathLHSplit2, PathLHSplit3, PathLHSplit4. Os balões se revezam um a um entre: PathLHEnd, PathRHEnd no modo Reverso.
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - O mapa tem dois lados (esquerdo e direito). Os balões se revezam um a um entre os dois lados, e dentro de cada lado se revezam entre 4 faixas.
+  - Nada muda durante a partida.
+Imagem: 38-equilibrio__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+39 — Criptografado (Encrypted) — Intermediário
+============================================================
+Os balões entram por cima, no meio e saem por baixo, no meio.
+Quantidade de pistas no início: 1
+Ordem das pistas: Os balões (menos chefões) se revezam um a um entre: PathLH, PathLH (1).
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - Removable - Primary (no centro): $210 / $250 / $270 / $300 — depois vira: terra (93%), proibido (7%)
+  - Removable - Military (no centro): $210 / $250 / $270 / $300 — depois vira: água (58%), terra (40%), proibido (2%)
+  - Removable - Magic (em cima, no centro): $210 / $250 / $270 / $300 — depois vira: terra (93%), proibido (7%)
+  - Removable - Support (em cima, no centro): $210 / $250 / $270 / $300 — depois vira: terra (92%), proibido (8%)
+Muda alguma coisa no meio da partida?
+  - 4 blocos removíveis ("Removable - Primary/Military/Magic/Support") custam $250 cada (Médio). Cada um, quando removido, libera uma área de terra que SÓ aceita macacos daquela categoria (o militar libera terra e água só pra militares).
+  - Easter egg: um gatilho especial do mapa confere os macacos em cada área e nas "covas" do cenário. Quando a combinação secreta é feita, todas essas áreas de terra somem e aparece uma criatura ("SpookyCreature") no mapa.
+  - Duas pistas: os balões revezam um a um. Os chefões usam a pista própria.
+Imagem: 39-criptografado__3-areas.jpg (onde pode/não pode colocar macaco).

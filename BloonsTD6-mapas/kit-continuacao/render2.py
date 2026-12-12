@@ -16,20 +16,14 @@ def render_areas(o,texpath,fitp,outpath,removable_paths=(),maxkb=490):
     lay=Image.new('RGBA',im.size,(0,0,0,0)); d=ImageDraw.Draw(lay)
     d.rectangle([0,0,W,im.height],fill=C.get(base,C[2]))
     A=[x for x in o['areas'] if not x['disabled'] and x['active']]
-    for t in (2,1):
-        for x in A:
-            if x['type']==t:
-                for p in x['polys']: d.polygon([T(q) for q in p],fill=C[t])
-    for x in A:
-        if x['type']==3 and not (x['blocker'] and x['circles']):
-            for p in x['polys']: d.polygon([T(q) for q in p],fill=C[3])
-    for x in A:
+    PR={2:0,1:1,3:2,0:3}
+    for x in sorted([x for x in A if x['type'] in PR], key=lambda x:(round(x.get('ymax',0),1), PR[x['type']])):
+        col=C[x['type']]
         if x['blocker'] and x['circles']:
             for cx,cz,r in x['circles']:
-                X,Y=T((cx,cz)); R=r*ppu; R2=r*abs(sz)*kz; d.ellipse([X-R,Y-R2,X+R,Y+R2],fill=C[3])
-    for x in A:
-        if x['type']==0:
-            for p in x['polys']: d.polygon([T(q) for q in p],fill=C[0])
+                X,Y=T((cx,cz)); R=r*ppu; R2=r*abs(sz)*kz; d.ellipse([X-R,Y-R2,X+R,Y+R2],fill=col)
+        else:
+            for p in x['polys']: d.polygon([T(q) for q in p],fill=col)
     out=Image.alpha_composite(im.convert('RGBA'),lay)
     d2=ImageDraw.Draw(out)
     hasrem=False

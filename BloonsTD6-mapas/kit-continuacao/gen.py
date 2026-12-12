@@ -22,19 +22,19 @@ def pip(pt_, poly):
         j = i
     return ins
 
+def inside(a, p):
+    if a['blocker'] and a['circles']:
+        return any((p[0]-cx)**2 + (p[1]-cz)**2 <= r*r for cx, cz, r in a['circles'])
+    return any(pip(p, q) for q in a['polys'])
+
+PRIO = {2: 0, 1: 1, 3: 2, 0: 3}
 def terrain_at(p, base, areas):
-    """camadas: base -> terra/agua -> proibido -> pista (igual o desenho)"""
-    t = base
-    for typ in (2, 1):
-        for a in areas:
-            if a['type'] == typ and any(pip(p, q) for q in a['polys']): t = typ
+    """a área mais alta (altura) vence; empate: terra < água < proibido < pista; o terreno padrão fica embaixo"""
+    best = None; t = base
     for a in areas:
-        if a['type'] == 3:
-            if a['blocker'] and a['circles']:
-                if any((p[0]-cx)**2 + (p[1]-cz)**2 <= r*r for cx, cz, r in a['circles']): t = 3
-            elif any(pip(p, q) for q in a['polys']): t = 3
-    for a in areas:
-        if a['type'] == 0 and any(pip(p, q) for q in a['polys']): t = 0
+        if a['type'] in PRIO and inside(a, p):
+            k = (round(a.get('ymax', 0), 1), PRIO[a['type']])
+            if best is None or k > best: best = k; t = a['type']
     return t
 
 def build(key, num, nome, nome_en, dif, agua_flag, cur, img_name, img_size):
@@ -78,6 +78,7 @@ def build(key, num, nome, nome_en, dif, agua_flag, cur, img_name, img_size):
             if c == 'RemovableActiveAction': rem_fx.setdefault(R(d['removeable']), []).append('aparece ' + wc)
     # ---------- divisores (quem usa cada pista) ----------
     use = {}  # path pid -> list of str
+    vem = {}  # path pid -> pistas de onde os balões vêm
     def clean(t): return t.replace(' (pode ser cancelado por outro evento)', '')
     def add(pp, txt):
         if pp: use.setdefault(pp, []).append(txt)
@@ -136,7 +137,11 @@ def build(key, num, nome, nome_en, dif, agua_flag, cur, img_name, img_size):
         for p in set(P + ([bossp] if bossp else [])):
             if p in m.mbs:
                 ex = m.ref(m.mbs[p].get('exitSplitter'))
-                if ex and ex != sp: split(ex, f'{ctx} (continuação depois de {nm(p)})')
+                if ex and ex != sp:
+                    before = set(use)
+                    split(ex, '')
+                    for q in use:
+                        vem.setdefault(q, set()).add(nm(p)) if ex in [m.ref(m.mbs[p].get('exitSplitter'))] and q in [m.ref(x) for x in m.mbs[ex].get('paths', [])] else None
     spw = m.by.get('PathSpawner', [])
     rev_txt = None
     for s in spw:
@@ -153,6 +158,7 @@ def build(key, num, nome, nome_en, dif, agua_flag, cur, img_name, img_size):
         u = use.get(pid, [])
         fx = path_fx.get(pid, [])
         usado = '; '.join(dict.fromkeys(u)) or 'nenhum balão no jogo normal (pista de apoio)'
+        if pid in vem: usado += ' — é a continuação de: ' + ', '.join(sorted(vem[pid]))
         quando = 'sempre' if ativo and not fx else ('; '.join(fx) if fx else ('desligada desde o início' + ('' if u else ' (não é usada)')))
         if ativo and fx: quando = 'ligada no início; ' + '; '.join(fx)
         cc = C.get(p['name'], {})
@@ -185,11 +191,15 @@ def build(key, num, nome, nome_en, dif, agua_flag, cur, img_name, img_size):
         desl = bool(a['disabled']) or not a['active']
         q = A.get(a['name']) or ('; '.join(dict.fromkeys(area_fx.get(a['pid'], []))) or None)
         if desl and not q: q = 'desligada no início (nenhum evento do mapa liga ela)'
-        item = {'nome': a['name'], 'tipo': TN.get(a['type'], a['type']), 'desligada': desl, 'bloqueia_visao': bool(a['blocker'])}
+        item = {'nome': a['name'], 'tipo': TN.get(a['type'], a['type']), 'altura': round(a.get('ymax', 0), 1), 'desligada': desl, 'bloqueia_visao': bool(a['blocker'])}
         if q: item['quando'] = q
         if a['pid'] in buff: item['bonus_para_macacos_aqui'] = buff[a['pid']]
-        if a['filterSets']:
-            item['so_para'] = 'só macacos ' + ', '.join(TOWERSET.get(t.strip(), t) for t in a['filterSets'].split(',') if t.strip())
+        fs = [t.strip() for t in (a['filterSets'] or '').split(',') if t.strip() and t.strip() != '{empty}']
+        if fs: item['so_para'] = 'só macacos ' + ', '.join(TOWERSET.get(t, t) for t in fs)
+        sz = [t.strip() for t in (a.get('sizes') or '').split(',') if t.strip() and t.strip() != '{empty}']
+        if sz: item['so_tamanhos'] = 'só macacos de tamanho: ' + ', '.join({'small': 'pequeno', 'medium': 'médio', 'large': 'grande', 'XL': 'extra grande', 'xlarge': 'extra grande'}.get(t, t) for t in sz)
+        ex = [t.strip() for t in (a.get('excl') or '').split(',') if t.strip() and t.strip() != '{empty}']
+        if ex: item['nao_aceita'] = ', '.join({'large': 'macacos grandes', 'xlarge': 'macacos extra grandes', 'x-large': 'macacos extra grandes', 'medium': 'macacos médios', 'SuperMonkey': 'Super Macaco', 'HeliPilot': 'Heli Piloto'}.get(t, t) for t in ex)
         item['poligonos'] = [[[round(x, 2), round(z, 2)] for x, z in pp] for pp in a['polys']] if not (a['blocker'] and a['circles']) else []
         item['circulos'] = [[round(c[0], 2), round(c[1], 2), round(c[2], 2)] for c in a['circles']] if a['blocker'] else []
         areas.append(item)
@@ -209,6 +219,13 @@ def build(key, num, nome, nome_en, dif, agua_flag, cur, img_name, img_size):
         if cost is not None:
             item['preco_base'] = cost; item['preco_por_dificuldade'] = precos(cost)
         if raw.get('useRemovealCostIncreaseModifier'): item['aumento_de_preco'] = raw.get('removealCostIncreaseModifier')
+        if r['cls'] == 'RegenRemovable':
+            cf = m.ref(m.mbs[r['pid']].get('costFormula'))
+            if cf in m.mbs:
+                d = m.mbs[cf]
+                if d['firstRoundForIncrease'] >= 999999: item['preco_base'] = d['baseCost']; item['preco_por_dificuldade'] = precos(d['baseCost'])
+                else: item['preco_formula'] = f"${d['baseCost']:g} até a rodada {d['firstRoundForIncrease']-1}; a partir da rodada {d['firstRoundForIncrease']}, +${d['costIncrease']:g} a cada {d['roundsBetweenIncreases']} rodadas (preço Médio)"
+            else: item['preco_base'] = 0
         if r['cls'] == 'RoundRemoveable':
             item['rodadas_para_terminar'] = raw.get('durationRounds'); item['dinheiro_que_devolve'] = raw.get('cashReward')
         item['aparece_no_inicio'] = bool(r['active'])
@@ -247,7 +264,7 @@ def build(key, num, nome, nome_en, dif, agua_flag, cur, img_name, img_size):
                         for gz in np.arange(cz - rr, cz + rr, st):
                             if (gx-cx)**2 + (gz-cz)**2 <= rr*rr: samp.append((gx, gz))
             samp = samp[::max(1, len(samp)//600)]
-            ts = [] if raw.get('textKey') else [terrain_at(s_, base, [a for a in after if a['type'] != 0]) for s_ in samp]
+            ts = [] if (raw.get('textKey') or r['cls'] == 'RegenRemovable') else [terrain_at(s_, base, [a for a in after if a['type'] != 0]) for s_ in samp]
             if ts:
                 vals, cnt = np.unique(ts, return_counts=True)
                 item['vira_depois_de_remover'] = ', '.join(f'{TNH[v]} ({round(100*c/len(ts))}%)' for v, c in sorted(zip(vals, cnt), key=lambda x: -x[1]) if round(100*c/len(ts)) >= 1)

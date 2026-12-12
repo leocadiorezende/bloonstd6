@@ -52,9 +52,11 @@ def extract(bundle):
         if n=='Area':
             d=o.read_typetree(); W=world(tid)
             polys=[[ vis(W@np.array([p['x'],p['y'],p['z'],1])) for p in poly['points']] for poly in d['polygons']]
+            ys=[float((W@np.array([p['x'],p['y'],p['z'],1]))[1]) for poly in d['polygons'] for p in poly['points']]
+            hgt=d.get('height')
             out['areas'].append({'name':name(tid),'type':d['type'],'blocker':d['isBlocker'],'disabled':d['isDisabled'],'active':active_chain(tid),
               'circles':[[c['position']['x'],-c['position']['y'],c['radius']] for c in d.get('blockerCircles',[])],'pid':o.path_id,
-              'filterSets':d['filterInTowerSets'],'polys':polys,'gopath':fullpath(tid)})
+              'filterSets':d['filterInTowerSets'],'sizes':d.get('filterInTowerSizes',''),'excl':d.get('filterOutSpecificTowers',''),'polys':polys,'gopath':fullpath(tid),'ymin':min(ys) if ys else 0,'ymax':max(ys) if ys else 0})
         elif n=='Path':
             d=o.read_typetree()
             # children transforms = nodes (recursively first level)

@@ -22,12 +22,12 @@ class M:
         return r['m_PathID'] if r and r.get('m_PathID') else None
 
     # ---------- triggers ----------
-    def trig_text(s, tp):
+    def trig_text(s, tp, once=False):
         c = s.cls.get(tp); d = s.mbs.get(tp, {})
         if c == 'AfterRoundTrigger':
             if d.get('usePrimeNumbers'): return 'depois de cada rodada de número primo (2, 3, 5, 7, 11...)'
             r, n = d['round'], d['everyNthRound']
-            if n and n > 0:
+            if n and n > 0 and not once:
                 return f'depois da rodada {r} e de novo a cada {n} rodada(s)' if n > 1 else f'depois de cada rodada, a partir da rodada {r}'
             return f'depois da rodada {r}' + (' (se você começar depois dela, acontece logo no início)' if d.get('triggerOnceIfRoundMissed') else '')
         if c == 'StartRoundTrigger':
@@ -54,7 +54,7 @@ class M:
         if c == 'TowerPlacedTrigger': return 'quando você coloca um macaco' + (f' ({json.dumps({k:v for k,v in d.items() if k not in("m_GameObject",)}, default=str)[:80]})' if False else '')
         if c == 'LivesLowerThanTrigger': return f'quando suas vidas ficam abaixo de {d.get("lives")}'
         if c == 'BloonsPoppedTrigger': return f'depois de estourar {d.get("count", d.get("bloonsPopped", "?"))} balões'
-        if c == 'PreBloonSpawnTrigger': return 'logo antes de nascer um balão'
+        if c == 'PreBloonSpawnTrigger': return {'Boss': 'quando vai nascer o primeiro chefão', 'Moabs': 'quando vai nascer o primeiro MOAB'}.get(d.get('bloonTag'), 'logo antes de nascer um balão')
         if c == 'RepeatableTrigger': return 'repetidamente'
         if c == 'TowerInAreaTrigger': return 'quando há macaco numa área específica'
         if c == 'OnProjectileHitTrigger': return 'quando um projétil acerta um objeto do mapa'
@@ -95,7 +95,7 @@ class M:
         return evs
 
     def when_text(s, e, idx):
-        parts = [s.trig_text(t) for t in e['triggers']]
+        parts = [s.trig_text(t, e['once']) for t in e['triggers']]
         w = (' e '.join(parts) if e['all'] else ' ou '.join(parts)) or '(sem gatilho)'
         if e['off'] and e['ligado_por']:
             w += ' — mas só vale depois que outro evento libera (' + '; '.join(s.when_text(idx[p], idx) for p in e['ligado_por'][:1] if p != e['pid']) + ')'
