@@ -148,6 +148,6 @@ Diga o que está errado e o valor certo. Exemplo: *"o preço do Bloonscrapper é
 ## 5. Dúvidas comuns
 
 - **O site não mostra as minhas marcações em outro computador.** Elas ficam salvas no navegador onde você marcou.
-- **Os preços estão diferentes do jogo.** Confira a dificuldade nos botões lá em cima, à direita (Fácil, Médio, Difícil, Impoppable). O site todo usa essa dificuldade.
+- **Os preços estão diferentes do jogo.** Confira a dificuldade nos botões lá em cima, à direita (Fácil, Médio, Difícil, Inestourável). O site todo usa essa dificuldade.
 - **Um mapa não tem posição sugerida.** Só o Monkey Meadow tem o caminho desenhado. Mande um print do mapa pro assistente pra ele desenhar o caminho.
 - **Os dados são de qual versão do jogo?** 58.2 (aparece no rodapé do site).

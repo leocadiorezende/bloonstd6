@@ -41,11 +41,11 @@ function termosDe(nome: { en: string; pt: string }, extra: string[] = []): strin
 }
 const APELIDOS_MACACO: Record<string, string[]> = {
   'dart-monkey': ['dart', 'dardo'], 'boomerang-monkey': ['boomerang', 'bumerangue', 'rang'], 'super-monkey': ['super macaco', 'super monkey', 'sup'],
-  'monkey-village': ['vila', 'village', 'vilarejo'], 'banana-farm': ['fazenda', 'farm', 'bananeira'], 'ninja-monkey': ['ninja'], 'sniper-monkey': ['sniper'],
-  'wizard-monkey': ['wizard', 'mago'], 'heli-pilot': ['heli', 'helicoptero'], 'monkey-ace': ['ace', 'aviao'], 'monkey-sub': ['sub', 'submarino'],
-  'monkey-buccaneer': ['buccaneer', 'pirata', 'barco'], 'tack-shooter': ['tack', 'tachinha'], 'glue-gunner': ['glue', 'cola'], 'ice-monkey': ['ice', 'gelo'],
-  'bomb-shooter': ['bomb', 'bomba', 'canhao'], 'dartling-gunner': ['dartling', 'metralhadora'], 'mortar-monkey': ['mortar', 'morteiro'], 'engineer-monkey': ['engineer', 'engenheiro'],
-  'spike-factory': ['spike', 'espinhos', 'fabrica de espinhos'], 'beast-handler': ['beast', 'domador'], alchemist: ['alquimista', 'alch'], druid: ['druida', 'druid'],
+  'monkey-village': ['vila', 'village', 'vilarejo'], 'banana-farm': ['fazenda', 'farm', 'bananeira', 'fazenda de bananas'], 'ninja-monkey': ['ninja'], 'sniper-monkey': ['sniper'],
+  'wizard-monkey': ['wizard', 'mago'], 'heli-pilot': ['heli', 'helicoptero', 'piloto de helicoptero'], 'monkey-ace': ['ace', 'aviao', 'macaco aviador'], 'monkey-sub': ['sub', 'submarino', 'macaco submarino'],
+  'monkey-buccaneer': ['buccaneer', 'pirata', 'barco', 'bucaneiro'], 'tack-shooter': ['tack', 'tachinha', 'atirador de tachinhas'], 'glue-gunner': ['glue', 'cola', 'atirador de cola'], 'ice-monkey': ['ice', 'gelo'],
+  'bomb-shooter': ['bomb', 'bomba', 'canhao', 'canhao de bombas'], 'dartling-gunner': ['dartling', 'metralhadora', 'metralhadora de dardos'], 'mortar-monkey': ['mortar', 'morteiro'], 'engineer-monkey': ['engineer', 'engenheiro'],
+  'spike-factory': ['spike', 'espinhos', 'fabrica de espinhos', 'usina'], 'beast-handler': ['beast', 'domador', 'treinador de feras'], alchemist: ['alquimista', 'alch'], druid: ['druida', 'druid'], mermonkey: ['sereio', 'macaco sereio', 'mermonkey'], skywarden: ['guardiao do ceu', 'skywarden'], bloonscrapper: ['aspira baloes', 'sucateiro', 'bloonscrapper'], desperado: ['desperado', 'pistoleiro'],
 };
 const MACACOS_T: Ente<Macaco>[] = MACACOS.map((m) => ({ item: m, termos: termosDe(m.nome, APELIDOS_MACACO[m.id]) }));
 const HEROIS_T: Ente<Heroi>[] = HEROIS.map((h) => ({ item: h, termos: termosDe(h.nome) }));
@@ -106,7 +106,7 @@ function respostaCapacidade(caps: string[], dif: Dificuldade): Bloco[] {
     };
   });
 }
-const NOME_DIF: Record<Dificuldade, string> = { easy: 'Fácil', medium: 'Médio', hard: 'Difícil', impoppable: 'Impoppable' };
+const NOME_DIF: Record<Dificuldade, string> = { easy: 'Fácil', medium: 'Médio', hard: 'Difícil', impoppable: 'Inestourável' };
 
 function propsDaPergunta(q: string) {
   const p: string[] = [];
@@ -147,7 +147,7 @@ function respostaMacaco(m: Macaco, q: string, dif: Dificuldade): Bloco {
   const capsBase = CAPS_TODAS.filter((k) => m.capacidades[k]).map((k) => INFO_CAP_NOMES[k]);
   const paragrafos = [
     `${m.nome.pt} (${m.nome.en}) · categoria ${m.categoria} · coloca ${m.onde_coloca === 'agua' ? 'na água' : m.onde_coloca === 'ambos' ? 'na terra ou na água' : 'na terra'}.`,
-    `Preço base: Fácil ${fmtDinheiro(m.preco.easy)} · Médio ${fmtDinheiro(m.preco.medium)} · Difícil ${fmtDinheiro(m.preco.hard)} · Impoppable ${fmtDinheiro(m.preco.impoppable)}.`,
+    `Preço base: Fácil ${fmtDinheiro(m.preco.easy)} · Médio ${fmtDinheiro(m.preco.medium)} · Difícil ${fmtDinheiro(m.preco.hard)} · Inestourável ${fmtDinheiro(m.preco.impoppable)}.`,
     `Sem upgrade estoura: ${capsBase.join(', ') || 'só balões comuns'}${m.capacidades.camo ? '' : ' (não vê Camo)'}.`,
   ];
   if (cpM) {
@@ -176,7 +176,7 @@ function respostaUpgrade(a: UpgradeAchado, dif: Dificuldade): Bloco {
     titulo: `⬆ ${nomeComEn(u.nome)}`,
     paragrafos: [
       `Upgrade do ${m.nome.pt}: tier ${u.tier} do caminho ${CAMINHO[caminho]} (${cp.join('-')}).`,
-      `Preço só do upgrade: Fácil ${fmtDinheiro(u.preco.easy)} · Médio ${fmtDinheiro(u.preco.medium)} · Difícil ${fmtDinheiro(u.preco.hard)} · Impoppable ${fmtDinheiro(u.preco.impoppable)}. Macaco + caminho até aqui no ${NOME_DIF[dif]}: ${fmtDinheiro(precoTotal(m, cp, dif))}.`,
+      `Preço só do upgrade: Fácil ${fmtDinheiro(u.preco.easy)} · Médio ${fmtDinheiro(u.preco.medium)} · Difícil ${fmtDinheiro(u.preco.hard)} · Inestourável ${fmtDinheiro(u.preco.impoppable)}. Macaco + caminho até aqui no ${NOME_DIF[dif]}: ${fmtDinheiro(precoTotal(m, cp, dif))}.`,
       `O que faz: ${u.efeito}`,
       u.ganha.length ? `Passa a ter: ${u.ganha.map((g) => INFO_CAP_NOMES[g] || g).join(', ')}.` : '',
       u.habilidade ? `Habilidade: ${u.habilidade}.` : '',
@@ -240,12 +240,12 @@ function respostaMK(p: PontoMK): Bloco {
 
 function respostaXP(): Bloco {
   const soma = (a: number, b: number) => RODADAS.filter((r) => r.rodada >= a && r.rodada <= b).reduce((s, r) => s + r.xp, 0);
-  const modos: [string, number, number][] = [['Fácil (1–40)', 1, 40], ['Médio (1–60)', 1, 60], ['Difícil (3–80)', 3, 80], ['Impoppable / CHIMPS (6–100)', 6, 100]];
+  const modos: [string, number, number][] = [['Fácil (1–40)', 1, 40], ['Médio (1–60)', 1, 60], ['Difícil (3–80)', 3, 80], ['Inestourável (Impoppable) / CHIMPS (6–100)', 6, 100]];
   const b = REGRAS_XP.bonus_mapa;
   return {
     titulo: '⭐ XP de conta',
     paragrafos: [
-      'O XP de conta vem das rodadas vencidas, vezes o bônus da dificuldade do mapa (Iniciante 1×, Intermediário 1,1×, Avançado 1,2×, Expert 1,3×). O que dá mais XP: mapa Expert em Impoppable ou CHIMPS.',
+      'O XP de conta vem das rodadas vencidas, vezes o bônus da dificuldade do mapa (Iniciante 1×, Intermediário 1,1×, Avançado 1,2×, Expert 1,3×). O que dá mais XP: mapa Expert em Inestourável (Impoppable) ou CHIMPS.',
       'A tela Mapas tem o guia completo de XP.',
     ],
     tabela: {

@@ -35,11 +35,16 @@ export interface Caminho {
   upgrades: Upgrade[];
 }
 
+/** Espaço que o macaco ocupa no chão, em unidades do mapa (círculo ou retângulo centrado nele). */
+export type Tamanho = { formato: 'circulo'; raio: number } | { formato: 'retangulo'; largura_x: number; largura_z: number };
+
 export interface Macaco extends ComVerificar {
   id: string;
   nome: Nome;
   categoria: Categoria;
   onde_coloca: 'terra' | 'agua' | 'ambos';
+  tamanho?: Tamanho; // espaço no chão (arquivos do jogo)
+  tamanho_upgrades?: { versao: string; tamanho: Tamanho; onde_coloca: 'terra' | 'agua' | 'ambos' }[];
   preco: Preco;
   tipo_dano: string[];
   stats: Stats;
@@ -63,7 +68,8 @@ export interface Heroi extends ComVerificar {
   id: string;
   nome: Nome;
   estilo: string;
-  onde_coloca: 'terra' | 'agua';
+  onde_coloca: 'terra' | 'agua' | 'ambos';
+  tamanho?: Tamanho;
   preco: Preco;
   capacidades: Partial<Record<Cap, boolean>>;
   stats: Stats;

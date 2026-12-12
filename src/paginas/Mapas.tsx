@@ -15,7 +15,7 @@ const BONUS: Record<DificuldadeMapa, number> = { Beginner: 1, Intermediate: 1.1,
 
 // Modos e rodadas (docs/regras-base.md, seção 7)
 const MODOS = [
-  { nome: 'Impoppable ou CHIMPS', de: 6, ate: 100 },
+  { nome: 'Inestourável ou CHIMPS', de: 6, ate: 100 },
   { nome: 'Difícil (Standard, Magic Only, Double HP, Half Cash, ABR)', de: 3, ate: 80 },
   { nome: 'Médio (Standard, Military Only, Reverse, Apopalypse)', de: 1, ate: 60 },
   { nome: 'Fácil (Standard, Primary Only)', de: 1, ate: 40 },
@@ -49,7 +49,7 @@ function GuiaXP() {
             </tbody>
           </table>
           <ul className="mt-3 list-disc space-y-1 pl-5 text-sm font-semibold">
-            <li><b>Mais XP de conta:</b> Impoppable ou CHIMPS em mapa Expert (cerca de 300 mil XP por partida). Depois Advanced e Intermediate.</li>
+            <li><b>Mais XP de conta:</b> Inestourável (Impoppable) ou CHIMPS em mapa Expert (cerca de 300 mil XP por partida). Depois Advanced e Intermediate.</li>
             <li><b>Evite o Freeplay</b> pra farmar: depois de vencer, o XP cai pra 30% e, depois da rodada 100, pra 10%.</li>
             <li><b>Pra quem está começando (XP de macaco):</b> o XP de cada rodada é dividido entre os macacos pelo dinheiro gasto em cada um. Monte uma base barata que vença sozinha e gaste o resto no macaco que você quer upar — quase todo o XP vai pra ele. O herói não divide o XP.</li>
             <li>O Monkey Knowledge <i>Monkey Education</i> dá +8% de XP pras torres.</li>

@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import { pagina, modulo, infobox, limparWiki, htmlParaTexto } from './wiki.mjs';
 import { TORRES, paginaTorre, upgradesDoWikitext } from './baixar-torres.mjs';
+import { aplicarTorre, precoPorDificuldade } from './dados-jogo.mjs';
 
 const VERSAO = '58.2';
 const HOJE = new Date().toISOString().slice(0, 10);
@@ -16,16 +17,9 @@ for (const m of mod.conteudo.matchAll(/prices\["([^"]+)"\] = \{\s*\{([^}]*)\},\s
   const lista = (s) => s.split(',').map((x) => Number(x.trim())).filter((x) => !Number.isNaN(x));
   precosWiki[m[1]] = { caminhos: [lista(m[2]), lista(m[3]), lista(m[4])], base: lista(m[5])[0] };
 }
-// Mesma regra do wiki (função RoundToFive do Module:PricesBTD6)
-function arred5(x) {
-  let n = Math.floor(x) + 2.5;
-  let r = n % 10;
-  if (r > 5) r -= 5;
-  return n - r;
-}
-const porDificuldade = (medium) => ({
-  easy: arred5(medium * 0.85), medium, hard: arred5(medium * 1.08), impoppable: arred5(medium * 1.2),
-});
+// Preço por dificuldade na regra do jogo (Impoppable = 1,08 × 1,12; empate no arredondamento vai pro par).
+// A regra RoundToFive do wiki (× 1,2 no Impoppable) dava até $25 de diferença.
+const porDificuldade = precoPorDificuldade;
 
 // ---------- tipos de dano -> o que estoura (tabela "Damage Types" do wiki) ----------
 // colunas: black, white, lead, purple, frozen
@@ -251,8 +245,11 @@ for (const nome of TORRES) {
   });
 }
 
+// nome oficial em português, tamanho no chão, onde coloca e preço base: arquivos do jogo (scripts/dados-jogo.mjs)
+for (const m of macacos) if (!aplicarTorre(m)) avisos.push(`${m.nome.en}: não está no BloonsTD6-mapas/dados-gerais.json`);
+
 const saida = {
-  _sobre: 'Macacos do Bloons TD 6. Pode editar à mão. Preço Medium: Module:PricesBTD6/data do Bloons Wiki; Easy/Hard/Impoppable = Medium × 0,85 / 1,08 / 1,20 arredondado pra múltiplo de 5 (mesma regra do wiki). Stats e o que cada upgrade estoura vêm do quadro de cada upgrade no wiki (valores do upgrade sozinho, sem outros caminhos). "moab": true quer dizer que tem algum ataque que causa dano; não quer dizer que é forte contra MOAB.',
+  _sobre: 'Macacos do Bloons TD 6. Pode editar à mão. Nome em português, tamanho no chão ("tamanho", em unidades do mapa), onde coloca e preço base: arquivos do jogo (BloonsTD6-mapas/dados-gerais.json). Preço dos upgrades no Medium: Module:PricesBTD6/data do Bloons Wiki; Easy/Hard/Impoppable = Medium × 0,85 / 1,08 / 1,2096 arredondado pro múltiplo de 5 mais próximo (empate vai pro par), regra do jogo. Stats e o que cada upgrade estoura vêm do quadro de cada upgrade no wiki (valores do upgrade sozinho, sem outros caminhos). "moab": true quer dizer que tem algum ataque que causa dano; não quer dizer que é forte contra MOAB.',
   versao_jogo: VERSAO,
   consultado_em: HOJE,
   precos_wiki_editados_em: mod.editado_em,

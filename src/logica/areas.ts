@@ -1,11 +1,13 @@
 // Áreas do mapa (dados tirados dos arquivos do jogo, em data/areas/<id>.json):
 // onde é pista, água, terra ou proibido, e onde cabe cada macaco.
 // Coordenadas do jogo: x de -155 (esquerda) a 155 (direita), z de -115 (baixo) a 115 (cima).
-import type { AreasMapa, CaminhoMapa } from '../tipos';
+import type { AreasMapa, CaminhoMapa, Tamanho } from '../tipos';
 
 export const X_MIN = -155, X_MAX = 155, Z_MIN = -115, Z_MAX = 115;
-/** Raio que cada macaco ocupa no chão, até chegar o tamanho de cada um tirado do jogo. */
-export const RAIO_PROVISORIO = 7;
+/** Tamanho usado quando o macaco não tem "tamanho" no towers.json/heroes.json (o mais comum no jogo). */
+export const TAMANHO_PADRAO: Tamanho = { formato: 'circulo', raio: 7 };
+const meia = (t: Tamanho): [number, number] => (t.formato === 'circulo' ? [t.raio, t.raio] : [t.largura_x / 2, t.largura_z / 2]);
+export const textoTamanho = (t: Tamanho) => (t.formato === 'circulo' ? `círculo de raio ${t.raio}` : `retângulo ${t.largura_x} × ${t.largura_z}`);
 const PASSO = 2; // distância entre os lugares testados (unidades do jogo)
 
 /** Coordenada do jogo -> % da imagem do mapa (conferido no Monkey Meadow contra o caminho traçado à mão). */
@@ -43,13 +45,26 @@ function dentroPoligono(x: number, z: number, p: [number, number][]) {
 }
 
 export type Onde = 'terra' | 'agua' | 'ambos';
-export interface Ocupado { x: number; z: number; r: number }
+export interface Ocupado { x: number; z: number; tamanho: Tamanho }
+
+/** Se dois macacos se sobrepõem (círculo com círculo, retângulo com retângulo ou círculo com retângulo). */
+export function encostam(a: Ocupado, b: Ocupado): boolean {
+  const ta = a.tamanho, tb = b.tamanho;
+  if (ta.formato === 'circulo' && tb.formato === 'circulo') return (a.x - b.x) ** 2 + (a.z - b.z) ** 2 < (ta.raio + tb.raio) ** 2 - 1e-9;
+  if (ta.formato === 'retangulo' && tb.formato === 'retangulo') {
+    return Math.abs(a.x - b.x) < (ta.largura_x + tb.largura_x) / 2 - 1e-9 && Math.abs(a.z - b.z) < (ta.largura_z + tb.largura_z) / 2 - 1e-9;
+  }
+  const [c, r] = ta.formato === 'circulo' ? [a, b] : [b, a];
+  const raio = (c.tamanho as { raio: number }).raio, [mx, mz] = meia(r.tamanho);
+  const px = Math.max(r.x - mx, Math.min(c.x, r.x + mx)), pz = Math.max(r.z - mz, Math.min(c.z, r.z + mz));
+  return (c.x - px) ** 2 + (c.z - pz) ** 2 < raio * raio - 1e-9;
+}
 export interface Posicionador {
   /** Melhor lugar livre pra um macaco: o que alcança mais pista (alcance null = infinito: um lugar fora do caminho dos outros). */
-  escolher(onde: Onde, raio: number, alcance: number | null, ocupados: Ocupado[]): [number, number] | null;
+  escolher(onde: Onde, tamanho: Tamanho, alcance: number | null, ocupados: Ocupado[]): [number, number] | null;
   terreno(x: number, z: number): Terreno;
   /** Se um macaco desse tamanho cabe nesse ponto (sem contar os outros macacos). */
-  cabe(onde: Onde, raio: number, x: number, z: number): boolean;
+  cabe(onde: Onde, tamanho: Tamanho, x: number, z: number): boolean;
   temAgua: boolean;
 }
 
@@ -98,25 +113,29 @@ export function criarPosicionador(a: AreasMapa): Posicionador {
   }
 
   const permitido = (onde: Onde) => (onde === 'agua' ? [COD.agua] : onde === 'ambos' ? [COD.agua, COD.terra] : [COD.terra]);
-  const offsets = new Map<number, [number, number][]>();
-  const deslocamentos = (r: number) => {
-    if (!offsets.has(r)) {
-      const o: [number, number][] = [];
-      for (let dz = -Math.ceil(r); dz <= Math.ceil(r); dz++) for (let dx = -Math.ceil(r); dx <= Math.ceil(r); dx++) if (dx * dx + dz * dz <= r * r) o.push([dx, dz]);
-      offsets.set(r, o);
+  const offsets = new Map<string, [number, number][]>();
+  const deslocamentos = (t: Tamanho) => {
+    const k = JSON.stringify(t);
+    if (!offsets.has(k)) {
+      const [mx, mz] = meia(t), o: [number, number][] = [];
+      for (let dz = -Math.floor(mz); dz <= Math.floor(mz); dz++) for (let dx = -Math.floor(mx); dx <= Math.floor(mx); dx++) {
+        if (t.formato === 'circulo' ? dx * dx + dz * dz <= t.raio * t.raio : true) o.push([dx, dz]);
+      }
+      offsets.set(k, o);
     }
-    return offsets.get(r)!;
+    return offsets.get(k)!;
   };
-  const cabe = (onde: Onde, r: number, x: number, z: number) => {
-    if (x - r < X_MIN || x + r > X_MAX || z - r < Z_MIN || z + r > Z_MAX) return false;
+  const cabe = (onde: Onde, t: Tamanho, x: number, z: number) => {
+    const [mx, mz] = meia(t);
+    if (x - mx < X_MIN || x + mx > X_MAX || z - mz < Z_MIN || z + mz > Z_MAX) return false;
     const ok = permitido(onde);
-    return deslocamentos(r).every(([dx, dz]) => ok.includes(codEm(x + dx, z + dz)));
+    return deslocamentos(t).every(([dx, dz]) => ok.includes(codEm(x + dx, z + dz)));
   };
 
   const validos = new Map<string, number[]>();
-  const lugaresValidos = (onde: Onde, r: number) => {
-    const k = `${onde}:${r}`;
-    if (!validos.has(k)) validos.set(k, cx.map((_, i) => i).filter((i) => cabe(onde, r, cx[i], cz[i])));
+  const lugaresValidos = (onde: Onde, t: Tamanho) => {
+    const k = `${onde}:${JSON.stringify(t)}`;
+    if (!validos.has(k)) validos.set(k, cx.map((_, i) => i).filter((i) => cabe(onde, t, cx[i], cz[i])));
     return validos.get(k)!;
   };
   const coberturas = new Map<number, Uint16Array>();
@@ -137,13 +156,13 @@ export function criarPosicionador(a: AreasMapa): Posicionador {
     temAgua: a.terreno_padrao === 'agua' || ras.includes(COD.agua),
     terreno: (x, z) => NOME[codEm(x, z)],
     cabe,
-    escolher(onde, raio, alcance, ocupados) {
-      const lugares = lugaresValidos(onde, raio);
+    escolher(onde, tamanho, alcance, ocupados) {
+      const lugares = lugaresValidos(onde, tamanho);
       const perto = alcance === null ? cobertura(30) : cobertura(alcance);
       const longe = alcance === null ? cobertura(55) : null;
       let melhor = -1, nota = -Infinity;
       for (const i of lugares) {
-        if (ocupados.some((o) => (cx[i] - o.x) ** 2 + (cz[i] - o.z) ** 2 < (o.r + raio) ** 2)) continue;
+        if (ocupados.some((o) => encostam(o, { x: cx[i], z: cz[i], tamanho }))) continue;
         // alcance infinito: fora do alcance de 30 da pista (deixa os lugares bons pros outros), mas não no canto do mapa
         const n = alcance === null ? (perto[i] === 0 ? 100000 : 0) + longe![i] : perto[i];
         if (n > nota) { nota = n; melhor = i; }

@@ -1,5 +1,5 @@
 {
-  "_sobre": "Heróis do Bloons TD 6. Preço: quadro do herói no Bloons Wiki (preço normal, sem Hero Favors). \"xp\" de cada nível = XP de herói pra chegar nele (tabela do wiki). Nome em PT: o jogo usa os mesmos nomes próprios, mas não consegui confirmar.",
+  "_sobre": "Heróis do Bloons TD 6. Nome em português, tamanho no chão, onde coloca e preço (sem Hero Favors): arquivos do jogo (BloonsTD6-mapas/dados-gerais.json). Níveis e \"xp\" de cada nível (XP de herói pra chegar nele): Bloons Wiki.",
   "versao_jogo": "58.2",
   "consultado_em": "2026-12-12",
   "herois": [
@@ -15,7 +15,7 @@
         "easy": 460,
         "medium": 540,
         "hard": 585,
-        "impoppable": 650
+        "impoppable": 655
       },
       "capacidades": {
         "camo": false,
@@ -229,13 +229,17 @@
       ],
       "fontes": [
         "docs/regras-base.md",
-        "https://bloons.fandom.com/wiki/Quincy_(BTD6)"
+        "https://bloons.fandom.com/wiki/Quincy_(BTD6)",
+        "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [
-        "nome.pt",
         "capacidades"
-      ]
+      ],
+      "tamanho": {
+        "formato": "circulo",
+        "raio": 7
+      }
     },
     {
       "id": "gwendolin",
@@ -249,7 +253,7 @@
         "easy": 615,
         "medium": 725,
         "hard": 785,
-        "impoppable": 870
+        "impoppable": 875
       },
       "capacidades": {
         "camo": false,
@@ -463,13 +467,17 @@
       ],
       "fontes": [
         "docs/regras-base.md",
-        "https://bloons.fandom.com/wiki/Gwendolin_(BTD6)"
+        "https://bloons.fandom.com/wiki/Gwendolin_(BTD6)",
+        "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [
-        "nome.pt",
         "capacidades"
-      ]
+      ],
+      "tamanho": {
+        "formato": "circulo",
+        "raio": 7
+      }
     },
     {
       "id": "striker-jones",
@@ -483,7 +491,7 @@
         "easy": 595,
         "medium": 700,
         "hard": 755,
-        "impoppable": 840
+        "impoppable": 845
       },
       "capacidades": {
         "camo": false,
@@ -701,13 +709,17 @@
       ],
       "fontes": [
         "docs/regras-base.md",
-        "https://bloons.fandom.com/wiki/Striker_Jones_(BTD6)"
+        "https://bloons.fandom.com/wiki/Striker_Jones_(BTD6)",
+        "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [
-        "nome.pt",
         "capacidades"
-      ]
+      ],
+      "tamanho": {
+        "formato": "circulo",
+        "raio": 7
+      }
     },
     {
       "id": "obyn-greenfoot",
@@ -721,7 +733,7 @@
         "easy": 550,
         "medium": 650,
         "hard": 700,
-        "impoppable": 780
+        "impoppable": 785
       },
       "capacidades": {
         "camo": false,
@@ -935,19 +947,23 @@
       ],
       "fontes": [
         "docs/regras-base.md",
-        "https://bloons.fandom.com/wiki/Obyn_Greenfoot_(BTD6)"
+        "https://bloons.fandom.com/wiki/Obyn_Greenfoot_(BTD6)",
+        "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [
-        "nome.pt",
         "capacidades"
-      ]
+      ],
+      "tamanho": {
+        "formato": "circulo",
+        "raio": 7
+      }
     },
     {
       "id": "captain-churchill",
       "nome": {
         "en": "Captain Churchill",
-        "pt": "Captain Churchill"
+        "pt": "Capitão Churchill"
       },
       "estilo": "Tanque, muito forte contra MOABs",
       "onde_coloca": "terra",
@@ -955,7 +971,7 @@
         "easy": 1700,
         "medium": 2000,
         "hard": 2160,
-        "impoppable": 2400
+        "impoppable": 2420
       },
       "capacidades": {
         "camo": false,
@@ -1169,13 +1185,17 @@
       ],
       "fontes": [
         "docs/regras-base.md",
-        "https://bloons.fandom.com/wiki/Captain_Churchill_(BTD6)"
+        "https://bloons.fandom.com/wiki/Captain_Churchill_(BTD6)",
+        "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [
-        "nome.pt",
         "capacidades"
-      ]
+      ],
+      "tamanho": {
+        "formato": "circulo",
+        "raio": 8
+      }
     },
     {
       "id": "benjamin",
@@ -1189,7 +1209,7 @@
         "easy": 1020,
         "medium": 1200,
         "hard": 1295,
-        "impoppable": 1440
+        "impoppable": 1450
       },
       "capacidades": {
         "camo": false,
@@ -1409,12 +1429,15 @@
       ],
       "fontes": [
         "docs/regras-base.md",
-        "https://bloons.fandom.com/wiki/Benjamin_(BTD6)"
+        "https://bloons.fandom.com/wiki/Benjamin_(BTD6)",
+        "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)"
       ],
-      "verificar": true,
-      "verificar_campos": [
-        "nome.pt"
-      ]
+      "verificar": false,
+      "verificar_campos": [],
+      "tamanho": {
+        "formato": "circulo",
+        "raio": 7
+      }
     },
     {
       "id": "ezili",
@@ -1425,10 +1448,10 @@
       "estilo": "Vudu, dano em MOABs por porcentagem",
       "onde_coloca": "terra",
       "preco": {
-        "easy": 510,
-        "medium": 600,
-        "hard": 650,
-        "impoppable": 720
+        "easy": 470,
+        "medium": 550,
+        "hard": 595,
+        "impoppable": 665
       },
       "capacidades": {
         "camo": true,
@@ -1648,13 +1671,17 @@
       ],
       "fontes": [
         "docs/regras-base.md",
-        "https://bloons.fandom.com/wiki/Ezili_(BTD6)"
+        "https://bloons.fandom.com/wiki/Ezili_(BTD6)",
+        "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [
-        "nome.pt",
         "capacidades"
-      ]
+      ],
+      "tamanho": {
+        "formato": "circulo",
+        "raio": 6
+      }
     },
     {
       "id": "pat-fusty",
@@ -1663,12 +1690,12 @@
         "pt": "Pat Fusty"
       },
       "estilo": "Sapo gigante, apoio e controle",
-      "onde_coloca": "terra",
+      "onde_coloca": "ambos",
       "preco": {
         "easy": 680,
         "medium": 800,
         "hard": 865,
-        "impoppable": 960
+        "impoppable": 970
       },
       "capacidades": {
         "camo": false,
@@ -1880,13 +1907,17 @@
       ],
       "fontes": [
         "docs/regras-base.md",
-        "https://bloons.fandom.com/wiki/Pat_Fusty_(BTD6)"
+        "https://bloons.fandom.com/wiki/Pat_Fusty_(BTD6)",
+        "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [
-        "nome.pt",
         "capacidades"
-      ]
+      ],
+      "tamanho": {
+        "formato": "circulo",
+        "raio": 8
+      }
     },
     {
       "id": "adora",
@@ -1900,7 +1931,7 @@
         "easy": 850,
         "medium": 1000,
         "hard": 1080,
-        "impoppable": 1200
+        "impoppable": 1210
       },
       "capacidades": {
         "camo": false,
@@ -2116,19 +2147,23 @@
       ],
       "fontes": [
         "docs/regras-base.md",
-        "https://bloons.fandom.com/wiki/Adora_(BTD6)"
+        "https://bloons.fandom.com/wiki/Adora_(BTD6)",
+        "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [
-        "nome.pt",
         "capacidades"
-      ]
+      ],
+      "tamanho": {
+        "formato": "circulo",
+        "raio": 7
+      }
     },
     {
       "id": "admiral-brickell",
       "nome": {
         "en": "Admiral Brickell",
-        "pt": "Admiral Brickell"
+        "pt": "Almirante Brickell"
       },
       "estilo": "Naval, buff em torres de água, minas",
       "onde_coloca": "agua",
@@ -2136,7 +2171,7 @@
         "easy": 765,
         "medium": 900,
         "hard": 970,
-        "impoppable": 1080
+        "impoppable": 1090
       },
       "capacidades": {
         "camo": false,
@@ -2357,13 +2392,17 @@
       ],
       "fontes": [
         "docs/regras-base.md",
-        "https://bloons.fandom.com/wiki/Admiral_Brickell_(BTD6)"
+        "https://bloons.fandom.com/wiki/Admiral_Brickell_(BTD6)",
+        "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [
-        "nome.pt",
         "capacidades"
-      ]
+      ],
+      "tamanho": {
+        "formato": "circulo",
+        "raio": 7
+      }
     },
     {
       "id": "etienne",
@@ -2377,7 +2416,7 @@
         "easy": 550,
         "medium": 650,
         "hard": 700,
-        "impoppable": 780
+        "impoppable": 785
       },
       "capacidades": {
         "camo": false,
@@ -2596,13 +2635,17 @@
       ],
       "fontes": [
         "docs/regras-base.md",
-        "https://bloons.fandom.com/wiki/Etienne_(BTD6)"
+        "https://bloons.fandom.com/wiki/Etienne_(BTD6)",
+        "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [
-        "nome.pt",
         "capacidades"
-      ]
+      ],
+      "tamanho": {
+        "formato": "circulo",
+        "raio": 7
+      }
     },
     {
       "id": "sauda",
@@ -2616,7 +2659,7 @@
         "easy": 510,
         "medium": 600,
         "hard": 650,
-        "impoppable": 720
+        "impoppable": 725
       },
       "capacidades": {
         "camo": true,
@@ -2832,13 +2875,17 @@
       ],
       "fontes": [
         "docs/regras-base.md",
-        "https://bloons.fandom.com/wiki/Sauda_(BTD6)"
+        "https://bloons.fandom.com/wiki/Sauda_(BTD6)",
+        "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [
-        "nome.pt",
         "capacidades"
-      ]
+      ],
+      "tamanho": {
+        "formato": "circulo",
+        "raio": 7
+      }
     },
     {
       "id": "psi",
@@ -2852,7 +2899,7 @@
         "easy": 850,
         "medium": 1000,
         "hard": 1080,
-        "impoppable": 1200
+        "impoppable": 1210
       },
       "capacidades": {
         "camo": true,
@@ -3070,13 +3117,17 @@
       ],
       "fontes": [
         "docs/regras-base.md",
-        "https://bloons.fandom.com/wiki/Psi"
+        "https://bloons.fandom.com/wiki/Psi",
+        "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [
-        "nome.pt",
         "capacidades"
-      ]
+      ],
+      "tamanho": {
+        "formato": "circulo",
+        "raio": 7
+      }
     },
     {
       "id": "geraldo",
@@ -3090,7 +3141,7 @@
         "easy": 640,
         "medium": 750,
         "hard": 810,
-        "impoppable": 900
+        "impoppable": 905
       },
       "capacidades": {
         "camo": false,
@@ -3298,13 +3349,17 @@
       ],
       "fontes": [
         "docs/regras-base.md",
-        "https://bloons.fandom.com/wiki/Geraldo"
+        "https://bloons.fandom.com/wiki/Geraldo",
+        "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [
-        "nome.pt",
         "capacidades"
-      ]
+      ],
+      "tamanho": {
+        "formato": "circulo",
+        "raio": 7
+      }
     },
     {
       "id": "corvus",
@@ -3318,7 +3373,7 @@
         "easy": 1125,
         "medium": 1325,
         "hard": 1430,
-        "impoppable": 1590
+        "impoppable": 1605
       },
       "capacidades": {
         "camo": false,
@@ -3534,13 +3589,17 @@
       ],
       "fontes": [
         "docs/regras-base.md",
-        "https://bloons.fandom.com/wiki/Corvus_(BTD6)"
+        "https://bloons.fandom.com/wiki/Corvus_(BTD6)",
+        "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [
-        "nome.pt",
         "capacidades"
-      ]
+      ],
+      "tamanho": {
+        "formato": "circulo",
+        "raio": 7
+      }
     },
     {
       "id": "rosalia",
@@ -3554,7 +3613,7 @@
         "easy": 745,
         "medium": 875,
         "hard": 945,
-        "impoppable": 1050
+        "impoppable": 1060
       },
       "capacidades": {
         "camo": false,
@@ -3773,13 +3832,18 @@
       ],
       "fontes": [
         "docs/regras-base.md",
-        "https://bloons.fandom.com/wiki/Rosalia"
+        "https://bloons.fandom.com/wiki/Rosalia",
+        "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [
-        "nome.pt",
         "capacidades"
-      ]
+      ],
+      "tamanho": {
+        "formato": "retangulo",
+        "largura_x": 27,
+        "largura_z": 27
+      }
     },
     {
       "id": "silas",
@@ -3788,12 +3852,12 @@
         "pt": "Silas"
       },
       "estilo": "Gelo, buff em Ice Monkey e libera 1 tier 5 de Ice extra",
-      "onde_coloca": "terra",
+      "onde_coloca": "ambos",
       "preco": {
         "easy": 720,
         "medium": 850,
         "hard": 920,
-        "impoppable": 1020
+        "impoppable": 1030
       },
       "capacidades": {
         "camo": true,
@@ -4011,14 +4075,18 @@
       ],
       "fontes": [
         "docs/regras-base.md",
-        "https://bloons.fandom.com/wiki/Silas"
+        "https://bloons.fandom.com/wiki/Silas",
+        "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [
-        "nome.pt",
         "capacidades",
         "stats"
-      ]
+      ],
+      "tamanho": {
+        "formato": "circulo",
+        "raio": 6
+      }
     },
     {
       "id": "dan-d-monke",
@@ -4032,7 +4100,7 @@
         "easy": 550,
         "medium": 650,
         "hard": 700,
-        "impoppable": 780
+        "impoppable": 785
       },
       "capacidades": {
         "camo": false,
@@ -4252,14 +4320,18 @@
       ],
       "fontes": [
         "docs/regras-base.md",
-        "https://bloons.fandom.com/wiki/Dan_D'Monke"
+        "https://bloons.fandom.com/wiki/Dan_D'Monke",
+        "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [
-        "nome.pt",
         "capacidades",
         "stats"
-      ]
+      ],
+      "tamanho": {
+        "formato": "circulo",
+        "raio": 8
+      }
     }
   ]
 }

@@ -1,10 +1,10 @@
 // Desafio do Dia: motor de estratégias + simulador rodada a rodada.
 // É um PLANEJADOR (dinheiro, cobertura e força estimada), não a física do jogo.
 // Tudo que é estimativa está explicado em AVISOS_SIMULADOR (aparece na tela).
-import type { AreasMapa, Balao, Cap, Categoria, Dificuldade, EfeitoMK, Heroi, Macaco, Mapa } from '../tipos';
-import { HEROIS, MACACOS, MK, MK_ULTIMO, REGRAS_XP, RODADAS, balaoPorId, heroiPorId, macacoPorId, mapaPorId } from '../dados';
+import type { AreasMapa, Balao, Cap, Categoria, Dificuldade, EfeitoMK, Heroi, Macaco, Mapa, Tamanho } from '../tipos';
+import { HEROIS, MACACOS, MK, MK_ULTIMO, MODOS_JOGO, REGRAS_XP, RODADAS, VELOCIDADE_BALOES, balaoPorId, heroiPorId, macacoPorId, mapaPorId } from '../dados';
 import { CAPS, capsDe, crosspathValido, exigenciasCompletas, type Crosspath } from './torres';
-import { RAIO_PROVISORIO, celulaDe, criarPosicionador, type Ocupado, type Onde, type Posicionador } from './areas';
+import { TAMANHO_PADRAO, X_MAX, X_MIN, Z_MAX, Z_MIN, caminhosAtivos, celulaDe, criarPosicionador, textoTamanho, type Ocupado, type Onde, type Posicionador } from './areas';
 
 /* ======================= Formulário ======================= */
 export type OpcaoMK = 'todos' | 'sem_ultimo_update' | 'nenhum' | 'personalizado';
@@ -35,26 +35,22 @@ export interface Desafio {
 
 export interface Modo {
   id: string; nome: string; dif: Dificuldade; ini: number; fim: number; vidas: number; dinheiro: number;
+  vel?: number; // multiplicador da velocidade dos balões (Fácil 1, Médio 1,1, Difícil 1,25)
+  moab_rodada?: Record<string, number>; // vida do MOAB em rodadas específicas (Fácil: rodada 40 × 0,6667)
   categorias?: Categoria[]; sem_renda?: boolean; metade?: boolean; moab_pct?: number; chimps?: boolean; nota?: string; indisponivel?: string;
 }
-// Valores de docs/regras-base.md (seção 7) e do Bloons Wiki (páginas de cada modo).
+// Regras de cada modo: arquivos do jogo (data/modos.json, gerado por scripts/aplicar-dados-gerais.mjs).
 export const MODOS: Modo[] = [
-  { id: 'easy-standard', nome: 'Fácil · Padrão', dif: 'easy', ini: 1, fim: 40, vidas: 200, dinheiro: 650 },
-  { id: 'primary-only', nome: 'Fácil · Só Primários', dif: 'easy', ini: 1, fim: 40, vidas: 200, dinheiro: 650, categorias: ['Primary'] },
-  { id: 'deflation', nome: 'Fácil · Deflação', dif: 'easy', ini: 31, fim: 60, vidas: 200, dinheiro: 20000, sem_renda: true, nota: 'Começa com $20.000 e não ganha mais dinheiro.' },
-  { id: 'medium-standard', nome: 'Médio · Padrão', dif: 'medium', ini: 1, fim: 60, vidas: 150, dinheiro: 650 },
-  { id: 'military-only', nome: 'Médio · Só Militares', dif: 'medium', ini: 1, fim: 60, vidas: 150, dinheiro: 650, categorias: ['Military'] },
-  { id: 'reverse', nome: 'Médio · Reverso', dif: 'medium', ini: 1, fim: 60, vidas: 150, dinheiro: 650, nota: 'Os balões vêm pelo caminho ao contrário: as posições sugeridas continuam valendo, mas a "entrada" vira a saída.' },
-  { id: 'apopalypse', nome: 'Médio · Apopalypse', dif: 'medium', ini: 1, fim: 60, vidas: 150, dinheiro: 650, indisponivel: 'No Apopalypse os balões são sorteados a cada partida e vêm sem pausa (Bloons Wiki): não dá pra planejar rodada a rodada. Escolha outro modo.' },
-  { id: 'hard-standard', nome: 'Difícil · Padrão', dif: 'hard', ini: 3, fim: 80, vidas: 100, dinheiro: 650 },
-  { id: 'magic-only', nome: 'Difícil · Só Mágicos', dif: 'hard', ini: 3, fim: 80, vidas: 100, dinheiro: 650, categorias: ['Magic'] },
-  { id: 'double-hp-moabs', nome: 'Difícil · MOABs com vida dobrada', dif: 'hard', ini: 3, fim: 80, vidas: 100, dinheiro: 650, moab_pct: 200 },
-  { id: 'half-cash', nome: 'Difícil · Metade do dinheiro', dif: 'hard', ini: 3, fim: 80, vidas: 100, dinheiro: 325, metade: true, nota: 'Metade do dinheiro inicial ($325), dos estouros e do bônus de fim de rodada (Blooncyclopedia, página Half Cash).' },
-  { id: 'abr', nome: 'Difícil · ABR (rodadas alternativas)', dif: 'hard', ini: 3, fim: 80, vidas: 100, dinheiro: 650, indisponivel: 'As rodadas alternativas (ABR) não estão no rounds.json. Escolha outro modo.' },
-  { id: 'impoppable', nome: 'Impoppable', dif: 'impoppable', ini: 6, fim: 100, vidas: 1, dinheiro: 650 },
-  { id: 'chimps', nome: 'CHIMPS', dif: 'hard', ini: 6, fim: 100, vidas: 1, dinheiro: 650, chimps: true, nota: 'Sem renda extra, sem Conhecimento Símio, sem poderes, sem vender. Preços do Difícil.' },
+  ...(MODOS_JOGO as Modo[]),
   { id: 'desafio', nome: 'Desafio do Dia (personalizado)', dif: 'medium', ini: 1, fim: 40, vidas: 150, dinheiro: 650 },
 ];
+/** Regras da dificuldade escolhida (velocidade dos balões, MOAB da rodada 40 no Fácil), pro Desafio personalizado. */
+const padraoDaDificuldade = (dif: Dificuldade) => MODOS.find((m) => m.id === { easy: 'easy-standard', medium: 'medium-standard', hard: 'hard-standard', impoppable: 'impoppable' }[dif]);
+function regrasDeVelocidade(d: Desafio) {
+  const modo = modoPorId(d.modo);
+  const base = modo.id === 'desafio' ? padraoDaDificuldade(d.dificuldade) ?? modo : modo;
+  return { vel: base.vel ?? 1, moab_rodada: base.moab_rodada ?? {} };
+}
 export const modoPorId = (id: string) => MODOS.find((m) => m.id === id) || MODOS[0];
 
 export function desafioPadrao(): Desafio {
@@ -102,7 +98,8 @@ export const AVISOS_SIMULADOR = [
   'Da rodada 81 em diante valem as regras de Freeplay (Bloons Wiki): Cerâmica vira Supercerâmica, balão comum solta só 1 filho, MOABs ganham vida (+2% por rodada até a 100, +5% da 101 à 124, +15% depois) e todos os balões ficam mais rápidos (+2% por rodada; na 101 pula pra 1,6×).',
   'Dinheiro: estouros + bônus de fim de rodada (100 + rodada) do rounds.json. Da rodada 51 em diante só os estouros pagam menos; o bônus continua cheio. Banana Farm e outras rendas não são usadas nas estratégias.',
   `Reserva: em cada rodada o plano guarda ${FOLGA_DINHEIRO * 100}% do dinheiro que tinha no começo dela, a não ser que falte algo JÁ naquela rodada.`,
-  `Posição: nos mapas com as áreas do jogo (✓ na lista), cada macaco vai num lugar livre de terra ou de água (conforme o macaco), sem encostar em pista, árvore, pedra ou outro macaco, onde o alcance dele pega o maior pedaço da pista. O tamanho de cada macaco ainda é provisório (círculo de raio ${RAIO_PROVISORIO}). Nos outros mapas a posição é só uma orientação.`,
+  `Posição: nos mapas com as áreas do jogo (✓ na lista), cada macaco vai num lugar livre de terra ou de água (conforme o macaco), sem encostar em pista, árvore, pedra ou outro macaco, onde o alcance dele pega o maior pedaço da pista. O espaço que cada macaco ocupa vem dos arquivos do jogo (o Dart é um círculo de raio 6, a Fazenda um quadrado de 30). Nos outros mapas a posição é só uma orientação.`,
+  'Velocidade: os balões andam 1,1× mais rápido no Médio e 1,25× no Difícil, Inestourável e CHIMPS (arquivos do jogo). Nos mapas com as áreas do jogo, o tempo de travessia é a pista na tela ÷ 25 (velocidade do vermelho por segundo); nos outros, o tempo do wiki.',
 ];
 
 /* ======================= Regras de Freeplay (rodada 81+) ======================= */
@@ -142,6 +139,8 @@ interface Contexto {
   categorias: Categoria[] | null;
   pos: Posicionador | null; // áreas do jogo (null = mapa ainda sem áreas: usa a grade)
   agua: boolean | null; // se dá pra usar macaco de água (as áreas do jogo mandam; senão o maps.json)
+  moabRodada: Record<string, number>; // vida do MOAB em rodadas específicas (Fácil: rodada 40 × 0,6667)
+  vel: number; // velocidade dos balões na dificuldade
 }
 
 function precoBase(ctx: Contexto, m: Macaco, primeiroDoTipo: boolean, primeiroDaCategoria: boolean): number {
@@ -259,6 +258,7 @@ function vidaBalao(ctx: Contexto, b0: Balao, props: string[], rodada: number): {
   v *= md.vida_baloes_pct / 100;
   if (b.id === 'ceramic' || b.id === 'super-ceramic') v *= md.vida_ceramica_pct / 100;
   if (b.classe === 'moab') v *= (md.vida_moab_pct / 100) * ((modo.moab_pct ?? 100) / 100) * rampaVidaMoab(rodada);
+  if (b.id === 'moab' && ctx.moabRodada[rodada]) v *= ctx.moabRodada[rodada]; // Fácil: MOAB da rodada 40 com 2/3 da vida
   const out = b.classe === 'moab' ? { normal: 0, moab: v } : { normal: v, moab: 0 };
   // filhos herdam camo, regrow e fortified (o RBE fortificado do wiki conta os filhos fortificados: MOAB 856 = 400 + 4 × 114)
   let filhos = b.filhos;
@@ -484,10 +484,32 @@ function contexto(d: Desafio, areas: AreasMapa | null): Contexto | string {
   if (d.modificadores.dinheiro_dobro) mult *= 2;
   if (modo.metade) mult *= 0.5;
   const efeitos = efeitosMK(pontosMKAtivos(d));
-  const tempo = (mapa.comprimento_rbs || TEMPO_PADRAO_S) * (100 / Math.max(10, d.modificadores.velocidade_baloes_pct));
-  const pos = areas && areas.id === mapa.id ? criarPosicionador(areas) : null;
+  const doMapa = areas && areas.id === mapa.id ? areas : null;
+  const pos = doMapa ? criarPosicionador(doMapa) : null;
   const agua = pos ? pos.temAgua && mapa.agua !== false : mapa.agua;
-  return { d, dif: d.dificuldade, mapa, efeitos, tempo, multRenda: mult, semRenda: !!modo.sem_renda, categorias: modo.categorias || null, pos, agua };
+  // tempo que um vermelho leva pra atravessar: com as áreas do jogo = pista na tela ÷ velocidade do vermelho (25 por segundo);
+  // senão o "comprimento_rbs" do wiki. Nos dois casos dividido pela velocidade da dificuldade (Médio 1,1×, Difícil 1,25×).
+  const { vel, moab_rodada } = regrasDeVelocidade(d);
+  const base = doMapa ? comprimentoNaTela(doMapa) / (VELOCIDADE_BALOES.Red || 25) : mapa.comprimento_rbs || TEMPO_PADRAO_S;
+  const tempo = (base / vel) * (100 / Math.max(10, d.modificadores.velocidade_baloes_pct));
+  return { d, dif: d.dificuldade, mapa, efeitos, tempo, multRenda: mult, semRenda: !!modo.sem_renda, categorias: modo.categorias || null, pos, agua, moabRodada: moab_rodada, vel };
+}
+
+/** Quanto da pista aparece na tela (média das pistas que os balões comuns usam no começo), em unidades do mapa. */
+function comprimentoNaTela(a: AreasMapa): number {
+  const lista = caminhosAtivos(a).map((c) => {
+    let L = 0;
+    for (let i = 0; i + 1 < c.pontos.length; i++) {
+      const [x1, z1] = c.pontos[i], [x2, z2] = c.pontos[i + 1];
+      const d = Math.hypot(x2 - x1, z2 - z1), n = Math.max(1, Math.ceil(d));
+      for (let k = 0; k < n; k++) {
+        const x = x1 + ((x2 - x1) * (k + 0.5)) / n, z = z1 + ((z2 - z1) * (k + 0.5)) / n;
+        if (x >= X_MIN && x <= X_MAX && z >= Z_MIN && z <= Z_MAX) L += d / n;
+      }
+    }
+    return L;
+  });
+  return lista.length ? lista.reduce((s, x) => s + x, 0) / lista.length : 0;
 }
 
 function macacosLiberados(ctx: Contexto): Macaco[] {
@@ -520,14 +542,15 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
   const tierMax = (id: string) => d.macacos[id]?.tier_max ?? [5, 5, 5];
 
   const ocupados: Ocupado[] = [];
-  const posicaoPara = (m: { onde_coloca?: string; stats: { alcance: number | string | null } }): { celula: string | null; pos: [number, number] | null; texto: string } => {
+  const posicaoPara = (m: { onde_coloca?: string; tamanho?: Tamanho; stats: { alcance: number | string | null } }): { celula: string | null; pos: [number, number] | null; texto: string } => {
     const onde = (m.onde_coloca || 'terra') as Onde;
     if (ctx.pos) {
       // mapa com as áreas do jogo: lugar livre de verdade, onde o alcance pega mais pista
       const alcance = m.stats.alcance === 'infinito' ? null : num(m.stats.alcance);
-      const p = ctx.pos.escolher(onde, RAIO_PROVISORIO, alcance, ocupados);
+      const tamanho = m.tamanho ?? TAMANHO_PADRAO;
+      const p = ctx.pos.escolher(onde, tamanho, alcance, ocupados);
       if (!p) return { celula: null, pos: null, texto: onde === 'agua' ? 'Na água (não sobrou lugar livre na água)' : 'Sem lugar livre perto da pista' };
-      ocupados.push({ x: p[0], z: p[1], r: RAIO_PROVISORIO });
+      ocupados.push({ x: p[0], z: p[1], tamanho });
       const c = celulaDe(p[0], p[1], ctx.mapa.grade);
       return { celula: c, pos: p, texto: ctx.pos.terreno(p[0], p[1]) === 'agua' ? `${c} (na água)` : c };
     }
@@ -655,6 +678,7 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
 }
 
 const fmtX = (x: number) => (Number.isFinite(x) ? x.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '×' : '∞');
+const fmtS = (s: number) => s.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' s';
 function nomeGrupo(g: Grupo) {
   const p = g.props.map((x) => ({ camo: 'Camo', regrow: 'Regrow', fortified: 'Fortificado' }[x] || x));
   return [g.balao.nome.pt, ...p].join(' ');
@@ -751,7 +775,7 @@ export function gerarEstrategias(d: Desafio, areas: AreasMapa | null = null): Re
   const modo = modoPorId(d.modo);
   const avisos: string[] = [];
   if (modo.nota) avisos.push(modo.nota);
-  if (ctx.pos) avisos.push(`Posições com as áreas do jogo (terra, água, pista, árvores e pedras). O tamanho de cada macaco ainda é provisório: se no jogo não couber, chegue um pouco pro lado.`);
+  if (ctx.pos) avisos.push(`Posições com as áreas e o tamanho de cada macaco tirados dos arquivos do jogo. Um vermelho leva ${fmtS(ctx.tempo)} pra atravessar a pista nessa dificuldade.`);
   else if (!ctx.mapa.caminho) avisos.push(`O mapa ${ctx.mapa.nome.pt} ainda não tem caminho traçado: as posições são só uma orientação (perto da pista).`);
   else avisos.push(`O mapa ${ctx.mapa.nome.pt} ainda não tem as áreas do jogo: as casas sugeridas só fogem da pista (não sabem de árvore, pedra ou água).`);
   if (!ctx.mapa.comprimento_rbs) avisos.push(`O mapa não tem o tempo de travessia no maps.json: usei ${TEMPO_PADRAO_S} s.`);
@@ -760,7 +784,9 @@ export function gerarEstrategias(d: Desafio, areas: AreasMapa | null = null): Re
   const usaAgua = liberados.some((m) => m.onde_coloca === 'agua') || herois.some((h) => h.onde_coloca === 'agua');
   if (usaAgua && ctx.agua === null) avisos.push('Não sei se esse mapa tem água: macacos de água podem não caber.');
   if (usaAgua && ctx.mapa.agua_nota) avisos.push(`Água neste mapa: ${ctx.mapa.agua_nota}`);
-  if (ctx.agua === false && d.herois.includes('admiral-brickell')) avisos.push('O Admiral Brickell fica de fora: ele só vai na água e este mapa não tem água pra macaco.');
+  if (ctx.agua === false) {
+    for (const h of d.herois.map(heroiPorId)) if (h?.onde_coloca === 'agua') avisos.push(`O ${h.nome.pt} fica de fora: ele só vai na água e este mapa não tem água pra macaco.`);
+  }
 
   // variantes: equilibrada, foco em cada um dos melhores atacantes, e com herói
   const atacantes = liberados
@@ -787,6 +813,13 @@ export function gerarEstrategias(d: Desafio, areas: AreasMapa | null = null): Re
     vistas.add(chave);
     return true;
   });
+
+  // macaco que fica maior com o upgrade (ex.: Super Macaco 4-x-x = Templo do Sol): avisa pra deixar espaço
+  for (const e of unicas.slice(0, 3)) for (const t of e.torres) {
+    const m = t.tipo === 'macaco' ? macacoPorId(t.id) : null;
+    const maior = m?.tamanho_upgrades?.find((u) => u.versao === `${m.id.split('-').map((p) => p[0].toUpperCase() + p.slice(1)).join('')}-${t.cp.join('')}`);
+    if (m && maior) avisos.push(`${e.nome}: o ${m.nome.pt} #${t.idx} chega em ${t.cp.join('-')} e passa a ocupar um ${textoTamanho(maior.tamanho)} (arquivos do jogo). Deixe espaço em volta dele.`);
+  }
 
   let xp = 0;
   for (const r of RODADAS) if (r.rodada >= d.rodada_inicial && r.rodada <= d.rodada_final) xp += r.xp;

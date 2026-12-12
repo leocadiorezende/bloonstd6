@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { infobox, limparWiki } from './wiki.mjs';
 import { upgradesDoWikitext } from './baixar-torres.mjs';
 import { HEROIS, paginaHeroi } from './baixar-herois.mjs';
+import { aplicarHeroi } from './dados-jogo.mjs';
 
 const trad = JSON.parse(fs.readFileSync('scripts/traducoes-herois.json', 'utf8'));
 const id = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -65,8 +66,11 @@ for (const nome of HEROIS) {
   });
 }
 
+// nome oficial em português, tamanho no chão, onde coloca e preço: arquivos do jogo (scripts/dados-jogo.mjs)
+for (const h of herois) if (!aplicarHeroi(h)) console.warn(`⚠ ${h.nome.en}: não está no BloonsTD6-mapas/dados-gerais.json`);
+
 fs.writeFileSync('data/heroes.json', JSON.stringify({
-  _sobre: 'Heróis do Bloons TD 6. Preço: quadro do herói no Bloons Wiki (preço normal, sem Hero Favors). "xp" de cada nível = XP de herói pra chegar nele (tabela do wiki). Nome em PT: o jogo usa os mesmos nomes próprios, mas não consegui confirmar.',
+  _sobre: 'Heróis do Bloons TD 6. Nome em português, tamanho no chão, onde coloca e preço (sem Hero Favors): arquivos do jogo (BloonsTD6-mapas/dados-gerais.json). Níveis e "xp" de cada nível (XP de herói pra chegar nele): Bloons Wiki.',
   versao_jogo: '58.2',
   consultado_em: new Date().toISOString().slice(0, 10),
   herois,

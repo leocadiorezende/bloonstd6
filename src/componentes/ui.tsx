@@ -8,7 +8,7 @@ export const DIFICULDADES: { id: Dificuldade; nome: string; cor: string }[] = [
   { id: 'easy', nome: 'Fácil', cor: 'botao-verde' },
   { id: 'medium', nome: 'Médio', cor: 'botao-amarelo' },
   { id: 'hard', nome: 'Difícil', cor: 'botao-vermelho' },
-  { id: 'impoppable', nome: 'Impoppable', cor: 'botao-cinza' },
+  { id: 'impoppable', nome: 'Inestourável', cor: 'botao-cinza' },
 ];
 export const DificuldadeCtx = createContext<{ dif: Dificuldade; setDif: (d: Dificuldade) => void }>({ dif: 'medium', setDif: () => {} });
 export const useDificuldade = () => useContext(DificuldadeCtx);
