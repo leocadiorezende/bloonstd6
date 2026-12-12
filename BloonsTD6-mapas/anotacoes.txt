@@ -169,3 +169,154 @@ Objetos removíveis: nenhum.
 Muda alguma coisa no meio da partida?
   - Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).
 Imagem: 13-resort__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+14 — Patins (Skates) — Iniciante
+============================================================
+Os balões entram por cima, à esquerda e saem pela direita, na parte de baixo.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - RemovableArea (no meio, direita): $425 / $500 / $540 / $605 — depois vira: água (100%)
+Muda alguma coisa no meio da partida?
+  - O bloco de gelo da direita ("RemovableArea") pode ser removido por $500 (Médio): ele some e no lugar vira ÁGUA (dá pra pôr macaco de água ali).
+  - Atenção: o polígono da pista deste mapa cobre também o miolo da curva da direita, onde fica o gelo. Os dados não dizem qual dos dois vale ali; o que o evento do jogo faz é criar a água no lugar do gelo.
+  - Clicar nos pinguins só faz animação (não muda o jogo).
+Imagem: 14-patins__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+15 — Ilha de Lótus (Lotus Island) — Iniciante
+============================================================
+Os balões entram pela direita, no meio e saem pela direita, no meio.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+O terreno padrão é ÁGUA: fora das ilhas/áreas marcadas, só macaco de água.
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - O terreno padrão deste mapa é ÁGUA: tudo que não é ilha, pista ou obstáculo aceita macaco de água.
+  - As 5 árvores de lótus são clicáveis: cada uma, quando está pronta, solta uma onda que PARALISA todos os balões num raio de 40 por 3 segundos (MOABs só 1 segundo). Não tira vida.
+  - Elas começam recarregando: ficam prontas depois de 180 segundos de rodada rodando, e depois de cada uso recarregam de novo por 180 segundos.
+  - Se você tiver um True Sun God (Super Macaco 5-x-x) na plataforma do templo, a recarga cai 60 segundos (fica 120). Se for o templo na versão sombria (marca "TCBOO" nos dados, ligada aos sacrifícios do Anti-Bloon e do Legend of the Night), a paralisia passa a durar 5 segundos (MOABs 2 segundos).
+Imagem: 15-ilha-de-lotus__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+16 — Cachoeira Doce (Candy Falls) — Iniciante
+============================================================
+Os balões entram por baixo, à esquerda e saem pela direita, na parte de cima.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Nada muda durante a partida que mexa no jogo (só um easter egg visual com os macaquinhos).
+Imagem: 16-cachoeira-doce__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+17 — Parque do Inverno (Winter Park) — Iniciante
+============================================================
+Os balões entram por cima, no meio e saem por cima, no meio.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).
+Imagem: 17-parque-do-inverno__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+18 — Entalhado (Carved) — Iniciante
+============================================================
+Os balões entram por cima, um pouco à esquerda do meio e saem por cima, um pouco à direita do meio.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).
+Imagem: 18-entalhado__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+19 — Caminho do Parque (Park Path) — Iniciante
+============================================================
+Os balões entram por cima, à direita e saem pela direita, no meio.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).
+Imagem: 19-caminho-do-parque__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+20 — Corrida Alpina (Alpine Run) — Iniciante
+============================================================
+Os balões entram por cima, à direita e saem pela direita, na parte de baixo.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: NÃO.
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).
+Imagem: 20-corrida-alpina__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+21 — Congelado (Frozen Over) — Iniciante
+============================================================
+Os balões entram pela esquerda, na parte de baixo e saem pela direita, na parte de cima.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Tem um macaco das cavernas congelado no gelo. Se os seus macacos acertarem ele 30 vezes (com ataques que quebram gelo), ele é solto e vira um macaco GRÁTIS (o "Cave Monkey"), colocado perto da pista.
+  - Fora isso, nada muda durante a partida.
+Imagem: 21-congelado__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+22 — Cubismo (Cubism) — Iniciante
+============================================================
+Os balões entram pela esquerda, na parte de cima e saem pela direita, na parte de baixo.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).
+Imagem: 22-cubismo__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+23 — Quatro Círculos (Four Circles) — Iniciante
+============================================================
+Os balões entram por cima, um pouco à direita do meio e saem por cima, à direita.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).
+Imagem: 23-quatro-circulos__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+24 — Cerca Viva (Hedge) — Iniciante
+============================================================
+Os balões entram pela esquerda, no meio e saem pela direita, no meio.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: NÃO.
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).
+Imagem: 24-cerca-viva__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+25 — Troncos (Logs) — Iniciante
+============================================================
+Os balões entram pela esquerda, na parte de cima e saem pela esquerda, na parte de baixo.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).
+Imagem: 25-troncos__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+26 — Fim da Estrada (End Of The Road) — Iniciante
+============================================================
+Os balões entram pela esquerda, no meio e saem pela esquerda, no meio.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).
+Imagem: 26-fim-da-estrada__3-areas.jpg (onde pode/não pode colocar macaco).

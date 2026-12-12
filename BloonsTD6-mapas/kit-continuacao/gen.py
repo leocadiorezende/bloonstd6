@@ -235,13 +235,22 @@ def build(key, num, nome, nome_en, dif, agua_flag, cur, img_name, img_size):
             after = [a for a in live if a['pid'] not in destroyed] + [a for a in o['areas'] if a['pid'] in created]
             samp = []
             for a in own:
-                for pp in a['polys']:
-                    Q = np.array(pp); c0 = Q.mean(0); samp += [tuple(c0)] + [tuple(c0 + (q - c0) * 0.6) for q in Q[::max(1, len(Q)//8)]]
-                for cx, cz, rr in (a['circles'] if a['blocker'] else []): samp.append((cx, cz))
-            ts = [] if raw.get('textKey') else [terrain_at(s_, base, after) for s_ in samp]
+                for pp in a['polys'] if not (a['blocker'] and a['circles']) else []:
+                    Q = np.array(pp); x0, z0 = Q.min(0); x1, z1 = Q.max(0)
+                    st = max(1.0, max(x1 - x0, z1 - z0) / 25)
+                    for gx in np.arange(x0, x1, st):
+                        for gz in np.arange(z0, z1, st):
+                            if pip((gx, gz), pp): samp.append((gx, gz))
+                for cx, cz, rr in (a['circles'] if a['blocker'] else []):
+                    st = max(1.0, rr / 6)
+                    for gx in np.arange(cx - rr, cx + rr, st):
+                        for gz in np.arange(cz - rr, cz + rr, st):
+                            if (gx-cx)**2 + (gz-cz)**2 <= rr*rr: samp.append((gx, gz))
+            samp = samp[::max(1, len(samp)//600)]
+            ts = [] if raw.get('textKey') else [terrain_at(s_, base, [a for a in after if a['type'] != 0]) for s_ in samp]
             if ts:
                 vals, cnt = np.unique(ts, return_counts=True)
-                item['vira_depois_de_remover'] = ', '.join(f'{TNH[v]} ({round(100*c/len(ts))}%)' for v, c in sorted(zip(vals, cnt), key=lambda x: -x[1]))
+                item['vira_depois_de_remover'] = ', '.join(f'{TNH[v]} ({round(100*c/len(ts))}%)' for v, c in sorted(zip(vals, cnt), key=lambda x: -x[1]) if round(100*c/len(ts)) >= 1)
             item['areas_liberadas'] = [names.get(x, '?') for x in destroyed if x in names]
             if created: item['areas_criadas'] = [names.get(x, '?') for x in created]
         rr = R.get(r['name'], {})
@@ -271,9 +280,10 @@ def texto(rec, o):
         L.append(f"{f'Pista {i+1}: ' if len(rotas) > 1 else ''}Os balões entram {e} e saem {sa}.")
     L.append(f'Quantidade de pistas no início: {len(rotas)}')
     if rec.get('ordem_das_pistas'): L.append('Ordem das pistas: ' + rec['ordem_das_pistas'])
-    agua = any(a['tipo'] == 'agua' and not a['desligada'] for a in rec['areas'])
+    agua = rec['terreno_padrao'] == 'agua' or any(a['tipo'] == 'agua' and not a['desligada'] for a in rec['areas'])
     L.append('Água onde dá pra colocar macaco: ' + ('SIM (macacos de água, tipo Submarino e Bucaneiro).' if agua else 'NÃO.'))
     if rec['terreno_padrao'] == 'proibido': L.append('O terreno padrão é PROIBIDO: só dá pra pôr macaco nas áreas marcadas como terra/água.')
+    if rec['terreno_padrao'] == 'agua': L.append('O terreno padrão é ÁGUA: fora das ilhas/áreas marcadas, só macaco de água.')
     rr = [r for r in rec['removiveis'] if not r.get('easter_egg') and r['tipo'] != 'interruptor']
     if rr:
         L.append('Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):')

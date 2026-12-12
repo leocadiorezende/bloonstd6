@@ -11,7 +11,7 @@ COMO_LER_EXTRA = {
  'bonus_para_macacos_aqui': 'Bônus que o macaco ganha enquanto está dentro dessa área.',
  'caminhos': '"usado_por" = quais balões andam nessa pista (todos, só MOABs, só chefões...). "quando" = em que momento ela vale (sempre, só no modo Reverso, só depois de um evento etc.). MOAB = os dirigíveis (MOAB, BFB, ZOMG, DDT, BAD). Chefões = os balões do modo Chefão (Bloonarius, Lych, Vortex, Dreadbloon, Phayze, Blastapopoulos).',
  'ordem_das_pistas': 'Quando há mais de uma pista ao mesmo tempo, como os balões se dividem entre elas (balão por balão, ou rodada por rodada). null = só uma pista.',
- 'removiveis': 'Objetos que você paga pra tirar do mapa. "preco_por_dificuldade" = preço base (Médio) x multiplicador da dificuldade (Fácil 0,85; Médio 1,0; Difícil 1,08; Impoppable 1,2096), arredondado pro múltiplo de 5 mais próximo. "posicao": centro [x, z] e caixa [x_min, z_min, x_max, z_max]. "vira_depois_de_remover" = que terreno fica no lugar (calculado pelas áreas que somem/aparecem). "areas_liberadas" = áreas que deixam de valer ao remover.',
+ 'removiveis': 'Objetos que você paga pra tirar do mapa. O cálculo de "vira_depois_de_remover" não conta a pista (só terra/água/proibido). "preco_por_dificuldade" = preço base (Médio) x multiplicador da dificuldade (Fácil 0,85; Médio 1,0; Difícil 1,08; Impoppable 1,2096), arredondado pro múltiplo de 5 mais próximo. "posicao": centro [x, z] e caixa [x_min, z_min, x_max, z_max]. "vira_depois_de_remover" = que terreno fica no lugar (calculado pelas áreas que somem/aparecem). "areas_liberadas" = áreas que deixam de valer ao remover.',
  'eventos': 'Lista automática de tudo que o mapa faz sozinho: "quando" (o gatilho) e "faz" (o que muda). Efeitos só visuais/sonoros foram deixados de fora.',
  'o_que_muda': 'Resumo em português do que muda no mapa durante a partida.',
 }
@@ -65,3 +65,24 @@ CUR = {
  'thecabin': {'removiveis': {}, 'muda': ['O carro na garagem pode ser removido por $500 (preço no Médio).', 'Tem uma sequência de cliques secreta que só faz um susto visual (não muda o jogo).']},
  'resort': {'muda': ['Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).']},
 }
+
+CUR.update({
+ 'skates': {'muda': ['O bloco de gelo da direita ("RemovableArea") pode ser removido por $500 (Médio): ele some e no lugar vira ÁGUA (dá pra pôr macaco de água ali).',
+                     'Atenção: o polígono da pista deste mapa cobre também o miolo da curva da direita, onde fica o gelo. Os dados não dizem qual dos dois vale ali; o que o evento do jogo faz é criar a água no lugar do gelo.', 'Clicar nos pinguins só faz animação (não muda o jogo).']},
+ 'lotusisland': {'muda': ['O terreno padrão deste mapa é ÁGUA: tudo que não é ilha, pista ou obstáculo aceita macaco de água.',
+                          'As 5 árvores de lótus são clicáveis: cada uma, quando está pronta, solta uma onda que PARALISA todos os balões num raio de 40 por 3 segundos (MOABs só 1 segundo). Não tira vida.',
+                          'Elas começam recarregando: ficam prontas depois de 180 segundos de rodada rodando, e depois de cada uso recarregam de novo por 180 segundos.',
+                          'Se você tiver um True Sun God (Super Macaco 5-x-x) na plataforma do templo, a recarga cai 60 segundos (fica 120). Se for o templo na versão sombria (marca "TCBOO" nos dados, ligada aos sacrifícios do Anti-Bloon e do Legend of the Night), a paralisia passa a durar 5 segundos (MOABs 2 segundos).']},
+ 'candyfalls': {'muda': ['Nada muda durante a partida que mexa no jogo (só um easter egg visual com os macaquinhos).']},
+ 'winterpark': {'muda': ['Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).']},
+ 'carved': {'muda': ['Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).']},
+ 'parkpath': {'muda': ['Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).']},
+ 'alpinerun': {'muda': ['Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).']},
+ 'frozenover': {'muda': ['Tem um macaco das cavernas congelado no gelo. Se os seus macacos acertarem ele 30 vezes (com ataques que quebram gelo), ele é solto e vira um macaco GRÁTIS (o "Cave Monkey"), colocado perto da pista.',
+                         'Fora isso, nada muda durante a partida.']},
+ 'cubism': {'muda': ['Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).']},
+ 'fourcircles': {'muda': ['Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).']},
+ 'hedge': {'muda': ['Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).']},
+ 'logs': {'muda': ['Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).']},
+ 'endoftheroad': {'muda': ['Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).']},
+})
