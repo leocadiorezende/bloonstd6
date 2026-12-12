@@ -32,6 +32,7 @@ Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 - Plano: GitHub Pages (repositório é PÚBLICO, então é grátis), endereço https://leocadiorezende.github.io/bloonstd6/. Build estático no branch `gh-pages` + ativar Pages via `gh api`.
 - Ajustes: `base: '/bloonstd6/'` no Vite; trocar `/api/imagens` por uma lista gerada no build; caminhos `/img` e `/fonts` com a base; perguntas pra IA (Etapa 5) só funcionam rodando local (a chave não pode ir pro navegador); a busca local funciona no link.
 - Avisar: qualquer pessoa com o link vê o site; marcações ficam salvas por navegador.
+- IA no link (proposta, esperando OK): sem login. Tela "Configurar IA" onde o dono cola a chave UMA vez; fica só no navegador dele (localStorage) e a chamada vai direto do navegador pra API da Anthropic (header `anthropic-dangerous-direct-browser-access: true`). Visitantes sem chave = só busca local. Chave nunca vai pro código nem pro GitHub. Alternativa (mais complexa): login + servidor em Vercel/Netlify/Cloudflare guardando a chave. Rodando local, continua valendo o `.env` no servidor.
 
 ## Pendências conhecidas
 - Caminhos dos mapas: só Monkey Meadow traçado, e em % do PRINT DO DONO (com UI), não da imagem do wiki (sem UI) → retraçar em % da imagem do wiki olhando `public/img/maps/<id>.png`. Necessário pro motor sugerir posições.
