@@ -38,7 +38,7 @@ Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 - Variantes testadas: Equilibrada, Foco nos 4 melhores atacantes por preço, e até 3 heróis (sozinho e com o melhor atacante). Ordem: menos vermelhas, menos amarelas, menos tipos, menos ações. Mostra 3.
 - Modos (`MODOS`): rodadas/vidas/dinheiro de `docs/regras-base.md` §7 e páginas do wiki; ABR e Apopalypse indisponíveis (ABR sem dados; Apopalypse é sorteado); Half Cash começa com $325; CHIMPS desliga MK.
 - Freeplay (81+): Cerâmica → Supercerâmica, balão comum solta 1 filho (Zebra → Branco), vida do MOAB e velocidade com as rampas do wiki (`rampaVidaMoab`, `rampaVelocidade`). Fortificado passa pros filhos. Com isso a vida das 140 rodadas bate com o RBE do wiki (teste em `.wiki-cache/t/teste.ts`).
-- Dinheiro = `dinheiro_total` do rounds.json (da 51 em diante o wiki corta o bônus pela taxa; ⚠ conferir no jogo). Reserva = 15% do dinheiro do começo da rodada.
+- Dinheiro = estouros + 100 + rodada (o bônus não sofre a taxa; confirmado com o texto do wiki, topper64 e o bot Cyber Quincy no GitHub, iguais nas rodadas 1-100). A coluna "Total" da tabela do wiki está errada da 51 em diante e não é usada. Reserva = 15% do dinheiro do começo da rodada.
 - Herói tem `onde_coloca` (Brickell = água). Mapa tem `agua_nota` (água com condição; Ravine = sem água pra macaco).
 - Posições: casas da grade perto da pista conforme alcance (mapa ≈ 300 unidades de largura). Só funciona em mapa com caminho traçado.
 
@@ -46,7 +46,6 @@ Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 - Caminhos: só Monkey Meadow traçado (retraçado em % da imagem do wiki e conferido sobrepondo a linha). Para traçar outro: ver `public/img/maps/<id>.png`, sobrepor com `.wiki-cache/overlay.html` + `ROTEIRO=foto URL_SITE=file://...` no teste, gravar em `scripts/caminhos-mapas.json` e no `maps.json`.
 - Confirmar com o dono: print 2 = Spa Pits? print 3 = Castle Revenge ou Ravine?
 - "⚠ verificar": 465 itens antigos + 145 do knowledge.json (todos sem nome PT oficial; 11 do 58.0 também sem efeito/requisitos no wiki). Outros: 15 upgrades sem tipo de dano, 17 heróis (caps/stats), Bloonscrapper ($250 × $850); 89 mapas (nome PT, 88 sem caminho). Resolvidos em 12/12: filhos do DDT (4), RBE da Supercerâmica (68), Half Cash ($325).
-- Bônus de fim de rodada da 51+ (cortado pela taxa ou 100 + rodada?): pedir pro dono conferir no jogo.
 - Plano combinado com o dono (12/12/2026), parar no fim de cada etapa: 1) erros do motor ✅; 2) mapa de áreas (terra/água/bloqueado/removível, grade mais fina, tamanho de cada macaco) com mapa piloto; 3) os outros mapas, na ordem do jogo; 4) rodadas por modo (ABR, Reverso, velocidade por dificuldade: Médio ~1,1× e Difícil 1,25× do Fácil segundo a Blooncyclopedia, ⚠ conferir); 5) posição contando na força, poderes, herói subindo de nível; 6) `npm run atualizar`. Dono liberou `data/modos.json` e campos novos em maps/towers.
 - O dono tem outro Claude que mexe no jogo dele: ele tira os prints dos mapas (roteiro em `docs/roteiro-prints-mapas.md`).
 - Bundle grande (aviso do Vite >500 kB).

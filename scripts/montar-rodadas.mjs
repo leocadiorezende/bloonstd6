@@ -72,7 +72,8 @@ for (const l of linhas) {
     xp: xpRodada(r),
     rbe: num(l[2]),
     dinheiro_estouros: num(l[3]),
-    dinheiro_total: r === 1 ? num(l[4]) - 650 : num(l[4]),
+    // a coluna "Total" do wiki corta o bônus da 51 em diante; o certo é estouros + 100 + rodada (ver _sobre)
+    dinheiro_total: num(l[3]) !== null ? num(l[3]) + 100 + r : r === 1 ? num(l[4]) - 650 : num(l[4]),
     ameacas: ameacas(baloes, r),
     ...(nota ? { nota } : {}),
     verificar: problemas.length > 0,
@@ -81,7 +82,7 @@ for (const l of linhas) {
 }
 
 fs.writeFileSync('data/rounds.json', JSON.stringify({
-  _sobre: 'Rodadas normais do Bloons TD 6 (modo Standard), da tabela "Rounds (BTD6)" do Bloons Wiki. dinheiro_estouros = dinheiro dos balões estourados (já com a taxa de fim de jogo). dinheiro_total = coluna "Total" do wiki (estouros + bônus de fim de rodada). Até a rodada 50 o bônus é 100 + rodada; da 51 em diante a tabela do wiki corta o bônus pela mesma taxa dos estouros (ex.: rodada 51 = 947 + 76), mas o texto do wiki diz 100 + rodada. ⚠ Conferir no jogo. O Desafio usa dinheiro_total. Na rodada 1 o wiki soma os $650 iniciais; aqui eles foram tirados. Depois da rodada 140 o jogo sorteia as rodadas, por isso elas não estão aqui. Rodadas alternativas (ABR) e Apopalypse não estão incluídas.',
+  _sobre: 'Rodadas normais do Bloons TD 6 (modo Standard), da tabela "Rounds (BTD6)" do Bloons Wiki. dinheiro_estouros = dinheiro dos balões estourados (já com a taxa de fim de jogo). dinheiro_total = estouros + bônus de fim de rodada (100 + número da rodada). O bônus não sofre a taxa por estouro: assim dizem o texto do wiki, a calculadora do topper64 e o bot Cyber Quincy (github.com/hemisemidemipresent/cyberquincy, igual nas rodadas 1 a 100). A coluna "Total" da tabela do wiki corta o bônus da 51 em diante e por isso não é usada. Na rodada 1 o wiki soma os $650 iniciais; aqui eles foram tirados. Depois da rodada 140 o jogo sorteia as rodadas, por isso elas não estão aqui. Rodadas alternativas (ABR) e Apopalypse não estão incluídas.',
   versao_jogo: '58.2',
   consultado_em: new Date().toISOString().slice(0, 10),
   fonte: 'https://bloons.fandom.com/wiki/Rounds_(BTD6)',
@@ -93,7 +94,7 @@ fs.writeFileSync('data/rounds.json', JSON.stringify({
     xp_torre: 'o XP da rodada é dividido entre os macacos pelo dinheiro gasto em cada um (herói não conta)',
   },
   regras_dinheiro: {
-    bonus_fim_rodada: '100 + número da rodada (da 51 em diante a tabela do wiki aplica a taxa_por_estouro também no bônus; ⚠ conferir no jogo)',
+    bonus_fim_rodada: '100 + número da rodada (não sofre a taxa_por_estouro)',
     por_estouro: 1,
     taxa_por_estouro: [{ a_partir: 51, pct: 50 }, { a_partir: 61, pct: 20 }, { a_partir: 86, pct: 10 }, { a_partir: 101, pct: 5 }, { a_partir: 121, pct: 4 }],
   },

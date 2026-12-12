@@ -99,7 +99,7 @@ export const AVISOS_SIMULADOR = [
   `Quando o desafio não limita, a estratégia usa no máximo ${MAX_COPIAS_PADRAO} do mesmo macaco (pra caber no mapa e ficar simples).`,
   'Herói entra no nível 1 (ou 3 com o Conhecimento "Empowered Heroes"): no jogo ele sobe de nível e fica mais forte.',
   'Da rodada 81 em diante valem as regras de Freeplay (Bloons Wiki): Cerâmica vira Supercerâmica, balão comum solta só 1 filho, MOABs ganham vida (+2% por rodada até a 100, +5% da 101 à 124, +15% depois) e todos os balões ficam mais rápidos (+2% por rodada; na 101 pula pra 1,6×).',
-  'Dinheiro: total da rodada no rounds.json (estouros + bônus de fim de rodada). Da rodada 51 em diante o wiki corta também o bônus pela mesma taxa dos estouros; o simulador usa esse número (o menor). ⚠ Conferir no jogo. Banana Farm e outras rendas não são usadas nas estratégias.',
+  'Dinheiro: estouros + bônus de fim de rodada (100 + rodada) do rounds.json. Da rodada 51 em diante só os estouros pagam menos; o bônus continua cheio. Banana Farm e outras rendas não são usadas nas estratégias.',
   `Reserva: em cada rodada o plano guarda ${FOLGA_DINHEIRO * 100}% do dinheiro que tinha no começo dela, a não ser que falte algo JÁ naquela rodada.`,
 ];
 
@@ -286,9 +286,10 @@ function infoRodadas(ctx: Contexto): Map<number, InfoRodada> {
       vn += v.normal * g.qtd;
       vm += v.moab * g.qtd;
     }
-    // total do wiki (estouros + bônus); se faltar, estouros + 100 + rodada
-    const total = r.dinheiro_total ?? (r.dinheiro_estouros ?? 0) + 100 + r.rodada;
-    const renda = ctx.semRenda ? 0 : Math.round(total * ctx.multRenda);
+    // estouros + bônus de fim de rodada (100 + rodada, sem a taxa por estouro: texto do wiki, topper64 e Cyber Quincy)
+    const bonus = 100 + r.rodada;
+    const estouros = r.dinheiro_estouros ?? (r.dinheiro_total !== null ? r.dinheiro_total - bonus : 0);
+    const renda = ctx.semRenda ? 0 : Math.round((estouros + bonus) * ctx.multRenda);
     out.set(r.rodada, { rodada: r.rodada, grupos, vidaNormal: vn, vidaMoab: vm, renda, ameacas: r.ameacas, tempo: ctx.tempo / rampaVelocidade(r.rodada) });
   }
   return out;

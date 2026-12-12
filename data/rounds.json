@@ -1,5 +1,5 @@
 {
-  "_sobre": "Rodadas normais do Bloons TD 6 (modo Standard), da tabela \"Rounds (BTD6)\" do Bloons Wiki. dinheiro_estouros = dinheiro dos balões estourados (já com a taxa de fim de jogo). dinheiro_total = coluna \"Total\" do wiki (estouros + bônus de fim de rodada). Até a rodada 50 o bônus é 100 + rodada; da 51 em diante a tabela do wiki corta o bônus pela mesma taxa dos estouros (ex.: rodada 51 = 947 + 76), mas o texto do wiki diz 100 + rodada. ⚠ Conferir no jogo. O Desafio usa dinheiro_total. Na rodada 1 o wiki soma os $650 iniciais; aqui eles foram tirados. Depois da rodada 140 o jogo sorteia as rodadas, por isso elas não estão aqui. Rodadas alternativas (ABR) e Apopalypse não estão incluídas.",
+  "_sobre": "Rodadas normais do Bloons TD 6 (modo Standard), da tabela \"Rounds (BTD6)\" do Bloons Wiki. dinheiro_estouros = dinheiro dos balões estourados (já com a taxa de fim de jogo). dinheiro_total = estouros + bônus de fim de rodada (100 + número da rodada). O bônus não sofre a taxa por estouro: assim dizem o texto do wiki, a calculadora do topper64 e o bot Cyber Quincy (github.com/hemisemidemipresent/cyberquincy, igual nas rodadas 1 a 100). A coluna \"Total\" da tabela do wiki corta o bônus da 51 em diante e por isso não é usada. Na rodada 1 o wiki soma os $650 iniciais; aqui eles foram tirados. Depois da rodada 140 o jogo sorteia as rodadas, por isso elas não estão aqui. Rodadas alternativas (ABR) e Apopalypse não estão incluídas.",
   "versao_jogo": "58.2",
   "consultado_em": "2026-12-12",
   "fonte": "https://bloons.fandom.com/wiki/Rounds_(BTD6)",
@@ -16,7 +16,7 @@
     "xp_torre": "o XP da rodada é dividido entre os macacos pelo dinheiro gasto em cada um (herói não conta)"
   },
   "regras_dinheiro": {
-    "bonus_fim_rodada": "100 + número da rodada (da 51 em diante a tabela do wiki aplica a taxa_por_estouro também no bônus; ⚠ conferir no jogo)",
+    "bonus_fim_rodada": "100 + número da rodada (não sofre a taxa_por_estouro)",
     "por_estouro": 1,
     "taxa_por_estouro": [
       {
@@ -1502,7 +1502,7 @@
       "xp": 1710,
       "rbe": 2030,
       "dinheiro_estouros": 947,
-      "dinheiro_total": 1023,
+      "dinheiro_total": 1098,
       "ameacas": [
         "regrow",
         "black",
@@ -1536,7 +1536,7 @@
       "xp": 1800,
       "rbe": 3447,
       "dinheiro_estouros": 1443,
-      "dinheiro_total": 1519,
+      "dinheiro_total": 1595,
       "ameacas": [
         "black",
         "white",
@@ -1566,7 +1566,7 @@
       "xp": 1890,
       "rbe": 2248,
       "dinheiro_estouros": 771,
-      "dinheiro_total": 848,
+      "dinheiro_total": 924,
       "ameacas": [
         "camo",
         "black",
@@ -1594,7 +1594,7 @@
       "xp": 1980,
       "rbe": 4872,
       "dinheiro_estouros": 2043,
-      "dinheiro_total": 2120,
+      "dinheiro_total": 2197,
       "ameacas": [
         "black",
         "white",
@@ -1622,7 +1622,7 @@
       "xp": 2070,
       "rbe": 5296,
       "dinheiro_estouros": 2328,
-      "dinheiro_total": 2405,
+      "dinheiro_total": 2483,
       "ameacas": [
         "black",
         "white",
@@ -1652,7 +1652,7 @@
       "xp": 2160,
       "rbe": 2496,
       "dinheiro_estouros": 1130,
-      "dinheiro_total": 1208,
+      "dinheiro_total": 1286,
       "ameacas": [
         "camo",
         "black",
@@ -1680,7 +1680,7 @@
       "xp": 2250,
       "rbe": 4344,
       "dinheiro_estouros": 1702,
-      "dinheiro_total": 1780,
+      "dinheiro_total": 1859,
       "ameacas": [
         "black",
         "white",
@@ -1714,7 +1714,7 @@
       "xp": 2340,
       "rbe": 5780,
       "dinheiro_estouros": 2140,
-      "dinheiro_total": 2219,
+      "dinheiro_total": 2298,
       "ameacas": [
         "black",
         "white",
@@ -1752,7 +1752,7 @@
       "xp": 2430,
       "rbe": 4270,
       "dinheiro_estouros": 2000,
-      "dinheiro_total": 2079,
+      "dinheiro_total": 2159,
       "ameacas": [
         "camo",
         "lead",
@@ -1777,7 +1777,7 @@
       "xp": 2520,
       "rbe": 3164,
       "dinheiro_estouros": 762,
-      "dinheiro_total": 842,
+      "dinheiro_total": 922,
       "ameacas": [
         "black",
         "white",
@@ -1807,7 +1807,7 @@
       "xp": 2610,
       "rbe": 6530,
       "dinheiro_estouros": 1071,
-      "dinheiro_total": 1103,
+      "dinheiro_total": 1232,
       "ameacas": [
         "regrow",
         "black",
@@ -1850,7 +1850,7 @@
       "xp": 2700,
       "rbe": 8247,
       "dinheiro_estouros": 1224,
-      "dinheiro_total": 1256,
+      "dinheiro_total": 1386,
       "ameacas": [
         "purple",
         "camo",
@@ -1881,7 +1881,7 @@
       "xp": 2790,
       "rbe": 14413,
       "dinheiro_estouros": 2663,
-      "dinheiro_total": 2695,
+      "dinheiro_total": 2826,
       "ameacas": [
         "lead",
         "black",
@@ -1911,7 +1911,7 @@
       "xp": 2880,
       "rbe": 6264,
       "dinheiro_estouros": 685,
-      "dinheiro_total": 718,
+      "dinheiro_total": 849,
       "ameacas": [
         "black",
         "white",
@@ -1954,7 +1954,7 @@
       "xp": 2970,
       "rbe": 18966,
       "dinheiro_estouros": 2906,
-      "dinheiro_total": 2939,
+      "dinheiro_total": 3071,
       "ameacas": [
         "black",
         "white",
@@ -1985,7 +1985,7 @@
       "xp": 3060,
       "rbe": 7496,
       "dinheiro_estouros": 838,
-      "dinheiro_total": 871,
+      "dinheiro_total": 1004,
       "ameacas": [
         "black",
         "white",
@@ -2017,7 +2017,7 @@
       "xp": 3150,
       "rbe": 6410,
       "dinheiro_estouros": 856,
-      "dinheiro_total": 890,
+      "dinheiro_total": 1023,
       "ameacas": [
         "camo",
         "fortified",
@@ -2048,7 +2048,7 @@
       "xp": 3240,
       "rbe": 5628,
       "dinheiro_estouros": 609,
-      "dinheiro_total": 643,
+      "dinheiro_total": 777,
       "ameacas": [
         "black",
         "white",
@@ -2085,7 +2085,7 @@
       "xp": 3330,
       "rbe": 6680,
       "dinheiro_estouros": 1222,
-      "dinheiro_total": 1255,
+      "dinheiro_total": 1391,
       "ameacas": [
         "regrow",
         "black",
@@ -2123,7 +2123,7 @@
       "xp": 3420,
       "rbe": 13184,
       "dinheiro_estouros": 2448,
-      "dinheiro_total": 2482,
+      "dinheiro_total": 2618,
       "ameacas": [
         "camo",
         "regrow",
@@ -2152,7 +2152,7 @@
       "xp": 3510,
       "rbe": 9280,
       "dinheiro_estouros": 1332,
-      "dinheiro_total": 1366,
+      "dinheiro_total": 1503,
       "ameacas": [
         "black",
         "white",
@@ -2182,7 +2182,7 @@
       "xp": 3600,
       "rbe": 10280,
       "dinheiro_estouros": 1332,
-      "dinheiro_total": 1366,
+      "dinheiro_total": 1504,
       "ameacas": [
         "regrow",
         "black",
@@ -2212,7 +2212,7 @@
       "xp": 3690,
       "rbe": 11256,
       "dinheiro_estouros": 1219,
-      "dinheiro_total": 1254,
+      "dinheiro_total": 1392,
       "ameacas": [
         "black",
         "white",
@@ -2256,7 +2256,7 @@
       "xp": 3780,
       "rbe": 18054,
       "dinheiro_estouros": 2870,
-      "dinheiro_total": 2904,
+      "dinheiro_total": 3044,
       "ameacas": [
         "black",
         "white",
@@ -2302,7 +2302,7 @@
       "xp": 3870,
       "rbe": 25402,
       "dinheiro_estouros": 2492,
-      "dinheiro_total": 2527,
+      "dinheiro_total": 2667,
       "ameacas": [
         "lead",
         "black",
@@ -2329,7 +2329,7 @@
       "xp": 3960,
       "rbe": 6240,
       "dinheiro_estouros": 1140,
-      "dinheiro_total": 1175,
+      "dinheiro_total": 1316,
       "ameacas": [
         "regrow",
         "black",
@@ -2357,7 +2357,7 @@
       "xp": 4050,
       "rbe": 22596,
       "dinheiro_estouros": 2363,
-      "dinheiro_total": 2398,
+      "dinheiro_total": 2540,
       "ameacas": [
         "black",
         "white",
@@ -2402,7 +2402,7 @@
       "xp": 4140,
       "rbe": 26382,
       "dinheiro_estouros": 4684,
-      "dinheiro_total": 4719,
+      "dinheiro_total": 4862,
       "ameacas": [
         "purple",
         "black",
@@ -2442,7 +2442,7 @@
       "xp": 4230,
       "rbe": 45804,
       "dinheiro_estouros": 6530,
-      "dinheiro_total": 6565,
+      "dinheiro_total": 6709,
       "ameacas": [
         "regrow",
         "black",
@@ -2467,7 +2467,7 @@
       "xp": 4320,
       "rbe": 16656,
       "dinheiro_estouros": 1220,
-      "dinheiro_total": 1256,
+      "dinheiro_total": 1400,
       "ameacas": [
         "black",
         "white",
@@ -2491,7 +2491,7 @@
       "xp": 4410,
       "rbe": 44506,
       "dinheiro_estouros": 5185,
-      "dinheiro_total": 5221,
+      "dinheiro_total": 5366,
       "ameacas": [
         "black",
         "white",
@@ -2521,7 +2521,7 @@
       "xp": 4500,
       "rbe": 52320,
       "dinheiro_estouros": 4575,
-      "dinheiro_total": 4611,
+      "dinheiro_total": 4757,
       "ameacas": [
         "black",
         "white",
@@ -2564,7 +2564,7 @@
       "xp": 4590,
       "rbe": 25080,
       "dinheiro_estouros": 4566,
-      "dinheiro_total": 4602,
+      "dinheiro_total": 4749,
       "ameacas": [
         "black",
         "white",
@@ -2594,7 +2594,7 @@
       "xp": 4680,
       "rbe": 51480,
       "dinheiro_estouros": 6860,
-      "dinheiro_total": 6896,
+      "dinheiro_total": 7044,
       "ameacas": [
         "black",
         "white",
@@ -2617,7 +2617,7 @@
       "xp": 4770,
       "rbe": 30704,
       "dinheiro_estouros": 2440,
-      "dinheiro_total": 2477,
+      "dinheiro_total": 2625,
       "ameacas": [
         "black",
         "white",
@@ -2643,7 +2643,7 @@
       "xp": 4860,
       "rbe": 27040,
       "dinheiro_estouros": 762,
-      "dinheiro_total": 781,
+      "dinheiro_total": 948,
       "ameacas": [
         "fortified",
         "black",
@@ -2667,7 +2667,7 @@
       "xp": 4950,
       "rbe": 63008,
       "dinheiro_estouros": 2440,
-      "dinheiro_total": 2459,
+      "dinheiro_total": 2627,
       "ameacas": [
         "black",
         "white",
@@ -2701,7 +2701,7 @@
       "xp": 5040,
       "rbe": 63600,
       "dinheiro_estouros": 3126,
-      "dinheiro_total": 3144,
+      "dinheiro_total": 3314,
       "ameacas": [
         "black",
         "white",
@@ -2734,7 +2734,7 @@
       "xp": 5130,
       "rbe": 64384,
       "dinheiro_estouros": 1982,
-      "dinheiro_total": 2000,
+      "dinheiro_total": 2171,
       "ameacas": [
         "fortified",
         "black",
@@ -2767,7 +2767,7 @@
       "xp": 5220,
       "rbe": 2756,
       "dinheiro_estouros": 149,
-      "dinheiro_total": 168,
+      "dinheiro_total": 339,
       "ameacas": [
         "camo",
         "fortified",
@@ -2800,7 +2800,7 @@
       "xp": 5310,
       "rbe": 71160,
       "dinheiro_estouros": 4000,
-      "dinheiro_total": 4019,
+      "dinheiro_total": 4191,
       "ameacas": [
         "fortified",
         "black",
@@ -2832,7 +2832,7 @@
       "xp": 5400,
       "rbe": 117408,
       "dinheiro_estouros": 4345,
-      "dinheiro_total": 4364,
+      "dinheiro_total": 4537,
       "ameacas": [
         "fortified",
         "black",
@@ -2864,7 +2864,7 @@
       "xp": 5490,
       "rbe": 62936,
       "dinheiro_estouros": 1753,
-      "dinheiro_total": 1772,
+      "dinheiro_total": 1946,
       "ameacas": [
         "fortified",
         "black",
@@ -2896,7 +2896,7 @@
       "xp": 5580,
       "rbe": 178112,
       "dinheiro_estouros": 7473,
-      "dinheiro_total": 7492,
+      "dinheiro_total": 7667,
       "ameacas": [
         "black",
         "white",
@@ -2944,7 +2944,7 @@
       "xp": 5670,
       "rbe": 80860,
       "dinheiro_estouros": 3523,
-      "dinheiro_total": 3542,
+      "dinheiro_total": 3718,
       "ameacas": [
         "camo",
         "regrow",
@@ -2984,7 +2984,7 @@
       "xp": 5760,
       "rbe": 238952,
       "dinheiro_estouros": 9759,
-      "dinheiro_total": 9779,
+      "dinheiro_total": 9955,
       "ameacas": [
         "fortified",
         "black",
@@ -3011,7 +3011,7 @@
       "xp": 5850,
       "rbe": 69984,
       "dinheiro_estouros": 1220,
-      "dinheiro_total": 1239,
+      "dinheiro_total": 1417,
       "ameacas": [
         "fortified",
         "black",
@@ -3043,7 +3043,7 @@
       "xp": 5940,
       "rbe": 327456,
       "dinheiro_estouros": 9455,
-      "dinheiro_total": 9475,
+      "dinheiro_total": 9653,
       "ameacas": [
         "fortified",
         "black",
@@ -3075,7 +3075,7 @@
       "xp": 6030,
       "rbe": 47424,
       "dinheiro_estouros": 2628,
-      "dinheiro_total": 2648,
+      "dinheiro_total": 2827,
       "ameacas": [
         "black",
         "white",
@@ -3101,7 +3101,7 @@
       "xp": 6120,
       "rbe": 67200,
       "dinheiro_estouros": 1334,
-      "dinheiro_total": 1354,
+      "dinheiro_total": 1534,
       "ameacas": [
         "camo",
         "lead",
@@ -3141,7 +3141,7 @@
       "xp": 6210,
       "rbe": 20020,
       "dinheiro_estouros": 563,
-      "dinheiro_total": 573,
+      "dinheiro_total": 764,
       "ameacas": [
         "purple",
         "fortified",
@@ -3197,7 +3197,7 @@
       "xp": 6300,
       "rbe": 199826,
       "dinheiro_estouros": 2249,
-      "dinheiro_total": 2259,
+      "dinheiro_total": 2451,
       "ameacas": [
         "black",
         "white",
@@ -3244,7 +3244,7 @@
       "xp": 6390,
       "rbe": 507908,
       "dinheiro_estouros": 5967,
-      "dinheiro_total": 5977,
+      "dinheiro_total": 6170,
       "ameacas": [
         "purple",
         "black",
@@ -3306,7 +3306,7 @@
       "xp": 6480,
       "rbe": 387472,
       "dinheiro_estouros": 7387,
-      "dinheiro_total": 7397,
+      "dinheiro_total": 7591,
       "ameacas": [
         "purple",
         "fortified",
@@ -3352,7 +3352,7 @@
       "xp": 6570,
       "rbe": 152340,
       "dinheiro_estouros": 4196,
-      "dinheiro_total": 4206,
+      "dinheiro_total": 4401,
       "ameacas": [
         "fortified",
         "lead",
@@ -3385,7 +3385,7 @@
       "xp": 6660,
       "rbe": 113376,
       "dinheiro_estouros": 1771,
-      "dinheiro_total": 1781,
+      "dinheiro_total": 1977,
       "ameacas": [
         "camo",
         "lead",
@@ -3425,7 +3425,7 @@
       "xp": 6750,
       "rbe": 447384,
       "dinheiro_estouros": 3658,
-      "dinheiro_total": 3669,
+      "dinheiro_total": 3865,
       "ameacas": [
         "camo",
         "purple",
@@ -3460,7 +3460,7 @@
       "xp": 6840,
       "rbe": 643088,
       "dinheiro_estouros": 5795,
-      "dinheiro_total": 5806,
+      "dinheiro_total": 6003,
       "ameacas": [
         "black",
         "white",
@@ -3509,7 +3509,7 @@
       "xp": 6930,
       "rbe": 552345,
       "dinheiro_estouros": 7439,
-      "dinheiro_total": 7449,
+      "dinheiro_total": 7648,
       "ameacas": [
         "purple",
         "fortified",
@@ -3547,7 +3547,7 @@
       "xp": 7020,
       "rbe": 141410,
       "dinheiro_estouros": 2477,
-      "dinheiro_total": 2488,
+      "dinheiro_total": 2687,
       "ameacas": [
         "black",
         "white",
@@ -3581,7 +3581,7 @@
       "xp": 7110,
       "rbe": 949472,
       "dinheiro_estouros": 9456,
-      "dinheiro_total": 9467,
+      "dinheiro_total": 9667,
       "ameacas": [
         "black",
         "white",
@@ -3615,7 +3615,7 @@
       "xp": 7200,
       "rbe": 261648,
       "dinheiro_estouros": 2458,
-      "dinheiro_total": 2469,
+      "dinheiro_total": 2670,
       "ameacas": [
         "fortified",
         "black",
@@ -3665,7 +3665,7 @@
       "xp": 7290,
       "rbe": 231102,
       "dinheiro_estouros": 2971,
-      "dinheiro_total": 2982,
+      "dinheiro_total": 3184,
       "ameacas": [
         "camo",
         "black",
@@ -3734,7 +3734,7 @@
       "xp": 7380,
       "rbe": 483416,
       "dinheiro_estouros": 5394,
-      "dinheiro_total": 5404,
+      "dinheiro_total": 5608,
       "ameacas": [
         "black",
         "white",
@@ -3805,7 +3805,7 @@
       "xp": 7470,
       "rbe": 492396,
       "dinheiro_estouros": 5394,
-      "dinheiro_total": 5404,
+      "dinheiro_total": 5609,
       "ameacas": [
         "black",
         "white",
@@ -3847,7 +3847,7 @@
       "xp": 7560,
       "rbe": 575600,
       "dinheiro_estouros": 3932,
-      "dinheiro_total": 3943,
+      "dinheiro_total": 4148,
       "ameacas": [
         "purple",
         "fortified",
@@ -3885,7 +3885,7 @@
       "xp": 7650,
       "rbe": 75010,
       "dinheiro_estouros": 944,
-      "dinheiro_total": 955,
+      "dinheiro_total": 1161,
       "ameacas": [
         "lead",
         "black",
@@ -3917,7 +3917,7 @@
       "xp": 7740,
       "rbe": 398784,
       "dinheiro_estouros": 4232,
-      "dinheiro_total": 4243,
+      "dinheiro_total": 4450,
       "ameacas": [
         "black",
         "white",
@@ -3945,7 +3945,7 @@
       "xp": 7830,
       "rbe": 319020,
       "dinheiro_estouros": 2001,
-      "dinheiro_total": 2012,
+      "dinheiro_total": 2220,
       "ameacas": [
         "camo",
         "lead",
@@ -3983,7 +3983,7 @@
       "xp": 7920,
       "rbe": 431808,
       "dinheiro_estouros": 5032,
-      "dinheiro_total": 5043,
+      "dinheiro_total": 5252,
       "ameacas": [
         "fortified",
         "black",
@@ -4024,7 +4024,7 @@
       "xp": 8010,
       "rbe": 516500,
       "dinheiro_estouros": 1372,
-      "dinheiro_total": 1376,
+      "dinheiro_total": 1593,
       "ameacas": [
         "fortified",
         "black",
@@ -4063,7 +4063,7 @@
       "xp": 8100,
       "rbe": 386730,
       "dinheiro_estouros": 1861,
-      "dinheiro_total": 1865,
+      "dinheiro_total": 2083,
       "ameacas": [
         "fortified",
         "black",
@@ -4095,7 +4095,7 @@
       "xp": 8190,
       "rbe": 629936,
       "dinheiro_estouros": 2500,
-      "dinheiro_total": 2504,
+      "dinheiro_total": 2723,
       "ameacas": [
         "black",
         "white",
@@ -4122,7 +4122,7 @@
       "xp": 8280,
       "rbe": 738600,
       "dinheiro_estouros": 2287,
-      "dinheiro_total": 2291,
+      "dinheiro_total": 2511,
       "ameacas": [
         "fortified",
         "black",
@@ -4156,7 +4156,7 @@
       "xp": 8370,
       "rbe": 939624,
       "dinheiro_estouros": 4323,
-      "dinheiro_total": 4327,
+      "dinheiro_total": 4548,
       "ameacas": [
         "black",
         "white",
@@ -4189,7 +4189,7 @@
       "xp": 8460,
       "rbe": 141778,
       "dinheiro_estouros": 754,
-      "dinheiro_total": 759,
+      "dinheiro_total": 980,
       "ameacas": [
         "camo",
         "fortified",
@@ -4220,7 +4220,7 @@
       "xp": 8550,
       "rbe": 178248,
       "dinheiro_estouros": 1097,
-      "dinheiro_total": 1102,
+      "dinheiro_total": 1324,
       "ameacas": [
         "black",
         "white",
@@ -4258,7 +4258,7 @@
       "xp": 8640,
       "rbe": 322048,
       "dinheiro_estouros": 1592,
-      "dinheiro_total": 1596,
+      "dinheiro_total": 1820,
       "ameacas": [
         "camo",
         "fortified",
@@ -4320,7 +4320,7 @@
       "xp": 8730,
       "rbe": 826792,
       "dinheiro_estouros": 2011,
-      "dinheiro_total": 2016,
+      "dinheiro_total": 2240,
       "ameacas": [
         "fortified",
         "black",
@@ -4369,7 +4369,7 @@
       "xp": 8820,
       "rbe": 307968,
       "dinheiro_estouros": 1554,
-      "dinheiro_total": 1559,
+      "dinheiro_total": 1784,
       "ameacas": [
         "black",
         "white",
@@ -4397,7 +4397,7 @@
       "xp": 8910,
       "rbe": 1461456,
       "dinheiro_estouros": 2196,
-      "dinheiro_total": 2200,
+      "dinheiro_total": 2427,
       "ameacas": [
         "fortified",
         "black",
@@ -4436,7 +4436,7 @@
       "xp": 9000,
       "rbe": 1268688,
       "dinheiro_estouros": 2952,
-      "dinheiro_total": 2957,
+      "dinheiro_total": 3184,
       "ameacas": [
         "black",
         "white",
@@ -4494,7 +4494,7 @@
       "xp": 9090,
       "rbe": 1153341,
       "dinheiro_estouros": 3072,
-      "dinheiro_total": 3077,
+      "dinheiro_total": 3305,
       "ameacas": [
         "fortified",
         "black",
@@ -4526,7 +4526,7 @@
       "xp": 9180,
       "rbe": 374840,
       "dinheiro_estouros": 1220,
-      "dinheiro_total": 1224,
+      "dinheiro_total": 1454,
       "ameacas": [
         "fortified",
         "black",
@@ -4559,7 +4559,7 @@
       "xp": 9270,
       "rbe": 1386840,
       "dinheiro_estouros": 1868,
-      "dinheiro_total": 1873,
+      "dinheiro_total": 2103,
       "ameacas": [
         "camo",
         "fortified",
@@ -4594,7 +4594,7 @@
       "xp": 9360,
       "rbe": 402624,
       "dinheiro_estouros": 1463,
-      "dinheiro_total": 1468,
+      "dinheiro_total": 1699,
       "ameacas": [
         "fortified",
         "black",
@@ -4628,7 +4628,7 @@
       "xp": 9450,
       "rbe": 1143984,
       "dinheiro_estouros": 3294,
-      "dinheiro_total": 3298,
+      "dinheiro_total": 3531,
       "ameacas": [
         "black",
         "white",
@@ -4659,7 +4659,7 @@
       "xp": 9540,
       "rbe": 442872,
       "dinheiro_estouros": 960,
-      "dinheiro_total": 964,
+      "dinheiro_total": 1198,
       "ameacas": [
         "camo",
         "fortified",
@@ -4690,7 +4690,7 @@
       "xp": 9630,
       "rbe": 401346,
       "dinheiro_estouros": 1927,
-      "dinheiro_total": 1932,
+      "dinheiro_total": 2166,
       "ameacas": [
         "black",
         "white",
@@ -4720,7 +4720,7 @@
       "xp": 9720,
       "rbe": 645440,
       "dinheiro_estouros": 533,
-      "dinheiro_total": 538,
+      "dinheiro_total": 773,
       "ameacas": [
         "camo",
         "fortified",

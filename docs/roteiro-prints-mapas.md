@@ -1,37 +1,47 @@
 # Roteiro de prints dos mapas
 
-Para o assistente que mexe no jogo no computador do dono. O objetivo é descobrir, em cada mapa, onde dá pra colocar macaco (terra, água, lugar bloqueado, objeto removível) e quanto espaço cada macaco ocupa. Quem lê os prints e pinta o mapa no site é o assistente do Kiro.
+Texto pra colar no assistente que mexe no jogo no PC do Leo (ele não abre link; cole o bloco abaixo inteiro). Quem lê os prints e pinta o mapa no site é o assistente do Kiro.
 
-## Regras para todos os prints
+---
 
-- Jogo em **tela cheia**, sempre na **mesma resolução** (de preferência 1920×1080). Não mude a resolução no meio do trabalho.
-- Use o modo **Sandbox** (dinheiro infinito). Se o Sandbox do mapa não estiver liberado, use Fácil · Padrão e não comece a rodada.
+Respostas às suas 3 perguntas:
+
+1. Pode sair dessa partida. Se o jogo perguntar se quer apagar ou sobrescrever uma partida salva, pare e me pergunte antes.
+2. Vamos fazer todos os mapas, na ordem em que aparecem no jogo (Iniciante, Intermediário, Avançado, Especialista). Mas comece só pelos 3 primeiros mapas, me entregue e pare. Eu passo pro outro assistente conferir e depois te digo se pode seguir.
+3. Os prints precisam seguir estas regras:
+
+REGRAS PRA TODOS OS PRINTS
+- Jogo em tela cheia. Não mude a resolução nem o tamanho da janela durante o trabalho.
 - Sem zoom, sem menu aberto e sem macaco selecionado, a não ser quando o passo pedir.
-- Salve em **PNG**, com o nome `<id>__<passo>.png`. O id está na lista abaixo. Exemplo: `monkey-meadow__1-limpo.png`.
-- **Não** suba os prints pro GitHub: são pesados demais. Mande pelo chat do Kiro, em lotes de até 10 imagens, na ordem da lista.
+- Salve em PNG com este nome: número do mapa na ordem do jogo (2 dígitos) + nome do mapa como aparece no jogo, sem acento + passo. Exemplo: 01-campo-do-macaco__1-limpo.png
+- Não precisa jogar a partida: só abrir o mapa, fazer os passos e sair.
 
-## Passos em cada mapa
+FASE 1 (em cada mapa)
+1. "1-limpo": entre no mapa no Fácil · Padrão e tire o print antes de começar a rodada 1, com o mapa sem nada.
+2. "2-baloes": comece a rodada 1 e tire o print quando os balões vermelhos estiverem espalhados pelo caminho, de preferência com os primeiros perto da saída.
+3. Anote num arquivo de texto chamado anotacoes.txt, um bloco por mapa:
+   - o nome exato do mapa no jogo (em português, como aparece) e o número dele na ordem;
+   - por onde os balões entram e por onde saem (ex.: "entram pela esquerda, no meio; saem por baixo, à direita"); se tiver mais de uma pista, descreva cada uma;
+   - se tem água onde dá pra colocar macaco;
+   - os objetos que dá pra remover (clique neles: o jogo mostra o preço) e o preço de cada um;
+   - se alguma coisa muda no meio da partida (água que aparece, terreno que gira, pista nova) e em que rodada, se o jogo disser.
 
-1. **`1-limpo`**: o mapa assim que abre, sem nada colocado.
-2. **`2-terra`**: coloque Dart Monkeys (Macaco Dardo) espalhados por **todo** lugar de terra onde o jogo deixar, com mais ou menos 1 Dart de espaço entre um e outro. Encoste o máximo possível na pista, nas árvores, nas pedras e na beira da água. Tire o print no fim.
-3. **`3-agua`** (só se a coluna Água disser "sim"): faça o mesmo com Monkey Subs na água.
-4. **`4-sem-obstaculos`** (só se a coluna Removíveis disser "sim"): remova todos os objetos removíveis e tire o print. Anote o preço de cada objeto.
-5. **`5-depois-da-mudanca`** (só se a coluna "Muda no meio?" tiver texto): tire um print depois da mudança (rodada em que a água aparece, terreno que gira etc.) e anote a rodada.
+FASE 2 (em cada mapa, no modo Sandbox, que tem dinheiro infinito; se o mapa não tiver Sandbox liberado, pule a Fase 2 nele e anote isso)
+4. "3-terra": coloque Dart Monkeys (Macaco Dardo) espalhados por todo lugar de terra onde o jogo deixar, com mais ou menos 1 Dart de espaço entre eles. Encoste o máximo possível na pista, nas árvores, nas pedras e na beira da água. Tire o print no fim. Se demorar demais, faça pelo menos nas beiradas: perto da pista, dos obstáculos e da água.
+5. "4-agua" (só se o mapa tiver água): faça o mesmo com Monkey Subs na água.
+6. "5-sem-obstaculos" (só se o mapa tiver objetos removíveis): remova todos e tire o print.
 
-Depois de cada mapa, escreva 2 ou 3 linhas no chat: objetos removíveis e preços, o que muda e em que rodada, e qualquer coisa estranha (lugar que parece livre mas não aceita macaco, lugar que bloqueia a visão dos tiros).
+TAMANHO DOS MACACOS (uma vez só, no Sandbox do Campo do Macaco, depois dos 3 primeiros mapas)
+- Para cada macaco: coloque 2 iguais encostados lado a lado, o mais perto que o jogo deixar, e tire o print "tamanho__nome-do-macaco.png".
+- Para cada herói: coloque o herói encostado num Dart Monkey e tire o print "tamanho__nome-do-heroi.png".
+- Monkey Sub, Monkey Buccaneer e o herói Admiral Brickell só vão na água: faça esses no Sandbox de um mapa com água.
 
-## Tamanho dos macacos (uma vez só, num mapa aberto como o Monkey Meadow)
+ENTREGA
+- Junte tudo numa pasta (os prints e o anotacoes.txt) e me avise. Eu vou mandar pro outro assistente em lotes de até 10 imagens.
 
-- Para cada macaco: coloque **2 iguais encostados lado a lado**, o mais perto que o jogo deixar, e tire o print `tamanho__<id-do-macaco>.png` (exemplo: `tamanho__dart-monkey.png`).
-- Para cada herói: coloque o herói encostado num Dart Monkey: `tamanho__<id-do-heroi>.png`.
-- Macacos de água (Monkey Sub, Monkey Buccaneer) e o Admiral Brickell: faça isso na água de um mapa com água (por exemplo, In the Loop). O Brickell vai encostado num Monkey Sub.
+---
 
-## Ordem de trabalho
-
-1. Primeiro faça **só os mapas 1 a 3** e mande. O assistente do Kiro confere se o formato serve.
-2. Depois siga a lista, um nível de cada vez.
-
-## Lista dos mapas (ordem do jogo)
+## Lista dos mapas no site (pra conferência do assistente do Kiro; a ordem do jogo manda)
 
 ### Iniciante (Beginner)
 
@@ -141,11 +151,3 @@ Depois de cada mapa, escreva 2 ou 3 linhas no chat: objetos removíveis e preço
 | 87 | `sanctuary` | Sanctuary | sim | não |  |
 | 88 | `ravine` | Ravine | não | sim | Tem rio, mas o wiki diz que a água é toda bloqueada: não dá pra colocar macaco de água. ⚠ Conferir no jogo. |
 | 89 | `tricky-tracks` | Tricky Tracks | não | não |  |
-
-### ids dos macacos
-
-`dart-monkey`, `boomerang-monkey`, `bomb-shooter`, `tack-shooter`, `ice-monkey`, `glue-gunner`, `desperado`, `sniper-monkey`, `monkey-sub`, `monkey-buccaneer`, `monkey-ace`, `heli-pilot`, `mortar-monkey`, `dartling-gunner`, `wizard-monkey`, `super-monkey`, `ninja-monkey`, `alchemist`, `druid`, `mermonkey`, `skywarden`, `banana-farm`, `spike-factory`, `monkey-village`, `engineer-monkey`, `beast-handler`, `bloonscrapper`
-
-### ids dos heróis
-
-`quincy`, `gwendolin`, `striker-jones`, `obyn-greenfoot`, `captain-churchill`, `benjamin`, `ezili`, `pat-fusty`, `adora`, `admiral-brickell`, `etienne`, `sauda`, `psi`, `geraldo`, `corvus`, `rosalia`, `silas`, `dan-d-monke`
