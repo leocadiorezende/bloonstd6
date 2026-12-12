@@ -22,6 +22,7 @@ export const apagarChave = () => localStorage.removeItem(CHAVE_LS);
 
 /** O servidor local tem chave? (no link online não tem servidor: devolve false) */
 export async function servidorTemIA(): Promise<boolean> {
+  if (import.meta.env.BASE_URL !== '/') return false; // versão do link (GitHub Pages): não tem servidor
   try {
     const r = await fetch(arquivo('api/status'));
     if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) return false;
