@@ -2,8 +2,13 @@
 
 Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 
-## Estado
-- **Todas as 6 etapas prontas** + imagens de todos os upgrades (pedido extra). Guia do dono: `COMO-USAR.md` (raiz). Próximos passos possíveis: traçar caminhos de outros mapas, conferir os "⚠ verificar" (699: 565 só nome PT), testar a IA com chave real.
+## Estado (fim da sessão de 12/12/2026, tarde)
+- Site original: as 6 etapas da especificação + imagens de todos os upgrades. Guia do dono: `COMO-USAR.md`.
+- **Plano novo do dono (2ª rodada, parar no fim de cada etapa):** 1) erros do motor ✅; 2) mapa de áreas ✅ nos 3 primeiros mapas; 3) os outros 86 mapas ⏳ (esperando a Parte 2 do outro assistente); 4) rodadas por modo (ABR vem na Parte 4; Reverso); 5) posição contando na força, poderes, herói subindo de nível, velocidade de cada tipo de balão; 6) `npm run atualizar` (usar o `BloonsTD6-mapas/kit-continuacao/` e o como-extrair.txt que vem por último).
+- **Dados do jogo:** o dono tem outro Claude que mexe no PC dele e extrai os dados dos arquivos do jogo (58.2.12456). Ele sobe em `BloonsTD6-mapas/` neste branch e o dono me avisa. Partes pedidas: 1 dados gerais ✅ aplicada; 2 outros mapas ⏳; 3 macacos/upgrades/heróis (stats reais, resolve os 171 upgrades sem número e nomes PT dos upgrades); 4 rodadas normais + ABR com tempos; 5 Conhecimento Símio + poderes; por último como-extrair.txt. Quando chegar um lote: `git pull`, `node scripts/montar-areas-mapas.mjs` (mapas) ou `node scripts/aplicar-dados-gerais.mjs` (gerais), testes, commit, perguntar se publica.
+- Coordenadas: x -155..155, z -115..115 (confirmado pelo outro assistente; o "-150..150" do dados-gerais era só texto).
+- Publicado no link em 12/12 com tudo acima. Última verificação no link: áreas dos 3 mapas e Desafio sem erro.
+- Pendentes de conversa: a IA nunca foi testada com chave real.
 - Código no branch `etapa-2-macacos-baloes` (é o branch padrão do repositório), PR #1 aberto pra `main` (https://github.com/leocadiorezende/bloonstd6/pull/1). Continue commitando no mesmo branch e atualize o corpo do PR com prints novos (`docs/prints/etapa-N/`).
 
 ## Link online (aprovado pelo dono em 12/12/2026)
@@ -74,6 +79,13 @@ Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 - Motor sem navegador: `npx rolldown ./.wiki-cache/t/teste.ts --file .wiki-cache/t/teste.mjs --format esm --platform node && node .wiki-cache/t/teste.mjs` (arquivo de teste em `.wiki-cache/t/`, recriar se sumir).
 - `npm run dev` direto é bloqueado no ambiente do agente; use o comando acima.
 
+## Como testar o que foi feito nesta sessão
+- Motor: `.wiki-cache/t/teste.ts` (some entre sessões; se sumir, recriar). Conferia: RBE das 140 rodadas = wiki, renda r51 = 1098, rampas de Freeplay, Apopalypse indisponível, Half Cash $325, reserva por rodada, herói de água, áreas (0 macacos fora de lugar ou encostando), tamanhos e preços do jogo, MOAB r40 do Fácil.
+- Navegador: `ROTEIRO=macacos,baloes,mapas,areas,desafio,perguntas` (o mapa 1 agora se chama "Campo dos Símios" na tela).
+
 ## Preferências do dono
 - Português, linguagem simples, passo a passo. Economizar contexto/tokens: respostas curtas, ler só o necessário.
-- Parar no fim de cada etapa. Perguntar antes de dependência nova, comando fora da pasta, mudar estrutura dos JSONs, apagar arquivo que não criei.
+- Parar no fim de cada etapa. Perguntar antes de dependência nova, comando fora da pasta, mudar estrutura dos JSONs, apagar arquivo que não criei. (Dono liberou em 12/12: `data/modos.json` e campos novos em maps/towers/heroes.)
+- Perguntar antes de publicar no link (ele sempre aprovou até agora).
+- Quando precisar pedir algo ao outro assistente: dar um texto pronto pra colar, completo (ele NÃO abre link). Os prints/arquivos vêm pelo GitHub, não pelo PC do dono (o Kiro Web roda na nuvem).
+- Não subir dados crus do jogo (os zips da exportação) pro GitHub.
