@@ -1,0 +1,40 @@
+ANOTAÇÕES DOS MAPAS — Bloons TD 6
+Gerado a partir dos arquivos de dados do próprio jogo (versão instalada em 12/12/2026).
+
+============================================================
+01 — Campo dos Símios
+============================================================
+Os balões entram pela esquerda, no meio e saem por baixo, um pouco à esquerda do meio.
+Quantidade de pistas: 1
+Água onde dá pra colocar macaco: NÃO.
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Nada muda durante a partida (o mapa não tem eventos).
+Imagens: 01-campo-dos-simios__1-limpo.png (mapa), __2-caminho.png (caminho com setas), __3-areas.png (onde pode/não pode colocar macaco).
+
+============================================================
+02 — No Loop
+============================================================
+Os balões entram pela esquerda, na parte de baixo e saem por baixo, à esquerda.
+Quantidade de pistas: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Nada muda durante a partida (o mapa não tem eventos).
+  - O carrinho de mão no canto de cima à direita é obstáculo fixo: não dá pra remover (cliquei no jogo e não aparece preço).
+Imagens: 02-no-loop__1-limpo.png (mapa), __2-caminho.png (caminho com setas), __3-areas.png (onde pode/não pode colocar macaco).
+
+============================================================
+03 — Ajuste da Caveira
+============================================================
+Os balões entram pela esquerda, na parte de baixo e saem por cima, à esquerda.
+Quantidade de pistas: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Os balões normais, os MOABs e os chefões usam caminhos separados nos dados, mas no modo normal os três fazem o mesmo percurso.
+  - EASTER EGG (segredo do mapa): antes de começar a rodada 1, uma sequência de 4 cliques em objetos do cenário libera um objeto especial ("Skull Party"). Ele aparece como um item "removível" que custa $0.
+  - Se você "remover" esse item, o mapa muda: os balões passam a nascer de DENTRO da caveira, em 2 pistas novas. Uma vai até a saída de cima e a outra faz o caminho ao contrário, até a entrada da esquerda. E a área do ninho deixa de aceitar macaco.
+  - Quando a rodada 1 começa, o easter egg é desligado. Ou seja, só dá pra ativar antes da rodada 1.
+  - O terreno padrão deste mapa é PROIBIDO: só dá pra pôr macaco nas áreas de terra marcadas (os platôs de pedra).
+Imagens: 03-ajuste-da-caveira__1-limpo.png (mapa), __2-caminho.png (caminho com setas), __3-areas.png (onde pode/não pode colocar macaco).
