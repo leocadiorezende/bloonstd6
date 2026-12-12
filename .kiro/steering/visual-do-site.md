@@ -1,3 +1,7 @@
+---
+inclusion: fileMatch
+fileMatchPattern: "src/**"
+---
 # Visual do site (pedido do dono do projeto)
 
 O site tem que parecer o próprio Bloons TD 6, igual aos prints do jogo que ele mandou:
