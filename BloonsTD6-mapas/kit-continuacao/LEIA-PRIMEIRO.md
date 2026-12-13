@@ -63,3 +63,8 @@ Versão do jogo: 58.2.12456 (Steam). Tudo sai dos arquivos do jogo, sem abrir o 
 - Conferência: preços batem com o towers.json do site, menos 18 upgrades (o jogo 58.2 tem preços novos; ex.: Respingo de Cola 650, Ataque de Cola 6000, Guardacéu inteiro). Stats batem em 327 de 500 comparações simples; a maioria das diferenças é porque o site/wiki descreve outro ataque ou um valor com habilidade/crítico.
 - Não tem: montagens com 2 caminhos e ataques do Paragon (dá pra fazer com o mesmo macacos.py, os arquivos existem).
 - Extra (pedido do Kiro, 13/12): extra.py gera dados-macacos-extra.json comparando com o dados-macacos.json: ataques escondidos fora dos AttackModel (ataques_especiais), feras/drones/espíritos (sub_torres), estilhaços do Atirador (EmitOnDamageModel), regra de Camo corrigida (FilterInvisibleSubIntelModel do Sub; projétil precisa acertar Camo e ter dano).
+
+## Parte 4 — rodadas (dados-rodadas.json)
+- rodadas.py + rbe.py (cópia no kit): lê Rounds/DefaultRoundSet e Rounds/AlternateRoundSet (zip 1; start/end em frames, 60 por segundo), Bloons/<tipo>/<id>.json (maxHealth, filhos em SpawnChildrenModel, dinheiro em DistributeCashModel), IncomeSets/DefaultIncomeSet e Mods/*.json (zip 2).
+- Regras 81+ (não estão nos arquivos, ficam no código): Supercerâmica vida x6 com dinheiro cheio; todo balão que não é MOAB solta só o 1º filho; vida MOAB +2%/rodada 81-100, +5% 101-124, +15% 125-150. Conferido: RBE e dinheiro batem exatos com o bloonswiki nas rodadas 40, 50, 63, 78, 80, 81, 95, 98, 100, 120 e 140.
+- XP da rodada não está nos arquivos: usamos a fórmula do wiki (campo xp_wiki).
