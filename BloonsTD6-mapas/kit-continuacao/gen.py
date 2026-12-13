@@ -2,7 +2,8 @@
 import json, sys, os
 import numpy as np
 sys.path.insert(0, '/home/claude/w')
-from render import sample, X0, X1, Z0, Z1
+from render import X0, X1, Z0, Z1
+from pathpts import path_points as sample
 from lado import lado
 from model import M, TOWERSET
 from loc import pt, en
@@ -197,6 +198,7 @@ def build(key, num, nome, nome_en, dif, agua_flag, cur, img_name, img_size):
         fs = [t.strip() for t in (a['filterSets'] or '').split(',') if t.strip() and t.strip() != '{empty}']
         if fs: item['so_para'] = 'só macacos ' + ', '.join(TOWERSET.get(t, t) for t in fs)
         sz = [t.strip() for t in (a.get('sizes') or '').split(',') if t.strip() and t.strip() != '{empty}']
+        if sz: item['so_tamanhos_lista'] = [{'small': 'pequeno', 'medium': 'medio', 'large': 'grande', 'XL': 'extra_grande', 'xlarge': 'extra_grande'}.get(t, t) for t in sz]
         if sz: item['so_tamanhos'] = 'só macacos de tamanho: ' + ', '.join({'small': 'pequeno', 'medium': 'médio', 'large': 'grande', 'XL': 'extra grande', 'xlarge': 'extra grande'}.get(t, t) for t in sz)
         ex = [t.strip() for t in (a.get('excl') or '').split(',') if t.strip() and t.strip() != '{empty}']
         if ex: item['nao_aceita'] = ', '.join({'large': 'macacos grandes', 'xlarge': 'macacos extra grandes', 'x-large': 'macacos extra grandes', 'medium': 'macacos médios', 'SuperMonkey': 'Super Macaco', 'HeliPilot': 'Heli Piloto'}.get(t, t) for t in ex)

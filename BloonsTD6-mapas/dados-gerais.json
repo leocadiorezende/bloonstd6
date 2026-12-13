@@ -8,7 +8,8 @@
   "preco_por_dificuldade": "preço base (Médio) x multiplicador da dificuldade, arredondado pro múltiplo de 5 mais próximo (empate vai pro par, igual o jogo). Multiplicadores: Fácil 0,85; Médio 1,0; Difícil 1,08; Impoppable 1,08 x 1,12 = 1,2096 (Impoppable e CHIMPS somam as regras do Difícil).",
   "velocidade_base": "Valor \"speed\" do jogo: unidades do mapa por segundo na velocidade normal (o jogo divide por 60 pra andar por quadro). Multiplique pelo multiplicador_velocidade_baloes da dificuldade.",
   "modos": "Cada modo = regras da dificuldade + regras do modo (lista em arquivos_do_jogo_usados, aplicadas nessa ordem). Qual modo pertence a qual dificuldade segue o menu do jogo.",
-  "bonus_fim_de_rodada": "Dinheiro que o jogo dá ao terminar cada rodada."
+  "bonus_fim_de_rodada": "Dinheiro que o jogo dá ao terminar cada rodada.",
+  "classe_tamanho": "Classe de tamanho usada pelas áreas com \"so_tamanhos\" no dados-mapas.json (small = pequeno, medium = medio, large = grande, XL = extra_grande). ATENÇÃO: o jogo não guarda essa classe nos arquivos (o campo towerSize vem 0 em todos os macacos), então ela foi calculada pelo tamanho no chão: raio até 6 = pequeno; raio 7 = medio; raio 8 a 11 = grande; formato retângulo = extra_grande. Isso bate com o que se sabe do jogo (ex.: as plataformas do Carrier Flagship e as áreas \"small,medium\" aceitam até o Bumerangue, raio 7), mas os limites exatos não vêm dos arquivos. Quando um upgrade muda o tamanho no chão (Heli, Templo do Super Macaco), a classe nova está em \"muda_em_upgrades\"."
  },
  "macacos_e_herois": [
   {
@@ -30,7 +31,8 @@
     "medio": 900,
     "dificil": 970,
     "impoppable": 1090
-   }
+   },
+   "classe_tamanho": "medio"
   },
   {
    "id": "Adora",
@@ -51,7 +53,8 @@
     "medio": 1000,
     "dificil": 1080,
     "impoppable": 1210
-   }
+   },
+   "classe_tamanho": "medio"
   },
   {
    "id": "Alchemist",
@@ -72,7 +75,8 @@
     "medio": 550,
     "dificil": 595,
     "impoppable": 665
-   }
+   },
+   "classe_tamanho": "pequeno"
   },
   {
    "id": "BananaFarm",
@@ -94,7 +98,8 @@
     "medio": 1250,
     "dificil": 1350,
     "impoppable": 1510
-   }
+   },
+   "classe_tamanho": "extra_grande"
   },
   {
    "id": "BeastHandler",
@@ -115,7 +120,8 @@
     "medio": 250,
     "dificil": 270,
     "impoppable": 300
-   }
+   },
+   "classe_tamanho": "medio"
   },
   {
    "id": "Benjamin",
@@ -136,7 +142,8 @@
     "medio": 1200,
     "dificil": 1295,
     "impoppable": 1450
-   }
+   },
+   "classe_tamanho": "medio"
   },
   {
    "id": "Bloonscrapper",
@@ -157,7 +164,8 @@
     "medio": 850,
     "dificil": 920,
     "impoppable": 1030
-   }
+   },
+   "classe_tamanho": "grande"
   },
   {
    "id": "BombShooter",
@@ -178,7 +186,8 @@
     "medio": 375,
     "dificil": 405,
     "impoppable": 455
-   }
+   },
+   "classe_tamanho": "medio"
   },
   {
    "id": "BoomerangMonkey",
@@ -199,7 +208,8 @@
     "medio": 315,
     "dificil": 340,
     "impoppable": 380
-   }
+   },
+   "classe_tamanho": "medio"
   },
   {
    "id": "CaptainChurchill",
@@ -220,7 +230,8 @@
     "medio": 2000,
     "dificil": 2160,
     "impoppable": 2420
-   }
+   },
+   "classe_tamanho": "grande"
   },
   {
    "id": "Corvus",
@@ -241,7 +252,8 @@
     "medio": 1325,
     "dificil": 1430,
     "impoppable": 1605
-   }
+   },
+   "classe_tamanho": "medio"
   },
   {
    "id": "DanDMonke",
@@ -262,7 +274,8 @@
     "medio": 650,
     "dificil": 700,
     "impoppable": 785
-   }
+   },
+   "classe_tamanho": "grande"
   },
   {
    "id": "DartMonkey",
@@ -283,7 +296,8 @@
     "medio": 200,
     "dificil": 215,
     "impoppable": 240
-   }
+   },
+   "classe_tamanho": "pequeno"
   },
   {
    "id": "DartlingGunner",
@@ -304,7 +318,8 @@
     "medio": 850,
     "dificil": 920,
     "impoppable": 1030
-   }
+   },
+   "classe_tamanho": "medio"
   },
   {
    "id": "Desperado",
@@ -325,7 +340,8 @@
     "medio": 300,
     "dificil": 325,
     "impoppable": 365
-   }
+   },
+   "classe_tamanho": "medio"
   },
   {
    "id": "Druid",
@@ -346,7 +362,8 @@
     "medio": 400,
     "dificil": 430,
     "impoppable": 485
-   }
+   },
+   "classe_tamanho": "medio"
   },
   {
    "id": "EngineerMonkey",
@@ -367,7 +384,8 @@
     "medio": 350,
     "dificil": 380,
     "impoppable": 425
-   }
+   },
+   "classe_tamanho": "medio"
   },
   {
    "id": "Etienne",
@@ -388,7 +406,8 @@
     "medio": 650,
     "dificil": 700,
     "impoppable": 785
-   }
+   },
+   "classe_tamanho": "medio"
   },
   {
    "id": "Ezili",
@@ -409,7 +428,8 @@
     "medio": 550,
     "dificil": 595,
     "impoppable": 665
-   }
+   },
+   "classe_tamanho": "pequeno"
   },
   {
    "id": "Geraldo",
@@ -430,7 +450,8 @@
     "medio": 750,
     "dificil": 810,
     "impoppable": 905
-   }
+   },
+   "classe_tamanho": "medio"
   },
   {
    "id": "GlueGunner",
@@ -451,7 +472,8 @@
     "medio": 225,
     "dificil": 245,
     "impoppable": 270
-   }
+   },
+   "classe_tamanho": "pequeno"
   },
   {
    "id": "Gwendolin",
@@ -472,7 +494,8 @@
     "medio": 725,
     "dificil": 785,
     "impoppable": 875
-   }
+   },
+   "classe_tamanho": "medio"
   },
   {
    "id": "HeliPilot",
@@ -504,9 +527,11 @@
      },
      "onde": [
       "terra"
-     ]
+     ],
+     "classe_tamanho": "grande"
     }
-   ]
+   ],
+   "classe_tamanho": "extra_grande"
   },
   {
    "id": "IceMonkey",
@@ -528,7 +553,8 @@
     "medio": 400,
     "dificil": 430,
     "impoppable": 485
-   }
+   },
+   "classe_tamanho": "pequeno"
   },
   {
    "id": "Mermonkey",
@@ -550,7 +576,8 @@
     "medio": 300,
     "dificil": 325,
     "impoppable": 365
-   }
+   },
+   "classe_tamanho": "grande"
   },
   {
    "id": "MonkeyAce",
@@ -572,7 +599,8 @@
     "medio": 800,
     "dificil": 865,
     "impoppable": 970
-   }
+   },
+   "classe_tamanho": "extra_grande"
   },
   {
    "id": "MonkeyBuccaneer",
@@ -593,7 +621,8 @@
     "medio": 400,
     "dificil": 430,
     "impoppable": 485
-   }
+   },
+   "classe_tamanho": "grande"
   },
   {
    "id": "MonkeySub",
@@ -614,7 +643,8 @@
     "medio": 325,
     "dificil": 350,
     "impoppable": 395
-   }
+   },
+   "classe_tamanho": "medio"
   },
   {
    "id": "MonkeyVillage",
@@ -635,7 +665,8 @@
     "medio": 1200,
     "dificil": 1295,
     "impoppable": 1450
-   }
+   },
+   "classe_tamanho": "grande"
   },
   {
    "id": "MortarMonkey",
@@ -656,7 +687,8 @@
     "medio": 600,
     "dificil": 650,
     "impoppable": 725
-   }
+   },
+   "classe_tamanho": "grande"
   },
   {
    "id": "NinjaMonkey",
@@ -677,7 +709,8 @@
     "medio": 400,
     "dificil": 430,
     "impoppable": 485
-   }
+   },
+   "classe_tamanho": "pequeno"
   },
   {
    "id": "ObynGreenfoot",
@@ -698,7 +731,8 @@
     "medio": 650,
     "dificil": 700,
     "impoppable": 785
-   }
+   },
+   "classe_tamanho": "medio"
   },
   {
    "id": "PatFusty",
@@ -720,7 +754,8 @@
     "medio": 800,
     "dificil": 865,
     "impoppable": 970
-   }
+   },
+   "classe_tamanho": "grande"
   },
   {
    "id": "Psi",
@@ -741,7 +776,8 @@
     "medio": 1000,
     "dificil": 1080,
     "impoppable": 1210
-   }
+   },
+   "classe_tamanho": "medio"
   },
   {
    "id": "Quincy",
@@ -762,7 +798,8 @@
     "medio": 540,
     "dificil": 585,
     "impoppable": 655
-   }
+   },
+   "classe_tamanho": "medio"
   },
   {
    "id": "Rosalia",
@@ -784,7 +821,8 @@
     "medio": 875,
     "dificil": 945,
     "impoppable": 1060
-   }
+   },
+   "classe_tamanho": "extra_grande"
   },
   {
    "id": "Sauda",
@@ -805,7 +843,8 @@
     "medio": 600,
     "dificil": 650,
     "impoppable": 725
-   }
+   },
+   "classe_tamanho": "medio"
   },
   {
    "id": "Sheriff",
@@ -821,7 +860,8 @@
    ],
    "resumo_onde": "só terra",
    "preco_base": 0.0,
-   "observacao": "Preço 0 nos dados: não é comprado na loja normal (ex.: herói do modo Lendas)."
+   "observacao": "Preço 0 nos dados: não é comprado na loja normal (ex.: herói do modo Lendas).",
+   "classe_tamanho": "pequeno"
   },
   {
    "id": "Silas",
@@ -843,7 +883,8 @@
     "medio": 850,
     "dificil": 920,
     "impoppable": 1030
-   }
+   },
+   "classe_tamanho": "pequeno"
   },
   {
    "id": "Skywarden",
@@ -864,7 +905,8 @@
     "medio": 205,
     "dificil": 220,
     "impoppable": 250
-   }
+   },
+   "classe_tamanho": "pequeno"
   },
   {
    "id": "SniperMonkey",
@@ -885,7 +927,8 @@
     "medio": 350,
     "dificil": 380,
     "impoppable": 425
-   }
+   },
+   "classe_tamanho": "pequeno"
   },
   {
    "id": "SpikeFactory",
@@ -906,7 +949,8 @@
     "medio": 1000,
     "dificil": 1080,
     "impoppable": 1210
-   }
+   },
+   "classe_tamanho": "grande"
   },
   {
    "id": "StrikerJones",
@@ -927,7 +971,8 @@
     "medio": 700,
     "dificil": 755,
     "impoppable": 845
-   }
+   },
+   "classe_tamanho": "medio"
   },
   {
    "id": "SuperMonkey",
@@ -960,7 +1005,8 @@
      "onde": [
       "terra",
       "agua"
-     ]
+     ],
+     "classe_tamanho": "extra_grande"
     },
     {
      "versao": "SuperMonkey-401",
@@ -972,7 +1018,8 @@
      "onde": [
       "terra",
       "agua"
-     ]
+     ],
+     "classe_tamanho": "extra_grande"
     },
     {
      "versao": "SuperMonkey-402",
@@ -984,7 +1031,8 @@
      "onde": [
       "terra",
       "agua"
-     ]
+     ],
+     "classe_tamanho": "extra_grande"
     },
     {
      "versao": "SuperMonkey-410",
@@ -996,7 +1044,8 @@
      "onde": [
       "terra",
       "agua"
-     ]
+     ],
+     "classe_tamanho": "extra_grande"
     },
     {
      "versao": "SuperMonkey-420",
@@ -1008,7 +1057,8 @@
      "onde": [
       "terra",
       "agua"
-     ]
+     ],
+     "classe_tamanho": "extra_grande"
     },
     {
      "versao": "SuperMonkey-500",
@@ -1020,7 +1070,8 @@
      "onde": [
       "terra",
       "agua"
-     ]
+     ],
+     "classe_tamanho": "extra_grande"
     },
     {
      "versao": "SuperMonkey-501",
@@ -1032,7 +1083,8 @@
      "onde": [
       "terra",
       "agua"
-     ]
+     ],
+     "classe_tamanho": "extra_grande"
     },
     {
      "versao": "SuperMonkey-502",
@@ -1044,7 +1096,8 @@
      "onde": [
       "terra",
       "agua"
-     ]
+     ],
+     "classe_tamanho": "extra_grande"
     },
     {
      "versao": "SuperMonkey-510",
@@ -1056,7 +1109,8 @@
      "onde": [
       "terra",
       "agua"
-     ]
+     ],
+     "classe_tamanho": "extra_grande"
     },
     {
      "versao": "SuperMonkey-520",
@@ -1068,9 +1122,11 @@
      "onde": [
       "terra",
       "agua"
-     ]
+     ],
+     "classe_tamanho": "extra_grande"
     }
-   ]
+   ],
+   "classe_tamanho": "grande"
   },
   {
    "id": "TackShooter",
@@ -1091,7 +1147,8 @@
     "medio": 260,
     "dificil": 280,
     "impoppable": 315
-   }
+   },
+   "classe_tamanho": "pequeno"
   },
   {
    "id": "WizardMonkey",
@@ -1112,7 +1169,8 @@
     "medio": 250,
     "dificil": 270,
     "impoppable": 300
-   }
+   },
+   "classe_tamanho": "medio"
   }
  ],
  "baloes": [

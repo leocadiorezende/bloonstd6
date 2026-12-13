@@ -137,7 +137,7 @@ Imagem: 10-um-dois-tres__3-areas.jpg (onde pode/não pode colocar macaco).
 ============================================================
 11 — Ferro-Velho (Scrapyard) — Iniciante
 ============================================================
-Os balões entram por baixo, no meio e saem por baixo, no meio.
+Os balões entram por cima, à esquerda e saem pela esquerda, na parte de baixo.
 Quantidade de pistas no início: 1
 Água onde dá pra colocar macaco: NÃO.
 Objetos removíveis: nenhum.
@@ -149,7 +149,7 @@ Imagem: 11-ferro-velho__3-areas.jpg (onde pode/não pode colocar macaco).
 ============================================================
 12 — A Cabana (The Cabin) — Iniciante
 ============================================================
-Os balões entram pela esquerda, na parte de cima e saem por baixo, no meio.
+Os balões entram pela esquerda, na parte de cima e saem por baixo, à esquerda.
 Quantidade de pistas no início: 1
 Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
 Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
@@ -518,8 +518,9 @@ Imagem: 38-equilibrio__3-areas.jpg (onde pode/não pode colocar macaco).
 ============================================================
 39 — Criptografado (Encrypted) — Intermediário
 ============================================================
-Os balões entram por cima, no meio e saem por baixo, no meio.
-Quantidade de pistas no início: 1
+Pista 1: Os balões entram por cima, no meio e saem pela esquerda, na parte de baixo.
+Pista 2: Os balões entram por cima, no meio e saem pela direita, na parte de baixo.
+Quantidade de pistas no início: 2
 Ordem das pistas: Os balões (menos chefões) se revezam um a um entre: PathLH, PathLH (1).
 Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
 Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):

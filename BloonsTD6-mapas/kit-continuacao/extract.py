@@ -39,7 +39,7 @@ def extract(bundle):
     for o in env.objects:
         if o.type.name=='MonoBehaviour':
             mb=o.read(); n=mb.m_Script.read().m_ClassName
-            if n in('BezierLineNodes','PolyLineNodes','CurvedLineNodes'): linekind[mb.m_GameObject.path_id]=n
+            if n in('BezierLineNodes','PolyLineNodes','CurvedLineNodes') or n.endswith('LineNodes') or n.endswith('Nodes'): linekind[mb.m_GameObject.path_id]=n
             if n=='BaseArea': out['base']=o.read_typetree()['type']
     for o in env.objects:
         if o.type.name!='MonoBehaviour': continue
@@ -70,7 +70,10 @@ def extract(bundle):
             comps=[]
             for c in gos[tr[tid]['m_GameObject']['m_PathID']]['m_Component']:
                 pass
-            out['paths'].append({'kind':linekind.get(mb.m_GameObject.path_id,'?'),'pid':o.path_id,'name':name(tid),'active':d['isActive'] and active_chain(tid),'hidden':d['isHidden'],'nodes':pts})
+            def tree(t):
+                g=tr[t]['m_GameObject']['m_PathID']
+                return {'n':name(t),'k':linekind.get(g),'a':bool(gos[g].get('m_IsActive',1)),'p':vis(world(t)[:,3]),'c':[tree(k['m_PathID']) for k in tr[t]['m_Children']]}
+            out['paths'].append({'kind':linekind.get(mb.m_GameObject.path_id,'?'),'pid':o.path_id,'name':name(tid),'active':d['isActive'] and active_chain(tid),'hidden':d['isHidden'],'nodes':pts,'tree':tree(tid)})
     return out
 if __name__=='__main__':
     o=extract(sys.argv[1]); json.dump(o,open(sys.argv[2],'w'))
