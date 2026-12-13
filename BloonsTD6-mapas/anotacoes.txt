@@ -1208,6 +1208,7 @@ Objetos removíveis: nenhum.
 Muda alguma coisa no meio da partida?
   - Dois lados que se revezam por RODADA; em cada lado os balões se dividem em 2 faixas e depois juntam de novo.
   - Easter egg da espada: clicar na espada e depois no lugar dela solta um ataque que acerta todos os balões no caminho (3 de dano). Só uma vez.
+  - Água do fundo da ravina: nos arquivos ela é água livre (dá pra pôr macaco de água nos pedaços que aparecem azuis), e nenhuma outra área ou regra bloqueia a colocação. O que acontece é que ela fica cercada pelas paredes da ravina e das pontes, que bloqueiam a visão (bloqueia_visao). Por isso, lá embaixo, os macacos de água quase não enxergam os balões. Eles só funcionam bem se atacarem sem precisar de visão (aviões do Porta-Aviões, Ataque Preventivo, Piratas, Reator de Bloontônio com alcance suficiente, submarino que revela camuflados). É isso que o wiki quer dizer com "água bloqueada".
 Imagem: 81-ravina__3-areas.jpg (onde pode/não pode colocar macaco).
 
 ============================================================

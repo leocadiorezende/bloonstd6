@@ -20,6 +20,14 @@
   "so_tamanhos": "Área que só aceita macacos de certos tamanhos. \"so_tamanhos_lista\" usa os mesmos valores de \"classe_tamanho\" do dados-gerais.json (pequeno, medio, grande, extra_grande).",
   "bonus_para_macacos_aqui": "Bônus que o macaco ganha enquanto está dentro dessa área.",
   "pontos_dos_caminhos": "Os pontos de cada caminho já vêm com as curvas calculadas, um a cada 2 unidades mais ou menos (dá pra ligar ponto a ponto com linha reta).",
+  "velocidade_e_tempo": {
+   "velocidade_base": "O balão vermelho tem velocidade 25 (unidades do mapa por segundo, no jogo em 1x). Esse 25 é a velocidade do modo FÁCIL.",
+   "multiplicador_por_dificuldade": "Os arquivos do jogo (Mods/Medium.json e Mods/Hard.json, GlobalSpeedModModel) aceleram todos os balões: Médio x1,1 e Difícil x1,25. Fácil não tem multiplicador (x1). Impopável e CHIMPS não trazem multiplicador próprio no arquivo; segundo o wiki, usam a velocidade do Difícil (x1,25).",
+   "tempo_de_travessia": "tempo (s) = comprimento do caminho dentro da tela / (25 x multiplicador da dificuldade). Exemplo: Campo dos Símios tem uns 895 unidades na tela = 35,8 s no Fácil, 32,5 s no Médio e 28,6 s no Difícil.",
+   "comparacao_com_o_wiki": "Os tempos calculados assim batem com a coluna Fácil do bloonswiki.com (tabela \"Path lengths (RBS)\", vinda do BTD6 Index), ficando uns 2% a 5% abaixo porque o wiki conta até o balão sumir por completo da tela. Exemplos (nosso x wiki, Fácil): Campo dos Símios 35,8 x 36,5; Polifemo 33,2 x 33,6; #Ai 9,0 x 10,0 (pistas verticais) e 12,3 x 12,8 (horizontais); Masmorras Sombrias 11,9 x 12,5. Se o número do wiki que você usa for do Médio, divida o nosso por 1,1; se for do Difícil, divida por 1,25. Em mapas com várias pistas, compare pista por pista (o wiki às vezes mostra só a mais curta).",
+   "ajuste_do_mapa": "Só a Oficina (Workshop) tem ajuste de velocidade no próprio mapa: balões 1,5x mais rápidos (MapMods bloonSpeed 1.5), que se soma ao multiplicador da dificuldade. Nenhum outro mapa tem atalho, teletransporte ou ajuste de velocidade nos arquivos.",
+   "pistas_em_trechos": "Quando uma pista é \"continuação de\" outra (campo usado_por), o tempo total é a soma dos trechos: por exemplo, na Ravina, Path2 + Path2-split1."
+  },
   "caminhos": "\"usado_por\" = quais balões andam nessa pista (todos, só MOABs, só chefões...). \"quando\" = em que momento ela vale (sempre, só no modo Reverso, só depois de um evento etc.). MOAB = os dirigíveis (MOAB, BFB, ZOMG, DDT, BAD). Chefões = os balões do modo Chefão (Bloonarius, Lych, Vortex, Dreadbloon, Phayze, Blastapopoulos).",
   "ordem_das_pistas": "Quando há mais de uma pista ao mesmo tempo, como os balões se dividem entre elas (balão por balão, ou rodada por rodada). null = só uma pista.",
   "removiveis": "Objetos que você paga pra tirar do mapa. O cálculo de \"vira_depois_de_remover\" não conta a pista (só terra/água/proibido) e é uma estimativa pelos dados; quando aparece \"obs_dados\", outras áreas proibidas continuam embaixo nos arquivos e o resultado pode não bater com o jogo. \"preco_por_dificuldade\" = preço base (Médio) x multiplicador da dificuldade (Fácil 0,85; Médio 1,0; Difícil 1,08; Impoppable 1,2096), arredondado pro múltiplo de 5 mais próximo. \"posicao\": centro [x, z] e caixa [x_min, z_min, x_max, z_max]. \"vira_depois_de_remover\" = que terreno fica no lugar (calculado pelas áreas que somem/aparecem). \"areas_liberadas\" = áreas que deixam de valer ao remover.",
@@ -474746,7 +474754,8 @@
    ],
    "o_que_muda": [
     "Dois lados que se revezam por RODADA; em cada lado os balões se dividem em 2 faixas e depois juntam de novo.",
-    "Easter egg da espada: clicar na espada e depois no lugar dela solta um ataque que acerta todos os balões no caminho (3 de dano). Só uma vez."
+    "Easter egg da espada: clicar na espada e depois no lugar dela solta um ataque que acerta todos os balões no caminho (3 de dano). Só uma vez.",
+    "Água do fundo da ravina: nos arquivos ela é água livre (dá pra pôr macaco de água nos pedaços que aparecem azuis), e nenhuma outra área ou regra bloqueia a colocação. O que acontece é que ela fica cercada pelas paredes da ravina e das pontes, que bloqueiam a visão (bloqueia_visao). Por isso, lá embaixo, os macacos de água quase não enxergam os balões. Eles só funcionam bem se atacarem sem precisar de visão (aviões do Porta-Aviões, Ataque Preventivo, Piratas, Reator de Bloontônio com alcance suficiente, submarino que revela camuflados). É isso que o wiki quer dizer com \"água bloqueada\"."
    ]
   },
   {
