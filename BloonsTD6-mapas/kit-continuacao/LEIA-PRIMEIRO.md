@@ -34,7 +34,7 @@ Versão do jogo: 58.2.12456 (Steam). Tudo sai dos arquivos do jogo, sem abrir o 
 - gerais.py gera dados-gerais.json (precisa das pastas do zip 1 e do zip 2 como z2/, e loc.py com English.txt/Portuguese.txt extraídos do bundle de localização).
 
 ## Parte 2 — como continuar (programas novos, pasta de trabalho /home/claude/w)
-- Mapas já feitos: 1 a 52 (lotes 1 a 4). adorastemple: sem textura útil (fundo cinza); moonlanding: textura repetida 3x3 com encaixe da malha. fit_manual usado: tinkerton [10.952, 2064.6, -7.32, 1024], candyfalls [5.6669, 1024.49, -3.7106, 522.01], cubism [11.184, 2040.46, -10.187, 2731.5], luminouscove [4.9252, 1019.18, -4.6119, 537.73], bloonariusprime [5.3227, 1021.14, -4.8771, 1258.49]. Sem textura do chão (fundo cinza): sulfursprings, quarry.
+- Mapas já feitos: 1 a 65 (lotes 1 a 5). ascent: fundo cinza. adorastemple: sem textura útil (fundo cinza); moonlanding: textura repetida 3x3 com encaixe da malha. fit_manual usado: tinkerton [10.952, 2064.6, -7.32, 1024], candyfalls [5.6669, 1024.49, -3.7106, 522.01], cubism [11.184, 2040.46, -10.187, 2731.5], luminouscove [4.9252, 1019.18, -4.6119, 537.73], bloonariusprime [5.3227, 1021.14, -4.8771, 1258.49]. Sem textura do chão (fundo cinza): sulfursprings, quarry.
 - Bundles: os mapas são copiados do PC (pasta Full do jogo) pra /mnt/user-data/uploads/Full/. extract.py e os outros leem dali.
 - locx.py: tira English.txt/Portuguese.txt do bundle de localização pra /home/claude/exp (loc.py lê dali).
 - prep.py <ids>: extract (agora pega Removeable, RoundRemoveable, RegenRemovable e o caminho do objeto de cada área) + exporta a textura do terreno + encaixe pela malha do terreno (quando a malha está no bundle).
@@ -49,3 +49,7 @@ Versão do jogo: 58.2.12456 (Steam). Tudo sai dos arquivos do jogo, sem abrir o 
 - reextract.py <ids>: refaz só o out/<id>.json (não mexe na textura nem no encaixe).
 - PONTOS DOS CAMINHOS (correção pedida pelo Kiro): o caminho é uma árvore de objetos. Cada objeto pode ter PolyLineNodes (liga com retas), CurvedLineNodes (curva suave Catmull-Rom passando pelos filhos) ou BezierLineNodes (grupos de 4). Filhos podem ser grupos com outro tipo de linha. extract.py agora grava essa árvore em paths[].tree e pathpts.py calcula os pontos já com curva, um a cada 2 unidades. checkpaths.py <ids> mostra comprimento e % dos pontos dentro da pista (bom pra conferir).
 - classe_tamanho.py: põe "classe_tamanho" em cada macaco do dados-gerais.json (calculada pelo raio: <=6 pequeno, 7 medio, 8-11 grande, retângulo extra_grande; o jogo não guarda isso nos arquivos).
+- Áreas criadas por evento (CreateArea/CreateAreas/SetAreaActive ligado): começam desligadas, mesmo ligadas no arquivo (model.criadas). No cálculo de "vira", a área criada ganha empate de altura.
+- render2.py desenha um mapa de rótulos por altura e, onde proibido fica por cima da pista, mostra a pista (nos dois não pode macaco).
+- Geradores de balões inativos (GameObject desligado) são ignorados (Vingança do Castelo tem um conjunto velho desligado).
+- Erosão: o caminho passa por cima de terra mais alta que a pista; ver nota no curated.

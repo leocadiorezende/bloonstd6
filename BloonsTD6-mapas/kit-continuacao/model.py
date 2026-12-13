@@ -125,3 +125,17 @@ class M:
         if c == 'ChangeSimTimeElapsedTriggerAction': return 'muda o tempo de espera de outro evento'
         if c == 'ChangeEmitProjectileAction': return 'muda o projétil que o mapa dispara'
         return f'({c})'
+
+
+def criadas(key):
+    """áreas que só entram no mapa quando um evento cria/liga (CreateArea, CreateAreas, SetAreaActive ligado)"""
+    import os, json
+    f = f'/home/claude/w/out/{key}_criadas.json'
+    if os.path.exists(f): return set(json.load(open(f)))
+    mm = M(key); cr = set()
+    for e in mm.events():
+        for c, ap, d in e['acts']:
+            if c == 'CreateAreaAction': cr.add(mm.ref(d['area']))
+            if c == 'CreateAreasAction': cr |= {mm.ref(a) for a in d['areas']}
+            if c == 'SetAreaActiveAction' and d['isActive']: cr.add(mm.ref(d['area']))
+    cr.discard(None); json.dump(sorted(cr), open(f, 'w')); return cr

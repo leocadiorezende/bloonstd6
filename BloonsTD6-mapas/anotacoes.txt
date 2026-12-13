@@ -422,14 +422,14 @@ Ordem das pistas: Os balões (menos chefões) se revezam um a um entre: PathStan
 Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
 O terreno padrão é ÁGUA: fora das ilhas/áreas marcadas, só macaco de água.
 Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
-  - UnplaceableTrees6-1 (embaixo, esquerda): $425 / $500 / $540 / $605 — depois vira: terra (71%), proibido (29%), água (1%)
-  - UnplaceableTrees4 (em cima, esquerda): $425 / $500 / $540 / $605 — depois vira: terra (94%), proibido (6%), água (1%)
-  - UnplaceableTrees1 (em cima, direita): $425 / $500 / $540 / $605 — depois vira: terra (95%), proibido (5%), água (1%)
-  - UnplaceableTrees9 (embaixo, direita): $425 / $500 / $540 / $605 — depois vira: terra (91%), proibido (6%), água (3%)
-  - UnplaceableTrees2 (em cima, no centro): $425 / $500 / $540 / $605 — depois vira: terra (72%), proibido (25%), água (3%)
-  - UnplaceableTrees3 (em cima, no centro): $425 / $500 / $540 / $605 — depois vira: terra (88%), proibido (11%), água (1%)
-  - UnplaceableTrees8 (embaixo, no centro): $425 / $500 / $540 / $605 — depois vira: terra (82%), proibido (16%), água (3%)
-  - UnplaceableTrees7-1 (embaixo, no centro): $425 / $500 / $540 / $605 — depois vira: terra (63%), proibido (31%), água (5%)
+  - UnplaceableTrees6-1 (embaixo, esquerda): $425 / $500 / $540 / $605 — depois vira: terra (77%), proibido (23%)
+  - UnplaceableTrees4 (em cima, esquerda): $425 / $500 / $540 / $605 — depois vira: terra (93%), proibido (7%)
+  - UnplaceableTrees1 (em cima, direita): $425 / $500 / $540 / $605 — depois vira: terra (92%), proibido (7%)
+  - UnplaceableTrees9 (embaixo, direita): $425 / $500 / $540 / $605 — depois vira: terra (93%), proibido (5%), água (2%)
+  - UnplaceableTrees2 (em cima, no centro): $425 / $500 / $540 / $605 — depois vira: terra (82%), proibido (16%), água (1%)
+  - UnplaceableTrees3 (em cima, no centro): $425 / $500 / $540 / $605 — depois vira: terra (92%), proibido (8%)
+  - UnplaceableTrees8 (embaixo, no centro): $425 / $500 / $540 / $605 — depois vira: terra (84%), proibido (14%), água (2%)
+  - UnplaceableTrees7-1 (embaixo, no centro): $425 / $500 / $540 / $605 — depois vira: terra (73%), proibido (24%), água (3%)
   - UnplaceableTrees5-1 (no meio, esquerda): $850 / $1.000 / $1.080 / $1.210 — depois vira: proibido (48%), terra (45%), água (7%)
 Muda alguma coisa no meio da partida?
   - O olho do gigante FECHA depois da rodada 6 e de novo a cada 10 rodadas (16, 26, 36...). Enquanto ele está fechado, os macacos que estão na ÁGUA ficam parados (não atacam).
@@ -719,3 +719,218 @@ Muda alguma coisa no meio da partida?
   - O terreno padrão é ÁGUA: fora das ilhas, só macaco de água.
   - O grupo de palmeiras ("PalmTreeRemovable") custa $1.000 (Médio) pra cortar.
 Imagem: 52-ilhas-das-especiarias__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+53 — Captura de Navio (Ship Capture) — Avançado
+============================================================
+Pista 1: Os balões entram pela direita, no meio e saem por baixo, um pouco à direita do meio.
+Pista 2: Os balões entram pela direita, na parte de cima e saem por baixo, um pouco à direita do meio.
+Pista 3: Os balões entram pela esquerda, no meio e saem por baixo, um pouco à esquerda do meio.
+Pista 4: Os balões entram pela esquerda, na parte de cima e saem por baixo, um pouco à esquerda do meio.
+Quantidade de pistas no início: 4
+Ordem das pistas: Os balões se revezam um a um entre: PathTopRight, PathBottomRight, PathTopLeft, PathBottomLeft.
+Água onde dá pra colocar macaco: NÃO.
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - RemoveableAreaLand (no centro): $850 / $1.000 / $1.080 / $1.210 — depois vira: água (68%), terra (32%)
+Muda alguma coisa no meio da partida?
+  - Quatro pistas (duas de cada lado): os balões se revezam um a um entre elas. Os chefões usam a pista própria.
+  - A grade de terra ("RemoveableAreaLand") custa $1.000 (Médio): ao remover, o lugar vira ÁGUA. Os dados marcam que não dá pra remover se tiver macaco empilhado em cima.
+  - Os navios dos dois lados encostam e saem do cais (animação controlada pelo mapa).
+Imagem: 53-captura-de-navio__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+54 — Ascensão (Ascent) — Avançado
+============================================================
+Os balões entram por baixo, à esquerda e saem por baixo, à direita.
+Quantidade de pistas no início: 1
+Ordem das pistas: Os balões (menos chefões) se revezam um a um entre: Path1, Path2.
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Duas pistas (os balões revezam um a um) e uma pista própria pros chefões. Nada muda durante a partida.
+  - O mapa tem vários andares (ver "altura" das áreas). Este mapa não tem uma imagem do chão visto de cima nos arquivos do jogo, então a imagem __3-areas é desenhada sobre fundo cinza.
+Imagem: 54-ascensao__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+55 — Gruta dos Cogumelos (Mushroom Grotto) — Avançado
+============================================================
+Pista 1: Os balões entram pela direita, na parte de baixo e saem por cima, à esquerda.
+Pista 2: Os balões entram pela esquerda, na parte de cima e saem por baixo, à direita.
+Quantidade de pistas no início: 2
+Ordem das pistas: Os balões (menos chefões) se revezam um a um entre: Path1, Path2.
+Água onde dá pra colocar macaco: NÃO.
+O terreno padrão é PROIBIDO: só dá pra pôr macaco nas áreas marcadas como terra/água.
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - RemoveableMushroom_TR (em cima, direita): $210 / $250 / $270 / $300 — depois vira: terra (78%), proibido (22%)
+  - RemoveableMushroom_BR (embaixo, direita): $210 / $250 / $270 / $300 — depois vira: terra (84%), proibido (16%)
+  - RemoveableMushroom_BL (embaixo, esquerda): $210 / $250 / $270 / $300 — depois vira: terra (85%), proibido (15%)
+  - RemoveableMushroom_TL (em cima, esquerda): $210 / $250 / $270 / $300 — depois vira: terra (81%), proibido (19%)
+  - RemoveableAreaTriggerMushroom_Main (no centro): $340 / $400 / $430 / $485 — depois vira: proibido (67%), terra (33%)
+Muda alguma coisa no meio da partida?
+  - O terreno padrão é PROIBIDO. Os 4 cogumelos dos cantos ("RemoveableMushroom") custam $250 cada (Médio): ao remover, o topo do cogumelo vira área de colocar macaco.
+  - O cogumelo grande do meio ("RemoveableAreaTriggerMushroom_Main") custa $400 (Médio): ao remover, somem as bordas proibidas e aparecem áreas grandes de colocar macaco no meio e nos 4 cantos.
+  - Ao remover os cogumelos, o jogo também liga "zonas de alvo" na pista (alcance 30 nos cantos; 45 a 70 no do meio). Os dados não explicam o efeito exato dessas zonas.
+  - Duas pistas (os balões revezam um a um) e uma pista própria pros chefões.
+Imagem: 55-gruta-dos-cogumelos__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+56 — Desfile da Festa (Party Parade) — Avançado
+============================================================
+Pista 1: Os balões entram por cima, um pouco à esquerda do meio e saem por baixo, um pouco à esquerda do meio.
+Pista 2: Os balões entram por baixo, um pouco à direita do meio e saem por cima, um pouco à direita do meio.
+Quantidade de pistas no início: 2
+Ordem das pistas: Os balões (menos chefões) se revezam um a um entre: Path1, Path2.
+Água onde dá pra colocar macaco: NÃO.
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Duas pistas (os balões revezam um a um) e uma pista própria pros chefões. Nada muda durante a partida.
+Imagem: 56-desfile-da-festa__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+57 — Desfiladeiro do Pôr do Sol (Sunset Gulch) — Avançado
+============================================================
+Pista 1: Os balões entram pela esquerda, no meio e saem pela direita, no meio.
+Pista 2: Os balões entram pela esquerda, na parte de baixo e saem pela direita, na parte de baixo.
+Quantidade de pistas no início: 2
+Água onde dá pra colocar macaco: NÃO.
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - A pista especial (PathSpecial) é só pros MOABs e chefões. Ela abre depois da rodada 40 ou quando vai nascer o primeiro MOAB (o que acontecer primeiro).
+Imagem: 57-desfiladeiro-do-por-do-sol__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+58 — Clareira Encantada (Enchanted Glade) — Avançado
+============================================================
+Pista 1: Os balões entram por cima, à direita e saem por baixo, no meio.
+Pista 2: Os balões entram por baixo, à esquerda e saem por baixo, no meio.
+Quantidade de pistas no início: 2
+Ordem das pistas: As pistas se revezam por rodada: PathLeftStart, PathRightStart (1 rodada(s) cada, e depois recomeça).
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Duas pistas que se revezam por RODADA.
+  - A árvore do mapa muda de visual conforme você perde vidas (75%, 50%, 25%...). É só visual.
+Imagem: 58-clareira-encantada__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+59 — Última Estância (Last Resort) — Avançado
+============================================================
+Os balões entram pela esquerda, na parte de cima e saem pela direita, na parte de cima.
+Quantidade de pistas no início: 1
+Ordem das pistas: As pistas se revezam por rodada: Path1, Path2, Path3, Path4 (1 rodada(s) cada, e depois recomeça).
+Água onde dá pra colocar macaco: NÃO.
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - RemovableWater (em cima, no centro): $850 / $1.000 / $1.080 / $1.210 — depois vira: proibido (66%), água (34%)
+Muda alguma coisa no meio da partida?
+  - Quatro pistas que se revezam por RODADA (uma rodada cada, em sequência). Os chefões usam a pista própria.
+  - A área "RemovableWater" custa $1.000 (Médio): ao remover, aparece ÁGUA no lugar.
+Imagem: 59-ultima-estancia__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+60 — Vingança do Castelo (Castle Revenge) — Avançado
+============================================================
+Pista 1: Os balões entram pela direita, no meio e saem por baixo, à direita.
+Pista 2: Os balões entram por baixo, à direita e saem pela esquerda, no meio.
+Pista 3: Os balões entram pela direita, no meio e saem pela esquerda, no meio.
+Pista 4: Os balões entram pela direita, na parte de cima e saem por baixo, à direita.
+Pista 5: Os balões entram pela direita, na parte de baixo e saem por baixo, à direita.
+Quantidade de pistas no início: 5
+Ordem das pistas: Os balões comuns se revezam um a um entre: PathEntrance1, PathEntrance2, PathEntrance3, PathEntrance4. Os balões comuns se revezam um a um entre: PathExitTop, PathExitBottom no modo Reverso.
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+O terreno padrão é PROIBIDO: só dá pra pôr macaco nas áreas marcadas como terra/água.
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - O terreno padrão é PROIBIDO. Os balões entram por 4 portões (os comuns revezam entre eles) e saem por cima ou por baixo; os MOABs usam entradas próprias. Os chefões usam a pista própria.
+  - Motor do castelo: depois de 75 segundos de rodada ele fica disponível; clicar custa $500 (Médio) e ele solta dois sopros (em cima e embaixo) que empurram pra trás até 5 balões cada, num raio de 30, por 1 segundo. Depois espera mais 75 segundos.
+Imagem: 60-vinganca-do-castelo__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+61 — Caminho Sombrio (Dark Path) — Avançado
+============================================================
+Os balões entram pela direita, na parte de cima e saem pela esquerda, na parte de baixo.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: NÃO.
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - CaveBTap4 (embaixo, direita): $850 / $1.000 / $1.080 / $1.210 — depois vira: proibido (58%), terra (42%)
+  - CaveATap4 (em cima, esquerda): $850 / $1.000 / $1.080 / $1.210 — depois vira: terra (53%), proibido (47%)
+  - CaveBTap1 (embaixo, direita): $210 / $250 / $270 / $300 — depois vira: terra (60%), proibido (40%)
+  - CaveBTap3 (embaixo, direita): $850 / $1.000 / $1.080 / $1.210 — depois vira: terra (62%), proibido (38%)
+  - CaveATap3 (em cima, esquerda): $850 / $1.000 / $1.080 / $1.210 — depois vira: terra (57%), proibido (43%)
+  - CaveATap2 (em cima, esquerda): $425 / $500 / $540 / $605 — depois vira: terra (51%), proibido (49%)
+  - CaveATap1 (em cima, esquerda): $210 / $250 / $270 / $300 — depois vira: terra (54%), proibido (46%)
+  - CaveBTap2 (embaixo, direita): $425 / $500 / $540 / $605 — depois vira: terra (60%), proibido (40%)
+Muda alguma coisa no meio da partida?
+  - As paredes da caverna são removíveis em sequência, dos dois lados (A e B): a 1ª custa $250, a 2ª $500, a 3ª $1.000 e a 4ª $1.000 (Médio). Cada uma só aparece depois de remover a anterior.
+  - Cada parede removida abre mais um pedaço da caverna pra colocar macaco; a 4ª abre a entrada.
+Imagem: 61-caminho-sombrio__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+62 — Erosão (Erosion) — Avançado
+============================================================
+Pista 1: Os balões entram por cima, no meio e saem pela direita, no meio.
+Pista 2: Os balões entram por cima, à esquerda e saem pela direita, na parte de baixo.
+Pista 3: Os balões entram pela esquerda, na parte de cima e saem pela direita, na parte de baixo.
+Pista 4: Os balões entram pela esquerda, no meio e saem por baixo, um pouco à direita do meio.
+Pista 5: Os balões entram pela esquerda, na parte de cima e saem por baixo, à direita.
+Quantidade de pistas no início: 5
+Ordem das pistas: As pistas se revezam por rodada: Path1, Path2, Path3, Path4, Path5, Path6 (18 rodada(s) cada, e depois fica na última, sem voltar pro começo).
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+O terreno padrão é ÁGUA: fora das ilhas/áreas marcadas, só macaco de água.
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - O terreno padrão é ÁGUA. O gelo vai derretendo: depois das rodadas 18, 36, 54, 72 e 90 some um pedaço de terra (e as plataformas) e a pista muda.
+  - As 6 pistas se revezam a cada 18 RODADAS e não voltam pro começo: cada fase do gelo usa a sua pista. Os chefões usam a pista própria.
+  - Se você começar depois de uma dessas rodadas, o derretimento correspondente já acontece no início.
+  - ATENÇÃO: neste mapa as áreas de pista (PathEdge, altura 8,9) ficam só nas beiradas do gelo, e o caminho dos balões passa por cima das áreas de terra do gelo (altura 10). Pela regra da altura, o caminho cairia em terra, o que não faz sentido no jogo. Então aqui considere a faixa do caminho dos balões como pista, mesmo onde a área diz terra.
+Imagem: 62-erosao__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+63 — Mansão da Meia-Noite (Midnight Mansion) — Avançado
+============================================================
+Pista 1: Os balões entram pela esquerda, na parte de cima e saem por baixo, no meio.
+Pista 2: Os balões entram pela direita, na parte de cima e saem por baixo, no meio.
+Quantidade de pistas no início: 2
+Ordem das pistas: Os balões (menos chefões) se revezam um a um entre: Path1, Path2.
+Água onde dá pra colocar macaco: NÃO.
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - RemovableLeft (em cima, esquerda): $210 / $250 / $270 / $300 — depois vira: proibido (76%), terra (24%)
+  - RemovableRight (em cima, direita): $210 / $250 / $270 / $300 — depois vira: proibido (81%), terra (19%)
+Muda alguma coisa no meio da partida?
+  - Os 2 quadros ("RemovableLeft" e "RemovableRight") custam $250 cada (Médio).
+  - Fogo mágico dos cavaleiros: 4 áreas que bloqueiam a visão (esquerda, cima, direita, baixo) ligam e desligam em revezamento, mudando a cada 2 rodadas.
+  - Duas pistas (os balões revezam um a um) e uma pista própria pros chefões.
+Imagem: 63-mansao-da-meia-noite__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+64 — Colunas Submersas (Sunken Columns) — Avançado
+============================================================
+Pista 1: Os balões entram por cima, um pouco à esquerda do meio e saem por baixo, um pouco à esquerda do meio.
+Pista 2: Os balões entram por cima, um pouco à direita do meio e saem por baixo, um pouco à direita do meio.
+Quantidade de pistas no início: 2
+Ordem das pistas: Os balões (menos chefões) se revezam um a um entre: PathStandard 1, PathStandard 2.
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+O terreno padrão é PROIBIDO: só dá pra pôr macaco nas áreas marcadas como terra/água.
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - WaterRight (no meio, direita): $850 / $1.000 / $1.080 / $1.210 — depois vira: terra (100%)
+  - WaterLeft (no meio, esquerda): $850 / $1.000 / $1.080 / $1.210 — depois vira: terra (100%)
+Muda alguma coisa no meio da partida?
+  - O terreno padrão é PROIBIDO. As 2 poças da plataforma do meio ("WaterLeft"/"WaterRight") custam $1.000 cada (Médio); depois de remover, o lugar vira terra. Não dá pra remover se tiver macaco empilhado em cima.
+  - Duas pistas (os balões revezam um a um) e uma pista própria pros chefões.
+Imagem: 64-colunas-submersas__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+65 — Fator X (X Factor) — Avançado
+============================================================
+Pista 1: Os balões entram pela direita, na parte de baixo e saem por cima, à esquerda.
+Pista 2: Os balões entram pela esquerda, na parte de baixo e saem por cima, à direita.
+Pista 3: Os balões entram por cima, à direita e saem pela esquerda, na parte de baixo.
+Pista 4: Os balões entram por cima, à esquerda e saem pela direita, na parte de baixo.
+Quantidade de pistas no início: 4
+Ordem das pistas: Grupos de pistas se revezam por rodada: grupo 1: Path1 + Path3 + Path2 + Path4 | grupo 2: Path3 + Path5 + Path4 + Path6 | grupo 3: Path5 + Path7 + Path6 + Path8 | grupo 4: Path7 + Path1 + Path8 + Path2. Dentro do grupo, os balões revezam um a um.
+Água onde dá pra colocar macaco: NÃO.
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - Removable (no centro): $1.700 / $2.000 / $2.160 / $2.420 — depois vira: terra (63%), proibido (37%)
+Muda alguma coisa no meio da partida?
+  - Oito pistas organizadas em 4 grupos de 4 que se revezam por RODADA; dentro do grupo os balões revezam um a um. Os chefões usam a pista própria.
+  - O bloco do meio ("Removable") custa $2.000 (Médio) pra remover.
+Imagem: 65-fator-x__3-areas.jpg (onde pode/não pode colocar macaco).

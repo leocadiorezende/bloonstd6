@@ -30,11 +30,11 @@ def inside(a, p):
 
 PRIO = {2: 0, 1: 1, 3: 2, 0: 3}
 def terrain_at(p, base, areas):
-    """a área mais alta (altura) vence; empate: terra < água < proibido < pista; o terreno padrão fica embaixo"""
+    """a área mais alta (altura) vence; empate: área criada por evento (entra por último) ganha; depois terra < água < proibido < pista"""
     best = None; t = base
     for a in areas:
         if a['type'] in PRIO and inside(a, p):
-            k = (round(a.get('ymax', 0), 1), PRIO[a['type']])
+            k = (round(a.get('ymax', 0), 1), 1 if a.get('_criada') else 0, PRIO[a['type']])
             if best is None or k > best: best = k; t = a['type']
     return t
 
@@ -51,6 +51,8 @@ def build(key, num, nome, nome_en, dif, agua_flag, cur, img_name, img_size):
         names[a['pid']] = a['name']
     for p in o['paths']: names[p['pid']] = p['name']
     evs = m.events(); idx = {e['pid']: e for e in evs}
+    from model import criadas
+    CRIADAS = criadas(key)
     # ---------- efeitos dos eventos em áreas e pistas ----------
     area_fx = {}; path_fx = {}; rem_fx = {}
     ev_lines = []
@@ -145,7 +147,14 @@ def build(key, num, nome, nome_en, dif, agua_flag, cur, img_name, img_size):
                     split(ex, '')
                     for q in use:
                         vem.setdefault(q, set()).add(nm(p)) if ex in [m.ref(m.mbs[p].get('exitSplitter'))] and q in [m.ref(x) for x in m.mbs[ex].get('paths', [])] else None
-    spw = m.by.get('PathSpawner', [])
+    def go_active(pid):
+        g = m.mbs[pid]['m_GameObject']['m_PathID']
+        t = [c['component']['m_PathID'] for c in m.gos[g]['m_Component'] if c['component']['m_PathID'] in m.tr][0]
+        while t:
+            if not m.gos[m.tr[t]['m_GameObject']['m_PathID']].get('m_IsActive', 1): return False
+            t = m.tr[t]['m_Father']['m_PathID']
+        return True
+    spw = [s for s in m.by.get('PathSpawner', []) if go_active(s) and m.mbs[s].get('m_Enabled', 1)]
     rev_txt = None
     multi = len([s for s in spw if m.ref(m.mbs[s]['forwardSplitter'])]) > 1
     for s in spw:
@@ -200,7 +209,7 @@ def build(key, num, nome, nome_en, dif, agua_flag, cur, img_name, img_size):
     A = cur.get('areas', {})
     areas = []
     for a in o['areas']:
-        desl = bool(a['disabled']) or not a['active']
+        desl = bool(a['disabled']) or not a['active'] or a['pid'] in CRIADAS
         q = A.get(a['name']) or ('; '.join(dict.fromkeys(area_fx.get(a['pid'], []))) or None)
         if desl and not q: q = 'desligada no início (nenhum evento do mapa liga ela)'
         item = {'nome': a['name'], 'tipo': TN.get(a['type'], a['type']), 'altura': round(a.get('ymax', 0), 1), 'desligada': desl, 'bloqueia_visao': bool(a['blocker'])}
@@ -219,7 +228,7 @@ def build(key, num, nome, nome_en, dif, agua_flag, cur, img_name, img_size):
     # ---------- removiveis ----------
     R = cur.get('removiveis', {})
     rems = []
-    live = [a for a in o['areas'] if not a['disabled'] and a['active']]
+    live = [a for a in o['areas'] if not a['disabled'] and a['active'] and a['pid'] not in CRIADAS]
     for r in o.get('removeables', []):
         raw = r['raw']; gp = r['gopath']
         if r['cls'] == 'RegenRemovable':
@@ -262,9 +271,10 @@ def build(key, num, nome, nome_en, dif, agua_flag, cur, img_name, img_size):
                         if c == 'DestroyAreasAction': destroyed |= {m.ref(a) for a in d['areas']}
                         if c == 'CreateAreaAction': created.append(m.ref(d['area']))
                         if c == 'CreateAreasAction': created += [m.ref(a) for a in d['areas']]
-            after = [a for a in live if a['pid'] not in destroyed] + [a for a in o['areas'] if a['pid'] in created]
+            after = [a for a in live if a['pid'] not in destroyed] + [dict(a, _criada=True) for a in o['areas'] if a['pid'] in created]
             samp = []
-            for a in own:
+            region = own + [a for a in o['areas'] if a['pid'] in destroyed and a not in own and a['type'] != 0]
+            for a in region:
                 for pp in a['polys'] if not (a['blocker'] and a['circles']) else []:
                     Q = np.array(pp); x0, z0 = Q.min(0); x1, z1 = Q.max(0)
                     st = max(1.0, max(x1 - x0, z1 - z0) / 25)
