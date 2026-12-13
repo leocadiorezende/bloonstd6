@@ -3,7 +3,7 @@
 // Faz o mesmo que o montar-torres.mjs e o montar-herois.mjs fazem no fim (scripts/dados-jogo.mjs),
 // e gera data/modos.json (regras de cada modo).
 import fs from 'node:fs';
-import { GERAIS, FONTE_JOGO, MACACOS_JOGO, aplicarHeroi, aplicarTorre, montarModos, precoPorDificuldade } from './dados-jogo.mjs';
+import { GERAIS, FONTE_JOGO, MACACOS_JOGO, EXTRA_JOGO, RESUMO_EXTRA, aplicarHeroi, aplicarTorre, montarModos, precoPorDificuldade } from './dados-jogo.mjs';
 
 if (!GERAIS) { console.error('Falta BloonsTD6-mapas/dados-gerais.json'); process.exit(1); }
 const ler = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -40,6 +40,7 @@ if (MACACOS_JOGO) {
   const ups = torres.macacos.flatMap((t) => t.caminhos.flatMap((c) => c.upgrades));
   const semNumero = ups.filter((u) => !['dano', 'perfuracao', 'projeteis', 'recarga_s'].some((k) => u.muda[k] !== undefined)).length;
   const conferir = ups.filter((u) => u.verificar_campos.includes('efeito')).length;
+  if (EXTRA_JOGO) console.log(`Extra: ${RESUMO_EXTRA.montagens} montagens/níveis completados, ${RESUMO_EXTRA.ataques_novos} ataques novos (feras, drones, lança, trituração)${RESUMO_EXTRA.sem_par.length ? '; sem par: ' + RESUMO_EXTRA.sem_par.join(', ') : ''}`);
   const semHeroi = MACACOS_JOGO.herois.filter((g) => !herois.herois.some((h) => h.nome.en === g.nome.en)).map((g) => g.nome.en);
   console.log(`Upgrades: ${ups.length} com nome PT, preço e XP do jogo; ${semNumero} sem mudança nos números do ataque principal; ${conferir} com o texto "efeito" pra conferir (o jogo tem outro número)`);
   if (semHeroi.length) console.log(`Heróis do jogo que o site não tem: ${semHeroi.join(', ')}`);

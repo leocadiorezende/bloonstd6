@@ -295,7 +295,8 @@
         "docs/regras-base.md",
         "https://bloons.fandom.com/wiki/Quincy_(BTD6)",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": false,
       "verificar_campos": [],
@@ -600,7 +601,8 @@
         "docs/regras-base.md",
         "https://bloons.fandom.com/wiki/Gwendolin_(BTD6)",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": false,
       "verificar_campos": [],
@@ -987,7 +989,9 @@
           "efeito": "A cada 18 s cria um totem que desacelera em 30% os balões perto. Menos efeito em MOABs.",
           "efeito_wiki": "Places a Nature's Ward Totem onto nearby track randomly, every 18 seconds. This totem slows all bloons within 32 range by 30%, or 15% against MOAB-class. Lasts up to 15 seconds. Always places on active lanes. Can place up to 5 active totems per Obyn. Can't place another totem if that limit is reached.",
           "muda": {},
-          "ganha": [],
+          "ganha": [
+            "camo"
+          ],
           "xp_total": 1640,
           "descricao_jogo_pt": "A cada 18 segundos cria um totem que reduz o movimento de todos os Bloons próximos em 30%. Menos eficiente contra Bloons de classe MOAB."
         },
@@ -1200,7 +1204,8 @@
         "docs/regras-base.md",
         "https://bloons.fandom.com/wiki/Obyn_Greenfoot_(BTD6)",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": false,
       "verificar_campos": [],
@@ -1766,7 +1771,9 @@
           "efeito": "O Cavalo de Troia afeta BFB e DDT.",
           "efeito_wiki": "Bloon Trojan can now target BFBs and DDTs, and Benjamin gains camo detection. Benjamin's Syphon Funding also now affects DDTs.",
           "muda": {},
-          "ganha": [],
+          "ganha": [
+            "camo"
+          ],
           "xp_total": 269715,
           "descricao_jogo_pt": "O Cavalo de Troia Bloon pode afetar Bloons BFB e DDT."
         },
@@ -2406,7 +2413,8 @@
         "docs/regras-base.md",
         "https://bloons.fandom.com/wiki/Pat_Fusty_(BTD6)",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": false,
       "verificar_campos": [],
@@ -2693,8 +2701,17 @@
           "descricao_jogo": "Ball of Light is greatly improved, plus increased rate of fire, range, and duration buffs from Sacrifices.",
           "efeito": "A Bola de Luz fica muito melhor, e os bônus dos Sacrifícios ficam mais fortes e duram mais.",
           "efeito_wiki": "Ball of Light deals 20 damage instead of 5, deal extra +20 damage to fortified Bloons instead of +5 and gains normal damage type, letting it damage purple bloons. Sacrifices still cost the same rate ($100 per 1%), the cap is doubled (+50% range and 0.5x attack cooldown), and last for 60s instead of 10s. Can receive enormous damage and pierce buffs if nearby a True Sun God (or VTSG): Divine Bolts gain +8 Damage and +30 Pierce, and Ball of Light gains +80 Damage and +35 Pierce.",
-          "muda": {},
-          "ganha": [],
+          "muda": {
+            "dano": 20,
+            "projeteis": 1,
+            "recarga_s": 0.05,
+            "tipo_dano": [
+              "Normal"
+            ]
+          },
+          "ganha": [
+            "purple"
+          ],
           "xp_total": 365190,
           "descricao_jogo_pt": "Bola de Luz é muito melhorado, além de ter maior cadência de disparos, alcance e duração de vantagens de Sacrifícios."
         }
@@ -2717,7 +2734,8 @@
         "docs/regras-base.md",
         "https://bloons.fandom.com/wiki/Adora_(BTD6)",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": false,
       "verificar_campos": [],
@@ -3048,7 +3066,8 @@
         "black": true,
         "white": true,
         "frozen": false,
-        "moab": true
+        "moab": true,
+        "lead_e_preto": false
       },
       "stats": {
         "dano": 1,
@@ -3075,7 +3094,9 @@
           "descricao_jogo": "Etienne's range increased and Monkeys in radius get 10% more range.",
           "efeito": "Mais alcance.",
           "efeito_wiki": "Etienne's range increased from 55 to 60.",
-          "muda": {},
+          "muda": {
+            "alcance": 60
+          },
           "ganha": [],
           "xp_total": 180,
           "descricao_jogo_pt": "Alcance de Etienne aumenta e os macacos no raio obtêm 10% a mais de alcance."
@@ -3097,7 +3118,9 @@
           "descricao_jogo": "Drones increase in popping power.",
           "efeito": "Os drones ganham poder de estouro.",
           "efeito_wiki": "Drone dart pierce increased from 2 to 3.",
-          "muda": {},
+          "muda": {
+            "perfuracao": 3
+          },
           "ganha": [],
           "xp_total": 1640,
           "descricao_jogo_pt": "Drones aumentam o poder de estouro."
@@ -3108,7 +3131,9 @@
           "descricao_jogo": "Drone increased attack speed and infrared camera allows shooting of Camo Bloons.",
           "efeito": "Drone mais rápido e com câmera infravermelha que acerta balões Camo.",
           "efeito_wiki": "Gains camo detection, and his drones gain ~+27.28% attack speed (0.7857x attack cooldown), with the attack cooldown reduced to 0.55s. Does not receive Camo Prioritization target option.",
-          "muda": {},
+          "muda": {
+            "recarga_s": 0.55
+          },
           "ganha": [
             "camo"
           ],
@@ -3156,7 +3181,9 @@
           "descricao_jogo": "Drones pop an extra Bloon layer.",
           "efeito": "Os drones estouram uma camada a mais.",
           "efeito_wiki": "All drone darts deal 2 damage instead of 1.",
-          "muda": {},
+          "muda": {
+            "dano": 2
+          },
           "ganha": [],
           "xp_total": 29660,
           "descricao_jogo_pt": "Drones estouram uma camada extra dos Bloons."
@@ -3189,7 +3216,9 @@
           "descricao_jogo": "Drone upgrades! Increased popping power and flight speed.",
           "efeito": "Drones melhorados! Mais poder de estouro e velocidade.",
           "efeito_wiki": "Pierce of drone darts increased from 3 to 6, and drones gain extra flight speed (45 to 90).",
-          "muda": {},
+          "muda": {
+            "perfuracao": 6
+          },
           "ganha": [],
           "xp_total": 74060,
           "descricao_jogo_pt": "Melhorias de drone! Poder de estouro e velocidade de voo aumentados."
@@ -3211,7 +3240,9 @@
           "descricao_jogo": "Drones damage increased greatly.",
           "efeito": "Muito mais dano nos drones.",
           "efeito_wiki": "All drone darts deal 3 damage instead of 2.",
-          "muda": {},
+          "muda": {
+            "dano": 3
+          },
           "ganha": [],
           "xp_total": 105650,
           "descricao_jogo_pt": "Aumenta muito o dano dos drones."
@@ -3233,7 +3264,10 @@
           "descricao_jogo": "Etienne's range, drone popping power, and Drone Swarm cooldown all improved. Monkeys in radius get 20% more range.",
           "efeito": "Alcance, poder dos drones e recarga do Enxame melhoram.",
           "efeito_wiki": "Drone dart pierce increased from 6 to 9, Etienne's range increases from 60 to 80, and cooldown for Drone Swarm ability reduced from 70s to 50s.",
-          "muda": {},
+          "muda": {
+            "perfuracao": 9,
+            "alcance": 80
+          },
           "ganha": [],
           "xp_total": 139850,
           "descricao_jogo_pt": "Melhora o alcance do Etienne, o poder de estouro dos drones e a recarga da habilidade Enxame de Drones. Macacos no raio obtêm 20% mais alcance."
@@ -3255,7 +3289,9 @@
           "descricao_jogo": "Drone damage increased.",
           "efeito": "Mais dano nos drones.",
           "efeito_wiki": "All drone darts deal 4 damage instead of 3.",
-          "muda": {},
+          "muda": {
+            "dano": 4
+          },
           "ganha": [],
           "xp_total": 179810,
           "descricao_jogo_pt": "Dano dos drones aumentado."
@@ -3278,10 +3314,7 @@
           "efeito": "UCAV Permanente: o drone de vigilância vira UCAV pra sempre. Ativado, fica mais forte por um tempo e estoura todos os tipos de balão.",
           "efeito_wiki": "Gains a permanent Level 10 UCAV. UCAV ability now increases UCAV missile damage from 2 to 10, pierce from 25 to 30, and temporarily damages any bloon type, and cooldown remains at 20 seconds. Without the ability, UCAV missile damage is reduced to 2, and pierce to 25.",
           "muda": {},
-          "ganha": [
-            "lead",
-            "frozen"
-          ],
+          "ganha": [],
           "xp_total": 213560,
           "descricao_jogo_pt": "VACNT Permanente: drone de vigilância se torna um VACNT permanentemente. Quando ativado, se torna mais poderoso por um curto período e pode estourar todos os tipos de Bloons."
         }
@@ -3300,12 +3333,11 @@
         "docs/regras-base.md",
         "https://bloons.fandom.com/wiki/Etienne_(BTD6)",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
-      "verificar": true,
-      "verificar_campos": [
-        "capacidades"
-      ],
+      "verificar": false,
+      "verificar_campos": [],
       "tamanho": {
         "formato": "circulo",
         "raio": 7
@@ -3616,7 +3648,8 @@
         "docs/regras-base.md",
         "https://bloons.fandom.com/wiki/Sauda_(BTD6)",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": false,
       "verificar_campos": [],
@@ -3744,7 +3777,16 @@
           "descricao_jogo": "Destructive Resonance causes Bloons destroyed by Psi's main attack to damage other Bloons nearby.",
           "efeito": "Ressonância Destrutiva: balões destruídos pelo ataque principal machucam os vizinhos.",
           "efeito_wiki": "Once the bloon pops, it will generate Destructive Resonance; it creates an explosion that inflicts 1 damage to up to 10 bloons. Explosion is plasma type. Blast radius of 20. Destructive Resonance can deal collateral damage to any non-Purple bloon type, even DDTs and BADs.",
-          "muda": {},
+          "muda": {
+            "dano": 1,
+            "perfuracao": 10,
+            "projeteis": 1,
+            "recarga_s": 0.85,
+            "alcance": "infinito",
+            "tipo_dano": [
+              "Plasma"
+            ]
+          },
           "ganha": [],
           "xp_total": 30420,
           "descricao_jogo_pt": "Ressonância Destrutiva faz com que Bloons destruídos pelo ataque principal de Psi danifiquem Bloons próximos."
@@ -3777,7 +3819,11 @@
           "descricao_jogo": "Not even Purple Bloons can resist the power of Psi's mind attacks.",
           "efeito": "Nem os balões Purple resistem ao poder da mente do Psi.",
           "efeito_wiki": "Psi's psychic attack and Psionic Scream can target and affect Purple Bloons.",
-          "muda": {},
+          "muda": {
+            "tipo_dano": [
+              "Normal"
+            ]
+          },
           "ganha": [
             "purple"
           ],
@@ -3825,7 +3871,9 @@
           "descricao_jogo": "Destructive Resonance is more destructive.",
           "efeito": "A Ressonância Destrutiva fica mais destrutiva.",
           "efeito_wiki": "Popped bloon explosions now deal 3 damage onto up to 10 bloons.",
-          "muda": {},
+          "muda": {
+            "dano": 3
+          },
           "ganha": [],
           "xp_total": 183045,
           "descricao_jogo_pt": "Ressonância Destrutiva fica mais destrutiva."
@@ -3869,7 +3917,9 @@
           "descricao_jogo": "Destructive Resonance is much much more destructive.",
           "efeito": "A Ressonância Destrutiva fica muito, muito mais destrutiva.",
           "efeito_wiki": "Popped bloon explosions now deal 10 damage onto up to 10 bloons. Blast radius of Destructive Resonance increased to 30.",
-          "muda": {},
+          "muda": {
+            "dano": 10
+          },
           "ganha": [],
           "xp_total": 294420,
           "descricao_jogo_pt": "Ressonância Destrutiva fica muito, muito mais destrutiva."
@@ -3900,7 +3950,8 @@
         "docs/regras-base.md",
         "https://bloons.fandom.com/wiki/Psi",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [
@@ -4223,18 +4274,19 @@
       },
       "capacidades": {
         "camo": false,
-        "lead": false,
-        "purple": true,
+        "lead": true,
+        "purple": false,
         "black": true,
         "white": true,
-        "frozen": false,
-        "moab": true
+        "frozen": true,
+        "moab": true,
+        "lead_e_preto": true
       },
       "stats": {
-        "dano": 2,
-        "perfuracao": 10,
+        "dano": 1,
+        "perfuracao": 4,
         "projeteis": 1,
-        "recarga_s": null,
+        "recarga_s": 2.5,
         "alcance": 50
       },
       "niveis": [
@@ -4278,7 +4330,9 @@
           "efeito": "O Espírito dá mais dano. Aprende: Barreira de Almas, Pisotear.",
           "efeito_wiki": "| *Spirit: Spirit damage increased from 1 to 2. *Spellbook: Can access the following new spells: Soul Barrier, Trample **Soul Barrier: The spell provides a temporary shield that protects you from losing hearts for a short duration. The amount of lives provided is the amount of mana stored after subtracting the cost of the spell, capped at 400 lives. Costs 40 Mana. Duration of 10 seconds, cooldown of 60 seconds. **Trample: When you activate this spell, the spirit will ride on three ghost horses incredibly fast from the end to the start of the map, similar to Sauda's level 10 ability. The horses have 150 pierce and when it passes through a bloon, it will deal 15 damage very rapidly until it completely passes the bloon. The spell will last until the spirit reaches the end of the track. Costs 180 Mana. Cooldown of 45 seconds.",
           "muda": {},
-          "ganha": [],
+          "ganha": [
+            "purple"
+          ],
           "xp_total": 2338,
           "descricao_jogo_pt": "O Espírito causa mais dano. Aprende: Barreira de Almas, Pisoteio."
         },
@@ -4299,7 +4353,13 @@
           "descricao_jogo": "Increased damage when Haunted Bloons explode. The Spirit does more damage. Learns: Ember",
           "efeito": "Mais dano quando balões assombrados explodem. O Espírito dá mais dano. Aprende: Brasa.",
           "efeito_wiki": "| *Corvus: Haunted Bloon explosion damage increased from 2 to 4, with pierce increasing from 4 to 8. *Spirit: Damage increased from 2 to 3. *Spellbook: Can access the following new spell: Ember. **Ember: When activated, it regularly summon miniature blue blazes of 5 (?) projectile size that deal 2 damage up to ??? bloons every ??? seconds, and each blaze lasts for 5 seconds. Ember lasts for 14 seconds, cooldown of 45 seconds. Costs 150 mana.",
-          "muda": {},
+          "muda": {
+            "perfuracao": 10,
+            "recarga_s": 1.5,
+            "tipo_dano": [
+              "Fire"
+            ]
+          },
           "ganha": [],
           "xp_total": 9663,
           "descricao_jogo_pt": "Aumenta o dano quando os Bloons amaldiçoados explodem. O Espírito causa mais dano. Aprende: Brasas."
@@ -4313,9 +4373,7 @@
           "muda": {
             "dano": 50,
             "perfuracao": 14,
-            "projeteis": 1,
             "recarga_s": 1,
-            "alcance": 50,
             "tipo_dano": [
               "Plasma"
             ]
@@ -4492,12 +4550,11 @@
         "docs/regras-base.md",
         "https://bloons.fandom.com/wiki/Corvus_(BTD6)",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
-      "verificar": true,
-      "verificar_campos": [
-        "capacidades"
-      ],
+      "verificar": false,
+      "verificar_campos": [],
       "tamanho": {
         "formato": "circulo",
         "raio": 7
@@ -4792,7 +4849,8 @@
         "docs/regras-base.md",
         "https://bloons.fandom.com/wiki/Rosalia",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": false,
       "verificar_campos": [],
@@ -4825,15 +4883,16 @@
         "purple": true,
         "black": true,
         "white": false,
-        "frozen": false,
-        "moab": true
+        "frozen": true,
+        "moab": true,
+        "lead_e_preto": false
       },
       "stats": {
-        "dano": null,
-        "perfuracao": null,
-        "projeteis": null,
-        "recarga_s": null,
-        "alcance": null
+        "dano": 1,
+        "perfuracao": 3,
+        "projeteis": 1,
+        "recarga_s": 1.4,
+        "alcance": 55
       },
       "niveis": [
         {
@@ -4854,7 +4913,9 @@
           "efeito": "Ice Monkeys no raio criam fragmentos de gelo que giram em volta quando atacam.",
           "efeito_wiki": "Every time that an Ice Monkey within Silas' range attacks, that Ice Monkey gains an Ice Fragment projectile that orbits around its range, just like Mystic Twister. It can have up to 3 orbiting Ice Fragments. Unlike ice shards from the eponymous upgrade, an Ice Fragment has 6 pierce, 1 damage, +1 Frozen damage, and rehit after 1 second, popping all except Purple and White.",
           "muda": {},
-          "ganha": [],
+          "ganha": [
+            "lead"
+          ],
           "xp_total": 270,
           "descricao_jogo_pt": "Macacos de Gelo no raio criam projéteis de Fragmentos de Gelo que orbitam quando atacam."
         },
@@ -4963,7 +5024,9 @@
           "descricao_jogo": "Ice Walls can hit more Bloons and last longer. Rime explosion does more damage.",
           "efeito": "As paredes de gelo acertam mais balões e duram mais. Mais dano do ataque principal em balões com geada e congelados.",
           "efeito_wiki": "Ice Walls last for 20 seconds instead of 15, pierce increased from 15 to 30, consumes less pierce on blue MOABs (5 instead of 15), and can affect BFBs and ZOMGs, but not DDTs. BFBs consume 15 pierce and ZOMGs consume 30 pierce. Cold explosion does 5 damage instead of 1.",
-          "muda": {},
+          "muda": {
+            "dano": 5
+          },
           "ganha": [],
           "xp_total": 111090,
           "descricao_jogo_pt": "Barreiras de Gelo podem atingir mais Bloons e duram mais. Bloons geados e congelados sofrem mais dano do ataque principal."
@@ -4975,9 +5038,7 @@
           "efeito": "Ice Monkeys tier 5 ficam mais baratos e você pode ter um 4º tier 5 de qualquer caminho. Balões White perdem toda a resistência ao frio.",
           "efeito_wiki": "Cost of all Ice Monkey Tier 5 upgrades are reduced by 25% while he is on screen with at least this level. If he is on screen, he will also allow purchase of a second of any Tier 5 Ice Monkey that owned by the player (e.g. buying two Icicle Impales, but not two Icicle Impales and two Absolute Zeroes). If in Co-Op, having at least one Silas with this level or greater will allow all players to buy a second of any T5 Ice Monkey. All Bloons completely lose their White Bloon immunities.",
           "muda": {},
-          "ganha": [
-            "white"
-          ],
+          "ganha": [],
           "xp_total": 136065,
           "descricao_jogo_pt": "O nível 5 do Macaco de Gelo é mais barato e você pode construir um quarto nível 5 por qualquer caminho. Bloons Brancos perdem toda resistência a ataques de gelo."
         },
@@ -5009,7 +5070,9 @@
           "descricao_jogo": "Rime explosion does even more damage, and orbiting Ice Fragments do more damage to frozen Bloons.",
           "efeito": "O ataque principal dá mais dano em área nos balões com geada e congelados, e os fragmentos dão mais dano nos congelados.",
           "efeito_wiki": "Cold explosion damage increased from 5 to 10. Ice Fragment pierce increased from 12 to 24, and does +6 Frozen damage instead of +1.",
-          "muda": {},
+          "muda": {
+            "dano": 10
+          },
           "ganha": [],
           "xp_total": 209775,
           "descricao_jogo_pt": "Explosão de Rime causa ainda mais dano, e Fragmentos de Gelo em órbita causam mais dano aos Bloons congelados."
@@ -5031,7 +5094,9 @@
           "descricao_jogo": "Slowing aura around Silas slows Bloons even more. Rimed Bloons take even more damage from Ice attacks, rime explosion damage increased even further.",
           "efeito": "A aura desacelera ainda mais. Balões com geada levam ainda mais dano de frio, e mais dano em área no ataque principal.",
           "efeito_wiki": "Arctic aura slows non-blimps by 30%, and MOAB-class by 15%. Rimed Bloons take extra +5 damage from Shatter/Cold/Metal Freeze/Glacier/Metal Glacier Freeze/Arctic attack instead of 1. Cold explosion deals 15 damage.",
-          "muda": {},
+          "muda": {
+            "dano": 15
+          },
           "ganha": [],
           "xp_total": 269715,
           "descricao_jogo_pt": "A aura de lentidão em torno de Silas retarda os Bloons ainda mais. Bloons geados sofrem ainda mais dano de ataques de gelo e o ataque principal causa mais dano em área a Bloons geados e congelados."
@@ -5077,13 +5142,11 @@
         "docs/regras-base.md",
         "https://bloons.fandom.com/wiki/Silas",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
-      "verificar": true,
-      "verificar_campos": [
-        "capacidades",
-        "stats"
-      ],
+      "verificar": false,
+      "verificar_campos": [],
       "tamanho": {
         "formato": "circulo",
         "raio": 6
@@ -5378,7 +5441,8 @@
         "docs/regras-base.md",
         "https://bloons.fandom.com/wiki/Dan_D'Monke",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": false,
       "verificar_campos": [],

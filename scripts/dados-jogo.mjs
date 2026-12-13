@@ -67,6 +67,53 @@ export function aplicarHeroi(h) {
 const ARQ_M = 'BloonsTD6-mapas/dados-macacos.json';
 export const MACACOS_JOGO = fs.existsSync(ARQ_M) ? JSON.parse(fs.readFileSync(ARQ_M, 'utf8')) : null;
 export const FONTE_MACACOS = `${ARQ_M} (arquivos do jogo, versão ${MACACOS_JOGO?.versao_jogo ?? '?'})`;
+
+// Complemento (dados-macacos-extra.json): ataques corrigidos (estilhaços do Atirador), pode_estourar corrigido (Camo do Sub,
+// armadilhas sem dano), feras/drones/espírito (sub_torres) e ataques fora do AttackModel (lança do Corvus, trituração do Sucateiro).
+const ARQ_X = 'BloonsTD6-mapas/dados-macacos-extra.json';
+export const EXTRA_JOGO = fs.existsSync(ARQ_X) ? JSON.parse(fs.readFileSync(ARQ_X, 'utf8')) : null;
+export const FONTE_EXTRA = `${ARQ_X} (arquivos do jogo, versão ${EXTRA_JOGO?.versao_jogo ?? '?'})`;
+export const RESUMO_EXTRA = { montagens: 0, ataques_novos: 0, sem_par: [] };
+
+/** Ataques especiais que contam na força: os que têm ataque próprio, menos os condicionais (Templo), os que são pra outros macacos
+ *  (Silas), as magias do Corvus (gastam mana) e a zona do Necromante (só alcance). A trituração do Sucateiro vira um ataque:
+ *  a cada shredRate s, dano nos balões guardados (até maxCapacity). Auras sem recarga ficam de fora. */
+function ataquesDoEspecial(es, alcance) {
+  if (es.condicional || es.para_outros_macacos || /^magia do Corvus/.test(es.origem) || /attackUsedForRange/.test(es.origem)) return [];
+  if (es.ataque) return [{ ...es.ataque, extra: es.origem }];
+  const v = es.valores_do_comportamento || {};
+  if (es.projetil && v.shredRate) {
+    return [{
+      nome: es.origem, extra: es.origem, alcance, mira_camo: !!es.projetil.acerta_camo, atravessa_paredes: false,
+      armas: [{ recarga_s: v.shredRate, projeteis_por_tiro: v.shredBloonHits || 1, projetil: { ...es.projetil, perfuracao: v.maxCapacity || es.projetil.perfuracao || 1 } }],
+    }];
+  }
+  return [];
+}
+
+function juntarExtra() {
+  if (!MACACOS_JOGO || !EXTRA_JOGO) return;
+  for (const x of EXTRA_JOGO.macacos) {
+    const m = MACACOS_JOGO.macacos.find((y) => y.id === x.id) || MACACOS_JOGO.herois.find((y) => y.id === x.id);
+    for (const e of x.montagens) {
+      const b = !m ? null : e.nivel !== undefined ? m.niveis?.find((n) => n.nivel === e.nivel)
+        : e.montagem === '0-0-0' ? m.montagem_0_0_0 : m.caminhos?.flatMap((c) => c.upgrades).find((u) => u.montagem === e.montagem);
+      if (!b) { RESUMO_EXTRA.sem_par.push(`${x.id} ${e.montagem ?? e.nivel}`); continue; }
+      RESUMO_EXTRA.montagens++;
+      if (e.ataques_corrigidos && e.ataques) b.ataques = e.ataques;
+      const novos = [
+        ...(e.sub_torres || []).flatMap((s) => (s.ataques || []).map((a) => ({ ...a, extra: `${s.origem}: ${s.nome}` }))),
+        ...(e.ataques_especiais || []).flatMap((es) => ataquesDoEspecial(es, b.alcance)),
+      ];
+      RESUMO_EXTRA.ataques_novos += novos.length;
+      b.ataques = [...(b.ataques || []), ...novos];
+      if (e.pode_estourar_com_especiais) b.pode_estourar = e.pode_estourar_com_especiais;
+      else if (e.pode_estourar) b.pode_estourar = e.pode_estourar;
+      b.com_extra = true;
+    }
+  }
+}
+juntarExtra();
 const PERF_MAX_ESCOLHA = 6; // mesma trava do simulador (PERFURACAO_MAX) pra escolher o ataque principal
 const INFINITO = 1e6; // 9999999 no jogo = infinito (alcance no mapa todo, perfuração ilimitada)
 const r4 = (x) => Math.round(x * 1e4) / 1e4;
@@ -135,11 +182,7 @@ function principal(b) {
 /** Capacidades do site a partir do pode_estourar do jogo. lead_e_preto = um MESMO projétil de dano estoura chumbo e preto (o DDT exige). */
 function capsJogo(b) {
   const c = Object.fromEntries(Object.entries(CAP_JOGO).map(([k, v]) => [v, !!b.pode_estourar?.[k]]));
-  // Camo: o pode_estourar.camo olha só o mira_camo do ataque, e isso marca o Sub 0-0-0 (o wiki diz que ele não vê Camo).
-  // Nos que veem de verdade, o projétil que sai da arma também tem acerta_camo. Então: ataque mira Camo (ou solta na pista, ou o
-  // macaco detecta sempre: Super Macaco e Mago x-x-2+) + projétil com acerta_camo + essa arma causa dano.
-  c.camo = (b.ataques || []).some((a) => (a.mira_camo || a.solta_na_pista || b.detecta_camo_sempre)
-    && a.armas.some((w) => (w.projetil?.acerta_camo || b.detecta_camo_sempre) && danosos(w.projetil).length > 0));
+  // Camo: vale o pode_estourar corrigido do dados-macacos-extra.json (Sub 0-0-0 não vê; armadilha sem dano não conta).
   c.lead_e_preto = armasDe(b).some((w) => !(w.p.nao_estoura || []).includes('chumbo') && !(w.p.nao_estoura || []).includes('preto'));
   c.lead_e_preto = c.lead_e_preto && c.lead && c.black;
   return c;
@@ -164,7 +207,7 @@ const tirarVerif = (o, campos) => {
   o.verificar_campos = (o.verificar_campos || []).filter((c) => !campos.includes(c));
   o.verificar = o.verificar_campos.length > 0;
 };
-const comFonte = (o) => { if (!o.fontes.includes(FONTE_MACACOS)) o.fontes = [...o.fontes.filter((f) => !f.startsWith(ARQ_M)), FONTE_MACACOS]; };
+const comFonte = (o, extra) => { o.fontes = [...o.fontes.filter((f) => !f.startsWith(ARQ_M) && !f.startsWith(ARQ_X)), FONTE_MACACOS, ...(extra ? [FONTE_EXTRA] : [])]; };
 
 /** Upgrades do towers.json com os dados do jogo: nome PT oficial, textos PT/EN, preço, XP, números do ataque principal e o que passa a estourar. */
 export function aplicarMacacoJogo(t) {
@@ -215,7 +258,7 @@ export function aplicarMacacoJogo(t) {
     }
   }
   t.verificar = t.verificar_campos.length > 0 || t.caminhos.some((c) => c.upgrades.some((u) => u.verificar));
-  comFonte(t);
+  comFonte(t, [j.montagem_0_0_0, ...j.caminhos.flatMap((c) => c.upgrades)].some((b) => b.com_extra));
   return true;
 }
 
@@ -228,7 +271,8 @@ export function aplicarHeroiJogo(h) {
   if (p1) h.stats = statsDoSite(p1);
   const cap1 = capsJogo(n1);
   // Etienne (drones), Corvus (lança), Silas: o dano não vem nos ataques da exportação. Aí ficam as capacidades do site.
-  const usarCaps = algumaCap(cap1) || !algumaCap(h.capacidades);
+  // Psi: sem ataque de dano direto (o dano dele é contínuo), então também fica o do site.
+  const usarCaps = (algumaCap(cap1) && !!p1) || !algumaCap(h.capacidades);
   if (usarCaps) h.capacidades = cap1;
   h.descricao_jogo = j.descricao.en;
   h.descricao_jogo_pt = j.descricao.pt;
@@ -250,7 +294,7 @@ export function aplicarHeroiJogo(h) {
     }
   }
   tirarVerif(h, [...(p1 ? ['stats'] : []), ...(usarCaps ? ['capacidades'] : [])]);
-  comFonte(h);
+  comFonte(h, j.niveis.some((b) => b.com_extra));
   return true;
 }
 

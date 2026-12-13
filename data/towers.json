@@ -526,7 +526,8 @@
         "https://bloons.fandom.com/wiki/Boomerang_Monkey_(BTD6)",
         "https://bloons.fandom.com/wiki/Module:PricesBTD6/data",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [],
@@ -989,7 +990,8 @@
         "https://bloons.fandom.com/wiki/Bomb_Shooter_(BTD6)",
         "https://bloons.fandom.com/wiki/Module:PricesBTD6/data",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [],
@@ -1457,7 +1459,8 @@
         "https://bloons.fandom.com/wiki/Tack_Shooter_(BTD6)",
         "https://bloons.fandom.com/wiki/Module:PricesBTD6/data",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [],
@@ -1939,7 +1942,8 @@
         "https://bloons.fandom.com/wiki/Ice_Monkey_(BTD6)",
         "https://bloons.fandom.com/wiki/Module:PricesBTD6/data",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [],
@@ -2869,7 +2873,8 @@
         "https://bloons.fandom.com/wiki/Desperado_(BTD6)",
         "https://bloons.fandom.com/wiki/Module:PricesBTD6/data",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [],
@@ -3251,18 +3256,19 @@
               "efeito": "A escopeta solta estilhaços e empurra até MOABs. Quando você perde vidas, balões fracos tiram só 1 vida por um tempo.",
               "efeito_wiki": "Shotgun's buckshots improved to knock back MOAB-class bloons up to ZOMGs and damaged visible DDTs at a set speed, and all buckshots release shrapnel once depleted. Nomad passive ability improved: If lives are lost, all bloons up to Rainbow lose only 1 life for 15 seconds. Pistol improved and now deals 18 damage and +18 Ceramic damage.",
               "muda": {
-                "dano": 18,
-                "perfuracao": 1,
-                "projeteis": 1,
-                "recarga_s": 1.2,
+                "dano": 1,
+                "perfuracao": 6,
+                "projeteis": 9,
                 "tipo_dano": [
                   "Sharp"
                 ]
               },
               "ganha": [],
               "habilidade": null,
-              "verificar": false,
-              "verificar_campos": [],
+              "verificar": true,
+              "verificar_campos": [
+                "efeito"
+              ],
               "descricao_jogo_pt": "A escopeta solta estilhaços que podem afastar até mesmo MOABs. Quando vidas são perdidas, Bloons mais fracos só retiram um de vida cada por um curto período de tempo."
             },
             {
@@ -3283,6 +3289,8 @@
               "efeito_wiki": "Shotgun's buckshots now have improved knockback towards MOAB-Class bloons and normal Bloons and deal significantly more damage. Shrapnel now deals much more damage and has much longer reach and can explode and catch fire if it hits a Bloon that is not the main target. Pistol's cooldown lowered slightly and now deals 50 damage with +50 damage to Ceramic Bloons.",
               "muda": {
                 "dano": 50,
+                "perfuracao": 1,
+                "projeteis": 1,
                 "recarga_s": 0.6
               },
               "ganha": [],
@@ -3342,7 +3350,8 @@
         "https://bloons.fandom.com/wiki/Sniper_Monkey_(BTD6)",
         "https://bloons.fandom.com/wiki/Module:PricesBTD6/data",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [],
@@ -3536,7 +3545,11 @@
               "descricao_jogo": "Damaged Bloons spray out a cone of sharp shrapnel.",
               "efeito": "Balões atingidos soltam um cone de estilhaços pontudos.",
               "efeito_wiki": "If a bloon is damaged, it will spray out a cone of sharp shrapnel in the same direction as the bullet. Shrapnel improves damage potential with Path 1 upgrades. Shrapnel cannot hit the bloon which spawned it.",
-              "muda": {},
+              "muda": {
+                "dano": 1,
+                "perfuracao": 2,
+                "projeteis": 5
+              },
               "ganha": [],
               "habilidade": null,
               "verificar": true,
@@ -3561,13 +3574,13 @@
               "descricao_jogo": "Shots bounce to new targets up to 2 times.",
               "efeito": "Os tiros quicam pra novos alvos até 2 vezes.",
               "efeito_wiki": "Bullet can bounce onto nearby targets, popping up to 3 bloons each. Bullets produce shrapnel in the direction of the bullet prior to collision every time they damage bloons.",
-              "muda": {
-                "perfuracao": 3
-              },
+              "muda": {},
               "ganha": [],
               "habilidade": null,
-              "verificar": false,
-              "verificar_campos": [],
+              "verificar": true,
+              "verificar_campos": [
+                "efeito"
+              ],
               "descricao_jogo_pt": "Disparos ricocheteiam para novos alvos até 2 vezes."
             },
             {
@@ -3587,7 +3600,7 @@
               "efeito": "Habilidade: solta uma caixa cheia de dinheiro. O ataque normal passa a acertar Lead e os estilhaços ficam mais fortes.",
               "efeito_wiki": "Ability can be swapped between cash crates and ammo crates. The cash crate gives $1100 cash when collected. The ammo crate grants a buff that increases pierce, damage, and projectile lifespan, plus the Normal damage type, lasting a limited amount of shots. If other Supply Drop abilities are ready, activates all of cash crates simultaneously. Bullets pop Frozen and Lead, hit up to 5 Bloons, and each shrapnel piece has 5 pierce instead of 2.",
               "muda": {
-                "perfuracao": 5
+                "perfuracao": 3
               },
               "ganha": [],
               "habilidade": "Supply Drop",
@@ -3803,7 +3816,8 @@
         "https://bloons.fandom.com/wiki/Monkey_Sub_(BTD6)",
         "https://bloons.fandom.com/wiki/Module:PricesBTD6/data",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [],
@@ -3876,7 +3890,9 @@
               "efeito": "Opção Submergir: revela Camo no alcance pra sempre, mas não ataca enquanto está submerso.",
               "efeito_wiki": "Gains the Submerge targeting option. When active, it produces a non-damaging decamo wave every 1.5s that hits up to 100 affected bloons within range, but the Sub cannot use other attacks while submerged.",
               "muda": {},
-              "ganha": [],
+              "ganha": [
+                "camo"
+              ],
               "habilidade": null,
               "verificar": true,
               "verificar_campos": [
@@ -3908,7 +3924,6 @@
                 ]
               },
               "ganha": [
-                "camo",
                 "frozen"
               ],
               "habilidade": null,
@@ -4030,9 +4045,7 @@
                   "Explosion"
                 ]
               },
-              "ganha": [
-                "camo"
-              ],
+              "ganha": [],
               "habilidade": null,
               "verificar": false,
               "verificar_campos": [],
@@ -4081,7 +4094,9 @@
                 "dano": 10,
                 "recarga_s": 0.5
               },
-              "ganha": [],
+              "ganha": [
+                "camo"
+              ],
               "habilidade": "First Strike Capability",
               "verificar": false,
               "verificar_campos": [],
@@ -4383,7 +4398,9 @@
               "efeito": "Lança ondas de aviões que metralham os alvos e soltam mísseis em MOABs.",
               "efeito_wiki": "Carrier planes can fly anywhere on the map and will continuously attack with fast front-shooting twin darts, radial darts, and anti-MOAB missiles. Retains normal Destroyer attacks. Carrier planes shoot frontal sprays of 6 grapes per shot if given the Grape Shot crosspaths. And grape's burn DoT increased from 2 to 4.",
               "muda": {},
-              "ganha": [],
+              "ganha": [
+                "camo"
+              ],
               "habilidade": null,
               "verificar": false,
               "verificar_campos": [],
@@ -4741,7 +4758,8 @@
         "https://bloons.fandom.com/wiki/Monkey_Ace_(BTD6)",
         "https://bloons.fandom.com/wiki/Module:PricesBTD6/data",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [],
@@ -5213,7 +5231,8 @@
         "https://bloons.fandom.com/wiki/Heli_Pilot_(BTD6)",
         "https://bloons.fandom.com/wiki/Module:PricesBTD6/data",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [],
@@ -5587,12 +5606,16 @@
               "efeito": "Chama mini Comanches sozinho quando eles são mais necessários.",
               "efeito_wiki": "Heli Pilot gains the ability to summon Mini Comanches. The first Mini Comanche is summoned when bloons reach 25% of the track, another at 50%, and the last one at 75% of the track. Mini Comanches are considered as Sub-towers, so buffs only apply to the main Heli Pilot. Mini-Comanches shoot enhanced darts and missiles and automatically fly in the same flight pattern as main Heli Pilot. Main Heli's attacks are also improved and missiles are shot faster",
               "muda": {
-                "dano": 2
+                "perfuracao": 4,
+                "projeteis": 3,
+                "recarga_s": 0.228
               },
               "ganha": [],
               "habilidade": null,
-              "verificar": false,
-              "verificar_campos": [],
+              "verificar": true,
+              "verificar_campos": [
+                "efeito"
+              ],
               "descricao_jogo_pt": "Automaticamente convoca 3 Comanches quando mais se precisa deles."
             },
             {
@@ -5612,13 +5635,7 @@
               "efeito": "Armas melhoradas e chama mais 3 Comanches. Pra sempre.",
               "efeito_wiki": "Main Heli Pilot and Mini Comanches' darts' damage improved. Missiles deal much more damage along with even more bonuses towards MOAB-Class bloons and Ceramic bloons. The 3 Mini Comanches that used to come when bloons reached a certain percentage of the track are now permanent.",
               "muda": {
-                "dano": 15,
-                "perfuracao": 30,
-                "projeteis": 1,
-                "recarga_s": 1,
-                "tipo_dano": [
-                  "Explosion"
-                ]
+                "dano": 3
               },
               "ganha": [],
               "habilidade": null,
@@ -6147,7 +6164,8 @@
         "https://bloons.fandom.com/wiki/Dartling_Gunner_(BTD6)",
         "https://bloons.fandom.com/wiki/Module:PricesBTD6/data",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [],
@@ -6637,7 +6655,8 @@
         "https://bloons.fandom.com/wiki/Wizard_Monkey_(BTD6)",
         "https://bloons.fandom.com/wiki/Module:PricesBTD6/data",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [],
@@ -6776,7 +6795,9 @@
                 "perfuracao": 11,
                 "recarga_s": 0.1375
               },
-              "ganha": [],
+              "ganha": [
+                "camo"
+              ],
               "habilidade": null,
               "verificar": true,
               "verificar_campos": [
@@ -6912,13 +6933,17 @@
               "efeito": "Vira mestre das chamas e se transforma numa Fênix de Lava super forte por um tempo.",
               "efeito_wiki": "Enhances damage of all fire-related attacks, Dragon's Breath attack gains 46 pierce and damage increased from 2 to 6. Wall of Fire damage increased from 1 to 5 and fireball damage is tripled. Phoenix is now permanent. Ability now transforms the monkey into a super-phoenix that spews even stronger flames and regular volleys of powerful meteors.",
               "muda": {
-                "perfuracao": 15,
-                "projeteis": 3
+                "dano": 5,
+                "perfuracao": 8,
+                "projeteis": 1,
+                "recarga_s": 0.1
               },
               "ganha": [],
               "habilidade": "Wizard Lord Phoenix",
-              "verificar": false,
-              "verificar_campos": [],
+              "verificar": true,
+              "verificar_campos": [
+                "efeito"
+              ],
               "descricao_jogo_pt": "O Lorde Mago torna-se um mestre das chamas, transformando-se numa superpoderosa Fênix de Lava por um curto período de tempo."
             }
           ]
@@ -7109,7 +7134,8 @@
         "https://bloons.fandom.com/wiki/Super_Monkey_(BTD6)",
         "https://bloons.fandom.com/wiki/Module:PricesBTD6/data",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [],
@@ -7711,7 +7737,8 @@
         "https://bloons.fandom.com/wiki/Ninja_Monkey_(BTD6)",
         "https://bloons.fandom.com/wiki/Module:PricesBTD6/data",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": false,
       "verificar_campos": [],
@@ -8202,6 +8229,7 @@
               "efeito_wiki": "Regularly throws acidic mixture dip potions at monkeys, boosting their damage to Ceramics and MOAB-class by +1 and allows them to pop Leads, with extra damage to fortified Leads but not fortified DDTs. Lasts for 10 shots, 12 with 2-2-0. Stacks up to 30 shots.",
               "muda": {},
               "ganha": [
+                "camo",
                 "apoio_lead"
               ],
               "habilidade": null,
@@ -8573,7 +8601,8 @@
         "https://bloons.fandom.com/wiki/Druid_(BTD6)",
         "https://bloons.fandom.com/wiki/Module:PricesBTD6/data",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [],
@@ -9014,7 +9043,8 @@
         "https://bloons.fandom.com/wiki/Mermonkey_(BTD6)",
         "https://bloons.fandom.com/wiki/Module:PricesBTD6/data",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [],
@@ -9232,6 +9262,7 @@
               "muda": {
                 "dano": 4,
                 "perfuracao": 25,
+                "projeteis": 2,
                 "recarga_s": 1.5,
                 "alcance": 32,
                 "tipo_dano": [
@@ -9483,9 +9514,10 @@
         "https://bloons.fandom.com/wiki/Skywarden_(BTD6)",
         "https://bloons.fandom.com/wiki/Module:PricesBTD6/data",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
-      "verificar": false,
+      "verificar": true,
       "verificar_campos": [],
       "caminhos": [
         {
@@ -9557,7 +9589,9 @@
               "descricao_jogo": "Wind Combo attack first causes Bloons to periodically be blown back, then produces extra arrows from the target, then pulls other Bloons backwards to the target.",
               "efeito": "Combo de Vento: primeiro empurra os balões pra trás, depois solta flechas extras e por fim puxa outros balões até o alvo.",
               "efeito_wiki": "Attacks periodically blow Bloons back and applies a mark to them and their children for 2 seconds. Landing 3 consecutive hits on marked targets causes arrows to split into 2 more arrows on impact, and landing 5 consecutive hits creates additional gusts that pull Bloons into them.",
-              "muda": {},
+              "muda": {
+                "projeteis": 2
+              },
               "ganha": [],
               "habilidade": null,
               "verificar": false,
@@ -9608,7 +9642,8 @@
               "efeito": "O domínio total do vento não tem limites. A flecha fica mais mortal quanto mais longe as correntes vão.",
               "efeito_wiki": "Consecutive hits creates 4 split arrows instead of 2. Increases arrow damage from 2 to 5, and gives an even larger bonus the futher Bloons are away from the Skywarden's base range.",
               "muda": {
-                "dano": 3
+                "dano": 3,
+                "projeteis": 4
               },
               "ganha": [],
               "habilidade": null,
@@ -9697,9 +9732,7 @@
               "efeito": "Combo de Raio: carrega os balões, gera raios em cadeia quando eles levam dano pontudo ou de estilhaço e por fim atordoa o alvo com dano alto.",
               "efeito_wiki": "Skywarden's attacks deal +3 damage to MOAB-class, Ceramic Bloons, and Lead Bloons and is now counted as Plasma-type. Attacks additionally applies a unique debuff that stacks, lasting for 2 seconds:",
               "muda": {
-                "tipo_dano": [
-                  "Plasma"
-                ]
+                "dano": 3
               },
               "ganha": [],
               "habilidade": null,
@@ -9723,11 +9756,7 @@
               "descricao_jogo": "Combo attacks can stun ZOMGs. Thunder Charge Ability: Electrically charges nearby Monkeys, granting them faster, ricocheting projectiles that can pop Frozen Bloons.",
               "efeito": "Os combos atordoam até ZOMGs. Habilidade Carga de Trovão: dá aos macacos perto projéteis mais rápidos, que ricocheteiam e estouram Frozen.",
               "efeito_wiki": "Allows combo attacks to Stun ZOMGs for half the normal duration. Ability gives the attacks of all tower projectiles in range of the Skywarden the ability to ricochet toward the nearest Bloon on hit, increases their projectile speed, and enables them to pop frozen Bloons.",
-              "muda": {
-                "tipo_dano": [
-                  "Plasma"
-                ]
-              },
+              "muda": {},
               "ganha": [],
               "habilidade": "Thunder's Decree",
               "verificar": false,
@@ -9751,9 +9780,8 @@
               "efeito": "As flechas usadas viram condutores que soltam raios quando balões perto levam dano de Energia ou Plasma. A Carga de Trovão liga todos eles numa teia mortal.",
               "efeito_wiki": "Replaces arrows with thunderbolts that create thunder when nearby Bloons are hit with energy attacks and deal damage to all nearby Bloons when Thunder's Decree is active. Also increases base pierce from 4 to 6 and the Stun's damage from 10 to 100.",
               "muda": {
-                "tipo_dano": [
-                  "Plasma"
-                ]
+                "dano": 40,
+                "perfuracao": 5
               },
               "ganha": [],
               "habilidade": null,
@@ -9830,8 +9858,18 @@
               "descricao_jogo": "Ice Combo attack first slows targets, then causes Bloons to slow other nearby Bloons, then will produce freezing shrapnel from the target.",
               "efeito": "Combo de Gelo: desacelera os alvos, faz os balões desacelerarem os vizinhos e por fim solta estilhaços congelantes.",
               "efeito_wiki": "Arrows slow Bloons by 25% when hit. Nearby Bloons are slowed further. Landing 3+ consecutive hits on a Bloon or its children within 2 seconds will slow down nearby Bloons by 25%; landing 4+ hits will spawn 5 shards of ice that deal 3 damage and momentarily freeze other Bloons behind them. This cannot slow MOAB-class Bloons.",
-              "muda": {},
-              "ganha": [],
+              "muda": {
+                "dano": 3,
+                "perfuracao": 2.5,
+                "tipo_dano": [
+                  "Frigid"
+                ]
+              },
+              "ganha": [
+                "lead",
+                "frozen",
+                "lead_e_preto"
+              ],
               "habilidade": null,
               "verificar": false,
               "verificar_campos": [],
@@ -9854,12 +9892,14 @@
               "efeito": "Balões congelados destruídos deixam restos explosivos na pista que desaceleram e explodem em gelo.",
               "efeito_wiki": "Increases damage per hit to 2, Ice Shard damage to 4, and deals triple damage against Frozen Bloons. MOAB-class bloons can be frozen. When popped, Frozen Bloons leave behind icicles that slow on contact by TBA% and explode shortly after, dealing 3 damage.",
               "muda": {
-                "dano": 2
+                "dano": 6
               },
               "ganha": [],
               "habilidade": null,
-              "verificar": false,
-              "verificar_campos": [],
+              "verificar": true,
+              "verificar_campos": [
+                "efeito"
+              ],
               "descricao_jogo_pt": "Destruir um Bloon Congelado deixa restos gelados e explosivos voláteis na pista para desacelerar os Bloons e explodir em uma lufada de gelo quando expiram."
             },
             {
@@ -9879,13 +9919,15 @@
               "efeito": "Fica mais forte com mais balões congelados e ganha dano extra dos que se estilhaçam. MOABs congelados explodem em gelo.",
               "efeito_wiki": "Arrows deal 4 damage, and Ice Shard damage to 6. Gains a temporary damage buff after popping Frozen Bloons, and even more damage with Frozen Bloons present in range. Icesplosion damage improved to 10. Frozen MOAB-class Bloons explode when popped, dealing greater damage to nearby Bloons depending on tier.",
               "muda": {
-                "dano": 4,
-                "perfuracao": 10
+                "dano": 12,
+                "perfuracao": 5
               },
               "ganha": [],
               "habilidade": null,
-              "verificar": false,
-              "verificar_campos": [],
+              "verificar": true,
+              "verificar_campos": [
+                "efeito"
+              ],
               "descricao_jogo_pt": "A mordida do inverno se intensifica na presença de mais Bloons congelados, extraindo uma breve onda de dano dos inimigos fragmentados. MOABs congelados estouram em explosões de gelo destrutivas."
             }
           ]
@@ -11220,7 +11262,9 @@
               "efeito": "Absorve as Banana Farms perto e a renda delas, liberando espaço pra novos macacos.",
               "efeito_wiki": "All Banana Farms within range up to Tier 4 are sacrificed to generate more income based on the monetary cost of the Banana Farm sacrifices, rounded up, at a rate of $200 per $2000 worth of sacrifices. Cost of the upgrade increases additively (+5,000) per Banana Farm within range. Gives a base $1000 per round, resulting in a minimum of $1200 per round.",
               "muda": {},
-              "ganha": [],
+              "ganha": [
+                "camo"
+              ],
               "habilidade": null,
               "verificar": false,
               "verificar_campos": [],
@@ -11277,7 +11321,8 @@
         "https://bloons.fandom.com/wiki/Engineer_Monkey_(BTD6)",
         "https://bloons.fandom.com/wiki/Module:PricesBTD6/data",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [],
@@ -11302,7 +11347,9 @@
               "efeito": "Cria sentinelas temporárias e coloca elas por perto.",
               "efeito_wiki": "Produces temporary sentry guns onto nearby land. Sentry Guns pop up to 2 bloons per shot, lasts for up to 25 seconds before disappearing, and can be improved with crosspathing.",
               "muda": {},
-              "ganha": [],
+              "ganha": [
+                "camo"
+              ],
               "habilidade": null,
               "verificar": false,
               "verificar_campos": [],
@@ -11475,6 +11522,7 @@
               "efeito_wiki": "Sprays foam on a selected spot on nearby bloon tracks. Bloons that hit the foam will permanently lose Camo and Regrow properties. Popping the lead layer to any passing Lead Bloons. In addition, attacks 4x faster for the first 1 seconds of a round. If crosspathed with Sentry Gun, sentries shoot foamy nails that apply foam effect on hit bloons. If crosspathed with Pin, foam slows every non-blimp bloon by 50%.",
               "muda": {},
               "ganha": [
+                "camo",
                 "remove_camo"
               ],
               "habilidade": null,
@@ -11714,7 +11762,8 @@
         "https://bloons.fandom.com/wiki/Beast_Handler_(BTD6)",
         "https://bloons.fandom.com/wiki/Module:PricesBTD6/data",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [],
@@ -11741,14 +11790,17 @@
               "muda": {
                 "perfuracao": 1,
                 "recarga_s": 0.6,
-                "alcance": 25
+                "alcance": 60,
+                "tipo_dano": [
+                  "Shatter"
+                ]
               },
-              "ganha": [],
-              "habilidade": null,
-              "verificar": true,
-              "verificar_campos": [
-                "ganha"
+              "ganha": [
+                "purple"
               ],
+              "habilidade": null,
+              "verificar": false,
+              "verificar_campos": [],
               "descricao_jogo_pt": "Comande um pequeno, porém agitado peixinho que salta da água e ataca os Bloons."
             },
             {
@@ -11769,15 +11821,12 @@
               "efeito_wiki": "Beast Handler: Transforms the Piranha into a Barracuda.",
               "muda": {
                 "dano": 2,
-                "perfuracao": 4,
-                "alcance": 30
+                "perfuracao": 4
               },
               "ganha": [],
               "habilidade": null,
-              "verificar": true,
-              "verificar_campos": [
-                "ganha"
-              ],
+              "verificar": false,
+              "verificar_campos": [],
               "descricao_jogo_pt": "A Barracuda empurra os Bloons e estoura várias camadas com seus dentes afiados como lâminas."
             },
             {
@@ -11797,10 +11846,12 @@
               "efeito": "Esmaga balões com a mandíbula, até Lead, e arrasta eles pra água. Com Beast Power máximo, derruba MOABs.",
               "efeito_wiki": "Beast Handler: Transforms the Barracuda into a Great White Shark. Base Beast Power becomes 8, max Beast Power increased to 24. Bonus of 5 Beast Power compared to predecessor.",
               "muda": {
-                "dano": 500,
-                "perfuracao": 1,
-                "recarga_s": 0.55,
-                "alcance": 40
+                "dano": 12,
+                "perfuracao": 10,
+                "recarga_s": 1.1,
+                "tipo_dano": [
+                  "Normal"
+                ]
               },
               "ganha": [
                 "lead",
@@ -11809,7 +11860,7 @@
               "habilidade": null,
               "verificar": true,
               "verificar_campos": [
-                "ganha"
+                "efeito"
               ],
               "descricao_jogo_pt": "O Tubarão-Branco esmagará Bloons, incluindo Bloons de Chumbo, com seu maxilar, arrastando-os de volta à água, se necessário. Com o poder de fera máximo, o Tubarão-Branco pode arrastar MOABs para o fundo."
             },
@@ -11830,14 +11881,14 @@
               "efeito": "A boca enorme da Orca agarra e arrasta pro fundo quase todos os balões. Com Beast Power máximo, derruba ZOMGs.",
               "efeito_wiki": "Beast Handler: Transforms the Great White into an Orca. 16 base power, 64 max power. Bonus of 8 Beast Power compared to predecessor.",
               "muda": {
-                "dano": 320,
-                "alcance": 50
+                "dano": 30,
+                "perfuracao": 20
               },
               "ganha": [],
               "habilidade": null,
               "verificar": true,
               "verificar_campos": [
-                "ganha"
+                "efeito"
               ],
               "descricao_jogo_pt": "A boca imensa da poderosa Orca pode agarrar e arrastar todos, menos os Bloons maiores, para as profundezas. Com o poder de fera máximo, a Orca pode arrastar ZOMGs para o fundo."
             },
@@ -11858,14 +11909,14 @@
               "efeito": "Um tubarão colossal que adora balão. Precisa de mais 3 treinadores de Orca pra controlar.",
               "efeito_wiki": "Beast Handler: 3 other Orca Handlers are required to be merged with this tower for the upgrade to be purchasable. Transforms the Orca into a Megalodon. Base Beast Power becomes 84 (down to 36 if Orca Handlers are sold), with a minimum of 36 power and max of 132 power. Bonus of 20 Beast Power compared to predecessor.",
               "muda": {
-                "dano": 5600,
-                "alcance": 60
+                "dano": 600,
+                "perfuracao": 50
               },
               "ganha": [],
               "habilidade": null,
               "verificar": true,
               "verificar_campos": [
-                "ganha"
+                "efeito"
               ],
               "descricao_jogo_pt": "Um tubarão verdadeiramente colossal com gosto por Bloons. Necessita de mais 3 Domadores de Orcas para controlar."
             }
@@ -11892,14 +11943,18 @@
               "efeito_wiki": "Beast Handler: Summon a Microraptor onto nearby land. Can reposition the beast to a valid land location at a cooldown of 2s. Has 1 base Beast Power and 1 max Beast Power.",
               "muda": {
                 "perfuracao": 5,
-                "recarga_s": 1
+                "recarga_s": 1,
+                "alcance": 60,
+                "tipo_dano": [
+                  "Sharp"
+                ]
               },
-              "ganha": [],
-              "habilidade": null,
-              "verificar": true,
-              "verificar_campos": [
-                "ganha"
+              "ganha": [
+                "purple"
               ],
+              "habilidade": null,
+              "verificar": false,
+              "verificar_campos": [],
               "descricao_jogo_pt": "Comande um dinossaurinho de garras afiadas."
             },
             {
@@ -11919,17 +11974,21 @@
               "efeito": "Dentes afiados com muito dano de perto, que rasgam até Lead.",
               "efeito_wiki": "Beast Handler: Transforms the Microraptor into an Adasaurus. Base Beast Power increased to 3 and max Beast Power becomes 6. Bonus of 2 Beast Power compared to predecessor.",
               "muda": {
-                "dano": 3,
-                "perfuracao": 8
+                "dano": 2,
+                "perfuracao": 8,
+                "tipo_dano": [
+                  "Normal"
+                ]
               },
               "ganha": [
                 "lead",
+                "frozen",
                 "lead_e_preto"
               ],
               "habilidade": null,
               "verificar": true,
               "verificar_campos": [
-                "ganha"
+                "efeito"
               ],
               "descricao_jogo_pt": "Os dentes afiados do Adassauro causam muito dano de curto alcance e podem rasgar Chumbo."
             },
@@ -11950,15 +12009,14 @@
               "efeito": "Ataca com garras e mordidas, com mais dano em balões atordoados.",
               "efeito_wiki": "Beast Handler: Transforms the Adasaurus into a Velociraptor. Base Beast Power becomes 8, max Beast Power increased to 24. Bonus of 5 Beast Power compared to predecessor.",
               "muda": {
-                "dano": 9,
-                "perfuracao": 14,
-                "alcance": 24
+                "dano": 4,
+                "perfuracao": 12
               },
               "ganha": [],
               "habilidade": null,
               "verificar": true,
               "verificar_campos": [
-                "ganha"
+                "efeito"
               ],
               "descricao_jogo_pt": "O Velociraptor corta e mastiga violentamente, causando mais dano aos Bloons atordoados."
             },
@@ -11979,15 +12037,14 @@
               "efeito": "Mordida com dano enorme. Habilidade Pisão: atordoa balões até ZOMG numa área grande.",
               "efeito_wiki": "Beast Handler: Transforms the Velociraptor into a Tyrannosaurus Rex. 16 base power, 64 max power. Bonus of 8 Beast Power compared to predecessor.",
               "muda": {
-                "dano": 30,
-                "perfuracao": 22,
-                "alcance": 30
+                "dano": 20,
+                "perfuracao": 22
               },
               "ganha": [],
               "habilidade": "T Rex Stomp",
               "verificar": true,
               "verificar_campos": [
-                "ganha"
+                "efeito"
               ],
               "descricao_jogo_pt": "A mandíbula imensa e os dentes afiados do Tiranossauro Rex causam um dano enorme a cada mordida. Habilidade Pisão do T-Rex: atordoa Bloons até ZOMG em uma grande área."
             },
@@ -12008,16 +12065,15 @@
               "efeito": "O maior e mais feroz dinossauro, destrói quase qualquer balão na hora. O Pisão pega o mapa todo e dura mais. Precisa de mais 3 treinadores de T-Rex.",
               "efeito_wiki": "Beast Handler: 3 other Tyrannosaurus Handlers are required to be merged with this tower for the upgrade to be purchasable. Transforms the T-Rex into a Giganotosaurus. Base Beast Power becomes 84 (down to 36 if Tyrannosaurus Handlers are sold), with a minimum of 36 power and max of 132 power. Bonus of 20 Beast Power compared to predecessor.",
               "muda": {
-                "dano": 750,
-                "perfuracao": 60,
-                "recarga_s": 1.25,
-                "alcance": 50
+                "dano": 500,
+                "perfuracao": 33,
+                "recarga_s": 1.25
               },
               "ganha": [],
               "habilidade": "Giganotosaurus Stomp",
               "verificar": true,
               "verificar_campos": [
-                "ganha"
+                "efeito"
               ],
               "descricao_jogo_pt": "O maior e mais feroz dos dinossauros, o Gigantossauro pode dilacerar quase qualquer Bloon instantaneamente com facilidade. A habilidade Pisão atinge o mapa inteiro e dura mais tempo. Necessita de mais 3 Domadores de Tiranossauro para controlar."
             }
@@ -12204,13 +12260,13 @@
       ],
       "stats": {
         "dano": 1,
-        "perfuracao": 1,
-        "projeteis": null,
-        "recarga_s": 0.3,
+        "perfuracao": 6,
+        "projeteis": 1,
+        "recarga_s": 1,
         "alcance": 36
       },
       "capacidades": {
-        "camo": false,
+        "camo": true,
         "lead": false,
         "purple": true,
         "black": true,
@@ -12225,9 +12281,10 @@
         "https://bloons.fandom.com/wiki/Bloonscrapper_(BTD6)",
         "https://bloons.fandom.com/wiki/Module:PricesBTD6/data",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
-      "verificar": false,
+      "verificar": true,
       "verificar_campos": [],
       "caminhos": [
         {
@@ -12249,14 +12306,13 @@
               "descricao_jogo": "Increased suction slows more Bloons and sucks Bloons in faster.",
               "efeito": "Sucção maior desacelera mais balões e puxa eles mais rápido.",
               "efeito_wiki": "More pierce for the slowdown effect, and Bloons suck into the Chipper's maw faster.",
-              "muda": {
-                "perfuracao": 3,
-                "recarga_s": 0.2
-              },
+              "muda": {},
               "ganha": [],
               "habilidade": null,
-              "verificar": false,
-              "verificar_campos": [],
+              "verificar": true,
+              "verificar_campos": [
+                "efeito"
+              ],
               "descricao_jogo_pt": "A sucção aumentada desacelera mais Bloons e puxa-os para dentro mais rápido."
             },
             {
@@ -12275,13 +12331,13 @@
               "descricao_jogo": "Bloonscrapper has more pierce. Rainbows and Ceramics are easier to suck in.",
               "efeito": "Mais perfuração. Rainbow e Ceramic ficam mais fáceis de puxar.",
               "efeito_wiki": "More pierce per suction and less pierce consumption on Rainbows and Ceramics.",
-              "muda": {
-                "perfuracao": 5
-              },
+              "muda": {},
               "ganha": [],
               "habilidade": null,
-              "verificar": false,
-              "verificar_campos": [],
+              "verificar": true,
+              "verificar_campos": [
+                "efeito"
+              ],
               "descricao_jogo_pt": "O Sucateiro de balões tem mais perfuração. Arco-íris e Cerâmicas são mais fáceis de serem sugados."
             },
             {
@@ -12300,7 +12356,9 @@
               "descricao_jogo": "Scrapped xenotech has greater coverage and Bloon capacity, and can lock onto and shred MOAB-class Bloons from a distance.",
               "efeito": "Xenotecnologia com mais cobertura e capacidade, que trava e tritura MOABs de longe.",
               "efeito_wiki": "Xenofitted Bloonchipper sucks better and can target and damage MOAB-class Bloons but not suck them in.",
-              "muda": {},
+              "muda": {
+                "perfuracao": 18
+              },
               "ganha": [],
               "habilidade": null,
               "verificar": false,
@@ -12323,7 +12381,10 @@
               "descricao_jogo": "Super xenotech warp funnel can suck in a medium sized MOAB-Class Bloon, shredding it on the spot briefly before ejecting it back onto the track.",
               "efeito": "Um funil de dobra que suga um MOAB médio, tritura ele por um tempo e devolve pra pista.",
               "efeito_wiki": "Now enables sucking and stalling of a single MOAB-Class Bloon into the funnel, and deals increased damage to sucked MOAB-Class Bloons.",
-              "muda": {},
+              "muda": {
+                "dano": 2,
+                "recarga_s": 0.25
+              },
               "ganha": [],
               "habilidade": null,
               "verificar": false,
@@ -12346,7 +12407,10 @@
               "descricao_jogo": "Xenotech dimensional tearing harnessed to suck in ZOMGs and shred multiple MOAB-Class Bloons at once for massive damage, while continuing to suck in smaller Bloons.",
               "efeito": "Rasgo dimensional que suga ZOMGs e tritura vários MOABs de uma vez com dano enorme, sem parar de sugar os balões menores.",
               "efeito_wiki": "Similar to BTD5, the Omni Scrapper can now suck up to 3 MOAB-Class bloons at once, including ZOMGs and visible DDTs with their Lead property countered, but the only exception it cannot suck BADs or Bosses. Does extra damage to Bloons and MOAB-Class Bloons.",
-              "muda": {},
+              "muda": {
+                "dano": 5,
+                "perfuracao": 36
+              },
               "ganha": [],
               "habilidade": null,
               "verificar": false,
@@ -12374,13 +12438,13 @@
               "descricao_jogo": "A wider maw slows Bloons more, and attacks a wider area.",
               "efeito": "Uma boca mais larga desacelera mais e ataca uma área maior.",
               "efeito_wiki": "Increases slow effectiveness, Attack range is widened.",
-              "muda": {
-                "perfuracao": 3
-              },
+              "muda": {},
               "ganha": [],
               "habilidade": null,
-              "verificar": false,
-              "verificar_campos": [],
+              "verificar": true,
+              "verificar_campos": [
+                "efeito"
+              ],
               "descricao_jogo_pt": "Uma boca mais larga retarda mais os Bloons e ataca uma área mais ampla."
             },
             {
@@ -12400,6 +12464,7 @@
               "efeito": "Trituradores endurecidos trituram mais rápido e destroem Lead.",
               "efeito_wiki": "Installs shredder blades on the Bloonscrapper, which can shred Lead Bloons and shred all sucked Bloons faster.",
               "muda": {
+                "recarga_s": 0.75,
                 "tipo_dano": [
                   "Normal"
                 ]
@@ -12431,18 +12496,16 @@
               "efeito": "Hiper-sucção desacelera muito e tritura de longe, guardando sucata que vira dinheiro depois da rodada. Vê Camo e tira Camo, Lead e Regrow pra ganhar mais sucata.",
               "efeito_wiki": "Enables the Bloonscrapper to detect Camo by default, shreds any immunities including Lead, Regrow and Camo affected in range, Effective against DDTs as it strips Immunities making it vulnerable to other Monkeys. This path starts as a Cash Generator while it strips layers within, instead of sucking the Bloons into the funnel.",
               "muda": {
-                "perfuracao": 6,
-                "tipo_dano": [
-                  "Normal"
-                ]
+                "perfuracao": 150
               },
               "ganha": [
-                "camo",
                 "remove_camo"
               ],
               "habilidade": null,
-              "verificar": false,
-              "verificar_campos": [],
+              "verificar": true,
+              "verificar_campos": [
+                "efeito"
+              ],
               "descricao_jogo_pt": "Hipersucção desacelera consideravelmente os Bloons, enquanto os estraçalha à distância, armazenando sobras de Bloon para converter em dinheiro ao final da rodada. Pode ver Camuflados e remove as propriedades Camuflagem, Chumbo e Regeneração para mais sobras de Bloon."
             },
             {
@@ -12463,9 +12526,7 @@
               "efeito_wiki": "Upgrades the Scrapper further, expanding its Scrap Capacity and the ability to Recycle for income or unleash Scrap Launch to spit out a scrap cube dealing tremendous damage to MOAB-Class Bloons. Can use in-game cash to expand its Scrap layer. This path can also overflow to reduce the cooldown of both of its activated abilities.",
               "muda": {
                 "dano": 3,
-                "tipo_dano": [
-                  "Normal"
-                ]
+                "perfuracao": 500
               },
               "ganha": [],
               "habilidade": "Scrap Launch | Recycle",
@@ -12491,15 +12552,14 @@
               "efeito_wiki": "Launches a superheated Ball that Eradicates MOAB Layers and leaves a Magma puddle that incinerates Bloons within (destroying an entire layer) and deals tremendous damage to the BAD; Further upgrades the Scrapper's Capacity of scrap collected and can still use Recycle for Income or use its Scrap Launch to Destroy group of MOABs or Bloons in a single launch. Overflow mechanic retains as its also reduces cooldown on both abilities.",
               "muda": {
                 "dano": 15,
-                "perfuracao": 12,
-                "tipo_dano": [
-                  "Normal"
-                ]
+                "perfuracao": 1000
               },
               "ganha": [],
               "habilidade": "Scrap Launch | Recycle",
-              "verificar": false,
-              "verificar_campos": [],
+              "verificar": true,
+              "verificar_campos": [
+                "efeito"
+              ],
               "descricao_jogo_pt": "A habilidade Lançamento de Sucata lança uma bola de sucata superaquecida que explode e deixa escória superaquecida na pista para causar dano e atrasar MOABs, incinerando qualquer um que esteja muito danificado."
             }
           ]
@@ -12524,12 +12584,15 @@
               "efeito": "Segura os balões por mais tempo e puxa de mais longe.",
               "efeito_wiki": "Increases range, and sucks more Bloons.",
               "muda": {
-                "perfuracao": 3
+                "projeteis": 2,
+                "alcance": 45
               },
               "ganha": [],
               "habilidade": null,
-              "verificar": false,
-              "verificar_campos": [],
+              "verificar": true,
+              "verificar_campos": [
+                "efeito"
+              ],
               "descricao_jogo_pt": "O Sucateiro de balões prende Bloons por mais tempo e atrai Bloons de distâncias maiores."
             },
             {
@@ -12548,7 +12611,9 @@
               "descricao_jogo": "Bloonscrapper can hold more Bloons at once.",
               "efeito": "Segura mais balões de uma vez.",
               "efeito_wiki": "Expands capacity for the scrapper to hold more bloons, increasing capacity by 50%.",
-              "muda": {},
+              "muda": {
+                "perfuracao": 9
+              },
               "ganha": [],
               "habilidade": null,
               "verificar": false,
@@ -12571,7 +12636,12 @@
               "descricao_jogo": "Ridable Bloonscrapper allows the Monkey to hold and shred for longer while charging through and mowing down Bloons in a large area.",
               "efeito": "Vira um aspirador montável que segura e tritura por mais tempo enquanto atravessa e passa por cima dos balões numa área grande.",
               "efeito_wiki": "Replaces its Scrapper into a Hovering Unit similar to the Heli Pilot while sucking up Bloons. This aircraft has more pierce.",
-              "muda": {},
+              "muda": {
+                "dano": 3,
+                "projeteis": 5,
+                "recarga_s": 0.5,
+                "alcance": 60
+              },
               "ganha": [],
               "habilidade": null,
               "verificar": false,
@@ -12594,7 +12664,9 @@
               "descricao_jogo": "Can attack MOAB-Class Bloons and move anywhere on the map. Rage grows, increasing movement and shred speed more and more whenever Red Bloons are popped!",
               "efeito": "Ataca MOABs e anda pelo mapa todo. A raiva cresce a cada balão vermelho estourado, deixando ele mais rápido.",
               "efeito_wiki": "Attacks MOAB-Class Bloons; unlocks targeting paths similar to the Apache Dartship while sucking and shredding bloons apart. Does extra damage to MOAB-Class Bloons.",
-              "muda": {},
+              "muda": {
+                "dano": 4
+              },
               "ganha": [],
               "habilidade": null,
               "verificar": false,
@@ -12618,10 +12690,8 @@
               "efeito": "Corta o próprio ar numa serra mortal que tritura tudo no caminho, sem parar.",
               "efeito_wiki": "Replaces its suction to a Metallic Sawblade that can stagger any MOAB-Class bloons, the RAGE Upgrade still applies whenever the Red Bloon layer is popped, dealing more damage overall, Adds more pierce and damage if Metal Muncher upgrade when crosspathed.",
               "muda": {
-                "tipo_dano": [
-                  "Sharp",
-                  "Normal"
-                ]
+                "dano": 25,
+                "recarga_s": 0.25
               },
               "ganha": [
                 "lead",
