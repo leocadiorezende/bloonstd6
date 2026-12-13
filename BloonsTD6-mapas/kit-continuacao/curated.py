@@ -128,3 +128,25 @@ CUR.update({
                         'Easter egg: um gatilho especial do mapa confere os macacos em cada área e nas "covas" do cenário. Quando a combinação secreta é feita, todas essas áreas de terra somem e aparece uma criatura ("SpookyCreature") no mapa.',
                         'Duas pistas: os balões revezam um a um. Os chefões usam a pista própria.']},
 })
+
+CUR.update({
+ 'bazaar': {'muda': ['Duas pistas que se revezam por RODADA (uma rodada numa, a próxima na outra). Os chefões usam a pista própria.',
+                     '4 grupos de palmeiras ("PalmTreeRemovable") custam $500 cada (Médio) pra cortar; depois o lugar vira terra.']},
+ 'adorastemple': {'caminhos': {'PathBoss': {'usado_por': 'só chefões', 'quando': 'sempre que aparece um chefão'}}, 'muda': ['Quatro pistas em dois grupos: os grupos se revezam por RODADA, e dentro do grupo os balões revezam um a um. Os chefões usam a pista própria.',
+                           'O templo tem andares (áreas de terra em alturas 18, 33,7 e 56) e a pista em cruz passa por cima de tudo (altura 57,5).',
+                           'Se a Adora virar a versão sombria (Vengeful) no mapa, o templo muda de visual (só visual, não muda o jogo).',
+                           'Este mapa não tem uma imagem do chão visto de cima nos arquivos do jogo, então a imagem __3-areas é desenhada sobre fundo cinza.']},
+ 'springspring': {'muda': ['O terreno padrão é ÁGUA. Duas pistas (os balões revezam um a um) e uma pista própria pros chefões.',
+                           'Nada muda durante a partida.',
+                           'Este mapa não tem uma imagem do chão visto de cima nos arquivos do jogo, então a imagem __3-areas é desenhada sobre fundo cinza.']},
+ 'kartsndarts': {'muda': ['2 pilhas de pneus ("RemovableTyres") custam $500 cada (Médio); depois o lugar vira terra.']},
+ 'moonlanding': {'muda': ['Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).', 'O chão da lua nos arquivos é um padrão que se repete, então o fundo da imagem __3-areas é só ilustrativo.']},
+ 'haunted': {'muda': ['2 árvores assombradas ("RemovableTree") custam $500 cada (Médio).']},
+ 'downstream': {'muda': ['2 grupos de pedras ("RockRemovable") custam $350 cada (Médio).']},
+ 'firingrange': {'muda': ['A torre de vigia ("TowerBlocking") custa $1.000 (Médio) pra remover.']},
+ 'cracked': {'muda': ['A pedra do meio ("RemoveableRock") custa $1.000 (Médio) pra remover.']},
+ 'streambed': {'muda': ['O crânio de dinossauro ("DinoSkull") custa $1.000 (Médio) pra remover.']},
+ 'chutes': {'muda': ['Duas pistas que se revezam por RODADA (uma rodada numa, a próxima na outra).', '2 estátuas ("RemovableStatue") custam $350 cada (Médio).']},
+ 'rake': {'muda': ['A pedra ("LovelyRock") custa $1.000 (Médio) pra remover.']},
+ 'spiceislands': {'muda': ['O terreno padrão é ÁGUA: fora das ilhas, só macaco de água.', 'O grupo de palmeiras ("PalmTreeRemovable") custa $1.000 (Médio) pra cortar.']},
+})

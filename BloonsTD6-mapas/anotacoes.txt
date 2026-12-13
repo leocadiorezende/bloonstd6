@@ -533,3 +533,189 @@ Muda alguma coisa no meio da partida?
   - Easter egg: um gatilho especial do mapa confere os macacos em cada área e nas "covas" do cenário. Quando a combinação secreta é feita, todas essas áreas de terra somem e aparece uma criatura ("SpookyCreature") no mapa.
   - Duas pistas: os balões revezam um a um. Os chefões usam a pista própria.
 Imagem: 39-criptografado__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+40 — Bazar (Bazaar) — Intermediário
+============================================================
+Pista 1: Os balões entram pela esquerda, na parte de cima e saem pela direita, na parte de cima.
+Pista 2: Os balões entram pela direita, na parte de baixo e saem pela esquerda, na parte de baixo.
+Quantidade de pistas no início: 2
+Ordem das pistas: As pistas se revezam por rodada: Path1, Path2 (1 rodada(s) cada, e depois recomeça).
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - PalmTreeRemovableBL (embaixo, no centro): $425 / $500 / $540 / $605 — depois vira: terra (95%), proibido (5%)
+  - PalmTreeRemovableTL (em cima, no centro): $425 / $500 / $540 / $605 — depois vira: terra (98%), proibido (2%)
+  - PalmTreeRemovableBR (embaixo, no centro): $425 / $500 / $540 / $605 — depois vira: terra (96%), proibido (4%)
+  - PalmTreeRemovableTR (em cima, no centro): $425 / $500 / $540 / $605 — depois vira: terra (98%), proibido (2%)
+Muda alguma coisa no meio da partida?
+  - Duas pistas que se revezam por RODADA (uma rodada numa, a próxima na outra). Os chefões usam a pista própria.
+  - 4 grupos de palmeiras ("PalmTreeRemovable") custam $500 cada (Médio) pra cortar; depois o lugar vira terra.
+Imagem: 40-bazar__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+41 — Templo de Adora (Adora's Temple) — Intermediário
+============================================================
+Pista 1: Os balões entram pela esquerda, no meio e saem pela direita, no meio.
+Pista 2: Os balões entram por baixo, no meio e saem por cima, no meio.
+Pista 3: Os balões entram por cima, no meio e saem por baixo, no meio.
+Pista 4: Os balões entram pela direita, no meio e saem pela esquerda, no meio.
+Quantidade de pistas no início: 4
+Ordem das pistas: Grupos de pistas se revezam por rodada: grupo 1: Path1 + Path2 | grupo 2: Path3 + Path4. Dentro do grupo, os balões revezam um a um.
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Quatro pistas em dois grupos: os grupos se revezam por RODADA, e dentro do grupo os balões revezam um a um. Os chefões usam a pista própria.
+  - O templo tem andares (áreas de terra em alturas 18, 33,7 e 56) e a pista em cruz passa por cima de tudo (altura 57,5).
+  - Se a Adora virar a versão sombria (Vengeful) no mapa, o templo muda de visual (só visual, não muda o jogo).
+  - Este mapa não tem uma imagem do chão visto de cima nos arquivos do jogo, então a imagem __3-areas é desenhada sobre fundo cinza.
+Imagem: 41-templo-de-adora__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+42 — Primavera Saltitante (Spring Spring) — Intermediário
+============================================================
+Os balões entram pela esquerda, no meio e saem pela direita, no meio.
+Quantidade de pistas no início: 1
+Ordem das pistas: Os balões (menos chefões) se revezam um a um entre: Path1, Path2.
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+O terreno padrão é ÁGUA: fora das ilhas/áreas marcadas, só macaco de água.
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - O terreno padrão é ÁGUA. Duas pistas (os balões revezam um a um) e uma pista própria pros chefões.
+  - Nada muda durante a partida.
+  - Este mapa não tem uma imagem do chão visto de cima nos arquivos do jogo, então a imagem __3-areas é desenhada sobre fundo cinza.
+Imagem: 42-primavera-saltitante__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+43 — Karts e Dardos (KartsNDarts) — Intermediário
+============================================================
+Os balões entram pela esquerda, no meio e saem pela direita, no meio.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: NÃO.
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - RemovableTyresLeft (no centro): $425 / $500 / $540 / $605 — depois vira: terra (100%)
+  - RemovableTyresRight (no meio, direita): $425 / $500 / $540 / $605 — depois vira: terra (100%)
+Muda alguma coisa no meio da partida?
+  - 2 pilhas de pneus ("RemovableTyres") custam $500 cada (Médio); depois o lugar vira terra.
+Imagem: 43-karts-e-dardos__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+44 — Pouso Lunar (Moon Landing) — Intermediário
+============================================================
+Os balões entram por baixo, à direita e saem pela esquerda, no meio.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: NÃO.
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).
+  - O chão da lua nos arquivos é um padrão que se repete, então o fundo da imagem __3-areas é só ilustrativo.
+Imagem: 44-pouso-lunar__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+45 — Assombrado (Haunted) — Intermediário
+============================================================
+Pista 1: Os balões entram pela direita, na parte de baixo e saem pela esquerda, na parte de baixo.
+Pista 2: Os balões entram pela esquerda, na parte de baixo e saem pela direita, na parte de baixo.
+Quantidade de pistas no início: 2
+Ordem das pistas: O mapa não tem divisor próprio: os balões se revezam um a um entre as pistas ligadas (Path (1), Path).
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - RemovableTreeLeft (em cima, no centro): $425 / $500 / $540 / $605 — depois vira: terra (95%), proibido (5%)
+  - RemovableTreeRight (em cima, no centro): $425 / $500 / $540 / $605 — depois vira: terra (97%), proibido (3%)
+Muda alguma coisa no meio da partida?
+  - 2 árvores assombradas ("RemovableTree") custam $500 cada (Médio).
+Imagem: 45-assombrado__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+46 — Correnteza Abaixo (Downstream) — Intermediário
+============================================================
+Os balões entram por cima, à direita e saem pela direita, na parte de baixo.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - RockRemovableRight (em cima, direita): $300 / $350 / $380 / $425 — depois vira: terra (100%)
+  - Rock Removable Left (embaixo, esquerda): $300 / $350 / $380 / $425 — depois vira: terra (100%)
+Muda alguma coisa no meio da partida?
+  - 2 grupos de pedras ("RockRemovable") custam $350 cada (Médio).
+Imagem: 46-correnteza-abaixo__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+47 — Estande de Tiro (Firing Range) — Intermediário
+============================================================
+Pista 1: Os balões entram pela esquerda, na parte de cima e saem por baixo, à direita.
+Pista 2: Os balões entram pela direita, na parte de cima e saem por baixo, à esquerda.
+Quantidade de pistas no início: 2
+Ordem das pistas: O mapa não tem divisor próprio: os balões se revezam um a um entre as pistas ligadas (PathLeft, PathRight).
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - TowerBlocking (no centro): $850 / $1.000 / $1.080 / $1.210 — depois vira: terra (98%), proibido (2%)
+Muda alguma coisa no meio da partida?
+  - A torre de vigia ("TowerBlocking") custa $1.000 (Médio) pra remover.
+Imagem: 47-estande-de-tiro__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+48 — Partido (Cracked) — Intermediário
+============================================================
+Os balões entram pela esquerda, na parte de cima e saem pela direita, na parte de baixo.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - RemoveableRock (no centro): $850 / $1.000 / $1.080 / $1.210 — depois vira: água (100%)
+Muda alguma coisa no meio da partida?
+  - A pedra do meio ("RemoveableRock") custa $1.000 (Médio) pra remover.
+Imagem: 48-partido__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+49 — Leito do Rio (Streambed) — Intermediário
+============================================================
+Os balões entram por cima, à esquerda e saem pela direita, no meio.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - DinoSkull (no centro): $850 / $1.000 / $1.080 / $1.210 — depois vira: terra (100%)
+Muda alguma coisa no meio da partida?
+  - O crânio de dinossauro ("DinoSkull") custa $1.000 (Médio) pra remover.
+Imagem: 49-leito-do-rio__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+50 — Canaletas (Chutes) — Intermediário
+============================================================
+Pista 1: Os balões entram por cima, à esquerda e saem por cima, um pouco à direita do meio.
+Pista 2: Os balões entram por cima, à direita e saem por cima, um pouco à esquerda do meio.
+Quantidade de pistas no início: 2
+Ordem das pistas: As pistas se revezam por rodada: Path, Path (1) (1 rodada(s) cada, e depois recomeça).
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - RemovableStatueLeft (no centro): $300 / $350 / $380 / $425 — depois vira: terra (100%)
+  - RemovableStatueRight (no centro): $300 / $350 / $380 / $425 — depois vira: terra (99%), água (1%)
+Muda alguma coisa no meio da partida?
+  - Duas pistas que se revezam por RODADA (uma rodada numa, a próxima na outra).
+  - 2 estátuas ("RemovableStatue") custam $350 cada (Médio).
+Imagem: 50-canaletas__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+51 — Ancinho (Rake) — Intermediário
+============================================================
+Pista 1: Os balões entram por cima, um pouco à esquerda do meio e saem pela direita, na parte de baixo.
+Pista 2: Os balões entram pela esquerda, no meio e saem por baixo, à direita.
+Quantidade de pistas no início: 2
+Ordem das pistas: O mapa não tem divisor próprio: os balões se revezam um a um entre as pistas ligadas (Path (1), Path).
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - LovelyRock (no meio, direita): $850 / $1.000 / $1.080 / $1.210 — depois vira: terra (100%)
+Muda alguma coisa no meio da partida?
+  - A pedra ("LovelyRock") custa $1.000 (Médio) pra remover.
+Imagem: 51-ancinho__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+52 — Ilhas das Especiarias (Spice Islands) — Intermediário
+============================================================
+Os balões entram pela esquerda, na parte de cima e saem pela direita, na parte de baixo.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+O terreno padrão é ÁGUA: fora das ilhas/áreas marcadas, só macaco de água.
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - PalmTreeRemovable (no meio, direita): $850 / $1.000 / $1.080 / $1.210 — depois vira: terra (100%)
+Muda alguma coisa no meio da partida?
+  - O terreno padrão é ÁGUA: fora das ilhas, só macaco de água.
+  - O grupo de palmeiras ("PalmTreeRemovable") custa $1.000 (Médio) pra cortar.
+Imagem: 52-ilhas-das-especiarias__3-areas.jpg (onde pode/não pode colocar macaco).

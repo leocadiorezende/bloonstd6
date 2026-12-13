@@ -81,7 +81,9 @@ def build(key, num, nome, nome_en, dif, agua_flag, cur, img_name, img_size):
     use = {}  # path pid -> list of str
     vem = {}  # path pid -> pistas de onde os balões vêm
     def clean(t): return t.replace(' (pode ser cancelado por outro evento)', '')
+    boss_only = set()
     def add(pp, txt):
+        if boss_only and not txt.startswith(('só chef', 'chef', 'só MOAB')): return
         if pp: use.setdefault(pp, []).append(txt)
     ordem = []
     def split(sp, ctx=''):
@@ -118,7 +120,7 @@ def build(key, num, nome, nome_en, dif, agua_flag, cur, img_name, img_size):
                 if t == 'Boss': add(p, 'só chefões (Bloonarius, Lych etc.)' + ctx)
                 elif t: add(p, f'só balões com a marca "{t}"' + ctx)
                 else: add(p, 'todos os balões (menos chefões)' + ctx + (', revezando com ' + ', '.join(nm(q) for q in normal if q != p) if len(normal) > 1 else ''))
-            if len(normal) > 1: ordem.append('Os balões (menos chefões) se revezam um a um entre: ' + ', '.join(nm(p) for p in normal) + ctx + '.')
+            if len(normal) > 1 and not boss_only: ordem.append('Os balões (menos chefões) se revezam um a um entre: ' + ', '.join(nm(p) for p in normal) + ctx + '.')
         elif c == 'BloonTagSplitter':
             for pr in d['pathTagPairs']:
                 t = pr['tag']; p = m.ref(pr['path'])
@@ -145,12 +147,21 @@ def build(key, num, nome, nome_en, dif, agua_flag, cur, img_name, img_size):
                         vem.setdefault(q, set()).add(nm(p)) if ex in [m.ref(m.mbs[p].get('exitSplitter'))] and q in [m.ref(x) for x in m.mbs[ex].get('paths', [])] else None
     spw = m.by.get('PathSpawner', [])
     rev_txt = None
+    multi = len([s for s in spw if m.ref(m.mbs[s]['forwardSplitter'])]) > 1
     for s in spw:
         f = m.ref(m.mbs[s]['forwardSplitter']); r = m.ref(m.mbs[s]['reverseSplitter'])
+        if multi and f and m.cls.get(f) in ('BloonTagOnlySplitter', 'BloonTagSplitter', 'RuleSplitter'):
+            # com 2 geradores, o de marcas só decide os balões especiais (chefões/MOABs); os comuns seguem o outro
+            boss_only.add(True)
         split(f)
         if r and r != f: split(r, ' no modo Reverso')
+        boss_only.clear()
     if not spw:
-        for p in o['paths']: add(p['pid'], 'todos os balões')
+        act = [p for p in o['paths'] if p['active'] and not p['hidden']]
+        for p in o['paths']:
+            outros = [q['name'] for q in act if q is not p]
+            add(p['pid'], 'todos os balões' + (', revezando balão por balão com ' + ', '.join(outros) if p in act and outros else ''))
+        if len(act) > 1: ordem.append('O mapa não tem divisor próprio: os balões se revezam um a um entre as pistas ligadas (' + ', '.join(p['name'] for p in act) + ').')
     # ---------- pistas ----------
     C = cur.get('caminhos', {})
     caminhos = []
