@@ -20,8 +20,8 @@ Versão do jogo: 58.2.12456 (Steam). Tudo sai dos arquivos do jogo, sem abrir o 
 ## Falta (pedido do Kiro, nesta ordem)
 - Parte 2: mapas restantes em lotes de ~10 no mesmo dados-mapas.json, com campos novos: caminhos "usado_por"/"quando"; áreas desligadas "quando"; removíveis com formato/posição, preço por dificuldade (custo base x multiplicador da dificuldade, arredondado pra 5) e áreas liberadas; tipo "bloqueia_visao" se existir; regra da TallLand no como_ler; ordem das pistas se os dados disserem; "nome_en" em todos (também nos 3 primeiros). Imagens: só __3-areas em JPG qualidade 80 (<500 KB).
 - Parte 3: FEITA (ver "Parte 3 — como foi feita" lá embaixo).
-- Parte 4: dados-rodadas.json (Rounds/DefaultRoundSet e AlternateRoundSet 1-140: grupos com tipo, quantidade, camo/regrow/fortificado, início e fim em segundos).
-- Parte 5: dados-conhecimento.json (Knowledge/ do zip 2; poderes em Powers/ do zip 1; nomes PT/EN dos textos).
+- Parte 4: FEITA (ver "Parte 4 — rodadas" lá embaixo).
+- Parte 5: FEITA (ver "Parte 5" lá embaixo). Todas as partes pedidas estão feitas.
 - Por último: como-extrair.txt.
 - Em todo arquivo: "versao_jogo" e "como_ler". Avisar o Leo no fim de cada parte.
 
@@ -68,3 +68,6 @@ Versão do jogo: 58.2.12456 (Steam). Tudo sai dos arquivos do jogo, sem abrir o 
 - rodadas.py + rbe.py (cópia no kit): lê Rounds/DefaultRoundSet e Rounds/AlternateRoundSet (zip 1; start/end em frames, 60 por segundo), Bloons/<tipo>/<id>.json (maxHealth, filhos em SpawnChildrenModel, dinheiro em DistributeCashModel), IncomeSets/DefaultIncomeSet e Mods/*.json (zip 2).
 - Regras 81+ (não estão nos arquivos, ficam no código): Supercerâmica vida x6 com dinheiro cheio; todo balão que não é MOAB solta só o 1º filho; vida MOAB +2%/rodada 81-100, +5% 101-124, +15% 125-150. Conferido: RBE e dinheiro batem exatos com o bloonswiki nas rodadas 40, 50, 63, 78, 80, 81, 95, 98, 100, 120 e 140.
 - XP da rodada não está nos arquivos: usamos a fórmula do wiki (campo xp_wiki).
+
+## Parte 5 — Conhecimento Símio e poderes (dados-conhecimento.json)
+- conhecimento.py (cópia no kit; usa o macacos.py pro formato das torres dos poderes): 145 conhecimentos de Knowledge/*/ (zip 2) com árvore, ordem, pontos necessários, pré-requisitos, efeitos (modificadores internos e valores) e textos PT/EN (chave <id> e <id>Description); 28 poderes de Powers/ (zip 1) com preço, quantidade, comportamentos e a torre (quando o poder coloca algo no mapa). Textos dos poderes: <id> e "<id> Description".
