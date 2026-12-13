@@ -2,7 +2,8 @@
 
 Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 
-## Parte 3 aplicada (13/12/2026) — ainda NÃO publicada
+## Parte 3 aplicada e publicada (13/12/2026)
+- ⏳ Chegou `BloonsTD6-mapas/dados-macacos-extra.json` (feras, drones, Corvus, Silas, Sucateiro, estilhaços, Camo): ainda não aplicado.
 - `BloonsTD6-mapas/dados-macacos.json` (27 macacos: 0-0-0 + 15 upgrades de um caminho; 19 heróis níveis 1-20). Aplicado por `node scripts/aplicar-dados-gerais.mjs` (a lógica está em `scripts/dados-jogo.mjs`: `aplicarMacacoJogo` / `aplicarHeroiJogo`, chamadas dentro do `aplicarTorre`/`aplicarHeroi`; rodar duas vezes dá o mesmo arquivo).
 - Upgrades: nome PT oficial (acabou o "verificar nome.pt"), `descricao_jogo_pt` (novo), preço por dificuldade e XP do jogo (os 18 preços que mudaram batem com a lista do outro assistente), `muda` = diferença do ATAQUE PRINCIPAL pro tier anterior, `ganha` = o que passa a estourar (pode_estourar do jogo) + `apoio_*`/`remove_camo` do texto.
 - Ataque principal (`principal()` no dados-jogo): de cada ataque vale a 1ª arma de dano (Apache Prime tem um gatilho de 0,05 s na 3ª); dentro da arma, o projétil que mais rende (respingo da Ezili/Geraldo); entre os ataques, o que mais estoura por segundo (Pistoleiro com rifle). Pula arma que só dispara junto com outra (Bucaneiro: usa a recarga da outra), arma limitada (por rodada, Necromante, feitiço, cipó) e arma com filtro de MOAB. Alcance "infinito" só se o 1º ataque mira no mapa todo (Atirador, Arma de Dardos, Morteiro, Vila 5-0-0).
