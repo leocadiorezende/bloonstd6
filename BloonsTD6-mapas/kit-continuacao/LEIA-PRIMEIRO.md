@@ -19,7 +19,7 @@ Versão do jogo: 58.2.12456 (Steam). Tudo sai dos arquivos do jogo, sem abrir o 
 
 ## Falta (pedido do Kiro, nesta ordem)
 - Parte 2: mapas restantes em lotes de ~10 no mesmo dados-mapas.json, com campos novos: caminhos "usado_por"/"quando"; áreas desligadas "quando"; removíveis com formato/posição, preço por dificuldade (custo base x multiplicador da dificuldade, arredondado pra 5) e áreas liberadas; tipo "bloqueia_visao" se existir; regra da TallLand no como_ler; ordem das pistas se os dados disserem; "nome_en" em todos (também nos 3 primeiros). Imagens: só __3-areas em JPG qualidade 80 (<500 KB).
-- Parte 3: dados-macacos.json (cada macaco 0-0-0 + 15 upgrades: preço por dificuldade, alcance, ataques com dano/perfuração/tempo/projéteis/tipo de dano, Camo, o que estoura; heróis níveis 1-20 com XP). Fonte: Towers/, Upgrades/ do zip 1.
+- Parte 3: FEITA (ver "Parte 3 — como foi feita" lá embaixo).
 - Parte 4: dados-rodadas.json (Rounds/DefaultRoundSet e AlternateRoundSet 1-140: grupos com tipo, quantidade, camo/regrow/fortificado, início e fim em segundos).
 - Parte 5: dados-conhecimento.json (Knowledge/ do zip 2; poderes em Powers/ do zip 1; nomes PT/EN dos textos).
 - Por último: como-extrair.txt.
@@ -53,3 +53,12 @@ Versão do jogo: 58.2.12456 (Steam). Tudo sai dos arquivos do jogo, sem abrir o 
 - render2.py desenha um mapa de rótulos por altura e, onde proibido fica por cima da pista, mostra a pista (nos dois não pode macaco).
 - Geradores de balões inativos (GameObject desligado) são ignorados (Vingança do Castelo tem um conjunto velho desligado).
 - Erosão: o caminho passa por cima de terra mais alta que a pista; ver nota no curated.
+
+## Parte 3 — como foi feita (dados-macacos.json)
+- macacos.py (pasta de trabalho /home/claude/m; cópia no kit): lê o dados-gerais.json (lista dos 46 macacos/heróis), Towers/<id>/<id>.json, <id>-100.json ... <id>-005.json, Towers/<Heroi>/<Heroi> N.json (níveis 2-20) e Upgrades/*.json (preço, XP; o índice é pelo campo "name", porque arquivos com ":" no nome foram renomeados).
+- Nomes e descrições PT/EN oficiais: loc.py (chave = LocsKey do upgrade; "<chave> Description"; heróis "<Heroi> Level N Description"; habilidades achadas pelo texto em inglês do displayName).
+- Tipo de dano = immuneBloonProperties (bits: chumbo 1, preto 2, branco 4, roxo 8, congelado 16, vidro 64; 17 Sharp, 2 Explosion, 5 Cold, 73 Energy etc.).
+- Projéteis em árvore (sub_projeteis até 4 níveis): a explosão da bomba é sub-projétil.
+- Camo: AttackFilterModel com FilterInvisibleModel ativo = não mira Camo. Ataques que soltam na pista (Usina, Morteiro) usam o acerta_camo do projétil.
+- Conferência: preços batem com o towers.json do site, menos 18 upgrades (o jogo 58.2 tem preços novos; ex.: Respingo de Cola 650, Ataque de Cola 6000, Guardacéu inteiro). Stats batem em 327 de 500 comparações simples; a maioria das diferenças é porque o site/wiki descreve outro ataque ou um valor com habilidade/crítico.
+- Não tem: montagens com 2 caminhos e ataques do Paragon (dá pra fazer com o mesmo macacos.py, os arquivos existem).
