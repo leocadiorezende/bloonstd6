@@ -1,6 +1,7 @@
 // Imagens de cada upgrade (ícone) e de como o macaco fica em cada tier (aparência), do Bloons Wiki.
 // Lista em data/imagens-upgrades.json (gerada por scripts/baixar-imagens-upgrades.mjs).
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import imagensJson from '../../data/imagens-upgrades.json';
 import type { Dificuldade, Macaco } from '../tipos';
 import { fmtDinheiro, precoTotal, type Crosspath } from '../logica/torres';
@@ -37,14 +38,21 @@ export function Aparencia({ id, chave, tamanho = 160, className = '' }: { id: st
 
 /** Visualizador grande (clique na imagem pra ampliar). */
 function Ampliar({ src, legenda, aoFechar }: { src: string; legenda: string; aoFechar: () => void }) {
-  return (
-    <div className="fundo-modal fixed inset-0 z-[60] flex items-center justify-center p-4" onClick={aoFechar}>
-      <figure className="painel anima-pop max-h-full max-w-3xl p-3" onClick={(e) => e.stopPropagation()}>
-        <img src={src} alt={legenda} className="max-h-[75vh] w-auto rounded-xl object-contain" />
-        <figcaption className="mt-2 text-center font-extrabold">{legenda}</figcaption>
+  useEffect(() => {
+    const tecla = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); aoFechar(); } };
+    window.addEventListener('keydown', tecla, true);
+    return () => window.removeEventListener('keydown', tecla, true);
+  }, [aoFechar]);
+  // vai pro <body>: dentro de uma área animada o "fixed" ficava preso e a imagem aparecia fora da tela
+  return createPortal(
+    <div className="fundo-modal fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4" onClick={aoFechar}>
+      <figure className="painel anima-pop max-h-full w-full max-w-3xl overflow-y-auto p-3" onClick={(e) => e.stopPropagation()}>
+        <img src={src} alt={legenda} className="mx-auto max-h-[70vh] w-auto max-w-full rounded-xl object-contain" />
+        <figcaption className="quebra mt-2 text-center font-extrabold">{legenda}</figcaption>
         <div className="mt-2 text-center"><button type="button" className="botao-jogo botao-vermelho text-sm" onClick={aoFechar}>Fechar</button></div>
       </figure>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

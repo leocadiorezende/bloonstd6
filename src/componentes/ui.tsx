@@ -1,7 +1,8 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import listaImagens from 'virtual:imagens';
-import type { Categoria, ComVerificar, Dificuldade } from '../tipos';
+import type { Categoria, ComVerificar, Dificuldade, Preco } from '../tipos';
+import { fmtDinheiro } from '../logica/torres';
 
 /* ---------- Dificuldade escolhida (vale pro site todo) ---------- */
 export const DIFICULDADES: { id: Dificuldade; nome: string; cor: string }[] = [
@@ -20,6 +21,15 @@ export function useImagens() {
 }
 /** Caminho de um arquivo de public/ (funciona local e no link do GitHub Pages). */
 export const arquivo = (caminho: string) => import.meta.env.BASE_URL + caminho.replace(/^\//, '');
+
+/* ---------- Tela de celular? (muda junto se girar o aparelho) ---------- */
+const CELULAR = '(max-width: 639px)';
+const assinarTela = (avisar: () => void) => {
+  const mq = window.matchMedia(CELULAR);
+  mq.addEventListener('change', avisar);
+  return () => mq.removeEventListener('change', avisar);
+};
+export const useTelaPequena = () => useSyncExternalStore(assinarTela, () => window.matchMedia(CELULAR).matches, () => false);
 
 /* ---------- Cores e ícones por categoria (só decoração) ---------- */
 export const COR_CATEGORIA: Record<Categoria, string> = {
@@ -127,20 +137,46 @@ export function Modal({ aberto, aoFechar, children }: { aberto: boolean; aoFecha
   if (!aberto) return null;
   // vai direto pro <body>, pra não ficar preso dentro das áreas animadas
   return createPortal(
-    <div className="fundo-modal fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-3 sm:p-8" onClick={aoFechar}>
-      <div className="painel anima-pop relative w-full max-w-6xl p-4 sm:p-6" onClick={(e) => e.stopPropagation()}>
-        <button
-          type="button"
-          onClick={aoFechar}
-          aria-label="Fechar"
-          className="botao-jogo botao-vermelho absolute -top-4 -right-3 h-11 w-11 !p-0 text-xl"
-        >
-          X
-        </button>
+    <div className="fundo-modal fixed inset-0 z-50 flex items-start justify-center overflow-y-auto overflow-x-hidden px-2 pt-5 pb-8 sm:p-8" onClick={aoFechar}>
+      <div className="painel anima-pop relative w-full max-w-6xl p-3 sm:p-6" onClick={(e) => e.stopPropagation()}>
+        {/* o X acompanha a rolagem: dá pra fechar sem voltar lá pra cima */}
+        <div className="sticky top-6 z-30 h-0 sm:top-10">
+          <button
+            type="button"
+            onClick={aoFechar}
+            aria-label="Fechar"
+            className="botao-jogo botao-vermelho absolute -right-4 -top-5 h-11 w-11 !p-0 text-xl sm:-right-9 sm:-top-9"
+          >
+            X
+          </button>
+        </div>
         {children}
       </div>
     </div>,
     document.body,
+  );
+}
+
+/* ---------- Botão "Ver em inglês / português" ---------- */
+export function BotaoIdioma({ ingles, trocar, className = '' }: { ingles: boolean; trocar: () => void; className?: string }) {
+  return (
+    <button type="button" className={`botao-jogo botao-azul shrink-0 text-sm ${className}`} onClick={trocar}>
+      {ingles ? '🇧🇷 Ver em português' : '🇺🇸 Ver em inglês'}
+    </button>
+  );
+}
+
+/* ---------- Preço nas 4 dificuldades (2 × 2 no celular, 4 lado a lado no resto) ---------- */
+export function PrecosPorDificuldade({ precos, dif, fundo = 'bg-white/80' }: { precos: Preco; dif: Dificuldade; fundo?: string }) {
+  return (
+    <div className="grid grid-cols-2 gap-1.5 min-[480px]:grid-cols-4">
+      {DIFICULDADES.map((d) => (
+        <div key={d.id} className={`min-w-0 rounded-lg border-2 border-black/70 px-1.5 py-1 text-center transition-transform ${d.id === dif ? 'scale-105 bg-yellow-300' : fundo}`}>
+          <div className="truncate text-[10px] font-extrabold uppercase">{d.nome}</div>
+          <div key={d.id === dif ? dif : undefined} className={`font-jogo text-lg ${d.id === dif ? 'anima-numero' : ''}`}>{fmtDinheiro(precos[d.id])}</div>
+        </div>
+      ))}
+    </div>
   );
 }
 

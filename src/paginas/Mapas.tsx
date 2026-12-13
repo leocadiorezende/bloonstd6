@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { MACACOS, MAPAS, MAPAS_COM_AREAS, NUMERO_NO_JOGO, RODADAS } from '../dados';
 import type { DificuldadeMapa, Mapa } from '../tipos';
-import { Botao, DIFICULDADES, IconeTorre, Modal, Selo, Titulo, useDificuldade } from '../componentes/ui';
+import { Botao, DIFICULDADES, IconeTorre, Modal, Selo, Titulo, useDificuldade, useTelaPequena } from '../componentes/ui';
 import { useAreas } from '../logica/carregarAreas';
 import { fmtDinheiro } from '../logica/torres';
 import MapaVisual, { type Marcador } from '../componentes/MapaVisual';
+import GradeTorres, { nomeEscolha, type Escolha } from '../componentes/GradeTorres';
 
 const DIFS: { id: DificuldadeMapa; nome: string; cor: string }[] = [
   { id: 'Beginner', nome: 'Iniciante', cor: 'botao-verde' },
@@ -70,19 +71,22 @@ function DetalheMapa({ mapa, aoFechar }: { mapa: Mapa; aoFechar: () => void }) {
   const [marcas, setMarcas] = useState<Marcador[]>(() => {
     try { return JSON.parse(localStorage.getItem(chave(mapa.id)) || '[]'); } catch { return []; }
   });
-  const [macaco, setMacaco] = useState(MACACOS[0].id);
+  const [escolha, setEscolha] = useState<Escolha>({ id: MACACOS[0].id, tipo: 'towers' });
   const [celula, setCelula] = useState<string | null>(null);
+  const [ampliado, setAmpliado] = useState(false);
+  const pequena = useTelaPequena();
   useEffect(() => { localStorage.setItem(chave(mapa.id), JSON.stringify(marcas)); }, [marcas, mapa.id]);
 
   const clicar = (c: string) => {
     setCelula(c);
-    setMarcas((m) => (m.some((x) => x.celula === c) ? m.filter((x) => x.celula !== c) : [...m, { celula: c, macacoId: macaco }]));
+    setMarcas((m) => (m.some((x) => x.celula === c) ? m.filter((x) => x.celula !== c) : [...m, { celula: c, macacoId: escolha.id, ...(escolha.tipo === 'heroes' ? { tipo: 'heroes' } : {}) }]));
   };
+  const zoom = pequena && ampliado;
 
   return (
     <Modal aberto aoFechar={aoFechar}>
-      <div className="flex flex-wrap items-center gap-3">
-        <h2 className="texto-jogo text-4xl">{mapa.nome.pt}</h2>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pr-8 sm:pr-0">
+        <h2 className="texto-jogo quebra text-3xl sm:text-4xl">{mapa.nome.pt}</h2>
         {mapa.nome.en !== mapa.nome.pt && <span className="text-lg font-extrabold text-black/60">({mapa.nome.en})</span>}
         <span className="rounded-full border-2 border-black bg-yellow-300 px-3 py-0.5 font-extrabold">{NOME_DIF[mapa.dificuldade]} · XP {mapa.bonus_xp.toFixed(1).replace('.', ',')}×</span>
         <Selo item={mapa} />
@@ -98,26 +102,39 @@ function DetalheMapa({ mapa, aoFechar }: { mapa: Mapa; aoFechar: () => void }) {
       {mapa.agua_nota && <p className="mt-2 font-semibold">🌊 {mapa.agua_nota}</p>}
       {mapa.mecanica && <p className="mt-2 font-semibold">⚙️ {mapa.mecanica}</p>}
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_260px]">
-        <MapaVisual mapa={mapa} marcadores={marcas} aoClicar={clicar} celulaSelecionada={celula} areasInicial />
-        <div className="painel-madeira p-3">
+      <div className="mt-4 grid gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="min-w-0">
+          {pequena && (
+            <div className="mb-2 flex items-center gap-2">
+              <span className="flex-1 text-xs font-bold text-black/60">{zoom ? 'Arraste o mapa pro lado pra ver o resto.' : 'Quadrados pequenos? Amplie o mapa.'}</span>
+              <Botao cor="botao-azul" className="!px-3 !py-1 text-xs" onClick={() => setAmpliado((v) => !v)}>{zoom ? '🔍 Mapa inteiro' : '🔍 Ampliar'}</Botao>
+            </div>
+          )}
+          <div className={zoom ? 'rolagem overflow-x-auto rounded-2xl' : ''}>
+            <div style={zoom ? { width: '220%' } : undefined}>
+              <MapaVisual mapa={mapa} marcadores={marcas} aoClicar={clicar} celulaSelecionada={celula} areasInicial />
+            </div>
+          </div>
+        </div>
+        <div className="painel-madeira min-w-0 p-3">
           <p className="texto-jogo-fino text-lg">Marcar posições</p>
-          <p className="mb-2 text-xs font-bold text-white/90">Escolha o macaco e clique num quadrado do mapa. Clique de novo pra tirar. Fica salvo neste computador.</p>
-          <select value={macaco} onChange={(e) => setMacaco(e.target.value)} className="w-full rounded-lg border-2 border-black bg-[var(--color-creme)] px-2 py-1 font-bold">
-            {MACACOS.map((m) => <option key={m.id} value={m.id}>{m.nome.pt}</option>)}
-          </select>
-          <div className="rolagem mt-2 max-h-72 space-y-1 overflow-y-auto">
+          <p className="mb-2 text-xs font-bold text-white/90">Toque num macaco e depois num quadrado do mapa. Toque de novo no quadrado pra tirar. Fica salvo neste navegador.</p>
+          <GradeTorres escolha={escolha} aoEscolher={setEscolha} />
+          <div className="mt-2 flex items-center gap-2">
+            <p className="texto-jogo-fino flex-1 text-base">No mapa ({marcas.length})</p>
+            {marcas.length > 0 && <Botao cor="botao-vermelho" className="!px-2 !py-0.5 text-xs" onClick={() => setMarcas([])}>Limpar tudo</Botao>}
+          </div>
+          <div className="rolagem mt-1 max-h-48 space-y-1 overflow-y-auto lg:max-h-60">
             {marcas.length === 0 && <p className="text-sm font-bold text-white/80">Nenhuma marcação.</p>}
             {marcas.map((mk) => (
               <div key={mk.celula} className="anima-subir flex items-center gap-2 rounded-lg bg-white/80 px-2 py-1">
-                <IconeTorre id={mk.macacoId} tamanho={24} categoria={MACACOS.find((m) => m.id === mk.macacoId)?.categoria} />
+                <IconeTorre id={mk.macacoId} tipo={mk.tipo} tamanho={26} categoria={MACACOS.find((m) => m.id === mk.macacoId)?.categoria} />
                 <span className="font-jogo">{mk.celula}</span>
-                <span className="truncate text-xs font-bold">{MACACOS.find((m) => m.id === mk.macacoId)?.nome.pt}</span>
-                <button type="button" className="ml-auto font-black text-red-600" onClick={() => setMarcas((m) => m.filter((x) => x.celula !== mk.celula))}>X</button>
+                <span className="min-w-0 truncate text-xs font-bold">{nomeEscolha({ id: mk.macacoId, tipo: mk.tipo === 'heroes' ? 'heroes' : 'towers' })}</span>
+                <button type="button" aria-label={`Tirar a marcação ${mk.celula}`} className="ml-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-black text-red-600 transition-transform hover:bg-red-100 active:scale-90" onClick={() => setMarcas((m) => m.filter((x) => x.celula !== mk.celula))}>X</button>
               </div>
             ))}
           </div>
-          {marcas.length > 0 && <Botao cor="botao-vermelho" className="mt-2 w-full text-sm" onClick={() => setMarcas([])}>Limpar tudo</Botao>}
         </div>
       </div>
       {MAPAS_COM_AREAS.has(mapa.id) && <DadosDoJogo id={mapa.id} />}
@@ -171,24 +188,26 @@ export default function Mapas() {
 
   return (
     <section className="anima-subir">
-      <div className="mb-4 flex flex-wrap items-center gap-3">
+      <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
         <Titulo>Mapas ({MAPAS.length})</Titulo>
-        <Botao cor="botao-azul" ativo={filtro === 'todos'} onClick={() => setFiltro('todos')}>Todos</Botao>
-        {DIFS.map((d) => <Botao key={d.id} cor={d.cor} ativo={filtro === d.id} onClick={() => setFiltro(d.id)}>{d.nome}</Botao>)}
+        <div className="rolagem-x -mx-2 flex gap-2 px-2 pt-1 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
+          <Botao cor="botao-azul" className="shrink-0 text-sm sm:text-base" ativo={filtro === 'todos'} onClick={() => setFiltro('todos')}>Todos</Botao>
+          {DIFS.map((d) => <Botao key={d.id} cor={d.cor} className="shrink-0 text-sm sm:text-base" ativo={filtro === d.id} onClick={() => setFiltro(d.id)}>{d.nome}</Botao>)}
+        </div>
       </div>
       <GuiaXP />
       {grupos.map((g) => (
-        <div key={g.id} className="painel-madeira mb-5 p-4">
+        <div key={g.id} className="painel-madeira mb-5 p-3 sm:p-4">
           <h3 className="texto-jogo-fino mb-3 text-2xl">{g.nome} <span className="text-base">({g.mapas.length} mapas · XP {BONUS[g.id].toFixed(1).replace('.', ',')}×)</span></h3>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 md:grid-cols-4 lg:grid-cols-6">
             {g.mapas.map((m, i) => (
-              <button key={m.id} type="button" onClick={() => setAberto(m)} className="anima-pop group rounded-xl border-[3px] border-black/70 bg-[var(--color-creme)] p-1.5 text-left shadow-[0_4px_0_rgba(0,0,0,0.45)] transition-transform hover:-translate-y-1 hover:rotate-1 active:translate-y-1 active:scale-95" style={{ animationDelay: `${i * 15}ms` }}>
-                <div className="pointer-events-none"><MapaVisual mapa={m} mostrarGrade={false} miniatura /></div>
-                <div className="mt-1 flex items-center gap-1">
-                  <span className="truncate font-extrabold">{m.nome.pt}</span>
-                  {m.update && <span className="rounded bg-pink-300 px-1 text-[10px] font-black">NOVO {m.update}</span>}
+              <button key={m.id} type="button" onClick={() => setAberto(m)} className="anima-pop group min-w-0 rounded-xl border-[3px] border-black/70 bg-[var(--color-creme)] p-1.5 text-left shadow-[0_4px_0_rgba(0,0,0,0.45)] transition-transform duration-200 ease-[cubic-bezier(.3,1.8,.5,1)] hover:-translate-y-1 hover:rotate-1 active:translate-y-1 active:scale-95 active:duration-75" style={{ animationDelay: `${Math.min(i, 24) * 15}ms` }}>
+                <div className="pointer-events-none overflow-hidden rounded-2xl"><div className="transition-transform duration-300 group-hover:scale-105"><MapaVisual mapa={m} mostrarGrade={false} miniatura /></div></div>
+                <div className="mt-1 flex min-w-0 items-center gap-1">
+                  <span className="truncate text-sm font-extrabold sm:text-base">{m.nome.pt}</span>
+                  {m.update && <span className="shrink-0 rounded bg-pink-300 px-1 text-[10px] font-black">NOVO {m.update}</span>}
                 </div>
-                <div className="text-[11px] font-bold text-black/60">{m.agua ? '🌊 tem água' : 'sem água'} · {m.entradas ?? '?'} entrada(s){MAPAS_COM_AREAS.has(m.id) ? ' · 🟩 áreas do jogo' : m.caminho ? ' · ✏️ caminho' : ''}</div>
+                <div className="text-[11px] font-bold leading-tight text-black/60">{m.agua ? '🌊 tem água' : 'sem água'} · {m.entradas ?? '?'} entrada(s){MAPAS_COM_AREAS.has(m.id) ? ' · 🟩 áreas do jogo' : m.caminho ? ' · ✏️ caminho' : ''}</div>
               </button>
             ))}
           </div>

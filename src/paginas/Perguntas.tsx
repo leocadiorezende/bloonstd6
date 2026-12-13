@@ -48,11 +48,11 @@ export default function Perguntas() {
   return (
     <div>
       <Titulo className="mb-3">❓ Perguntas</Titulo>
-      <div className="painel anima-pop mb-4 p-4">
-        <form onSubmit={(e) => { e.preventDefault(); perguntar(texto); }} className="flex flex-wrap gap-2">
-          <input value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={1000} placeholder='Ex.: "como mato um DDT?"' aria-label="Sua pergunta"
-            className="min-w-0 flex-1 rounded-xl border-4 border-black bg-white px-3 py-2 text-lg font-bold" />
-          <button type="submit" className="botao-jogo botao-verde px-6 text-xl">Perguntar</button>
+      <div className="painel anima-pop mb-4 p-3 sm:p-4">
+        <form onSubmit={(e) => { e.preventDefault(); perguntar(texto); }} className="flex flex-col gap-2 sm:flex-row">
+          <input value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={1000} placeholder='Ex.: "como mato um DDT?"' aria-label="Sua pergunta" enterKeyHint="send"
+            className="min-w-0 flex-1 rounded-xl border-4 border-black bg-white px-3 py-2 text-lg font-bold outline-none transition-shadow focus:ring-4 focus:ring-yellow-300" />
+          <button type="submit" className="botao-jogo botao-verde px-6 py-2 text-xl">Perguntar</button>
         </form>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {EXEMPLOS.map((e) => (
@@ -61,14 +61,14 @@ export default function Perguntas() {
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm font-extrabold">
           <span>Primeiro o site procura nos dados dele. Se não achar uma resposta boa, pergunta pra IA.</span>
-          <span className="ml-auto">{fonte === 'carregando' ? '…' : fonte === 'servidor' ? '🤖 IA ligada (chave no seu computador)' : fonte === 'navegador' ? '🤖 IA ligada (chave salva neste navegador)' : '🤖 IA desligada: só a busca nos dados'}</span>
+          <span className="sm:ml-auto">{fonte === 'carregando' ? '…' : fonte === 'servidor' ? '🤖 IA ligada (chave no seu computador)' : fonte === 'navegador' ? '🤖 IA ligada (chave salva neste navegador)' : '🤖 IA desligada: só a busca nos dados'}</span>
           <Botao cor="botao-amarelo" className="!px-3 !py-1 text-sm" onClick={() => setConfig(true)}>⚙ Configurar IA</Botao>
         </div>
       </div>
 
       {itens.map((it) => (
-        <div key={it.id} className="painel anima-pop mb-4 p-4">
-          <div className="texto-jogo mb-2 text-2xl">“{it.pergunta}”</div>
+        <div key={it.id} className="painel anima-pop mb-4 p-3 sm:p-4">
+          <div className="texto-jogo quebra mb-2 text-xl sm:text-2xl">“{it.pergunta}”</div>
           {it.local.blocos.length > 0 ? (
             <div className="mb-2">
               <div className="mb-1 text-sm font-black text-green-800">📚 Resposta dos dados do site (sem IA){it.local.entendi.length ? ` · entendi: ${it.local.entendi.join(', ')}` : ''}</div>
@@ -78,7 +78,7 @@ export default function Perguntas() {
             <p className="mb-2 font-extrabold">📚 Não achei isso nos dados do site.</p>
           )}
           {it.ia && <RespostaDaIA r={it.ia} />}
-          {it.carregandoIA && <p className="anima-quicar mt-2 font-black">🤖 Perguntando pra IA...</p>}
+          {it.carregandoIA && <p className="mt-2 font-black"><span className="anima-girar">🤖</span> Perguntando pra IA...</p>}
           {!it.ia && !it.carregandoIA && (
             fonte && fonte !== 'carregando'
               ? <Botao cor="botao-azul" className="mt-2 text-sm" onClick={() => chamarIA(it)}>🤖 {it.local.confianca < CONFIANCA_BOA ? 'Perguntar pra IA' : 'Perguntar também pra IA'}</Botao>
@@ -94,7 +94,7 @@ export default function Perguntas() {
 
 function BlocoResposta({ b }: { b: Bloco }) {
   return (
-    <div className="mb-3 rounded-xl border-2 border-black/30 bg-white/60 p-3">
+    <div className="anima-subir mb-3 rounded-xl border-2 border-black/30 bg-white/60 p-2 sm:p-3">
       <div className="mb-1 text-lg font-black">{b.titulo}</div>
       {b.paragrafos.map((p, i) => <p key={i} className="text-sm font-semibold">{p}</p>)}
       {b.tabela && (

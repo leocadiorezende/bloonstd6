@@ -1,5 +1,5 @@
 // Tela DESAFIO DO DIA: formulário, estratégias geradas e simulador rodada a rodada.
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Dificuldade } from '../tipos';
 import { HEROIS, MACACOS, MAPAS, MAPAS_COM_AREAS, MK, MK_ULTIMO, heroiPorId, macacoPorId, mapaPorId } from '../dados';
 import { Botao, DIFICULDADES, IconeTorre, Titulo, useDificuldade } from '../componentes/ui';
@@ -33,7 +33,7 @@ const NOME_ARVORE: Record<string, string> = { Primary: 'Primário', Military: 'M
 
 function Secao({ titulo, children, extra }: { titulo: string; children: ReactNode; extra?: ReactNode }) {
   return (
-    <section className="painel anima-pop mb-4 p-4">
+    <section className="painel anima-pop mb-4 p-3 sm:p-4">
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <h3 className="texto-jogo text-2xl">{titulo}</h3>
         <div className="ml-auto flex flex-wrap gap-2">{extra}</div>
@@ -42,15 +42,15 @@ function Secao({ titulo, children, extra }: { titulo: string; children: ReactNod
     </section>
   );
 }
-function Campo({ rotulo, children, dica }: { rotulo: string; children: ReactNode; dica?: string }) {
+function Campo({ rotulo, children, dica, className = '' }: { rotulo: string; children: ReactNode; dica?: string; className?: string }) {
   return (
-    <label className="flex flex-col gap-1 text-sm font-extrabold" title={dica}>
+    <label className={`flex min-w-0 flex-col gap-1 text-sm font-extrabold ${className}`} title={dica}>
       {rotulo}
       {children}
     </label>
   );
 }
-const estiloEntrada = 'rounded-lg border-2 border-black bg-white px-2 py-1 font-bold';
+const estiloEntrada = 'min-w-0 rounded-lg border-2 border-black bg-white px-2 py-1 font-bold transition-shadow focus:ring-4 focus:ring-yellow-300 focus:outline-none';
 
 export default function Desafio() {
   const [d, setD] = useState<TDesafio>(carregar);
@@ -58,6 +58,11 @@ export default function Desafio() {
   const [resultado, setResultado] = useState<{ r: Resultado; d: TDesafio } | null>(null);
   const [calculando, setCalculando] = useState(false);
   const { setDif } = useDificuldade();
+  const fimDoFormulario = useRef<HTMLDivElement>(null);
+  // depois de gerar, leva a tela até as estratégias (no celular elas ficam bem lá embaixo)
+  useEffect(() => {
+    if (resultado) fimDoFormulario.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }, [resultado?.r]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { localStorage.setItem(CHAVE, JSON.stringify(d)); }, [d]);
 
   const muda = (p: Partial<TDesafio>) => setD((x) => ({ ...x, ...p }));
@@ -98,12 +103,12 @@ export default function Desafio() {
         <div>
           <Secao titulo="🗺 Partida" extra={<Botao cor="botao-amarelo" className="text-sm" onClick={() => { setD(desafioDeTeste()); setResultado(null); }} titulo="Só Dart + Boomerang + Ninja, tier máximo 3, dinheiro em dobro">🧪 Desafio de teste</Botao>}>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              <Campo rotulo="Mapa">
+              <Campo rotulo="Mapa" className="col-span-2 sm:col-span-1">
                 <select value={d.mapa} onChange={(e) => muda({ mapa: e.target.value })} className={estiloEntrada}>
                   {mapasOrdenados.map((m) => <option key={m.id} value={m.id}>{m.nome.pt}{MAPAS_COM_AREAS.has(m.id) ? ' ✓' : ''}</option>)}
                 </select>
               </Campo>
-              <Campo rotulo="Modo">
+              <Campo rotulo="Modo" className="col-span-2 sm:col-span-1">
                 <select value={d.modo} onChange={(e) => escolherModo(e.target.value)} className={estiloEntrada}>
                   {MODOS.map((m) => <option key={m.id} value={m.id}>{m.nome}</option>)}
                 </select>
@@ -177,11 +182,12 @@ export default function Desafio() {
       </div>
 
       <div className="my-5 flex justify-center">
-        <button type="button" onClick={gerar} disabled={calculando} className="botao-jogo botao-verde px-8 py-3 text-2xl">
-          {calculando ? '⏳ Calculando...' : '🎯 Gerar estratégias'}
+        <button type="button" onClick={gerar} disabled={calculando} className={`botao-jogo botao-verde w-full max-w-md px-8 py-3 text-2xl sm:w-auto`}>
+          {calculando ? <><span className="anima-girar">🎯</span> Calculando...</> : '🎯 Gerar estratégias'}
         </button>
       </div>
 
+      <div ref={fimDoFormulario} className="scroll-mt-4" />
       {resultado && JSON.stringify(resultado.d) !== JSON.stringify(d) && (
         <p className="painel mb-3 p-3 text-center font-extrabold text-amber-800">⚠ Você mudou o formulário depois de gerar. O plano abaixo é do formulário antigo: aperte <b>Gerar estratégias</b> de novo.</p>
       )}
@@ -226,7 +232,7 @@ function SecaoMacacos({ d, setD, categorias }: { d: TDesafio; setD: (f: (x: TDes
       </span>
     </>}>
       {categorias && <p className="mb-2 text-xs font-extrabold text-amber-800">ℹ Este modo só aceita macacos {categorias.join(', ')}: os outros são ignorados.</p>}
-      <div className="rolagem grid max-h-[520px] gap-1.5 overflow-y-auto overflow-x-hidden pr-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+      <div className="rolagem grid gap-1.5 sm:max-h-[520px] sm:grid-cols-2 sm:overflow-x-hidden sm:overflow-y-auto sm:pr-1 lg:grid-cols-1 xl:grid-cols-2">
         {MACACOS.map((m) => {
           const c = d.macacos[m.id];
           const fora = categorias && !categorias.includes(m.categoria);
@@ -314,10 +320,10 @@ function Resultados({ r, d }: { r: Resultado; d: TDesafio }) {
     <div className="anima-pop">
       <div className="painel-madeira mb-4 flex flex-wrap items-center gap-4 p-4">
         <div>
-          <div className="texto-jogo text-3xl">⭐ {r.xpConta.toLocaleString('pt-BR')} XP de conta</div>
+          <div className="texto-jogo anima-pop text-2xl sm:text-3xl">⭐ {r.xpConta.toLocaleString('pt-BR')} XP de conta</div>
           <div className="texto-jogo-fino text-sm">É o mesmo pra qualquer estratégia que vença (rodadas {d.rodada_inicial}–{d.rodada_final} × bônus do mapa).</div>
         </div>
-        <div className="texto-jogo-fino ml-auto text-right text-sm">{r.testadas} estratégias testadas · mostrando as {r.estrategias.length} melhores<br />Ordem: mais folga primeiro, depois a mais simples</div>
+        <div className="texto-jogo-fino text-sm sm:ml-auto sm:text-right">{r.testadas} estratégias testadas · mostrando as {r.estrategias.length} melhores<br />Ordem: mais folga primeiro, depois a mais simples</div>
       </div>
 
       {(
@@ -330,7 +336,7 @@ function Resultados({ r, d }: { r: Resultado; d: TDesafio }) {
 
       <div className="mb-4 grid gap-3 md:grid-cols-3">
         {r.estrategias.map((x, i) => (
-          <button key={x.id} type="button" onClick={() => setSel(i)} className={`painel p-3 text-left transition-transform hover:-translate-y-1 hover:scale-[1.02] active:scale-95 ${i === sel ? 'ring-4 ring-yellow-300' : ''}`}>
+          <button key={x.id} type="button" onClick={() => setSel(i)} className={`painel anima-pop p-3 text-left transition-transform duration-200 ease-[cubic-bezier(.3,1.8,.5,1)] hover:-translate-y-1 hover:scale-[1.02] active:scale-95 active:duration-75 ${i === sel ? '-translate-y-1 ring-4 ring-yellow-300' : ''}`} style={{ animationDelay: `${i * 70}ms` }}>
             <div className="texto-jogo text-xl">{i + 1}º · {x.nome}</div>
             <p className="text-xs font-semibold text-black/70">{x.descricao}</p>
             <div className="mt-2 flex flex-wrap gap-1 text-xs font-black">
@@ -372,7 +378,7 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
   }, [e]);
 
   return (
-    <div className="painel p-4">
+    <div className="painel anima-subir p-3 sm:p-4">
       <h3 className="texto-jogo mb-2 text-2xl">{e.nome}</h3>
 
       {/* rodadas coloridas */}
@@ -387,7 +393,7 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
       <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div>
           <div className="mb-2 flex items-center gap-3">
-            <span className="texto-jogo text-2xl whitespace-nowrap">Rodada {rodada}</span>
+            <span key={rodada} className="texto-jogo anima-numero text-2xl whitespace-nowrap">Rodada {rodada}</span>
             <input type="range" min={d.rodada_inicial} max={d.rodada_final} value={rodada} onChange={(ev) => setRodada(Number(ev.target.value))} className="h-3 w-full accent-green-500" aria-label="Rodada" />
           </div>
           <MapaVisual mapa={mapa} marcadores={marcadores} />
@@ -395,7 +401,7 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
           <GraficoDinheiro rodadas={e.rodadas} atual={rodada} aoEscolher={setRodada} />
         </div>
         <div>
-          {linha && <CartaoRodada l={linha} />}
+          {linha && <CartaoRodada key={linha.rodada} l={linha} />}
           <div className="painel-madeira mt-3 p-3">
             <div className="texto-jogo mb-1 text-lg">Nesta rodada</div>
             {acoesDaRodada.length ? acoesDaRodada.map((a, i) => <LinhaAcao key={i} a={a} />) : <p className="texto-jogo-fino text-sm">Nada pra comprar: guarde o dinheiro.</p>}
@@ -420,8 +426,8 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
       </div>
 
       <h4 className="texto-jogo mt-5 mb-2 text-2xl">🛡 Cobertura rodada a rodada</h4>
-      <div className="rolagem max-h-[420px] overflow-y-auto rounded-xl border-2 border-black/30">
-        <table className="w-full text-left text-xs">
+      <div className="rolagem max-h-[420px] overflow-auto rounded-xl border-2 border-black/30">
+        <table className="w-full min-w-[620px] text-left text-xs">
           <thead className="sticky top-0 bg-[var(--color-madeira)] text-white">
             <tr><th className="p-1">Rodada</th><th className="p-1">Dinheiro</th><th className="p-1">Gasto</th><th className="p-1">Ganha</th><th className="p-1">Força</th><th className="p-1">Ameaças</th><th className="p-1">Situação</th></tr>
           </thead>
@@ -448,7 +454,7 @@ const fmtX = (x: number) => (Number.isFinite(x) ? x.toLocaleString('pt-BR', { ma
 
 function CartaoRodada({ l }: { l: RodadaSim }) {
   return (
-    <div className="rounded-2xl border-4 border-black/60 p-3" style={{ background: COR_STATUS[l.status] + '55' }}>
+    <div className="anima-pop rounded-2xl border-4 border-black/60 p-3" style={{ background: COR_STATUS[l.status] + '55' }}>
       <div className="texto-jogo text-xl">{NOME_STATUS[l.status]}</div>
       <div className="mt-1 grid grid-cols-2 gap-1 text-sm font-extrabold">
         <span>💰 Início: {fmtDinheiro(l.dinheiroInicio)}</span>

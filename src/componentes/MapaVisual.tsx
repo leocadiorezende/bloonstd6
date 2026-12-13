@@ -1,6 +1,6 @@
 import { useContext, useState } from 'react';
 import type { AreasMapa, Mapa } from '../tipos';
-import { IconeTorre, ImagensCtx, arquivo } from './ui';
+import { IconeTorre, ImagensCtx, arquivo, useTelaPequena } from './ui';
 import { MAPAS_COM_AREAS, macacoPorId } from '../dados';
 import { MEIA_FAIXA_PISTA, areasEmOrdem, caminhosAtivos } from '../logica/areas';
 import { useAreas } from '../logica/carregarAreas';
@@ -75,8 +75,19 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, celulaSele
   const imgs = useContext(ImagensCtx);
   const temImagem = imgs.maps?.includes(mapa.id);
   const { colunas, linhas } = mapa.grade;
+  const pequena = useTelaPequena();
+  const legenda = (
+    <>
+      {Object.entries(NOME_TERRENO).map(([k, n]) => (
+        <div key={k} className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 shrink-0 rounded-sm border border-black/40" style={{ background: COR_TERRENO[k] }} />{n}</div>
+      ))}
+      <div className="flex items-center gap-1"><span className="inline-block w-3 shrink-0 border-t-2 border-dashed border-gray-500" />Caminho dos balões</div>
+      <div className="flex items-center gap-1"><span className="inline-block w-3 shrink-0 border-t-2 border-dashed border-fuchsia-700" />Só alguns macacos</div>
+    </>
+  );
 
   return (
+    <div className="w-full">
     <div className="relative w-full overflow-hidden rounded-2xl border-4 border-[var(--color-madeira-escura)] shadow-[0_6px_0_rgba(60,30,5,0.5)]" style={temImagem ? undefined : { aspectRatio: '1024 / 716' }}>
       {temImagem ? (
         <img src={arquivo(`img/maps/${mapa.id}.png`)} alt={mapa.nome.pt} className="block h-auto w-full" />
@@ -152,29 +163,32 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, celulaSele
             className={`pointer-events-none absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center anima-pop ${mk.destaque ? 'z-10' : ''}`}
             style={{ left: `${lugar[0]}%`, top: `${lugar[1]}%` }}
           >
-            <div className={mk.destaque ? 'anima-brilho rounded-full' : ''}><IconeTorre id={mk.macacoId} categoria={m?.categoria} tipo={mk.tipo} tamanho={34} /></div>
-            {mk.rotulo && <span className="texto-jogo-fino -mt-1 rounded bg-black/50 px-1 text-[10px]">{mk.rotulo}</span>}
+            <div className={mk.destaque ? 'anima-brilho rounded-full' : ''}><IconeTorre id={mk.macacoId} categoria={m?.categoria} tipo={mk.tipo} tamanho={pequena ? 24 : 34} /></div>
+            {mk.rotulo && <span className={`texto-jogo-fino -mt-1 whitespace-nowrap rounded bg-black/50 px-1 ${pequena ? 'text-[8px]' : 'text-[10px]'}`}>{mk.rotulo}</span>}
           </div>
         );
       })}
 
       {temAreas && (
-        <div className="absolute right-2 top-2 z-20 flex flex-col items-end gap-1">
-          <button type="button" onClick={() => setVerAreas((v) => !v)} className="rounded-full border-2 border-black bg-white/90 px-2 py-0.5 text-xs font-black shadow transition-transform hover:scale-105 active:scale-95">
-            {verAreas ? '🙈 Esconder áreas' : '🟩 Onde pode colocar macaco'}
+        <div className="absolute right-1.5 top-1.5 z-20 flex flex-col items-end gap-1 sm:right-2 sm:top-2">
+          <button type="button" onClick={() => setVerAreas((v) => !v)} className={`rounded-full border-2 border-black bg-white/90 font-black shadow transition-transform hover:scale-105 active:scale-90 ${pequena ? 'px-1.5 py-0 text-[10px]' : 'px-2 py-0.5 text-xs'}`}>
+            {verAreas ? '🙈 Esconder áreas' : pequena ? '🟩 Áreas' : '🟩 Onde pode colocar macaco'}
           </button>
-          {verAreas && (
-            <div className="rounded-lg border-2 border-black/50 bg-white/90 p-1.5 text-[10px] font-extrabold leading-tight">
-              {Object.entries(NOME_TERRENO).map(([k, n]) => (
-                <div key={k} className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-sm border border-black/40" style={{ background: COR_TERRENO[k] }} />{n}</div>
-              ))}
-              <div className="flex items-center gap-1"><span className="inline-block w-3 border-t-2 border-dashed border-gray-500" />Caminho dos balões</div>
-              <div className="flex items-center gap-1"><span className="inline-block w-3 border-t-2 border-dashed border-fuchsia-700" />Só alguns macacos</div>
+          {/* no celular a legenda vai pra baixo do mapa, pra não tapar a pista */}
+          {verAreas && !pequena && (
+            <div className="anima-pop rounded-lg border-2 border-black/50 bg-white/90 p-1.5 text-[10px] font-extrabold leading-tight">
+              {legenda}
               <div className="mt-0.5 text-black/50">Dados dos arquivos do jogo</div>
             </div>
           )}
         </div>
       )}
+    </div>
+    {temAreas && verAreas && pequena && (
+      <div className="anima-subir mt-2 flex flex-wrap gap-x-3 gap-y-0.5 rounded-lg border-2 border-black/40 bg-white/85 px-2 py-1 text-[10px] font-extrabold leading-tight">
+        {legenda}
+      </div>
+    )}
     </div>
   );
 }

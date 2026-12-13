@@ -2,6 +2,15 @@
 
 Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 
+## Visual e celular (13/12/2026, noite) — ainda NÃO publicado no link
+- Pedido do dono enquanto a Parte 4 não era aplicada: site mais bonito, mais animação, celular sem nada vazando/em cima, e grade de macacos com imagem no mapa (igual ao painel do jogo).
+- Mapa (`DetalheMapa`): o `<select>` virou `src/componentes/GradeTorres.tsx` (cards com imagem e preço, abas Macacos/Heróis, filtro por categoria; celular = 2 linhas que rolam pro lado, computador = 3 colunas). Herói também pode ser marcado (`tipo: 'heroes'` no marcador). Celular: botão "🔍 Ampliar" (mapa a 220% com rolagem pro lado) e legenda das áreas embaixo do mapa.
+- Celular (< 768 px): abas numa barra fixa embaixo (`.barra-abas`), cabeçalho deixa de ser fixo; X das janelas acompanha a rolagem; cabeçalhos dos detalhes (macaco, herói, balão) sem a coluna espremida; preços 2 × 2; filtros rolam pro lado; tabela de cobertura rola pro lado; depois de gerar, a tela desce até as estratégias. `useTelaPequena()` em ui.tsx (< 640 px).
+- Animações: troca de aba desliza do lado certo; botão afunda e volta quicando; brilho passando nos cards; card escolhido quica; números com "pop" quando mudam; ícone girando ao calcular. Entradas usam `backwards` (não deixam transform preso). Hover só em aparelho com mouse. `prefers-reduced-motion` continua desligando tudo.
+- Teste novo: `node scripts/testar-celular.mjs` (prints em `.wiki-cache/shots-cel`, e diz o que passa da borda; `LARGURA=1366` pra computador). Chrome precisa de `--disable-crash-reporter --no-zygote` (já nos dois scripts). Prints: `docs/prints/celular/`. Emoji não aparece nos prints (o Chrome do ambiente não tem fonte de emoji); no aparelho aparece.
+- Resultado: testar-navegador (macacos, galeria, balões, mapas, áreas, desafio, perguntas) sem erro no console; tsc ok; build ok.
+- PRÓXIMO continua sendo a Parte 4 (abaixo): `dados-rodadas.json` JÁ CHEGOU no branch (commit 35621dc). Perguntei ao dono se o ABR vai em `data/rounds-abr.json` (mesmo formato); sem resposta ainda.
+
 ## Parte 3 aplicada e publicada (13/12/2026)
 - Extra aplicado e publicado em 13/12: `BloonsTD6-mapas/dados-macacos-extra.json`. `juntarExtra()` no dados-jogo junta antes de tudo: `ataques_corrigidos` substitui os ataques; feras/drones/espírito (`sub_torres`) e ataques especiais entram como ataques a mais; `pode_estourar_com_especiais` (ou o corrigido) substitui o pode_estourar. Ficam de fora da força: Templo (condicional), Silas pros outros, magias do Corvus (mana), zona do Necromante, auras sem recarga. Trituração do Sucateiro = ataque de recarga `shredRate`, perfuração `maxCapacity` (palpite: os balões guardados).
 - Com o extra: Camo vem do pode_estourar corrigido (minha regra provisória saiu). Domador de Feras, Sucateiro, Atirador (estilhaços), Etienne, Corvus e Silas agora com números do jogo. Psi continua com as capacidades do site (dano dele é contínuo). Sem número: 167 de 405. Efeito pra conferir: 92. Gerifalte (ataque sem arma) veio numa 2ª versão do extra.

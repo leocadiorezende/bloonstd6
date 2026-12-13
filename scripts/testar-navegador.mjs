@@ -12,7 +12,7 @@ fs.mkdirSync(PASTA, { recursive: true });
 const perfil = path.resolve('.wiki-cache/chrome-perfil');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const chrome = spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', `--user-data-dir=${perfil}`, '--remote-debugging-port=9333', '--window-size=1366,1000', 'about:blank'], { stdio: 'ignore', env: { ...process.env, HOME: perfil } });
+const chrome = spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--disable-crash-reporter', '--disable-breakpad', '--no-zygote', `--user-data-dir=${perfil}`, '--remote-debugging-port=9333', '--window-size=1366,1000', 'about:blank'], { stdio: 'ignore', env: { ...process.env, HOME: perfil } });
 let alvo;
 for (let i = 0; i < 40 && !alvo; i++) {
   await sleep(250);

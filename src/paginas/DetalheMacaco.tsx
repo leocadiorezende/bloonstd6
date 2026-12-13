@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Macaco, Upgrade } from '../tipos';
-import { Cap, COR_CATEGORIA, DIFICULDADES, IconeTorre, Modal, NOME_CATEGORIA, Selo, mostra, useDificuldade } from '../componentes/ui';
+import { BotaoIdioma, Cap, COR_CATEGORIA, DIFICULDADES, IconeTorre, Modal, NOME_CATEGORIA, PrecosPorDificuldade, Selo, mostra, useDificuldade, useTelaPequena } from '../componentes/ui';
 import { Aparencia, GaleriaMacaco, IconeUpgrade, chaveAparencia } from '../componentes/ImagensUpgrade';
 import { CAPS, capsDe, crosspathValido, fmtCrosspath, fmtDinheiro, precoTotal, type Crosspath } from '../logica/torres';
 
@@ -26,8 +26,20 @@ function ajustar(cp: Crosspath, caminho: number, tier: number): Crosspath {
   return novo;
 }
 
+function Etiquetas({ m }: { m: Macaco }) {
+  return (
+    <div className="mt-2 flex flex-wrap gap-1.5 text-xs font-bold sm:gap-2 sm:text-sm">
+      <span className="rounded-full border-2 border-black/60 px-2 py-0.5 text-white" style={{ background: COR_CATEGORIA[m.categoria] }}>{NOME_CATEGORIA[m.categoria]} ({m.categoria})</span>
+      <span className="rounded-full border-2 border-black/30 bg-white/70 px-2 py-0.5">{ONDE[m.onde_coloca]}</span>
+      <span className="rounded-full border-2 border-black/30 bg-white/70 px-2 py-0.5">Dano: {m.tipo_dano.join(' + ') || '—'}</span>
+      {m.paragon && <span className="rounded-full border-2 border-black/60 bg-gradient-to-r from-yellow-200 to-pink-300 px-2 py-0.5">💎 Paragon: {m.paragon}</span>}
+    </div>
+  );
+}
+
 export default function DetalheMacaco({ macaco: m, aoFechar }: { macaco: Macaco; aoFechar: () => void }) {
   const { dif } = useDificuldade();
+  const pequena = useTelaPequena();
   const [ingles, setIngles] = useState(false);
   const [cp, setCp] = useState<Crosspath>([0, 0, 0]);
   const [sel, setSel] = useState<{ c: number; t: number } | null>(null);
@@ -46,37 +58,24 @@ export default function DetalheMacaco({ macaco: m, aoFechar }: { macaco: Macaco;
   return (
     <Modal aberto aoFechar={aoFechar}>
       {/* Cabeçalho */}
-      <div className="flex flex-wrap items-start gap-4">
-        <div className="anima-balancar rounded-2xl p-2" style={{ background: COR_CATEGORIA[m.categoria] }}>
-          <IconeTorre id={m.id} categoria={m.categoria} tamanho={96} />
+      <div className="flex items-start gap-3 pr-8 sm:gap-4 sm:pr-0">
+        <div className="anima-balancar shrink-0 rounded-2xl p-1.5 sm:p-2" style={{ background: COR_CATEGORIA[m.categoria] }}>
+          <IconeTorre id={m.id} categoria={m.categoria} tamanho={pequena ? 64 : 96} />
         </div>
         <div className="min-w-0 flex-1">
-          <h2 className="texto-jogo text-4xl leading-none">{nome(m.nome)}</h2>
+          <h2 className="texto-jogo quebra text-3xl leading-none sm:text-4xl">{nome(m.nome)}</h2>
           <p className="mt-1 font-bold text-black/60">{ingles ? `PT: ${m.nome.pt}` : `Em inglês: ${m.nome.en}`} <Selo item={m} /></p>
-          <div className="mt-2 flex flex-wrap gap-2 text-sm font-bold">
-            <span className="rounded-full border-2 border-black/60 px-2 py-0.5 text-white" style={{ background: COR_CATEGORIA[m.categoria] }}>{NOME_CATEGORIA[m.categoria]} ({m.categoria})</span>
-            <span className="rounded-full border-2 border-black/30 bg-white/70 px-2 py-0.5">{ONDE[m.onde_coloca]}</span>
-            <span className="rounded-full border-2 border-black/30 bg-white/70 px-2 py-0.5">Dano: {m.tipo_dano.join(' + ') || '—'}</span>
-            {m.paragon && <span className="rounded-full border-2 border-black/60 bg-gradient-to-r from-yellow-200 to-pink-300 px-2 py-0.5">💎 Paragon: {m.paragon}</span>}
-          </div>
+          {!pequena && <Etiquetas m={m} />}
         </div>
-        <button type="button" className="botao-jogo botao-azul text-sm" onClick={() => setIngles((v) => !v)}>
-          {ingles ? '🇧🇷 Ver em português' : '🇺🇸 Ver em inglês'}
-        </button>
+        {!pequena && <BotaoIdioma ingles={ingles} trocar={() => setIngles((v) => !v)} />}
       </div>
+      {pequena && <><Etiquetas m={m} /><BotaoIdioma ingles={ingles} trocar={() => setIngles((v) => !v)} className="mt-3 w-full" /></>}
 
       {/* Preço base e números */}
       <div className="mt-4 grid gap-3 md:grid-cols-[auto_1fr]">
         <div className="painel-madeira p-3">
           <p className="texto-jogo-fino mb-1 text-lg">Preço base</p>
-          <div className="grid grid-cols-4 gap-1">
-            {DIFICULDADES.map((d) => (
-              <div key={d.id} className={`rounded-lg border-2 border-black/70 px-2 py-1 text-center ${d.id === dif ? 'bg-yellow-300 scale-105' : 'bg-white/80'}`}>
-                <div className="text-[10px] font-extrabold uppercase">{d.nome}</div>
-                <div className="font-jogo text-lg">{fmtDinheiro(m.preco[d.id])}</div>
-              </div>
-            ))}
-          </div>
+          <PrecosPorDificuldade precos={m.preco} dif={dif} />
         </div>
         <div className="rounded-xl border-[3px] border-[var(--color-madeira-escura)] bg-white/60 p-3">
           <p className="mb-2 font-extrabold">Sem upgrades:</p>
@@ -119,7 +118,7 @@ export default function DetalheMacaco({ macaco: m, aoFechar }: { macaco: Macaco;
                       <span className="absolute -bottom-1 -left-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-black bg-white font-jogo text-[11px]">{u.tier}</span>
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-extrabold leading-tight">{nome(u.nome)}</span>
+                      <span className="line-clamp-2 block font-extrabold leading-tight">{nome(u.nome)}</span>
                       <span className="block truncate text-[11px] font-semibold text-black/60">{ingles ? u.nome.pt : u.nome.en}</span>
                     </span>
                     <span className="texto-jogo-fino shrink-0 text-sm">{fmtDinheiro(u.preco[dif])}</span>
@@ -138,7 +137,7 @@ export default function DetalheMacaco({ macaco: m, aoFechar }: { macaco: Macaco;
       {/* Resultado da montagem */}
       <div key={piscar} className="mt-4 rounded-2xl border-4 border-black bg-gradient-to-r from-yellow-200 to-amber-300 p-3 shadow-[0_5px_0_#000] anima-pop">
         <div className="flex flex-wrap items-center gap-3">
-          <Aparencia id={m.id} chave={chaveAparencia(m.id, cp)} tamanho={110} className="anima-pop" />
+          <Aparencia id={m.id} chave={chaveAparencia(m.id, cp)} tamanho={pequena ? 84 : 110} className="anima-pop" />
           <span className="texto-jogo text-3xl">{fmtCrosspath(cp)}</span>
           <span className="font-extrabold">Custo total ({DIFICULDADES.find((d) => d.id === dif)?.nome}): <span className="font-jogo text-xl">{fmtDinheiro(precoTotal(m, cp, dif))}</span></span>
           <button type="button" className="botao-jogo botao-cinza ml-auto text-sm" onClick={() => { setCp([0, 0, 0]); setSel(null); }}>Zerar</button>
@@ -153,17 +152,17 @@ export default function DetalheMacaco({ macaco: m, aoFechar }: { macaco: Macaco;
 
       {/* Detalhe do upgrade clicado */}
       {upSel && sel && (
-        <div key={`${sel.c}-${sel.t}`} className="anima-subir mt-4 rounded-2xl border-[3px] border-[var(--color-madeira-escura)] bg-white/80 p-4">
+        <div key={`${sel.c}-${sel.t}`} className="anima-subir mt-4 rounded-2xl border-[3px] border-[var(--color-madeira-escura)] bg-white/80 p-3 sm:p-4">
           <div className="float-right ml-3 flex items-end gap-2">
-            <IconeUpgrade id={m.id} c={sel.c} t={sel.t} tamanho={72} />
-            <Aparencia id={m.id} chave={chaveAparencia(m.id, [0, 1, 2].map((i) => (i === sel.c ? sel.t : 0)) as Crosspath)} tamanho={150} />
+            <IconeUpgrade id={m.id} c={sel.c} t={sel.t} tamanho={pequena ? 44 : 72} />
+            <Aparencia id={m.id} chave={chaveAparencia(m.id, [0, 1, 2].map((i) => (i === sel.c ? sel.t : 0)) as Crosspath)} tamanho={pequena ? 90 : 150} />
           </div>
           <div className="flex flex-wrap items-baseline gap-2">
             <h4 className="texto-jogo text-2xl">{nome(upSel.nome)}</h4>
             <span className="font-bold text-black/60">({ingles ? upSel.nome.pt : upSel.nome.en}) · {NOMES_CAMINHO[sel.c]}, tier {upSel.tier}</span>
             <Selo item={upSel} />
           </div>
-          <div className="mt-2 grid grid-cols-2 gap-1 sm:grid-cols-5">
+          <div className="clear-both mt-2 grid grid-cols-2 gap-1 sm:clear-none sm:grid-cols-5">
             {DIFICULDADES.map((d) => (
               <div key={d.id} className={`rounded-lg border-2 border-black/70 px-2 py-1 text-center ${d.id === dif ? 'bg-yellow-300' : 'bg-white'}`}>
                 <div className="text-[10px] font-extrabold uppercase">{d.nome}</div>

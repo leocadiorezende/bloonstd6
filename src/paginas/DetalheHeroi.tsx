@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Heroi } from '../tipos';
-import { Cap, DIFICULDADES, IconeTorre, Modal, Selo, mostra, useDificuldade } from '../componentes/ui';
-import { CAPS, fmtDinheiro } from '../logica/torres';
+import { BotaoIdioma, Cap, IconeTorre, Modal, PrecosPorDificuldade, Selo, mostra, useDificuldade, useTelaPequena } from '../componentes/ui';
+import { CAPS } from '../logica/torres';
 
 export default function DetalheHeroi({ heroi: h, aoFechar }: { heroi: Heroi; aoFechar: () => void }) {
   const { dif } = useDificuldade();
@@ -11,34 +11,32 @@ export default function DetalheHeroi({ heroi: h, aoFechar }: { heroi: Heroi; aoF
   h.niveis.filter((n) => n.nivel <= nivel).forEach((n) => n.ganha.forEach((g) => capsAte.add(g)));
   const xpAte = h.niveis.filter((n) => n.nivel <= nivel).reduce((s, n) => s + (n.xp || 0), 0);
   const nv = h.niveis[nivel - 1];
+  const pequena = useTelaPequena();
+  const habilidades = (
+    <div className="mt-2 flex flex-wrap gap-1.5 text-xs font-bold sm:gap-2 sm:text-sm">
+      {h.habilidades.map((a) => (
+        <span key={a.nome} className="rounded-full border-2 border-black bg-orange-300 px-2 py-0.5">⚡ Nível {a.nivel ?? '?'}: {a.nome}</span>
+      ))}
+    </div>
+  );
 
   return (
     <Modal aberto aoFechar={aoFechar}>
-      <div className="flex flex-wrap items-start gap-4">
-        <div className="anima-balancar rounded-2xl bg-gradient-to-b from-yellow-200 to-amber-500 p-2"><IconeTorre id={h.id} tipo="heroes" tamanho={96} /></div>
+      <div className="flex items-start gap-3 pr-8 sm:gap-4 sm:pr-0">
+        <div className="anima-balancar shrink-0 rounded-2xl bg-gradient-to-b from-yellow-200 to-amber-500 p-1.5 sm:p-2"><IconeTorre id={h.id} tipo="heroes" tamanho={pequena ? 64 : 96} /></div>
         <div className="min-w-0 flex-1">
-          <h2 className="texto-jogo text-4xl leading-none">{h.nome.pt}</h2>
+          <h2 className="texto-jogo quebra text-3xl leading-none sm:text-4xl">{h.nome.pt}</h2>
           <p className="mt-1 font-bold text-black/70">{h.estilo} <Selo item={h} /></p>
-          <div className="mt-2 flex flex-wrap gap-2 text-sm font-bold">
-            {h.habilidades.map((a) => (
-              <span key={a.nome} className="rounded-full border-2 border-black bg-orange-300 px-2 py-0.5">⚡ Nível {a.nivel ?? '?'}: {a.nome}</span>
-            ))}
-          </div>
+          {!pequena && habilidades}
         </div>
-        <button type="button" className="botao-jogo botao-azul text-sm" onClick={() => setIngles((v) => !v)}>{ingles ? '🇧🇷 Ver em português' : '🇺🇸 Ver em inglês'}</button>
+        {!pequena && <BotaoIdioma ingles={ingles} trocar={() => setIngles((v) => !v)} />}
       </div>
+      {pequena && <>{habilidades}<BotaoIdioma ingles={ingles} trocar={() => setIngles((v) => !v)} className="mt-3 w-full" /></>}
 
       <div className="mt-4 grid gap-3 md:grid-cols-[auto_1fr]">
         <div className="painel-madeira p-3">
           <p className="texto-jogo-fino mb-1 text-lg">Preço</p>
-          <div className="grid grid-cols-4 gap-1">
-            {DIFICULDADES.map((d) => (
-              <div key={d.id} className={`rounded-lg border-2 border-black/70 px-2 py-1 text-center ${d.id === dif ? 'bg-yellow-300 scale-105' : 'bg-white/80'}`}>
-                <div className="text-[10px] font-extrabold uppercase">{d.nome}</div>
-                <div className="font-jogo text-lg">{fmtDinheiro(h.preco[d.id])}</div>
-              </div>
-            ))}
-          </div>
+          <PrecosPorDificuldade precos={h.preco} dif={dif} />
         </div>
         <div className="rounded-xl border-[3px] border-[var(--color-madeira-escura)] bg-white/60 p-3 text-sm font-semibold">
           <p className="mb-1 font-extrabold">Nível 1:</p>
@@ -52,8 +50,8 @@ export default function DetalheHeroi({ heroi: h, aoFechar }: { heroi: Heroi; aoF
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <h3 className="texto-jogo text-2xl">Níveis</h3>
-        <input type="range" min={1} max={20} value={nivel} onChange={(e) => setNivel(Number(e.target.value))} className="h-3 w-64 accent-green-500" />
-        <span className="texto-jogo text-3xl">Nível {nivel}</span>
+        <input type="range" min={1} max={20} value={nivel} onChange={(e) => setNivel(Number(e.target.value))} aria-label="Nível do herói" className="h-3 w-full accent-green-500 sm:w-64" />
+        <span key={nivel} className="texto-jogo anima-numero text-3xl">Nível {nivel}</span>
         <span className="font-bold text-black/60">XP de herói acumulado: {xpAte.toLocaleString('pt-BR')}</span>
       </div>
       <div className="mt-2 flex flex-wrap gap-1.5">
@@ -68,7 +66,7 @@ export default function DetalheHeroi({ heroi: h, aoFechar }: { heroi: Heroi; aoF
         )}
       </div>
 
-      <div className="rolagem mt-4 grid max-h-[28rem] gap-2 overflow-y-auto pr-2 md:grid-cols-2">
+      <div className="rolagem mt-4 grid gap-2 md:max-h-[28rem] md:grid-cols-2 md:overflow-y-auto md:pr-2">
         {h.niveis.map((n) => (
           <button key={n.nivel} type="button" onClick={() => setNivel(n.nivel)} className={`flex gap-2 rounded-xl border-[3px] p-2 text-left transition-transform hover:-translate-y-0.5 active:translate-y-0.5 ${n.nivel <= nivel ? 'border-black bg-lime-200' : 'border-black/40 bg-white/70'} ${n.nivel === nivel ? 'ring-4 ring-yellow-300' : ''}`}>
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-black bg-white font-jogo text-lg">{n.nivel}</span>

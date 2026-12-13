@@ -28,6 +28,10 @@
 }
 
 html, body, #root { min-height: 100%; }
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+/* celular: toque responde na hora (sem esperar o "toque duplo pra dar zoom") */
+button, a, input, select, label, summary { touch-action: manipulation; }
+:focus-visible { outline: 3px solid #ffe14d; outline-offset: 2px; }
 
 body {
   margin: 0;
@@ -42,6 +46,8 @@ body {
   background-size: 140px 140px, 90px 90px, 200px 200px, 100% 100%;
   background-attachment: fixed;
 }
+/* celular: fundo "fixo" trava a rolagem em alguns aparelhos */
+@media (hover: none) { body { background-attachment: scroll; } }
 
 /* ---------- Texto do jogo: letra grossa branca com contorno preto ---------- */
 .texto-jogo {
@@ -86,14 +92,19 @@ body {
   padding: 0.45rem 1rem;
   cursor: pointer;
   user-select: none;
-  transition: transform 90ms ease, box-shadow 90ms ease, filter 120ms ease;
+  /* ao soltar, volta passando um pouco do lugar (quica), como no jogo */
+  transition: transform 220ms cubic-bezier(.34,1.9,.5,1), box-shadow 120ms ease, filter 120ms ease;
   box-shadow: inset 0 3px 0 rgba(255,255,255,0.45), inset 0 -4px 0 rgba(0,0,0,0.18), 0 5px 0 #1b1b1b;
 }
-.botao-jogo:hover { filter: brightness(1.08); transform: translateY(-1px) scale(1.03); }
+@media (hover: hover) {
+  .botao-jogo:hover { filter: brightness(1.08); transform: translateY(-1px) scale(1.03); }
+}
 .botao-jogo:active, .botao-jogo.apertado {
-  transform: translateY(4px) scale(0.98);
+  transform: translateY(4px) scale(0.97);
   box-shadow: inset 0 3px 0 rgba(255,255,255,0.3), inset 0 -2px 0 rgba(0,0,0,0.18), 0 1px 0 #1b1b1b;
 }
+.botao-jogo:active { transition-duration: 60ms; }
+.botao-jogo:disabled { filter: grayscale(0.4) brightness(0.95); cursor: wait; }
 .botao-verde { background: linear-gradient(180deg, #7cf06a, var(--color-verde-botao) 55%, var(--color-verde-botao-escuro)); }
 .botao-amarelo { background: linear-gradient(180deg, #ffe680, var(--color-amarelo-botao) 55%, var(--color-amarelo-botao-escuro)); }
 .botao-azul { background: linear-gradient(180deg, #8fd3ff, var(--color-azul-torre) 55%, var(--color-azul-torre-escuro)); }
@@ -108,11 +119,51 @@ body {
   border-radius: 12px;
   box-shadow: inset 0 2px 0 rgba(255,255,255,0.5), 0 5px 0 #0c2c4a;
   cursor: pointer;
-  transition: transform 120ms cubic-bezier(.3,1.6,.5,1), box-shadow 100ms ease;
+  overflow: hidden;
+  transition: transform 200ms cubic-bezier(.3,1.8,.5,1), box-shadow 100ms ease;
 }
-.card-torre:hover { transform: translateY(-4px) scale(1.06) rotate(-1deg); }
-.card-torre:active { transform: translateY(3px) scale(0.97); box-shadow: inset 0 2px 0 rgba(255,255,255,0.5), 0 1px 0 #0c2c4a; }
-.card-torre.selecionado { outline: 4px solid #ffe14d; outline-offset: 2px; }
+/* brilho que passa pelo card quando o mouse entra */
+.card-torre::after {
+  content: '';
+  position: absolute;
+  top: -10%; bottom: -10%; left: -45%;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  opacity: 0;
+}
+@media (hover: hover) {
+  .card-torre:hover { transform: translateY(-4px) scale(1.06) rotate(-1deg); }
+  .card-torre:hover::after { animation: brilho-passar 650ms ease-out; }
+}
+.card-torre:active { transform: translateY(3px) scale(0.96); box-shadow: inset 0 2px 0 rgba(255,255,255,0.5), 0 1px 0 #0c2c4a; transition-duration: 60ms; }
+.card-torre.selecionado {
+  outline: 4px solid #ffe14d; outline-offset: 2px;
+  background: linear-gradient(180deg, #a6dcff 0%, #4fb2f5 50%, #2481c9 100%);
+  animation: selecionar 380ms cubic-bezier(.3,1.6,.5,1);
+}
+.card-torre.selecionado > img, .card-torre.selecionado > div { animation: quicar 1.4s ease-in-out infinite; }
+.card-heroi {
+  background: linear-gradient(180deg, #ffe680, #ffc928 50%, #c77a00);
+  border-color: #6b4200;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.5), 0 5px 0 #4a2e00;
+}
+.card-heroi.selecionado { background: linear-gradient(180deg, #fff2b0, #ffd84d 50%, #e08c00); }
+
+/* barra de abas embaixo da tela (só no celular) */
+.barra-abas {
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0 2px, transparent 2px 38px),
+    linear-gradient(180deg, #b8763a, var(--color-madeira));
+  border-top: 4px solid var(--color-madeira-escura);
+  box-shadow: 0 -4px 0 rgba(60, 30, 5, 0.35), inset 0 3px 0 rgba(255,255,255,0.25);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.aba-baixo { transition: transform 220ms cubic-bezier(.34,1.9,.5,1); }
+.aba-baixo:active { transform: scale(0.9); transition-duration: 60ms; }
+.aba-baixo.ativa { transform: translateY(-10px); }
+.aba-baixo.ativa .bolha { animation: pop-entrar 320ms cubic-bezier(.3,1.4,.5,1) both; box-shadow: 0 0 0 3px #ffe14d, 0 4px 0 #1b1b1b; }
 
 /* ---------- Animações ---------- */
 @keyframes pop-entrar {
@@ -143,19 +194,50 @@ body {
   40% { transform: scale(1.25); }
   100% { transform: scale(1); }
 }
-.anima-pop { animation: pop-entrar 320ms cubic-bezier(.3,1.4,.5,1) both; }
-.anima-subir { animation: subir-entrar 300ms ease-out both; }
+@keyframes brilho-passar {
+  0% { left: -45%; opacity: 1; }
+  100% { left: 120%; opacity: 1; }
+}
+@keyframes selecionar {
+  0% { transform: scale(0.92); }
+  55% { transform: scale(1.1) rotate(-2deg); }
+  100% { transform: scale(1); }
+}
+@keyframes deslizar-direita {
+  0% { transform: translateX(40px); opacity: 0; }
+  70% { transform: translateX(-4px); opacity: 1; }
+  100% { transform: translateX(0); }
+}
+@keyframes deslizar-esquerda {
+  0% { transform: translateX(-40px); opacity: 0; }
+  70% { transform: translateX(4px); opacity: 1; }
+  100% { transform: translateX(0); }
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+.anima-pop { animation: pop-entrar 320ms cubic-bezier(.3,1.4,.5,1) backwards; }
+.anima-direita { animation: deslizar-direita 280ms ease-out backwards; }
+.anima-esquerda { animation: deslizar-esquerda 280ms ease-out backwards; }
+.anima-girar { display: inline-block; animation: girar 900ms linear infinite; }
+.anima-numero { display: inline-block; animation: estouro 260ms ease-out; }
+.anima-subir { animation: subir-entrar 300ms ease-out backwards; }
 .anima-quicar { animation: quicar 1.6s ease-in-out infinite; }
 .anima-balancar { animation: balancar 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
 .anima-brilho { animation: brilho 700ms ease-out 1; }
 .anima-estouro { animation: estouro 260ms ease-out; }
 
 /* fundo escuro do detalhe */
-.fundo-modal { background: rgba(20, 40, 10, 0.55); backdrop-filter: blur(2px); animation: subir-entrar 200ms ease-out both; }
+.fundo-modal { background: rgba(20, 40, 10, 0.55); backdrop-filter: blur(2px); animation: aparecer 180ms ease-out both; overscroll-behavior: contain; }
 
 /* barra de rolagem com cara de madeira */
 .rolagem::-webkit-scrollbar { width: 12px; height: 12px; }
 .rolagem::-webkit-scrollbar-thumb { background: var(--color-madeira); border-radius: 8px; border: 2px solid var(--color-creme); }
+/* faixa que rola pro lado (celular): esconde a barra e "gruda" em cada card */
+.rolagem-x { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.rolagem-x > * { scroll-snap-align: start; }
+
+/* texto que não pode passar da caixa: quebra a palavra se precisar */
+.quebra { overflow-wrap: anywhere; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

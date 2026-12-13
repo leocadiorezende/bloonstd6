@@ -1,7 +1,7 @@
 import { useContext, useMemo, useState } from 'react';
 import { BALOES, PROPRIEDADES, TIPOS_DANO, balaoPorId } from '../dados';
 import type { Balao } from '../tipos';
-import { Botao, Cap, IconeTorre, ImagensCtx, arquivo, Modal, Selo, Titulo, mostra, useDificuldade } from '../componentes/ui';
+import { Botao, Cap, IconeTorre, ImagensCtx, arquivo, Modal, Selo, Titulo, mostra, useDificuldade, useTelaPequena } from '../componentes/ui';
 import { exigenciasCompletas, fmtCrosspath, fmtDinheiro, quemDaConta } from '../logica/torres';
 
 const CORES: Record<string, [string, string]> = {
@@ -64,13 +64,14 @@ function DetalheBalao({ b, aoFechar, abrir }: { b: Balao; aoFechar: () => void; 
   const desc = contarDescendentes(b);
   const vida = fort && b.vida_fortified ? b.vida_fortified : b.vida;
   const rbe = fort && b.rbe_fortified ? b.rbe_fortified : b.rbe;
+  const pequena = useTelaPequena();
 
   return (
     <Modal aberto aoFechar={aoFechar}>
-      <div className="flex flex-wrap items-center gap-5">
-        <div className="anima-quicar"><DesenhoBalao b={b} tamanho={110} camo={camo} /></div>
-        <div className="min-w-0 flex-1">
-          <h2 className="texto-jogo text-4xl leading-none">{b.nome.pt}</h2>
+      <div className="flex flex-wrap items-center gap-3 pr-8 sm:gap-5 sm:pr-0">
+        <div className="anima-quicar shrink-0"><DesenhoBalao b={b} tamanho={pequena ? 80 : 110} camo={camo} /></div>
+        <div className="min-w-[12rem] flex-1">
+          <h2 className="texto-jogo quebra text-3xl leading-none sm:text-4xl">{b.nome.pt}</h2>
           <p className="mt-1 font-bold text-black/60">Em inglês: {b.nome.en} <Selo item={b} nota={b.nota_verificar} /></p>
           <p className="mt-2 font-semibold">{b.detalhe}</p>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -87,7 +88,7 @@ function DetalheBalao({ b, aoFechar, abrir }: { b: Balao; aoFechar: () => void; 
           ['💨 Velocidade', `${mostra(b.velocidade)}× o vermelho`],
           ['🏷️ Classe', b.classe === 'moab' ? 'Dirigível (MOAB)' : 'Balão comum'],
         ].map(([r, v]) => (
-          <div key={r} className="painel-madeira p-2 text-center"><div className="text-xs font-extrabold text-white/90">{r}</div><div className="texto-jogo-fino text-2xl">{v}</div></div>
+          <div key={r} className="painel-madeira min-w-0 p-2 text-center"><div className="text-xs font-extrabold text-white/90">{r}</div><div key={String(v)} className="texto-jogo-fino anima-numero quebra text-xl leading-tight sm:text-2xl">{v}</div></div>
         ))}
       </div>
 
@@ -148,12 +149,12 @@ export default function Baloes() {
   const tipos = Object.entries(TIPOS_DANO).filter(([k]) => !k.startsWith('_')) as [string, Record<string, boolean>][];
 
   const grade = (lista: Balao[]) => (
-    <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7">
+    <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 md:grid-cols-6 lg:grid-cols-7">
       {lista.map((b, i) => (
-        <button key={b.id} type="button" onClick={() => setAberto(b)} className="anima-pop group flex flex-col items-center rounded-2xl border-[3px] border-black/50 bg-white/70 p-2 shadow-[0_4px_0_rgba(0,0,0,0.35)] transition-transform hover:-translate-y-1 hover:rotate-1 active:translate-y-1 active:scale-95" style={{ animationDelay: `${i * 25}ms` }}>
-          <div className="transition-transform group-hover:scale-110 group-active:scale-125"><DesenhoBalao b={b} tamanho={b.classe === 'moab' ? 54 : 60} /></div>
-          <span className="mt-1 font-extrabold">{b.nome.pt}</span>
-          <span className="text-xs font-bold text-black/60">❤️ {b.vida.toLocaleString('pt-BR')} · RBE {mostra(b.rbe)}</span>
+        <button key={b.id} type="button" onClick={() => setAberto(b)} className="anima-pop group flex min-w-0 flex-col items-center rounded-2xl border-[3px] border-black/50 bg-white/70 p-1.5 shadow-[0_4px_0_rgba(0,0,0,0.35)] transition-transform duration-200 ease-[cubic-bezier(.3,1.8,.5,1)] hover:-translate-y-1 hover:rotate-1 active:translate-y-1 active:scale-95 active:duration-75 sm:p-2" style={{ animationDelay: `${i * 25}ms` }}>
+          <div className="transition-transform duration-200 group-hover:scale-110 group-active:scale-125"><DesenhoBalao b={b} tamanho={b.classe === 'moab' ? 50 : 56} /></div>
+          <span className="quebra mt-1 w-full text-center text-sm font-extrabold leading-tight sm:text-base">{b.nome.pt}</span>
+          <span className="text-center text-[11px] font-bold leading-tight text-black/60 sm:text-xs">❤️ {b.vida.toLocaleString('pt-BR')} · RBE {mostra(b.rbe)}</span>
           {b.verificar && b.verificar_campos.some((c) => c !== 'nome.pt') && <Selo item={b} />}
         </button>
       ))}

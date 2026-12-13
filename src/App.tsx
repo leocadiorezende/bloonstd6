@@ -9,44 +9,55 @@ import Desafio from './paginas/Desafio';
 import Perguntas from './paginas/Perguntas';
 
 type Aba = 'macacos' | 'baloes' | 'mapas' | 'desafio' | 'perguntas';
-const ABAS: { id: Aba; nome: string; emoji: string; cor: string }[] = [
-  { id: 'macacos', nome: 'Macacos', emoji: '🐵', cor: 'botao-azul' },
-  { id: 'baloes', nome: 'Balões', emoji: '🎈', cor: 'botao-vermelho' },
-  { id: 'mapas', nome: 'Mapas', emoji: '🗺️', cor: 'botao-verde' },
-  { id: 'desafio', nome: 'Desafio do Dia', emoji: '📅', cor: 'botao-amarelo' },
-  { id: 'perguntas', nome: 'Perguntas', emoji: '❓', cor: 'botao-cinza' },
+const ABAS: { id: Aba; nome: string; curto: string; emoji: string; cor: string }[] = [
+  { id: 'macacos', nome: 'Macacos', curto: 'Macacos', emoji: '🐵', cor: 'botao-azul' },
+  { id: 'baloes', nome: 'Balões', curto: 'Balões', emoji: '🎈', cor: 'botao-vermelho' },
+  { id: 'mapas', nome: 'Mapas', curto: 'Mapas', emoji: '🗺️', cor: 'botao-verde' },
+  { id: 'desafio', nome: 'Desafio do Dia', curto: 'Desafio', emoji: '📅', cor: 'botao-amarelo' },
+  { id: 'perguntas', nome: 'Perguntas', curto: 'Perguntas', emoji: '❓', cor: 'botao-cinza' },
 ];
+const posicao = (a: Aba) => ABAS.findIndex((x) => x.id === a);
 
 export default function App() {
   const [aba, setAba] = useState<Aba>('macacos');
+  const [lado, setLado] = useState<'direita' | 'esquerda'>('direita');
   const [dif, setDif] = useState<Dificuldade>('medium');
   const imagens = useImagens();
+
+  // troca de aba: a tela nova desliza do lado da aba escolhida e começa do topo
+  const irPara = (a: Aba) => {
+    if (a === aba) return;
+    setLado(posicao(a) > posicao(aba) ? 'direita' : 'esquerda');
+    setAba(a);
+    window.scrollTo(0, 0);
+  };
 
   return (
     <ImagensCtx.Provider value={imagens}>
       <DificuldadeCtx.Provider value={{ dif, setDif }}>
-        <div className="mx-auto max-w-7xl px-3 pb-16 sm:px-6">
-          <header className="painel-madeira sticky top-2 z-40 mt-2 flex flex-wrap items-center gap-3 px-4 py-3">
+        <div className="mx-auto max-w-7xl px-2 pb-28 sm:px-6 md:pb-16">
+          <header className="painel-madeira z-40 mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2 sm:px-4 sm:py-3 md:sticky md:top-2">
             <h1 className="texto-jogo flex items-center gap-2 text-3xl sm:text-4xl">
               <span className="anima-balancar inline-block">🎈</span> Meu BTD6
             </h1>
-            <nav className="flex flex-wrap gap-2">
+            {/* abas em cima: computador e tablet deitado */}
+            <nav className="hidden flex-wrap gap-2 md:flex" aria-label="Abas">
               {ABAS.map((a) => (
-                <button key={a.id} type="button" onClick={() => setAba(a.id)} className={`botao-jogo ${a.cor} text-sm sm:text-base ${aba === a.id ? 'apertado ring-4 ring-yellow-300' : ''}`}>
+                <button key={a.id} type="button" onClick={() => irPara(a.id)} aria-current={aba === a.id ? 'page' : undefined} className={`botao-jogo ${a.cor} text-sm lg:text-base ${aba === a.id ? 'apertado ring-4 ring-yellow-300' : ''}`}>
                   {a.emoji} {a.nome}
                 </button>
               ))}
             </nav>
-            <div className="ml-auto flex items-center gap-1 rounded-xl bg-black/25 p-1">
+            <div className="flex w-full items-center justify-between gap-1 rounded-xl bg-black/25 p-1 min-[480px]:ml-auto min-[480px]:w-auto" role="group" aria-label="Dificuldade dos preços">
               {DIFICULDADES.map((d) => (
-                <button key={d.id} type="button" onClick={() => setDif(d.id)} className={`botao-jogo ${d.cor} !px-2 !py-1 text-xs ${dif === d.id ? 'apertado ring-4 ring-yellow-300' : 'opacity-80'}`} title="Os preços do site mudam pra essa dificuldade">
+                <button key={d.id} type="button" onClick={() => setDif(d.id)} aria-pressed={dif === d.id} className={`botao-jogo ${d.cor} flex-auto !px-2 !py-1 text-xs min-[480px]:flex-none ${dif === d.id ? 'apertado ring-4 ring-yellow-300' : 'opacity-80'}`} title="Os preços do site mudam pra essa dificuldade">
                   {d.nome}
                 </button>
               ))}
             </div>
           </header>
 
-          <main key={aba} className="mt-5">
+          <main key={aba} className={`mt-4 sm:mt-5 ${lado === 'direita' ? 'anima-direita' : 'anima-esquerda'}`}>
             {aba === 'macacos' && <Macacos />}
             {aba === 'baloes' && <Baloes />}
             {aba === 'mapas' && <Mapas />}
@@ -58,6 +69,18 @@ export default function App() {
             Dados do jogo versão {VERSOES.towers} · Fontes: docs/regras-base.md e Bloons Wiki · Site pessoal, não oficial
           </footer>
         </div>
+
+        {/* abas embaixo: celular (fica sempre à mão do dedão, como num app) */}
+        <nav className="barra-abas fixed inset-x-0 bottom-0 z-40 md:hidden" aria-label="Abas">
+          <div className="mx-auto grid max-w-lg grid-cols-5 px-1 pt-2 pb-1.5">
+            {ABAS.map((a) => (
+              <button key={a.id} type="button" onClick={() => irPara(a.id)} aria-current={aba === a.id ? 'page' : undefined} className={`aba-baixo flex flex-col items-center gap-1 ${aba === a.id ? 'ativa' : ''}`}>
+                <span className={`bolha botao-jogo ${a.cor} flex h-10 w-10 items-center justify-center !p-0 text-xl`}>{a.emoji}</span>
+                <span className="texto-jogo-fino text-[11px] leading-none">{a.curto}</span>
+              </button>
+            ))}
+          </div>
+        </nav>
       </DificuldadeCtx.Provider>
     </ImagensCtx.Provider>
   );
