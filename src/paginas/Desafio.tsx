@@ -1,7 +1,7 @@
 // Tela DESAFIO DO DIA: formulário, estratégias geradas e simulador rodada a rodada.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Dificuldade } from '../tipos';
-import { HEROIS, MACACOS, MAPAS, MAPAS_COM_AREAS, MK, MK_ULTIMO, heroiPorId, macacoPorId, mapaPorId } from '../dados';
+import { HEROIS, MACACOS, MAPAS, MAPAS_COM_AREAS, MK, MK_ULTIMO, MK_VERSAO, heroiPorId, macacoPorId, mapaPorId } from '../dados';
 import { Botao, DIFICULDADES, IconeTorre, Titulo, useDificuldade } from '../componentes/ui';
 import MapaVisual, { type Marcador } from '../componentes/MapaVisual';
 import { carregarAreas } from '../logica/carregarAreas';
@@ -282,7 +282,7 @@ function SecaoMK({ d, mudaMod, chimps }: { d: TDesafio; mudaMod: (p: Partial<TDe
       <p className="mt-2 text-sm font-bold">{ativos.length} de {MK.length} pontos ligados · <b>{noCalculo}</b> mudam a conta (dinheiro inicial, descontos, perfuração, velocidade, detecção).</p>
       {op === 'sem_ultimo_update' && (
         <div className="mt-2 rounded-xl border-2 border-black/40 bg-white/60 p-2 text-xs font-bold">
-          Ficam de fora os {novos.length} pontos do update {MK_ULTIMO.versao} ({dataUpd}): {novos.map((p) => p.nome.en).join(', ')}.
+          Ficam de fora os {novos.length} pontos do update {MK_ULTIMO.versao} ({dataUpd}): {novos.map((p) => p.nome.pt).join(', ')}.
         </div>
       )}
       {op === 'personalizado' && (
@@ -295,16 +295,16 @@ function SecaoMK({ d, mudaMod, chimps }: { d: TDesafio; mudaMod: (p: Partial<TDe
             <div key={arv} className="mb-2">
               <div className="text-sm font-black">{NOME_ARVORE[arv]}</div>
               {MK.filter((p) => p.arvore === arv).map((p) => (
-                <label key={p.id} className="flex cursor-pointer items-start gap-1.5 py-0.5 text-xs" title={p.efeito_wiki}>
+                <label key={p.id} className="flex cursor-pointer items-start gap-1.5 py-0.5 text-xs" title={`${p.nome.en}: ${p.descricao_jogo ?? p.efeito_wiki}`}>
                   <input type="checkbox" checked={marcados.has(p.id)} onChange={() => alternar(p.id)} className="mt-0.5 accent-green-600" />
-                  <span><b>{p.nome.en}</b>{p.adicionado_em && <span className="ml-1 rounded bg-yellow-300 px-1 text-[10px] font-black">novo {p.adicionado_em}</span>}{p.simulador ? <span className="ml-1 rounded bg-green-300 px-1 text-[10px] font-black">entra na conta</span> : null} · {p.efeito}</span>
+                  <span><b>{p.nome.pt}</b> <span className="text-black/50">({p.nome.en})</span>{p.adicionado_em && <span className="ml-1 rounded bg-yellow-300 px-1 text-[10px] font-black">novo {p.adicionado_em}</span>}{p.simulador ? <span className="ml-1 rounded bg-green-300 px-1 text-[10px] font-black">entra na conta</span> : null} · {p.efeito}</span>
                 </label>
               ))}
             </div>
           ))}
         </div>
       )}
-      <p className="mt-2 text-[11px] font-bold text-black/50">Nomes em inglês: o nome oficial em português ainda não foi conferido (⚠ verificar). Dados: Bloons Wiki, data/knowledge.json.</p>
+      <p className="mt-2 text-[11px] font-bold text-black/50">Nomes e textos oficiais do jogo ({MK_VERSAO}). Dados: arquivos do jogo, data/knowledge.json.</p>
     </Secao>
   );
 }

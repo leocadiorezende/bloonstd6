@@ -4,6 +4,7 @@ import heroesJson from '../data/heroes.json';
 import bloonsJson from '../data/bloons.json';
 import mapsJson from '../data/maps.json';
 import roundsJson from '../data/rounds.json';
+import roundsAbrJson from '../data/rounds-abr.json';
 import knowledgeJson from '../data/knowledge.json';
 import areasIndiceJson from '../data/areas-indice.json';
 import modosJson from '../data/modos.json';
@@ -27,11 +28,14 @@ export const NUMERO_NO_JOGO: Record<string, number> = Object.fromEntries(
   Object.entries((areasIndiceJson as { mapas: Record<string, { numero_no_jogo: number }> }).mapas).map(([id, v]) => [id, v.numero_no_jogo]),
 );
 export const RODADAS = (roundsJson as unknown as { rodadas: Rodada[] }).rodadas;
+/** Rodadas Alternativas de Balões (modo ABR), arquivos do jogo. */
+export const RODADAS_ABR = (roundsAbrJson as unknown as { rodadas: Rodada[] }).rodadas;
 export const REGRAS_XP = (roundsJson as unknown as { regras_xp: { bonus_mapa: Record<string, number> } }).regras_xp;
 export const rodada = (n: number) => RODADAS.find((r) => r.rodada === n);
 
 export const MK = (knowledgeJson as unknown as { pontos: PontoMK[] }).pontos;
 export const MK_ULTIMO = (knowledgeJson as unknown as { ultimo_update: { versao: string; data: string; pontos_novos: string[] } }).ultimo_update;
+export const MK_VERSAO = (knowledgeJson as { versao_jogo: string }).versao_jogo;
 
 export const VERSOES = {
   towers: (towersJson as { versao_jogo: string }).versao_jogo,

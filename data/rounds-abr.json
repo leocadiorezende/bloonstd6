@@ -1,0 +1,5301 @@
+{
+  "_sobre": "Rodadas Alternativas de Balões (ABR), lista \"AlternateRoundSet\" do jogo. O modo ABR é do Difícil: rodadas 3 a 80; as rodadas seguintes aparecem se continuar no Jogo Livre. Balões de cada rodada, RBE (vida total, contando os filhos e as regras da 81+), dinheiro dos estouros (já com a taxa por estouro da rodada) e duração (segundo em que sai o último balão, em velocidade 1x) tirados dos arquivos do jogo (Rounds/, Bloons/, IncomeSets/). dinheiro_total = estouros + bônus de fim de rodada (100 + rodada; o bônus não sofre a taxa). XP da rodada: fórmula do wiki (o jogo não guarda nos arquivos). \"texto\" = balões da rodada em português; \"texto_wiki\" = como o Bloons Wiki escreve. Depois da rodada 140 o jogo sorteia as rodadas.",
+  "versao_jogo": "58.2.12456",
+  "fonte": "BloonsTD6-mapas/dados-rodadas.json (arquivos do jogo, versão 58.2.12456)",
+  "rodada_inicial_do_modo": 3,
+  "rodada_final_do_modo": 80,
+  "regras_xp": {
+    "fonte": "https://bloons.fandom.com/wiki/Experience_Points",
+    "xp_rodada": "rodada 1 = 40; +20 por rodada até a 20; +40 por rodada da 21 à 50; +90 por rodada da 51 em diante",
+    "bonus_mapa": {
+      "Beginner": 1,
+      "Intermediate": 1.1,
+      "Advanced": 1.2,
+      "Expert": 1.3
+    },
+    "freeplay": "30% até a rodada 100, 10% depois (depois de vencer e continuar)",
+    "xp_torre": "o XP da rodada é dividido entre os macacos pelo dinheiro gasto em cada um (herói não conta)"
+  },
+  "regras_dinheiro": {
+    "bonus_fim_rodada": "100 + número da rodada (não sofre a taxa_por_estouro)",
+    "por_estouro": 1,
+    "taxa_por_estouro": [
+      {
+        "a_partir": 51,
+        "pct": 50
+      },
+      {
+        "a_partir": 61,
+        "pct": 20
+      },
+      {
+        "a_partir": 86,
+        "pct": 10
+      },
+      {
+        "a_partir": 101,
+        "pct": 5
+      },
+      {
+        "a_partir": 121,
+        "pct": 4
+      }
+    ]
+  },
+  "rodadas": [
+    {
+      "rodada": 1,
+      "texto": "10 Azul",
+      "baloes": [
+        {
+          "id": "blue",
+          "qtd": 10,
+          "props": []
+        }
+      ],
+      "xp": 40,
+      "rbe": 20,
+      "dinheiro_estouros": 20,
+      "dinheiro_total": 121,
+      "ameacas": [],
+      "duracao_s": 23,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 2,
+      "texto": "55 Vermelho",
+      "baloes": [
+        {
+          "id": "red",
+          "qtd": 55,
+          "props": []
+        }
+      ],
+      "xp": 60,
+      "rbe": 55,
+      "dinheiro_estouros": 55,
+      "dinheiro_total": 157,
+      "ameacas": [],
+      "duracao_s": 25,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 3,
+      "texto": "6 Azul, 5 Azul Regenerador, 15 Vermelho",
+      "baloes": [
+        {
+          "id": "blue",
+          "qtd": 6,
+          "props": []
+        },
+        {
+          "id": "blue",
+          "qtd": 5,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "red",
+          "qtd": 15,
+          "props": []
+        }
+      ],
+      "xp": 80,
+      "rbe": 37,
+      "dinheiro_estouros": 37,
+      "dinheiro_total": 140,
+      "ameacas": [
+        "regrow"
+      ],
+      "duracao_s": 16.71,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 4,
+      "texto": "33 Azul, 10 Vermelho",
+      "baloes": [
+        {
+          "id": "blue",
+          "qtd": 33,
+          "props": []
+        },
+        {
+          "id": "red",
+          "qtd": 10,
+          "props": []
+        }
+      ],
+      "xp": 100,
+      "rbe": 76,
+      "dinheiro_estouros": 76,
+      "dinheiro_total": 180,
+      "ameacas": [],
+      "duracao_s": 17.31,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 5,
+      "texto": "12 Vermelho Camo, 3 Verde, 15 Azul Regenerador, 1 Vermelho Camo Regenerador",
+      "baloes": [
+        {
+          "id": "red",
+          "qtd": 12,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "green",
+          "qtd": 3,
+          "props": []
+        },
+        {
+          "id": "blue",
+          "qtd": 15,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "red",
+          "qtd": 1,
+          "props": [
+            "camo",
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 120,
+      "rbe": 52,
+      "dinheiro_estouros": 52,
+      "dinheiro_total": 157,
+      "ameacas": [
+        "camo",
+        "regrow"
+      ],
+      "duracao_s": 20.544,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 6,
+      "texto": "8 Verde, 10 Azul, 5 Verde Regenerador",
+      "baloes": [
+        {
+          "id": "green",
+          "qtd": 8,
+          "props": []
+        },
+        {
+          "id": "blue",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "green",
+          "qtd": 5,
+          "props": [
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 140,
+      "rbe": 59,
+      "dinheiro_estouros": 59,
+      "dinheiro_total": 165,
+      "ameacas": [
+        "regrow"
+      ],
+      "duracao_s": 18.7,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 7,
+      "texto": "2 Preto, 6 Verde, 15 Azul Camo, 10 Azul Regenerador",
+      "baloes": [
+        {
+          "id": "black",
+          "qtd": 2,
+          "props": []
+        },
+        {
+          "id": "green",
+          "qtd": 6,
+          "props": []
+        },
+        {
+          "id": "blue",
+          "qtd": 15,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "blue",
+          "qtd": 10,
+          "props": [
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 160,
+      "rbe": 90,
+      "dinheiro_estouros": 90,
+      "dinheiro_total": 197,
+      "ameacas": [
+        "black",
+        "camo",
+        "regrow"
+      ],
+      "duracao_s": 26.801,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 8,
+      "texto": "10 Amarelo, 3 Verde Regenerador, 12 Verde",
+      "baloes": [
+        {
+          "id": "yellow",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "green",
+          "qtd": 3,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "green",
+          "qtd": 12,
+          "props": []
+        }
+      ],
+      "xp": 180,
+      "rbe": 85,
+      "dinheiro_estouros": 85,
+      "dinheiro_total": 193,
+      "ameacas": [
+        "regrow"
+      ],
+      "duracao_s": 28,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 9,
+      "texto": "30 Verde Regenerador",
+      "baloes": [
+        {
+          "id": "green",
+          "qtd": 30,
+          "props": [
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 200,
+      "rbe": 90,
+      "dinheiro_estouros": 90,
+      "dinheiro_total": 199,
+      "ameacas": [
+        "regrow"
+      ],
+      "duracao_s": 18.95,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 10,
+      "texto": "40 Verde, 2 Chumbo, 22 Azul",
+      "baloes": [
+        {
+          "id": "green",
+          "qtd": 40,
+          "props": []
+        },
+        {
+          "id": "lead",
+          "qtd": 2,
+          "props": []
+        },
+        {
+          "id": "blue",
+          "qtd": 22,
+          "props": []
+        }
+      ],
+      "xp": 220,
+      "rbe": 210,
+      "dinheiro_estouros": 210,
+      "dinheiro_total": 320,
+      "ameacas": [
+        "lead",
+        "black"
+      ],
+      "duracao_s": 44.157,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 11,
+      "texto": "3 Verde Camo, 20 Verde, 10 Azul, 10 Azul Regenerador",
+      "baloes": [
+        {
+          "id": "green",
+          "qtd": 3,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "green",
+          "qtd": 20,
+          "props": []
+        },
+        {
+          "id": "blue",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "blue",
+          "qtd": 10,
+          "props": [
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 240,
+      "rbe": 109,
+      "dinheiro_estouros": 109,
+      "dinheiro_total": 220,
+      "ameacas": [
+        "camo",
+        "regrow"
+      ],
+      "duracao_s": 19.16,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 12,
+      "texto": "6 Verde Regenerador, 20 Azul, 3 Rosa",
+      "baloes": [
+        {
+          "id": "green",
+          "qtd": 6,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "blue",
+          "qtd": 20,
+          "props": []
+        },
+        {
+          "id": "pink",
+          "qtd": 3,
+          "props": []
+        }
+      ],
+      "xp": 260,
+      "rbe": 73,
+      "dinheiro_estouros": 73,
+      "dinheiro_total": 185,
+      "ameacas": [
+        "regrow"
+      ],
+      "duracao_s": 17.3866,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 13,
+      "texto": "50 Azul, 18 Amarelo",
+      "baloes": [
+        {
+          "id": "blue",
+          "qtd": 50,
+          "props": []
+        },
+        {
+          "id": "yellow",
+          "qtd": 18,
+          "props": []
+        }
+      ],
+      "xp": 280,
+      "rbe": 172,
+      "dinheiro_estouros": 172,
+      "dinheiro_total": 285,
+      "ameacas": [],
+      "duracao_s": 32.21,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 14,
+      "texto": "49 Vermelho, 3 Preto, 1 Branco, 4 Amarelo Regenerador, 10 Azul Regenerador, 5 Verde Camo Regenerador",
+      "baloes": [
+        {
+          "id": "red",
+          "qtd": 49,
+          "props": []
+        },
+        {
+          "id": "black",
+          "qtd": 3,
+          "props": []
+        },
+        {
+          "id": "white",
+          "qtd": 1,
+          "props": []
+        },
+        {
+          "id": "yellow",
+          "qtd": 4,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "blue",
+          "qtd": 10,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "green",
+          "qtd": 5,
+          "props": [
+            "camo",
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 300,
+      "rbe": 144,
+      "dinheiro_estouros": 144,
+      "dinheiro_total": 258,
+      "ameacas": [
+        "black",
+        "white",
+        "regrow",
+        "camo"
+      ],
+      "duracao_s": 26.63,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 15,
+      "texto": "20 Azul, 15 Verde, 12 Amarelo, 10 Rosa, 3 Roxo",
+      "baloes": [
+        {
+          "id": "blue",
+          "qtd": 20,
+          "props": []
+        },
+        {
+          "id": "green",
+          "qtd": 15,
+          "props": []
+        },
+        {
+          "id": "yellow",
+          "qtd": 12,
+          "props": []
+        },
+        {
+          "id": "pink",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "purple",
+          "qtd": 3,
+          "props": []
+        }
+      ],
+      "xp": 320,
+      "rbe": 216,
+      "dinheiro_estouros": 216,
+      "dinheiro_total": 331,
+      "ameacas": [
+        "purple"
+      ],
+      "duracao_s": 25,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 16,
+      "texto": "20 Verde Regenerador, 20 Verde Camo, 15 Verde",
+      "baloes": [
+        {
+          "id": "green",
+          "qtd": 20,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "green",
+          "qtd": 20,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "green",
+          "qtd": 15,
+          "props": []
+        }
+      ],
+      "xp": 340,
+      "rbe": 165,
+      "dinheiro_estouros": 165,
+      "dinheiro_total": 281,
+      "ameacas": [
+        "regrow",
+        "camo"
+      ],
+      "duracao_s": 16.0233,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 17,
+      "texto": "12 Rosa",
+      "baloes": [
+        {
+          "id": "pink",
+          "qtd": 12,
+          "props": []
+        }
+      ],
+      "xp": 360,
+      "rbe": 60,
+      "dinheiro_estouros": 60,
+      "dinheiro_total": 177,
+      "ameacas": [],
+      "duracao_s": 5,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 18,
+      "texto": "60 Amarelo, 30 Verde",
+      "baloes": [
+        {
+          "id": "yellow",
+          "qtd": 60,
+          "props": []
+        },
+        {
+          "id": "green",
+          "qtd": 30,
+          "props": []
+        }
+      ],
+      "xp": 380,
+      "rbe": 330,
+      "dinheiro_estouros": 330,
+      "dinheiro_total": 448,
+      "ameacas": [],
+      "duracao_s": 26.8167,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 19,
+      "texto": "10 Azul, 5 Verde Regenerador, 15 Rosa, 2 Preto",
+      "baloes": [
+        {
+          "id": "blue",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "green",
+          "qtd": 5,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "pink",
+          "qtd": 15,
+          "props": []
+        },
+        {
+          "id": "black",
+          "qtd": 2,
+          "props": []
+        }
+      ],
+      "xp": 400,
+      "rbe": 132,
+      "dinheiro_estouros": 132,
+      "dinheiro_total": 251,
+      "ameacas": [
+        "regrow",
+        "black"
+      ],
+      "duracao_s": 15.7632,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 20,
+      "texto": "6 Preto Regenerador",
+      "baloes": [
+        {
+          "id": "black",
+          "qtd": 6,
+          "props": [
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 420,
+      "rbe": 66,
+      "dinheiro_estouros": 66,
+      "dinheiro_total": 186,
+      "ameacas": [
+        "regrow",
+        "black"
+      ],
+      "duracao_s": 5.2458,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 21,
+      "texto": "50 Vermelho, 4 Azul",
+      "baloes": [
+        {
+          "id": "red",
+          "qtd": 50,
+          "props": []
+        },
+        {
+          "id": "blue",
+          "qtd": 4,
+          "props": []
+        }
+      ],
+      "xp": 460,
+      "rbe": 58,
+      "dinheiro_estouros": 58,
+      "dinheiro_total": 179,
+      "ameacas": [],
+      "duracao_s": 18.1175,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 22,
+      "texto": "16 Roxo",
+      "baloes": [
+        {
+          "id": "purple",
+          "qtd": 16,
+          "props": []
+        }
+      ],
+      "xp": 500,
+      "rbe": 176,
+      "dinheiro_estouros": 176,
+      "dinheiro_total": 298,
+      "ameacas": [
+        "purple"
+      ],
+      "duracao_s": 8,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 23,
+      "texto": "7 Preto, 6 Branco, 4 Chumbo",
+      "baloes": [
+        {
+          "id": "black",
+          "qtd": 7,
+          "props": []
+        },
+        {
+          "id": "white",
+          "qtd": 6,
+          "props": []
+        },
+        {
+          "id": "lead",
+          "qtd": 4,
+          "props": []
+        }
+      ],
+      "xp": 540,
+      "rbe": 235,
+      "dinheiro_estouros": 235,
+      "dinheiro_total": 358,
+      "ameacas": [
+        "black",
+        "white",
+        "lead"
+      ],
+      "duracao_s": 9,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 24,
+      "texto": "1 Chumbo Camo",
+      "baloes": [
+        {
+          "id": "lead",
+          "qtd": 1,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 580,
+      "rbe": 23,
+      "dinheiro_estouros": 23,
+      "dinheiro_total": 147,
+      "ameacas": [
+        "camo",
+        "lead",
+        "black"
+      ],
+      "duracao_s": 1,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 25,
+      "texto": "22 Rosa Regenerador, 10 Roxo Regenerador",
+      "baloes": [
+        {
+          "id": "pink",
+          "qtd": 22,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "purple",
+          "qtd": 10,
+          "props": [
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 620,
+      "rbe": 220,
+      "dinheiro_estouros": 220,
+      "dinheiro_total": 345,
+      "ameacas": [
+        "regrow",
+        "purple"
+      ],
+      "duracao_s": 21.14,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 26,
+      "texto": "15 Preto, 3 Zebra, 2 Arco-Íris",
+      "baloes": [
+        {
+          "id": "black",
+          "qtd": 15,
+          "props": []
+        },
+        {
+          "id": "zebra",
+          "qtd": 3,
+          "props": []
+        },
+        {
+          "id": "rainbow",
+          "qtd": 2,
+          "props": []
+        }
+      ],
+      "xp": 660,
+      "rbe": 328,
+      "dinheiro_estouros": 328,
+      "dinheiro_total": 454,
+      "ameacas": [
+        "black",
+        "white"
+      ],
+      "duracao_s": 18.2,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 27,
+      "texto": "100 Vermelho Camo, 60 Azul Camo, 45 Verde Camo, 45 Amarelo Camo",
+      "baloes": [
+        {
+          "id": "red",
+          "qtd": 100,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "blue",
+          "qtd": 60,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "green",
+          "qtd": 45,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "yellow",
+          "qtd": 45,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 700,
+      "rbe": 535,
+      "dinheiro_estouros": 535,
+      "dinheiro_total": 662,
+      "ameacas": [
+        "camo"
+      ],
+      "duracao_s": 34.255,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 28,
+      "texto": "6 Chumbo Regenerador",
+      "baloes": [
+        {
+          "id": "lead",
+          "qtd": 6,
+          "props": [
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 740,
+      "rbe": 138,
+      "dinheiro_estouros": 138,
+      "dinheiro_total": 266,
+      "ameacas": [
+        "regrow",
+        "lead",
+        "black"
+      ],
+      "duracao_s": 5,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 29,
+      "texto": "50 Rosa Regenerador, 8 Branco",
+      "baloes": [
+        {
+          "id": "pink",
+          "qtd": 50,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "white",
+          "qtd": 8,
+          "props": []
+        }
+      ],
+      "xp": 780,
+      "rbe": 338,
+      "dinheiro_estouros": 338,
+      "dinheiro_total": 467,
+      "ameacas": [
+        "regrow",
+        "white"
+      ],
+      "duracao_s": 15.25,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 30,
+      "texto": "9 Chumbo Camo",
+      "baloes": [
+        {
+          "id": "lead",
+          "qtd": 9,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 820,
+      "rbe": 207,
+      "dinheiro_estouros": 207,
+      "dinheiro_total": 337,
+      "ameacas": [
+        "camo",
+        "lead",
+        "black"
+      ],
+      "duracao_s": 13.0701,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 31,
+      "texto": "8 Preto Regenerador, 8 Branco Camo, 10 Zebra, 3 Zebra Regenerador",
+      "baloes": [
+        {
+          "id": "black",
+          "qtd": 8,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "white",
+          "qtd": 8,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "zebra",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "zebra",
+          "qtd": 3,
+          "props": [
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 860,
+      "rbe": 475,
+      "dinheiro_estouros": 475,
+      "dinheiro_total": 606,
+      "ameacas": [
+        "regrow",
+        "black",
+        "camo",
+        "white"
+      ],
+      "duracao_s": 14.713,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 32,
+      "texto": "5 Arco-Íris, 3 Cerâmica, 10 Roxo",
+      "baloes": [
+        {
+          "id": "rainbow",
+          "qtd": 5,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 3,
+          "props": []
+        },
+        {
+          "id": "purple",
+          "qtd": 10,
+          "props": []
+        }
+      ],
+      "xp": 900,
+      "rbe": 657,
+      "dinheiro_estouros": 630,
+      "dinheiro_total": 762,
+      "ameacas": [
+        "black",
+        "white",
+        "ceramic",
+        "purple"
+      ],
+      "duracao_s": 26,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 33,
+      "texto": "20 Vermelho Camo, 13 Azul Camo",
+      "baloes": [
+        {
+          "id": "red",
+          "qtd": 20,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "blue",
+          "qtd": 13,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 940,
+      "rbe": 46,
+      "dinheiro_estouros": 46,
+      "dinheiro_total": 179,
+      "ameacas": [
+        "camo"
+      ],
+      "duracao_s": 25.34,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 34,
+      "texto": "200 Verde, 6 Arco-Íris",
+      "baloes": [
+        {
+          "id": "green",
+          "qtd": 200,
+          "props": []
+        },
+        {
+          "id": "rainbow",
+          "qtd": 6,
+          "props": []
+        }
+      ],
+      "xp": 980,
+      "rbe": 882,
+      "dinheiro_estouros": 882,
+      "dinheiro_total": 1016,
+      "ameacas": [
+        "black",
+        "white"
+      ],
+      "duracao_s": 36,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 35,
+      "texto": "25 Branco Regenerador, 3 Cerâmica, 25 Roxo, 30 Preto Camo",
+      "baloes": [
+        {
+          "id": "white",
+          "qtd": 25,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 3,
+          "props": []
+        },
+        {
+          "id": "purple",
+          "qtd": 25,
+          "props": []
+        },
+        {
+          "id": "black",
+          "qtd": 30,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 1020,
+      "rbe": 1192,
+      "dinheiro_estouros": 1165,
+      "dinheiro_total": 1300,
+      "ameacas": [
+        "regrow",
+        "white",
+        "black",
+        "ceramic",
+        "purple",
+        "camo"
+      ],
+      "duracao_s": 33.7558,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 36,
+      "texto": "80 Amarelo Camo Regenerador, 10 Preto, 2 Cerâmica",
+      "baloes": [
+        {
+          "id": "yellow",
+          "qtd": 80,
+          "props": [
+            "camo",
+            "regrow"
+          ]
+        },
+        {
+          "id": "black",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 2,
+          "props": []
+        }
+      ],
+      "xp": 1060,
+      "rbe": 638,
+      "dinheiro_estouros": 620,
+      "dinheiro_total": 756,
+      "ameacas": [
+        "camo",
+        "regrow",
+        "black",
+        "white",
+        "ceramic"
+      ],
+      "duracao_s": 18.99,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 37,
+      "texto": "25 Branco Regenerador, 25 Branco, 18 Chumbo, 10 Zebra, 7 Preto Regenerador",
+      "baloes": [
+        {
+          "id": "white",
+          "qtd": 25,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "white",
+          "qtd": 25,
+          "props": []
+        },
+        {
+          "id": "lead",
+          "qtd": 18,
+          "props": []
+        },
+        {
+          "id": "zebra",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "black",
+          "qtd": 7,
+          "props": [
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 1100,
+      "rbe": 1271,
+      "dinheiro_estouros": 1271,
+      "dinheiro_total": 1408,
+      "ameacas": [
+        "regrow",
+        "white",
+        "lead",
+        "black"
+      ],
+      "duracao_s": 43.5083,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 38,
+      "texto": "17 Preto, 42 Roxo, 14 Chumbo, 7 Arco-Íris, 1 Cerâmica Regenerador",
+      "baloes": [
+        {
+          "id": "black",
+          "qtd": 17,
+          "props": []
+        },
+        {
+          "id": "purple",
+          "qtd": 42,
+          "props": []
+        },
+        {
+          "id": "lead",
+          "qtd": 14,
+          "props": []
+        },
+        {
+          "id": "rainbow",
+          "qtd": 7,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 1,
+          "props": [
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 1140,
+      "rbe": 1404,
+      "dinheiro_estouros": 1395,
+      "dinheiro_total": 1533,
+      "ameacas": [
+        "black",
+        "purple",
+        "lead",
+        "white",
+        "regrow",
+        "ceramic"
+      ],
+      "duracao_s": 29.06,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 39,
+      "texto": "10 Branco Camo Regenerador, 20 Zebra, 15 Arco-Íris, 2 Arco-Íris Camo",
+      "baloes": [
+        {
+          "id": "white",
+          "qtd": 10,
+          "props": [
+            "camo",
+            "regrow"
+          ]
+        },
+        {
+          "id": "zebra",
+          "qtd": 20,
+          "props": []
+        },
+        {
+          "id": "rainbow",
+          "qtd": 15,
+          "props": []
+        },
+        {
+          "id": "rainbow",
+          "qtd": 2,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 1180,
+      "rbe": 1369,
+      "dinheiro_estouros": 1369,
+      "dinheiro_total": 1508,
+      "ameacas": [
+        "camo",
+        "regrow",
+        "white",
+        "black"
+      ],
+      "duracao_s": 37.93,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 40,
+      "texto": "1 MOAB Fortificado",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 1,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 1220,
+      "rbe": 856,
+      "dinheiro_estouros": 381,
+      "dinheiro_total": 521,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab"
+      ],
+      "duracao_s": 1,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 41,
+      "texto": "60 Preto, 70 Zebra",
+      "baloes": [
+        {
+          "id": "black",
+          "qtd": 60,
+          "props": []
+        },
+        {
+          "id": "zebra",
+          "qtd": 70,
+          "props": []
+        }
+      ],
+      "xp": 1260,
+      "rbe": 2270,
+      "dinheiro_estouros": 2270,
+      "dinheiro_total": 2411,
+      "ameacas": [
+        "black",
+        "white"
+      ],
+      "duracao_s": 32,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 42,
+      "texto": "11 Arco-Íris Camo Regenerador",
+      "baloes": [
+        {
+          "id": "rainbow",
+          "qtd": 11,
+          "props": [
+            "camo",
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 1300,
+      "rbe": 517,
+      "dinheiro_estouros": 517,
+      "dinheiro_total": 659,
+      "ameacas": [
+        "camo",
+        "regrow",
+        "black",
+        "white"
+      ],
+      "duracao_s": 10.6,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 43,
+      "texto": "10 Arco-Íris, 2 MOAB",
+      "baloes": [
+        {
+          "id": "rainbow",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 2,
+          "props": []
+        }
+      ],
+      "xp": 1340,
+      "rbe": 1702,
+      "dinheiro_estouros": 1232,
+      "dinheiro_total": 1375,
+      "ameacas": [
+        "black",
+        "white",
+        "moab"
+      ],
+      "duracao_s": 9.2642,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 44,
+      "texto": "40 Zebra, 10 Chumbo Fortificado",
+      "baloes": [
+        {
+          "id": "zebra",
+          "qtd": 40,
+          "props": []
+        },
+        {
+          "id": "lead",
+          "qtd": 10,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 1380,
+      "rbe": 1180,
+      "dinheiro_estouros": 1150,
+      "dinheiro_total": 1294,
+      "ameacas": [
+        "black",
+        "white",
+        "fortified",
+        "lead"
+      ],
+      "duracao_s": 23.6667,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 45,
+      "texto": "10 Cerâmica, 10 Roxo Camo, 120 Rosa, 4 Chumbo Fortificado",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "purple",
+          "qtd": 10,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "pink",
+          "qtd": 120,
+          "props": []
+        },
+        {
+          "id": "lead",
+          "qtd": 4,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 1420,
+      "rbe": 1854,
+      "dinheiro_estouros": 1752,
+      "dinheiro_total": 1897,
+      "ameacas": [
+        "black",
+        "white",
+        "ceramic",
+        "camo",
+        "purple",
+        "fortified",
+        "lead"
+      ],
+      "duracao_s": 38.08,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 46,
+      "texto": "8 Cerâmica Fortificado",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 8,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 1460,
+      "rbe": 912,
+      "dinheiro_estouros": 760,
+      "dinheiro_total": 906,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "ceramic"
+      ],
+      "duracao_s": 7,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 47,
+      "texto": "3 MOAB, 70 Rosa Camo Regenerador",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 3,
+          "props": []
+        },
+        {
+          "id": "pink",
+          "qtd": 70,
+          "props": [
+            "camo",
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 1500,
+      "rbe": 2198,
+      "dinheiro_estouros": 1493,
+      "dinheiro_total": 1640,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "camo",
+        "regrow"
+      ],
+      "duracao_s": 24.6458,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 48,
+      "texto": "15 Chumbo Regenerador Fortificado, 30 Roxo Camo Regenerador, 80 Preto Regenerador, 3 Cerâmica Fortificado",
+      "baloes": [
+        {
+          "id": "lead",
+          "qtd": 15,
+          "props": [
+            "regrow",
+            "fortified"
+          ]
+        },
+        {
+          "id": "purple",
+          "qtd": 30,
+          "props": [
+            "camo",
+            "regrow"
+          ]
+        },
+        {
+          "id": "black",
+          "qtd": 80,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 3,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 1540,
+      "rbe": 1942,
+      "dinheiro_estouros": 1840,
+      "dinheiro_total": 1988,
+      "ameacas": [
+        "fortified",
+        "regrow",
+        "lead",
+        "black",
+        "camo",
+        "purple",
+        "white",
+        "ceramic"
+      ],
+      "duracao_s": 52,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 49,
+      "texto": "300 Amarelo Regenerador, 10 Arco-Íris Camo, 14 Cerâmica Regenerador, 10 Zebra Camo, 10 Arco-Íris Regenerador",
+      "baloes": [
+        {
+          "id": "yellow",
+          "qtd": 300,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "rainbow",
+          "qtd": 10,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 14,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "zebra",
+          "qtd": 10,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "rainbow",
+          "qtd": 10,
+          "props": [
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 1580,
+      "rbe": 3826,
+      "dinheiro_estouros": 3700,
+      "dinheiro_total": 3849,
+      "ameacas": [
+        "regrow",
+        "camo",
+        "black",
+        "white",
+        "ceramic"
+      ],
+      "duracao_s": 50,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 50,
+      "texto": "2 MOAB Fortificado, 8 Chumbo Regenerador Fortificado, 4 MOAB",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 2,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "lead",
+          "qtd": 8,
+          "props": [
+            "regrow",
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 4,
+          "props": []
+        }
+      ],
+      "xp": 1620,
+      "rbe": 4384,
+      "dinheiro_estouros": 2470,
+      "dinheiro_total": 2620,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "regrow",
+        "lead"
+      ],
+      "duracao_s": 18,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 51,
+      "texto": "28 Cerâmica Camo Fortificado, 10 Zebra",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 28,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        },
+        {
+          "id": "zebra",
+          "qtd": 10,
+          "props": []
+        }
+      ],
+      "xp": 1710,
+      "rbe": 3422,
+      "dinheiro_estouros": 1445,
+      "dinheiro_total": 1596,
+      "ameacas": [
+        "camo",
+        "fortified",
+        "black",
+        "white",
+        "ceramic"
+      ],
+      "duracao_s": 21.127,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 52,
+      "texto": "35 Arco-Íris, 1 MOAB Fortificado, 5 Cerâmica Fortificado, 1 MOAB, 5 Cerâmica Regenerador",
+      "baloes": [
+        {
+          "id": "rainbow",
+          "qtd": 35,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 1,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 5,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 1,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 5,
+          "props": [
+            "regrow"
+          ]
+        }
+      ],
+      "xp": 1800,
+      "rbe": 4207,
+      "dinheiro_estouros": 1678.5,
+      "dinheiro_total": 1830.5,
+      "ameacas": [
+        "black",
+        "white",
+        "fortified",
+        "moab",
+        "ceramic",
+        "regrow"
+      ],
+      "duracao_s": 20.5559,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 53,
+      "texto": "120 Rosa Camo, 3 MOAB Fortificado",
+      "baloes": [
+        {
+          "id": "pink",
+          "qtd": 120,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 3,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 1890,
+      "rbe": 3168,
+      "dinheiro_estouros": 871.5,
+      "dinheiro_total": 1024.5,
+      "ameacas": [
+        "camo",
+        "fortified",
+        "black",
+        "white",
+        "moab"
+      ],
+      "duracao_s": 35,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 54,
+      "texto": "35 Preto Regenerador, 1 MOAB, 1 BFB",
+      "baloes": [
+        {
+          "id": "black",
+          "qtd": 35,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 1,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 1,
+          "props": []
+        }
+      ],
+      "xp": 1980,
+      "rbe": 4165,
+      "dinheiro_estouros": 1145.5,
+      "dinheiro_total": 1299.5,
+      "ameacas": [
+        "regrow",
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "duracao_s": 19.414,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 55,
+      "texto": "20 Cerâmica, 25 Cerâmica Camo, 1 MOAB Fortificado",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 20,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 25,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 1,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 2070,
+      "rbe": 5536,
+      "dinheiro_estouros": 2328,
+      "dinheiro_total": 2483,
+      "ameacas": [
+        "black",
+        "white",
+        "ceramic",
+        "camo",
+        "fortified",
+        "moab"
+      ],
+      "duracao_s": 29.7833,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 56,
+      "texto": "40 Roxo Camo Regenerador, 5 MOAB",
+      "baloes": [
+        {
+          "id": "purple",
+          "qtd": 40,
+          "props": [
+            "camo",
+            "regrow"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 5,
+          "props": []
+        }
+      ],
+      "xp": 2160,
+      "rbe": 3520,
+      "dinheiro_estouros": 1172.5,
+      "dinheiro_total": 1328.5,
+      "ameacas": [
+        "camo",
+        "regrow",
+        "purple",
+        "black",
+        "white",
+        "moab"
+      ],
+      "duracao_s": 20.1791,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 57,
+      "texto": "2 MOAB Fortificado, 25 Cerâmica, 1 BFB",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 2,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 25,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 1,
+          "props": []
+        }
+      ],
+      "xp": 2250,
+      "rbe": 7476,
+      "dinheiro_estouros": 2331,
+      "dinheiro_total": 2488,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "ceramic",
+        "bfb"
+      ],
+      "duracao_s": 26.2283,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 58,
+      "texto": "15 Cerâmica, 10 MOAB, 10 Cerâmica Regenerador Fortificado",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 15,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 10,
+          "props": [
+            "regrow",
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 2340,
+      "rbe": 8860,
+      "dinheiro_estouros": 3092.5,
+      "dinheiro_total": 3250.5,
+      "ameacas": [
+        "black",
+        "white",
+        "ceramic",
+        "moab",
+        "fortified",
+        "regrow"
+      ],
+      "duracao_s": 43.9833,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 59,
+      "texto": "20 Cerâmica Camo Fortificado, 50 Chumbo Camo Regenerador, 25 Arco-Íris",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 20,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        },
+        {
+          "id": "lead",
+          "qtd": 50,
+          "props": [
+            "camo",
+            "regrow"
+          ]
+        },
+        {
+          "id": "rainbow",
+          "qtd": 25,
+          "props": []
+        }
+      ],
+      "xp": 2430,
+      "rbe": 4605,
+      "dinheiro_estouros": 2112.5,
+      "dinheiro_total": 2271.5,
+      "ameacas": [
+        "camo",
+        "fortified",
+        "black",
+        "white",
+        "ceramic",
+        "regrow",
+        "lead"
+      ],
+      "duracao_s": 26.16,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 60,
+      "texto": "1 BFB Fortificado",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 1,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 2520,
+      "rbe": 4824,
+      "dinheiro_estouros": 762.5,
+      "dinheiro_total": 922.5,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "duracao_s": 1,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 61,
+      "texto": "50 Zebra Regenerador, 15 MOAB, 15 Chumbo Fortificado",
+      "baloes": [
+        {
+          "id": "zebra",
+          "qtd": 50,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 15,
+          "props": []
+        },
+        {
+          "id": "lead",
+          "qtd": 15,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 2610,
+      "rbe": 10780,
+      "dinheiro_estouros": 1442,
+      "dinheiro_total": 1603,
+      "ameacas": [
+        "regrow",
+        "black",
+        "white",
+        "moab",
+        "fortified",
+        "lead"
+      ],
+      "duracao_s": 24.3733,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 62,
+      "texto": "250 Roxo, 5 MOAB Fortificado, 2 BFB, 15 Chumbo Camo Regenerador Fortificado",
+      "baloes": [
+        {
+          "id": "purple",
+          "qtd": 250,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 5,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 2,
+          "props": []
+        },
+        {
+          "id": "lead",
+          "qtd": 15,
+          "props": [
+            "camo",
+            "regrow",
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 2700,
+      "rbe": 13748,
+      "dinheiro_estouros": 1610,
+      "dinheiro_total": 1772,
+      "ameacas": [
+        "purple",
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "camo",
+        "regrow",
+        "lead"
+      ],
+      "duracao_s": 48.294,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 63,
+      "texto": "30 Cerâmica Fortificado, 40 Cerâmica, 40 Cerâmica Camo, 5 MOAB",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 30,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 40,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 40,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 5,
+          "props": []
+        }
+      ],
+      "xp": 2790,
+      "rbe": 14820,
+      "dinheiro_estouros": 2471,
+      "dinheiro_total": 2634,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "ceramic",
+        "camo",
+        "moab"
+      ],
+      "duracao_s": 42.254,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 64,
+      "texto": "6 MOAB Fortificado, 2 BFB",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 6,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 2,
+          "props": []
+        }
+      ],
+      "xp": 2880,
+      "rbe": 11464,
+      "dinheiro_estouros": 1067.2,
+      "dinheiro_total": 1231.2,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "duracao_s": 9.53,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 65,
+      "texto": "3 BFB, 70 Arco-Íris, 50 Cerâmica Fortificado, 3 MOAB Fortificado",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 3,
+          "props": []
+        },
+        {
+          "id": "rainbow",
+          "qtd": 70,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 50,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 3,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 2970,
+      "rbe": 21050,
+      "dinheiro_estouros": 2751.6,
+      "dinheiro_total": 2916.6,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "fortified",
+        "ceramic"
+      ],
+      "duracao_s": 40.659,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 66,
+      "texto": "3 BFB, 6 MOAB",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 3,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 6,
+          "props": []
+        }
+      ],
+      "xp": 3060,
+      "rbe": 13188,
+      "dinheiro_estouros": 1372.2,
+      "dinheiro_total": 1538.2,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "duracao_s": 23.75,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 67,
+      "texto": "4 MOAB Fortificado, 20 Cerâmica Camo Regenerador Fortificado, 6 MOAB",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 4,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 20,
+          "props": [
+            "camo",
+            "regrow",
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 6,
+          "props": []
+        }
+      ],
+      "xp": 3150,
+      "rbe": 9400,
+      "dinheiro_estouros": 1142,
+      "dinheiro_total": 1309,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "camo",
+        "regrow",
+        "ceramic"
+      ],
+      "duracao_s": 26.4381,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 68,
+      "texto": "4 MOAB, 1 BFB Fortificado",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 4,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 1,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 3240,
+      "rbe": 7288,
+      "dinheiro_estouros": 609.8,
+      "dinheiro_total": 777.8,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "fortified",
+        "bfb"
+      ],
+      "duracao_s": 8.4417,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 69,
+      "texto": "40 Roxo Camo Regenerador, 40 Preto Camo Regenerador, 50 Cerâmica Camo",
+      "baloes": [
+        {
+          "id": "purple",
+          "qtd": 40,
+          "props": [
+            "camo",
+            "regrow"
+          ]
+        },
+        {
+          "id": "black",
+          "qtd": 40,
+          "props": [
+            "camo",
+            "regrow"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 50,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 3330,
+      "rbe": 6080,
+      "dinheiro_estouros": 1126,
+      "dinheiro_total": 1295,
+      "ameacas": [
+        "camo",
+        "regrow",
+        "purple",
+        "black",
+        "white",
+        "ceramic"
+      ],
+      "duracao_s": 42.13,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 70,
+      "texto": "200 Arco-Íris, 6 MOAB Fortificado",
+      "baloes": [
+        {
+          "id": "rainbow",
+          "qtd": 200,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 6,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 3420,
+      "rbe": 14536,
+      "dinheiro_estouros": 2337.2,
+      "dinheiro_total": 2507.2,
+      "ameacas": [
+        "black",
+        "white",
+        "fortified",
+        "moab"
+      ],
+      "duracao_s": 30,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 71,
+      "texto": "30 Cerâmica Regenerador Fortificado, 10 MOAB Fortificado",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 30,
+          "props": [
+            "regrow",
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 10,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 3510,
+      "rbe": 11980,
+      "dinheiro_estouros": 1332,
+      "dinheiro_total": 1503,
+      "ameacas": [
+        "fortified",
+        "regrow",
+        "black",
+        "white",
+        "ceramic",
+        "moab"
+      ],
+      "duracao_s": 16.55,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 72,
+      "texto": "38 Cerâmica Fortificado, 1 BFB, 1 BFB Fortificado",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 38,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 1,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 1,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 3600,
+      "rbe": 12320,
+      "dinheiro_estouros": 1332,
+      "dinheiro_total": 1504,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "ceramic",
+        "moab",
+        "bfb"
+      ],
+      "duracao_s": 21.698,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 73,
+      "texto": "8 MOAB Fortificado, 2 BFB Fortificado",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 8,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 2,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 3690,
+      "rbe": 16496,
+      "dinheiro_estouros": 1219.6,
+      "dinheiro_total": 1392.6,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "duracao_s": 26.9543,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 74,
+      "texto": "100 Preto Regenerador, 25 Cerâmica Camo Regenerador Fortificado, 1 BFB Fortificado",
+      "baloes": [
+        {
+          "id": "black",
+          "qtd": 100,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 25,
+          "props": [
+            "camo",
+            "regrow",
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 1,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 3780,
+      "rbe": 8774,
+      "dinheiro_estouros": 1000,
+      "dinheiro_total": 1174,
+      "ameacas": [
+        "regrow",
+        "black",
+        "camo",
+        "fortified",
+        "white",
+        "ceramic",
+        "moab",
+        "bfb"
+      ],
+      "duracao_s": 31.44,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 75,
+      "texto": "6 BFB, 50 Chumbo, 14 Chumbo Fortificado, 4 MOAB Fortificado, 2 BFB Fortificado",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 6,
+          "props": []
+        },
+        {
+          "id": "lead",
+          "qtd": 50,
+          "props": []
+        },
+        {
+          "id": "lead",
+          "qtd": 14,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 4,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 2,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 3870,
+      "rbe": 33570,
+      "dinheiro_estouros": 3039.2,
+      "dinheiro_total": 3214.2,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "lead",
+        "fortified"
+      ],
+      "duracao_s": 22.5875,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 76,
+      "texto": "10 BFB",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 10,
+          "props": []
+        }
+      ],
+      "xp": 3960,
+      "rbe": 31640,
+      "dinheiro_estouros": 3050,
+      "dinheiro_total": 3226,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "duracao_s": 10,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 77,
+      "texto": "11 MOAB Fortificado, 5 BFB Fortificado",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 11,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 5,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 4050,
+      "rbe": 33536,
+      "dinheiro_estouros": 2363.2,
+      "dinheiro_total": 2540.2,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "duracao_s": 58.9208,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 78,
+      "texto": "150 Zebra, 60 Cerâmica Fortificado, 1 BFB Fortificado, 80 Roxo, 72 Cerâmica Camo",
+      "baloes": [
+        {
+          "id": "zebra",
+          "qtd": 150,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 60,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 1,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "purple",
+          "qtd": 80,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 72,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 4140,
+      "rbe": 23482,
+      "dinheiro_estouros": 3679,
+      "dinheiro_total": 3857,
+      "ameacas": [
+        "black",
+        "white",
+        "fortified",
+        "ceramic",
+        "moab",
+        "bfb",
+        "purple",
+        "camo"
+      ],
+      "duracao_s": 79.4,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 79,
+      "texto": "500 Arco-Íris Camo, 4 BFB Fortificado, 1 ZOMG",
+      "baloes": [
+        {
+          "id": "rainbow",
+          "qtd": 500,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 4,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 1,
+          "props": []
+        }
+      ],
+      "xp": 4230,
+      "rbe": 59452,
+      "dinheiro_estouros": 7140.2,
+      "dinheiro_total": 7319.2,
+      "ameacas": [
+        "camo",
+        "black",
+        "white",
+        "fortified",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "duracao_s": 60,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 80,
+      "texto": "2 ZOMG",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 2,
+          "props": []
+        }
+      ],
+      "xp": 4320,
+      "rbe": 33312,
+      "dinheiro_estouros": 2440.4,
+      "dinheiro_total": 2620.4,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "duracao_s": 20,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 81,
+      "texto": "15 BFB, 20 MOAB Fortificado",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 15,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 20,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 4410,
+      "rbe": 57670,
+      "dinheiro_estouros": 6099,
+      "dinheiro_total": 6280,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "fortified"
+      ],
+      "duracao_s": 26.47,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 82,
+      "texto": "15 BFB, 8 BFB Fortificado, 1 ZOMG",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 15,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 8,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 1,
+          "props": []
+        }
+      ],
+      "xp": 4500,
+      "rbe": 95816,
+      "dinheiro_estouros": 8235.2,
+      "dinheiro_total": 8417.2,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "fortified",
+        "zomg"
+      ],
+      "duracao_s": 37.55,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 83,
+      "texto": "40 Cerâmica Camo, 40 Cerâmica Regenerador, 40 Cerâmica Camo Regenerador Fortificado, 20 MOAB Fortificado",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 40,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 40,
+          "props": [
+            "regrow"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 40,
+          "props": [
+            "camo",
+            "regrow",
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 20,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 4590,
+      "rbe": 29280,
+      "dinheiro_estouros": 3804,
+      "dinheiro_total": 3987,
+      "ameacas": [
+        "camo",
+        "black",
+        "white",
+        "super_ceramic",
+        "regrow",
+        "fortified",
+        "moab"
+      ],
+      "duracao_s": 60.2,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 84,
+      "texto": "50 MOAB, 15 BFB Fortificado",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 50,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 15,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 4680,
+      "rbe": 103720,
+      "dinheiro_estouros": 8385,
+      "dinheiro_total": 8569,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "fortified",
+        "bfb"
+      ],
+      "duracao_s": 35,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 85,
+      "texto": "3 ZOMG",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 3,
+          "props": []
+        }
+      ],
+      "xp": 4770,
+      "rbe": 46056,
+      "dinheiro_estouros": 3660.6,
+      "dinheiro_total": 3845.6,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "duracao_s": 10,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 86,
+      "texto": "8 BFB Fortificado",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 8,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 4860,
+      "rbe": 43264,
+      "dinheiro_estouros": 1220,
+      "dinheiro_total": 1406,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "duracao_s": 20.85,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 87,
+      "texto": "5 ZOMG",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 5,
+          "props": []
+        }
+      ],
+      "xp": 4950,
+      "rbe": 78760,
+      "dinheiro_estouros": 3050.5,
+      "dinheiro_total": 3237.5,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "duracao_s": 10,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 88,
+      "texto": "12 BFB, 15 MOAB Fortificado, 3 DDT Camo",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 12,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 15,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 3,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 5040,
+      "rbe": 50784,
+      "dinheiro_estouros": 2515.8,
+      "dinheiro_total": 2703.8,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "fortified",
+        "camo",
+        "lead",
+        "ddt"
+      ],
+      "duracao_s": 13.05,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 89,
+      "texto": "15 MOAB Fortificado, 12 BFB Fortificado",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 15,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 12,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 5130,
+      "rbe": 81816,
+      "dinheiro_estouros": 2401.5,
+      "dinheiro_total": 2590.5,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "duracao_s": 18.15,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 90,
+      "texto": "50 Cerâmica Regenerador Fortificado, 4 DDT Camo",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 50,
+          "props": [
+            "regrow",
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 4,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 5220,
+      "rbe": 9408,
+      "dinheiro_estouros": 627.4,
+      "dinheiro_total": 817.4,
+      "ameacas": [
+        "fortified",
+        "regrow",
+        "black",
+        "white",
+        "super_ceramic",
+        "camo",
+        "lead",
+        "moab",
+        "ddt"
+      ],
+      "duracao_s": 11.9,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 91,
+      "texto": "100 Cerâmica Fortificado, 15 BFB Fortificado",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 100,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 15,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 5310,
+      "rbe": 98420,
+      "dinheiro_estouros": 3237.5,
+      "dinheiro_total": 3428.5,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "super_ceramic",
+        "moab",
+        "bfb"
+      ],
+      "duracao_s": 30,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 92,
+      "texto": "50 MOAB Fortificado, 4 ZOMG, 4 DDT Camo",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 50,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 4,
+          "props": []
+        },
+        {
+          "id": "ddt",
+          "qtd": 4,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 5400,
+      "rbe": 120480,
+      "dinheiro_estouros": 4497.8,
+      "dinheiro_total": 4689.8,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "camo",
+        "lead",
+        "ddt"
+      ],
+      "duracao_s": 35,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 93,
+      "texto": "17 BFB Fortificado, 7 DDT Camo Fortificado",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 17,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 7,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 5490,
+      "rbe": 109716,
+      "dinheiro_estouros": 2859.2,
+      "dinheiro_total": 3052.2,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "camo",
+        "lead",
+        "ddt"
+      ],
+      "duracao_s": 20,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 94,
+      "texto": "25 BFB, 8 ZOMG",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 25,
+          "props": []
+        },
+        {
+          "id": "zomg",
+          "qtd": 8,
+          "props": []
+        }
+      ],
+      "xp": 5580,
+      "rbe": 212416,
+      "dinheiro_estouros": 8693.3,
+      "dinheiro_total": 8887.3,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "duracao_s": 15,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 95,
+      "texto": "500 Roxo Camo Regenerador, 30 DDT Camo, 30 MOAB Fortificado",
+      "baloes": [
+        {
+          "id": "purple",
+          "qtd": 500,
+          "props": [
+            "camo",
+            "regrow"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 30,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 30,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 5670,
+      "rbe": 57720,
+      "dinheiro_estouros": 2586,
+      "dinheiro_total": 2781,
+      "ameacas": [
+        "camo",
+        "regrow",
+        "purple",
+        "lead",
+        "moab",
+        "ddt",
+        "fortified",
+        "black",
+        "white"
+      ],
+      "duracao_s": 40.81,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 96,
+      "texto": "20 BFB Fortificado, 20 MOAB Fortificado, 11 ZOMG, 10 DDT Camo",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 20,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 20,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 11,
+          "props": []
+        },
+        {
+          "id": "ddt",
+          "qtd": 10,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 5760,
+      "rbe": 342032,
+      "dinheiro_estouros": 10904.1,
+      "dinheiro_total": 11100.1,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "camo",
+        "lead",
+        "ddt"
+      ],
+      "duracao_s": 32.12,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 97,
+      "texto": "2 ZOMG Fortificado, 8 DDT Camo Fortificado",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 2,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 8,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 5850,
+      "rbe": 82656,
+      "dinheiro_estouros": 1525,
+      "dinheiro_total": 1722,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "camo",
+        "lead",
+        "ddt"
+      ],
+      "duracao_s": 4.23,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 98,
+      "texto": "11 ZOMG, 20 BFB Fortificado",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 11,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 20,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 5940,
+      "rbe": 320032,
+      "dinheiro_estouros": 9761.1,
+      "dinheiro_total": 9959.1,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "fortified"
+      ],
+      "duracao_s": 20,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 99,
+      "texto": "30 MOAB, 9 DDT Camo Fortificado, 1 BAD",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 30,
+          "props": []
+        },
+        {
+          "id": "ddt",
+          "qtd": 9,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        },
+        {
+          "id": "bad",
+          "qtd": 1,
+          "props": []
+        }
+      ],
+      "xp": 6030,
+      "rbe": 97360,
+      "dinheiro_estouros": 2820.5,
+      "dinheiro_total": 3019.5,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "camo",
+        "fortified",
+        "lead",
+        "ddt",
+        "bfb",
+        "zomg",
+        "bad"
+      ],
+      "duracao_s": 19.28,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 100,
+      "texto": "1 BAD Fortificado",
+      "baloes": [
+        {
+          "id": "bad",
+          "qtd": 1,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 6120,
+      "rbe": 133280,
+      "dinheiro_estouros": 1334.6,
+      "dinheiro_total": 1534.6,
+      "ameacas": [
+        "camo",
+        "fortified",
+        "lead",
+        "moab",
+        "bfb",
+        "zomg",
+        "ddt",
+        "bad"
+      ],
+      "duracao_s": 0.1,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 101,
+      "texto": "225 Roxo Camo, 225 Chumbo Fortificado, 10 BFB Fortificado, 50 Cerâmica Fortificado",
+      "baloes": [
+        {
+          "id": "purple",
+          "qtd": 225,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "lead",
+          "qtd": 225,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 10,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 50,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 6210,
+      "rbe": 73980,
+      "dinheiro_estouros": 1146.25,
+      "dinheiro_total": 1347.3,
+      "ameacas": [
+        "camo",
+        "purple",
+        "fortified",
+        "lead",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "super_ceramic"
+      ],
+      "duracao_s": 9.5,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 102,
+      "texto": "10 ZOMG, 30 DDT Camo",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 10,
+          "props": []
+        },
+        {
+          "id": "ddt",
+          "qtd": 30,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 6300,
+      "rbe": 219680,
+      "dinheiro_estouros": 3622,
+      "dinheiro_total": 3824,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "camo",
+        "lead",
+        "ddt"
+      ],
+      "duracao_s": 46.5,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 103,
+      "texto": "10 ZOMG Fortificado, 100 MOAB, 18 DDT Camo Fortificado, 50 MOAB Fortificado",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 10,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 100,
+          "props": []
+        },
+        {
+          "id": "ddt",
+          "qtd": 18,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 50,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 6390,
+      "rbe": 538256,
+      "dinheiro_estouros": 6250.9,
+      "dinheiro_total": 6453.9,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "camo",
+        "lead",
+        "ddt"
+      ],
+      "duracao_s": 19,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 104,
+      "texto": "100 Chumbo Fortificado, 50 BFB, 75 MOAB, 100 Roxo, 100 Cerâmica, 28 BFB Fortificado, 25 MOAB Fortificado",
+      "baloes": [
+        {
+          "id": "lead",
+          "qtd": 100,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 50,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 75,
+          "props": []
+        },
+        {
+          "id": "purple",
+          "qtd": 100,
+          "props": []
+        },
+        {
+          "id": "ceramic",
+          "qtd": 100,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 28,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 25,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 6480,
+      "rbe": 447744,
+      "dinheiro_estouros": 8392.5,
+      "dinheiro_total": 8596.5,
+      "ameacas": [
+        "fortified",
+        "lead",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "purple",
+        "super_ceramic"
+      ],
+      "duracao_s": 22,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 105,
+      "texto": "100 Cerâmica, 25 Chumbo Fortificado, 22 BFB Fortificado, 300 Cerâmica Fortificado",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 100,
+          "props": []
+        },
+        {
+          "id": "lead",
+          "qtd": 25,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 22,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 300,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 6570,
+      "rbe": 199406,
+      "dinheiro_estouros": 3586.25,
+      "dinheiro_total": 3791.3,
+      "ameacas": [
+        "black",
+        "white",
+        "super_ceramic",
+        "fortified",
+        "lead",
+        "moab",
+        "bfb"
+      ],
+      "duracao_s": 9,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 106,
+      "texto": "1 BAD, 81 DDT Camo, 12 DDT Camo Fortificado",
+      "baloes": [
+        {
+          "id": "bad",
+          "qtd": 1,
+          "props": []
+        },
+        {
+          "id": "ddt",
+          "qtd": 81,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 12,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 6660,
+      "rbe": 179136,
+      "dinheiro_estouros": 2438.95,
+      "dinheiro_total": 2645,
+      "ameacas": [
+        "camo",
+        "lead",
+        "moab",
+        "bfb",
+        "zomg",
+        "ddt",
+        "bad",
+        "fortified"
+      ],
+      "duracao_s": 33.5,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 107,
+      "texto": "25 DDT Camo Fortificado, 111 Roxo Camo, 10 ZOMG Fortificado",
+      "baloes": [
+        {
+          "id": "ddt",
+          "qtd": 25,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        },
+        {
+          "id": "purple",
+          "qtd": 111,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 10,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 6750,
+      "rbe": 480386,
+      "dinheiro_estouros": 3560.05,
+      "dinheiro_total": 3767.1,
+      "ameacas": [
+        "camo",
+        "fortified",
+        "lead",
+        "moab",
+        "ddt",
+        "purple",
+        "black",
+        "white",
+        "bfb",
+        "zomg"
+      ],
+      "duracao_s": 10,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 108,
+      "texto": "13 ZOMG, 12 ZOMG Fortificado",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 13,
+          "props": []
+        },
+        {
+          "id": "zomg",
+          "qtd": 12,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 6840,
+      "rbe": 820880,
+      "dinheiro_estouros": 7626.25,
+      "dinheiro_total": 7834.3,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "fortified"
+      ],
+      "duracao_s": 24,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 109,
+      "texto": "30 ZOMG, 15 Roxo, 15 BFB Fortificado, 15 DDT Camo, 15 MOAB Fortificado",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 30,
+          "props": []
+        },
+        {
+          "id": "purple",
+          "qtd": 15,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 15,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 15,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 15,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 6930,
+      "rbe": 833580,
+      "dinheiro_estouros": 10871.25,
+      "dinheiro_total": 11080.3,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "purple",
+        "fortified",
+        "camo",
+        "lead",
+        "ddt"
+      ],
+      "duracao_s": 18,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 110,
+      "texto": "42 DDT Camo Fortificado, 40 BFB",
+      "baloes": [
+        {
+          "id": "ddt",
+          "qtd": 42,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 40,
+          "props": []
+        }
+      ],
+      "xp": 7020,
+      "rbe": 242864,
+      "dinheiro_estouros": 3850.1,
+      "dinheiro_total": 4060.1,
+      "ameacas": [
+        "camo",
+        "fortified",
+        "lead",
+        "moab",
+        "ddt",
+        "black",
+        "white",
+        "bfb"
+      ],
+      "duracao_s": 36,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 111,
+      "texto": "21 ZOMG, 9 ZOMG Fortificado, 33 DDT Camo",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 21,
+          "props": []
+        },
+        {
+          "id": "zomg",
+          "qtd": 9,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 33,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 7110,
+      "rbe": 960336,
+      "dinheiro_estouros": 9780.15,
+      "dinheiro_total": 9991.2,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "fortified",
+        "camo",
+        "lead",
+        "ddt"
+      ],
+      "duracao_s": 18.5,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 112,
+      "texto": "12 BFB Fortificado, 21 DDT Camo Fortificado, 1 BAD",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 12,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 21,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        },
+        {
+          "id": "bad",
+          "qtd": 1,
+          "props": []
+        }
+      ],
+      "xp": 7200,
+      "rbe": 232848,
+      "dinheiro_estouros": 1982.35,
+      "dinheiro_total": 2194.4,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "camo",
+        "lead",
+        "ddt",
+        "zomg",
+        "bad"
+      ],
+      "duracao_s": 20,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 113,
+      "texto": "50 MOAB Fortificado, 20 BFB Fortificado, 42 Cerâmica Camo, 42 Cerâmica Fortificado",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 50,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 20,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 42,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "ceramic",
+          "qtd": 42,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 7290,
+      "rbe": 238792,
+      "dinheiro_estouros": 2876.5,
+      "dinheiro_total": 3089.5,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "camo",
+        "super_ceramic"
+      ],
+      "duracao_s": 21.5,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 114,
+      "texto": "60 MOAB Fortificado, 15 DDT Camo Fortificado, 20 BFB Fortificado, 8 ZOMG Fortificado",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 60,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 15,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 20,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 8,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 7380,
+      "rbe": 682496,
+      "dinheiro_estouros": 5394.15,
+      "dinheiro_total": 5608.2,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "camo",
+        "lead",
+        "ddt",
+        "bfb",
+        "zomg"
+      ],
+      "duracao_s": 30,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 115,
+      "texto": "16 ZOMG, 30 DDT Camo, 30 BFB, 90 MOAB",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 16,
+          "props": []
+        },
+        {
+          "id": "ddt",
+          "qtd": 30,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 30,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 90,
+          "props": []
+        }
+      ],
+      "xp": 7470,
+      "rbe": 640162,
+      "dinheiro_estouros": 9454.3,
+      "dinheiro_total": 9669.3,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "camo",
+        "lead",
+        "ddt"
+      ],
+      "duracao_s": 30,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 116,
+      "texto": "16 ZOMG, 18 BFB, 400 Roxo Camo",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 16,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 18,
+          "props": []
+        },
+        {
+          "id": "purple",
+          "qtd": 400,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 7560,
+      "rbe": 503016,
+      "dinheiro_estouros": 6373.3,
+      "dinheiro_total": 6589.3,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "camo",
+        "purple"
+      ],
+      "duracao_s": 15,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 117,
+      "texto": "250 Cerâmica Camo Fortificado, 27 DDT Camo, 18 DDT Camo Fortificado",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 250,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 27,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 18,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 7650,
+      "rbe": 105260,
+      "dinheiro_estouros": 2044.75,
+      "dinheiro_total": 2261.8,
+      "ameacas": [
+        "camo",
+        "fortified",
+        "black",
+        "white",
+        "super_ceramic",
+        "lead",
+        "moab",
+        "ddt"
+      ],
+      "duracao_s": 14,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 118,
+      "texto": "12 ZOMG Fortificado, 30 MOAB, 1 BAD",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 12,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 30,
+          "props": []
+        },
+        {
+          "id": "bad",
+          "qtd": 1,
+          "props": []
+        }
+      ],
+      "xp": 7740,
+      "rbe": 776544,
+      "dinheiro_estouros": 4899.4,
+      "dinheiro_total": 5117.4,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "camo",
+        "lead",
+        "ddt",
+        "bad"
+      ],
+      "duracao_s": 21,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 119,
+      "texto": "12 ZOMG Fortificado, 12 BFB Fortificado, 24 MOAB Fortificado",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 12,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 12,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 24,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 7830,
+      "rbe": 806328,
+      "dinheiro_estouros": 5032.8,
+      "dinheiro_total": 5251.8,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "duracao_s": 51,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 120,
+      "texto": "2 BAD, 1 BAD Fortificado",
+      "baloes": [
+        {
+          "id": "bad",
+          "qtd": 2,
+          "props": []
+        },
+        {
+          "id": "bad",
+          "qtd": 1,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 7920,
+      "rbe": 432480,
+      "dinheiro_estouros": 2001.9,
+      "dinheiro_total": 2221.9,
+      "ameacas": [
+        "camo",
+        "lead",
+        "moab",
+        "bfb",
+        "zomg",
+        "ddt",
+        "bad",
+        "fortified"
+      ],
+      "duracao_s": 26,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 121,
+      "texto": "21 BFB, 42 MOAB, 9 ZOMG",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 21,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 42,
+          "props": []
+        },
+        {
+          "id": "zomg",
+          "qtd": 9,
+          "props": []
+        }
+      ],
+      "xp": 8010,
+      "rbe": 391695,
+      "dinheiro_estouros": 4117.44,
+      "dinheiro_total": 4338.4,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "duracao_s": 15,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 122,
+      "texto": "60 BFB, 100 MOAB, 225 Chumbo Camo Fortificado",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 60,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 100,
+          "props": []
+        },
+        {
+          "id": "lead",
+          "qtd": 225,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 8100,
+      "rbe": 369730,
+      "dinheiro_estouros": 5247,
+      "dinheiro_total": 5469,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "camo",
+        "fortified",
+        "lead"
+      ],
+      "duracao_s": 20,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 123,
+      "texto": "100 DDT Camo Fortificado, 200 MOAB Fortificado",
+      "baloes": [
+        {
+          "id": "ddt",
+          "qtd": 100,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 200,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 8190,
+      "rbe": 561600,
+      "dinheiro_estouros": 4572,
+      "dinheiro_total": 4795,
+      "ameacas": [
+        "camo",
+        "fortified",
+        "lead",
+        "moab",
+        "ddt",
+        "black",
+        "white"
+      ],
+      "duracao_s": 40,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 124,
+      "texto": "22 ZOMG",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 22,
+          "props": []
+        }
+      ],
+      "xp": 8280,
+      "rbe": 667744,
+      "dinheiro_estouros": 5368.88,
+      "dinheiro_total": 5592.9,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "duracao_s": 30,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 125,
+      "texto": "63 DDT Camo Fortificado, 66 BFB Fortificado, 81 MOAB Fortificado",
+      "baloes": [
+        {
+          "id": "ddt",
+          "qtd": 63,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 66,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 81,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 8370,
+      "rbe": 981096,
+      "dinheiro_estouros": 6220.56,
+      "dinheiro_total": 6445.6,
+      "ameacas": [
+        "camo",
+        "fortified",
+        "lead",
+        "moab",
+        "ddt",
+        "black",
+        "white",
+        "bfb"
+      ],
+      "duracao_s": 40,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 126,
+      "texto": "3 Cerâmica Camo Regenerador Fortificado, 198 DDT Camo",
+      "baloes": [
+        {
+          "id": "ceramic",
+          "qtd": 3,
+          "props": [
+            "camo",
+            "regrow",
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 198,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 8460,
+      "rbe": 283920,
+      "dinheiro_estouros": 3028.92,
+      "dinheiro_total": 3254.9,
+      "ameacas": [
+        "camo",
+        "fortified",
+        "regrow",
+        "black",
+        "white",
+        "super_ceramic",
+        "lead",
+        "moab",
+        "ddt"
+      ],
+      "duracao_s": 27,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 127,
+      "texto": "48 MOAB, 18 BFB Fortificado",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 48,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 18,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 8550,
+      "rbe": 243900,
+      "dinheiro_estouros": 1829.52,
+      "dinheiro_total": 2056.5,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "fortified",
+        "bfb"
+      ],
+      "duracao_s": 14,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 128,
+      "texto": "9 ZOMG, 200 Arco-Íris Camo, 30 BFB",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 9,
+          "props": []
+        },
+        {
+          "id": "rainbow",
+          "qtd": 200,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 30,
+          "props": []
+        }
+      ],
+      "xp": 8640,
+      "rbe": 505408,
+      "dinheiro_estouros": 4090.36,
+      "dinheiro_total": 4318.4,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "camo"
+      ],
+      "duracao_s": 28,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 129,
+      "texto": "7 ZOMG Fortificado, 48 DDT Camo, 9 DDT Camo Fortificado, 7 ZOMG",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 7,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 48,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 9,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 7,
+          "props": []
+        }
+      ],
+      "xp": 8730,
+      "rbe": 897412,
+      "dinheiro_estouros": 4285.24,
+      "dinheiro_total": 4514.2,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "camo",
+        "lead",
+        "ddt"
+      ],
+      "duracao_s": 28,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 130,
+      "texto": "36 MOAB, 54 MOAB Fortificado, 27 DDT Camo Fortificado, 21 DDT Camo, 24 BFB",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 36,
+          "props": []
+        },
+        {
+          "id": "moab",
+          "qtd": 54,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 27,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 21,
+          "props": [
+            "camo"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 24,
+          "props": []
+        }
+      ],
+      "xp": 8820,
+      "rbe": 414888,
+      "dinheiro_estouros": 3567.12,
+      "dinheiro_total": 3797.1,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "fortified",
+        "camo",
+        "lead",
+        "ddt",
+        "bfb"
+      ],
+      "duracao_s": 40,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 131,
+      "texto": "3 BAD",
+      "baloes": [
+        {
+          "id": "bad",
+          "qtd": 3,
+          "props": []
+        }
+      ],
+      "xp": 8910,
+      "rbe": 479700,
+      "dinheiro_estouros": 1601.52,
+      "dinheiro_total": 1832.5,
+      "ameacas": [
+        "camo",
+        "lead",
+        "moab",
+        "bfb",
+        "zomg",
+        "ddt",
+        "bad"
+      ],
+      "duracao_s": 21,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 132,
+      "texto": "18 ZOMG, 6 ZOMG Fortificado, 54 DDT Camo",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 18,
+          "props": []
+        },
+        {
+          "id": "zomg",
+          "qtd": 6,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 54,
+          "props": [
+            "camo"
+          ]
+        }
+      ],
+      "xp": 9000,
+      "rbe": 1364256,
+      "dinheiro_estouros": 6679.92,
+      "dinheiro_total": 6911.9,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "fortified",
+        "camo",
+        "lead",
+        "ddt"
+      ],
+      "duracao_s": 38,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 133,
+      "texto": "30 MOAB Fortificado, 12 BFB Fortificado, 4 ZOMG Fortificado, 27 MOAB, 27 BFB, 9 ZOMG",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 30,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 12,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "zomg",
+          "qtd": 4,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 27,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 27,
+          "props": []
+        },
+        {
+          "id": "zomg",
+          "qtd": 9,
+          "props": []
+        }
+      ],
+      "xp": 9090,
+      "rbe": 1190997,
+      "dinheiro_estouros": 6420.2,
+      "dinheiro_total": 6653.2,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg"
+      ],
+      "duracao_s": 37,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 134,
+      "texto": "26 BFB Fortificado, 20 BFB",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 26,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bfb",
+          "qtd": 20,
+          "props": []
+        }
+      ],
+      "xp": 9180,
+      "rbe": 517808,
+      "dinheiro_estouros": 2806,
+      "dinheiro_total": 3040,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb"
+      ],
+      "duracao_s": 24.01,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 135,
+      "texto": "18 ZOMG Fortificado, 27 DDT Camo Fortificado",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 18,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "ddt",
+          "qtd": 27,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 9270,
+      "rbe": 1783080,
+      "dinheiro_estouros": 4804.2,
+      "dinheiro_total": 5039.2,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "camo",
+        "lead",
+        "ddt"
+      ],
+      "duracao_s": 24.4,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 136,
+      "texto": "96 MOAB, 24 BFB Fortificado",
+      "baloes": [
+        {
+          "id": "moab",
+          "qtd": 96,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 24,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 9360,
+      "rbe": 476544,
+      "dinheiro_estouros": 2927.04,
+      "dinheiro_total": 3163,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "fortified",
+        "bfb"
+      ],
+      "duracao_s": 45,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 137,
+      "texto": "9 ZOMG Fortificado, 1 BAD, 12 BFB Fortificado, 24 MOAB Fortificado",
+      "baloes": [
+        {
+          "id": "zomg",
+          "qtd": 9,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bad",
+          "qtd": 1,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 12,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "moab",
+          "qtd": 24,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 9450,
+      "rbe": 1334052,
+      "dinheiro_estouros": 3827.96,
+      "dinheiro_total": 4065,
+      "ameacas": [
+        "fortified",
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "zomg",
+        "camo",
+        "lead",
+        "ddt",
+        "bad"
+      ],
+      "duracao_s": 8.1,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 138,
+      "texto": "1 BAD, 138 DDT Camo Fortificado",
+      "baloes": [
+        {
+          "id": "bad",
+          "qtd": 1,
+          "props": []
+        },
+        {
+          "id": "ddt",
+          "qtd": 138,
+          "props": [
+            "camo",
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 9540,
+      "rbe": 792696,
+      "dinheiro_estouros": 2636.96,
+      "dinheiro_total": 2875,
+      "ameacas": [
+        "camo",
+        "lead",
+        "moab",
+        "bfb",
+        "zomg",
+        "ddt",
+        "bad",
+        "fortified"
+      ],
+      "duracao_s": 40,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 139,
+      "texto": "181 BFB, 72 BFB Fortificado",
+      "baloes": [
+        {
+          "id": "bfb",
+          "qtd": 181,
+          "props": []
+        },
+        {
+          "id": "bfb",
+          "qtd": 72,
+          "props": [
+            "fortified"
+          ]
+        }
+      ],
+      "xp": 9630,
+      "rbe": 2708759,
+      "dinheiro_estouros": 15433,
+      "dinheiro_total": 15672,
+      "ameacas": [
+        "black",
+        "white",
+        "moab",
+        "bfb",
+        "fortified"
+      ],
+      "duracao_s": 45,
+      "verificar": false,
+      "verificar_campos": []
+    },
+    {
+      "rodada": 140,
+      "texto": "4 BAD Fortificado, 1 BAD",
+      "baloes": [
+        {
+          "id": "bad",
+          "qtd": 4,
+          "props": [
+            "fortified"
+          ]
+        },
+        {
+          "id": "bad",
+          "qtd": 1,
+          "props": []
+        }
+      ],
+      "xp": 9720,
+      "rbe": 1935200,
+      "dinheiro_estouros": 2669.2,
+      "dinheiro_total": 2909.2,
+      "ameacas": [
+        "camo",
+        "fortified",
+        "lead",
+        "moab",
+        "bfb",
+        "zomg",
+        "ddt",
+        "bad"
+      ],
+      "duracao_s": 46.2,
+      "verificar": false,
+      "verificar_campos": []
+    }
+  ]
+}

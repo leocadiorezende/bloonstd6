@@ -134,6 +134,25 @@ if (roteiro.includes('desafio')) {
   await sleep(600);
   await foto('9-desafio-resultado.png');
 }
+if (roteiro.includes('abr')) {
+  // modo ABR (rodadas alternativas, arquivos do jogo) no Desafio e nas Perguntas
+  await passo('aba desafio', () => clicarTexto('nav button', 'Desafio do Dia'));
+  await passo('escolher modo ABR', () => js(`(() => { const s = [...document.querySelectorAll('select')].find(s => [...s.options].some(o => o.value === 'abr')); if (!s) return false; const set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set; set.call(s, 'abr'); s.dispatchEvent(new Event('change', { bubbles: true })); return s.value; })()`));
+  await passo('aviso de modo indisponível', () => js(`[...document.querySelectorAll('p')].some(p => p.textContent.startsWith('⛔'))`));
+  await passo('nota do ABR', () => js(`[...document.querySelectorAll('p')].map(p => p.textContent).find(t => t.startsWith('ℹ Rodadas Alternativas'))?.slice(0, 60)`));
+  await passo('gerar', () => clicarTexto('button', 'Gerar estratégias'));
+  await sleep(4000);
+  await passo('estratégias ABR', () => js(`[...document.querySelectorAll('button .texto-jogo')].map(e=>e.textContent).filter(t=>/^\\dº/.test(t))`));
+  await passo('linhas da cobertura (3 a 80 = 78)', () => js(`document.querySelectorAll('tbody tr').length`));
+  await foto('14-abr.png');
+  await passo('aba perguntas', () => clicarTexto('nav button', 'Perguntas'));
+  await passo('perguntar rodada 30 abr', () => js(`(() => { const i = document.querySelector('input[aria-label="Sua pergunta"]'); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(i, 'rodada 30 abr'); i.dispatchEvent(new Event('input', { bubbles: true })); i.form.requestSubmit(); return true; })()`));
+  await passo('resposta', () => js(`[...document.querySelectorAll('.text-lg.font-black')].map(e=>e.textContent)[0]`));
+  await passo('balões', () => js(`[...document.querySelectorAll('p')].map(p=>p.textContent).find(t=>t.startsWith('Balões:'))`));
+  await passo('perguntar conhecimento', () => js(`(() => { const i = document.querySelector('input[aria-label="Sua pergunta"]'); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(i, 'o que faz o conhecimento lâminas estourantes?'); i.dispatchEvent(new Event('input', { bubbles: true })); i.form.requestSubmit(); return true; })()`));
+  await passo('resposta conhecimento', () => js(`[...document.querySelectorAll('.text-lg.font-black')].map(e=>e.textContent)[0]`));
+  await passo('texto do conhecimento', () => js(`[...document.querySelectorAll('p')].map(p=>p.textContent).find(t=>t.startsWith('O que faz:'))`));
+}
 if (roteiro.includes('perguntas')) {
   await js(`localStorage.removeItem('btd6:ia-chave')`);
   await passo('aba perguntas', () => clicarTexto('nav button', 'Perguntas'));

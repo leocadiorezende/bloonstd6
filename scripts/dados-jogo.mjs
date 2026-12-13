@@ -313,7 +313,7 @@ const NOTAS = {
   reverse: { nota: 'Os balões vêm pelo caminho ao contrário: as posições sugeridas continuam valendo, mas a "entrada" vira a saída.' },
   apopalypse: { indisponivel: 'No Apopalypse os balões são sorteados a cada partida e vêm sem pausa (Bloons Wiki): não dá pra planejar rodada a rodada. Escolha outro modo.' },
   'half-cash': { nota: 'Metade do dinheiro inicial ($325), dos estouros e do bônus de fim de rodada.' },
-  abr: { indisponivel: 'As rodadas alternativas (ABR) ainda não estão no site (vêm com a Parte 4 dos dados do jogo). Escolha outro modo.' },
+  abr: { nota: 'Rodadas Alternativas (ABR): outros balões em cada rodada (lista "AlternateRoundSet" dos arquivos do jogo, em data/rounds-abr.json). Camo, chumbo e MOAB aparecem mais cedo.' },
   chimps: { nota: 'Sem renda extra, sem Conhecimento Símio, sem poderes, sem vender, sem continuar. Preços do Difícil.' },
 };
 
@@ -348,4 +348,198 @@ export function montarModos() {
     });
   }
   return modos;
+}
+
+// ---------- rodadas (Parte 4: BloonsTD6-mapas/dados-rodadas.json) ----------
+const ARQ_RODADAS = 'BloonsTD6-mapas/dados-rodadas.json';
+export const RODADAS_JOGO = fs.existsSync(ARQ_RODADAS) ? JSON.parse(fs.readFileSync(ARQ_RODADAS, 'utf8')) : null;
+export const FONTE_RODADAS = `${ARQ_RODADAS} (arquivos do jogo, versão ${RODADAS_JOGO?.versao_jogo ?? '?'})`;
+
+/** XP de conta da rodada (fórmula do wiki; o jogo não guarda isso nos arquivos). */
+export function xpRodada(r) {
+  if (r <= 20) return 40 + 20 * (r - 1);
+  if (r <= 50) return 420 + 40 * (r - 20);
+  return xpRodada(50) + 90 * (r - 50);
+}
+
+/** O que a defesa precisa dar conta na rodada (camo, chumbo, MOAB...), pelos balões dela. */
+export function ameacasRodada(baloes, rodada) {
+  const a = new Set();
+  for (const b of baloes) {
+    if (b.props.includes('camo') || b.id === 'ddt' || b.id === 'bad') a.add('camo');
+    if (b.props.includes('fortified')) a.add('fortified');
+    if (b.props.includes('regrow')) a.add('regrow');
+    if (b.id === 'lead' || b.id === 'ddt' || b.id === 'bad') a.add('lead');
+    if (b.id === 'purple') a.add('purple');
+    if (['black', 'zebra', 'rainbow', 'ceramic', 'moab', 'bfb', 'zomg', 'lead'].includes(b.id)) a.add('black');
+    if (['white', 'zebra', 'rainbow', 'ceramic', 'moab', 'bfb', 'zomg'].includes(b.id)) a.add('white');
+    if (b.id === 'ceramic') a.add(rodada >= 81 ? 'super_ceramic' : 'ceramic');
+    if (['moab', 'bfb', 'zomg', 'ddt', 'bad'].includes(b.id)) a.add('moab');
+    if (['bfb', 'zomg', 'bad'].includes(b.id)) a.add('bfb');
+    if (['zomg', 'bad'].includes(b.id)) a.add('zomg');
+    if (b.id === 'ddt' || b.id === 'bad') a.add('ddt');
+    if (b.id === 'bad') a.add('bad');
+  }
+  return [...a];
+}
+
+const IDS_BALAO = new Set(['red', 'blue', 'green', 'yellow', 'pink', 'black', 'white', 'purple', 'lead', 'zebra', 'rainbow', 'ceramic', 'moab', 'bfb', 'zomg', 'ddt', 'bad']);
+const PROP_PT = { camo: 'Camo', regrow: 'Regenerador', fortified: 'Fortificado' };
+const ORDEM_PROPS = ['camo', 'regrow', 'fortified'];
+const chaveGrupo = (b) => `${b.id}|${b.props.join(',')}`;
+
+/** Grupos do jogo → balões do site ({ id, qtd, props }), juntando o mesmo balão que aparece em mais de um grupo. */
+export function baloesDoJogo(grupos) {
+  const out = [];
+  const problemas = [];
+  for (const g of grupos) {
+    const id = g.balao.toLowerCase();
+    if (!IDS_BALAO.has(id)) { problemas.push(g.balao); continue; }
+    const props = g.propriedades.map((p) => p.toLowerCase()).sort((a, b) => ORDEM_PROPS.indexOf(a) - ORDEM_PROPS.indexOf(b));
+    const b = { id, qtd: g.quantidade, props };
+    const igual = out.find((x) => chaveGrupo(x) === chaveGrupo(b));
+    if (igual) igual.qtd += b.qtd; else out.push(b);
+  }
+  return { baloes: out, problemas };
+}
+
+/** Texto em português dos balões da rodada (ex.: "6 Azul, 5 Azul Regenerador, 15 Vermelho"). */
+export function textoRodada(grupos, baloes) {
+  const nomePt = Object.fromEntries(grupos.map((g) => [g.balao.toLowerCase(), g.nome_pt]));
+  return baloes.map((b) => `${b.qtd} ${nomePt[b.id] ?? b.id}${b.props.map((p) => ' ' + (PROP_PT[p] ?? p)).join('')}`).join(', ');
+}
+
+/** Uma rodada do arquivo do jogo no formato de data/rounds.json. `antiga` = a rodada que já existia (guarda o texto e a nota do wiki). */
+export function rodadaDoJogo(rj, antiga = null) {
+  const { baloes, problemas } = baloesDoJogo(rj.grupos);
+  const estouros = rj.dinheiro_estouros;
+  return {
+    rodada: rj.rodada,
+    texto: textoRodada(rj.grupos, baloes),
+    ...(antiga?.texto_wiki ? { texto_wiki: antiga.texto_wiki } : {}),
+    baloes,
+    xp: rj.xp_wiki ?? xpRodada(rj.rodada),
+    rbe: rj.rbe,
+    dinheiro_estouros: estouros,
+    // bônus de fim de rodada = 100 + rodada (Mods do jogo), sem a taxa por estouro
+    dinheiro_total: Math.round((estouros + (rj.bonus_fim_de_rodada ?? 100 + rj.rodada)) * 10) / 10,
+    ameacas: ameacasRodada(baloes, rj.rodada),
+    duracao_s: rj.duracao_s,
+    ...(antiga?.nota ? { nota: antiga.nota } : {}),
+    verificar: problemas.length > 0,
+    verificar_campos: problemas.length ? ['baloes'] : [],
+  };
+}
+
+const SOBRE_JOGO = 'Balões de cada rodada, RBE (vida total, contando os filhos e as regras da 81+), dinheiro dos estouros (já com a taxa por estouro da rodada) e duração (segundo em que sai o último balão, em velocidade 1x) tirados dos arquivos do jogo (Rounds/, Bloons/, IncomeSets/). dinheiro_total = estouros + bônus de fim de rodada (100 + rodada; o bônus não sofre a taxa). XP da rodada: fórmula do wiki (o jogo não guarda nos arquivos). "texto" = balões da rodada em português; "texto_wiki" = como o Bloons Wiki escreve. Depois da rodada 140 o jogo sorteia as rodadas.';
+
+/** Aplica as rodadas normais do jogo em data/rounds.json (objeto inteiro). Devolve as diferenças com o que tinha antes. */
+export function aplicarRodadasJogo(arquivo) {
+  if (!RODADAS_JOGO) return null;
+  const diferencas = [];
+  const porNumero = new Map(arquivo.rodadas.map((r) => [r.rodada, r]));
+  arquivo.rodadas = RODADAS_JOGO.rodadas_normais.map((rj) => {
+    const antiga = porNumero.get(rj.rodada) ?? null;
+    const nova = rodadaDoJogo(rj, antiga);
+    if (antiga) {
+      const conta = (bs) => bs.map((b) => `${b.qtd} ${b.id}${b.props.length ? ' ' + b.props.join('+') : ''}`).sort().join(', ');
+      const mudou = [];
+      if (conta(antiga.baloes) !== conta(nova.baloes)) mudou.push(`balões: wiki "${conta(antiga.baloes)}" → jogo "${conta(nova.baloes)}"`);
+      if (antiga.rbe !== nova.rbe) mudou.push(`RBE ${antiga.rbe} → ${nova.rbe}`);
+      if (antiga.dinheiro_estouros !== nova.dinheiro_estouros) mudou.push(`estouros $${antiga.dinheiro_estouros} → $${nova.dinheiro_estouros}`);
+      if (antiga.xp !== nova.xp) mudou.push(`XP ${antiga.xp} → ${nova.xp}`);
+      if (mudou.length) diferencas.push(`Rodada ${rj.rodada}: ${mudou.join('; ')}`);
+    }
+    return nova;
+  });
+  arquivo._sobre = 'Rodadas normais do Bloons TD 6 (Standard, Reverso, CHIMPS e os outros modos com a lista padrão). ' + SOBRE_JOGO;
+  arquivo.versao_jogo = RODADAS_JOGO.versao_jogo;
+  arquivo.fonte = FONTE_RODADAS;
+  arquivo.fonte_texto_wiki = 'https://bloons.fandom.com/wiki/Rounds_(BTD6)';
+  return diferencas;
+}
+
+/** Monta data/rounds-abr.json (Rodadas Alternativas de Balões), no mesmo formato do rounds.json. */
+export function montarRodadasAbr(base) {
+  if (!RODADAS_JOGO?.rodadas_abr) return null;
+  const abr = RODADAS_JOGO.rodadas_abr;
+  return {
+    _sobre: `Rodadas Alternativas de Balões (ABR), lista "AlternateRoundSet" do jogo. O modo ABR é do Difícil: rodadas ${abr.rodada_inicial_do_modo} a ${abr.rodada_final_do_modo}; as rodadas seguintes aparecem se continuar no Jogo Livre. ` + SOBRE_JOGO,
+    versao_jogo: RODADAS_JOGO.versao_jogo,
+    fonte: FONTE_RODADAS,
+    rodada_inicial_do_modo: abr.rodada_inicial_do_modo,
+    rodada_final_do_modo: abr.rodada_final_do_modo,
+    regras_xp: base.regras_xp,
+    regras_dinheiro: base.regras_dinheiro,
+    rodadas: abr.rodadas.map((rj) => rodadaDoJogo(rj)),
+  };
+}
+
+// ---------- Conhecimento Símio (Parte 5: BloonsTD6-mapas/dados-conhecimento.json) ----------
+const ARQ_CONHECIMENTO = 'BloonsTD6-mapas/dados-conhecimento.json';
+export const CONHECIMENTO_JOGO = fs.existsSync(ARQ_CONHECIMENTO) ? JSON.parse(fs.readFileSync(ARQ_CONHECIMENTO, 'utf8')) : null;
+export const FONTE_CONHECIMENTO = `${ARQ_CONHECIMENTO} (arquivos do jogo, versão ${CONHECIMENTO_JOGO?.versao_jogo ?? '?'})`;
+const slugMK = (s) => s.toLowerCase().replace(/&#39;|'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** O número que o simulador usa bate com o valor do jogo? Devolve o texto da diferença (ou null). */
+function conferirSimulador(sim, efeitos) {
+  const lista = Array.isArray(sim) ? sim : [sim];
+  const achar = (regra) => efeitos.filter((e) => e.regra.startsWith(regra));
+  const dif = [];
+  lista.forEach((s, i) => {
+    let jogo;
+    if (s.tipo === 'velocidade') jogo = achar('WeaponReloadPercentageMod')[0]?.multiplier * 100;
+    else if (s.tipo === 'perfuracao') jogo = achar('ProjectilePierceMod')[0]?.amount;
+    else if (s.tipo === 'desconto_upgrade') jogo = achar('UpgradeCostMod')[i]?.amountReduced ?? -(efeitos[0]?.models?.[0]?.discountAdditive ?? NaN);
+    else if (s.tipo === 'desconto_base' || s.tipo === 'desconto_primeiro') jogo = achar('SimTowerDiscountMod')[0]?.subtraction;
+    else if (s.tipo === 'desconto_base_pct' || s.tipo === 'desconto_primeiro_pct') jogo = achar('SimTowerDiscountMod')[0]?.multiplier * 100;
+    else if (s.tipo === 'dinheiro_inicial') jogo = achar('StartingCashMod')[0]?.addition;
+    else if (s.tipo === 'heroi_nivel_inicial') jogo = (achar('HeroXpInjectionMod')[0]?.levels ?? NaN) + 1;
+    else return; // capacidade / torre grátis: sem número pra comparar
+    const site = s.tipo === 'heroi_nivel_inicial' ? s.nivel : s.tipo === 'velocidade' || s.tipo.endsWith('_pct') ? s.pct : s.valor;
+    if (!(Math.abs(jogo - site) < 0.01)) dif.push(`${s.tipo}: site ${site}, jogo ${Number.isFinite(jogo) ? Math.round(jogo * 100) / 100 : '?'}`);
+  });
+  return dif.length ? dif.join('; ') : null;
+}
+
+/** Aplica nomes, textos, requisitos e efeitos do jogo em data/knowledge.json (objeto inteiro). Devolve o resumo. */
+export function aplicarConhecimentoJogo(arquivo) {
+  if (!CONHECIMENTO_JOGO) return null;
+  const jogo = CONHECIMENTO_JOGO.conhecimento_simio;
+  const porId = new Map(jogo.map((k) => [k.id, k]));
+  const idSite = (k) => slugMK(k.nome.en);
+  const resumo = { aplicados: 0, sem_par: [], simulador_diferente: [], texto_diferente: [] };
+  for (const p of arquivo.pontos) {
+    const k = jogo.find((x) => idSite(x) === p.id);
+    if (!k) { resumo.sem_par.push(p.id); continue; }
+    p.nome = { en: k.nome.en, pt: k.nome.pt };
+    p.arvore = k.categoria;
+    p.ordem = k.ordem;
+    p.requisitos = k.pre_requisitos.map((r) => (porId.has(r.id) ? idSite(porId.get(r.id)) : slugMK(r.id)));
+    p.pontos_na_arvore = k.pontos_na_arvore_necessarios;
+    p.custo_mm = k.custo_dinheiro_macaco;
+    p.efeito = k.descricao.pt;
+    p.descricao_jogo = k.descricao.en;
+    p.efeitos_jogo = k.efeitos;
+    const campos = [];
+    const dif = p.simulador ? conferirSimulador(p.simulador, k.efeitos) : null;
+    // desconto em $ que não aparece no texto do jogo (ex.: texto diz 100, o modificador tira 50)
+    const valores = k.efeitos.flatMap((e) => [e.amountReduced, e.subtraction, e.addition]).filter((v) => typeof v === 'number' && v >= 5);
+    const textoErrado = valores.filter((v) => !new RegExp(`(^|\\D)${v}(\\D|$)`).test(k.descricao.pt.replace(/\./g, '')));
+    const notas = [];
+    if (dif) { campos.push('simulador'); notas.push(`O número da conta não bate com o do jogo (${dif}).`); resumo.simulador_diferente.push(`${p.id}: ${dif}`); }
+    if (textoErrado.length) { campos.push('efeito'); notas.push(`O texto do jogo não fala em ${textoErrado.join(', ')}, mas é esse o valor do modificador (a conta usa o valor).`); resumo.texto_diferente.push(`${p.id}: valor ${textoErrado.join(', ')} · texto "${k.descricao.pt}"`); }
+    if (notas.length) p.nota_verificar = notas.join(' '); else delete p.nota_verificar;
+    p.verificar = campos.length > 0;
+    p.verificar_campos = campos;
+    p.fontes = [FONTE_CONHECIMENTO, 'https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)'];
+    resumo.aplicados++;
+  }
+  // ordem da árvore no jogo
+  const ARV = ['Primary', 'Military', 'Magic', 'Support', 'Heroes', 'Powers'];
+  arquivo.pontos.sort((a, b) => ARV.indexOf(a.arvore) - ARV.indexOf(b.arvore) || (a.ordem ?? 999) - (b.ordem ?? 999));
+  arquivo._sobre = 'Pontos de Conhecimento Símio (Monkey Knowledge). Nome e texto oficiais (PT/EN), árvore, ordem, requisitos, pontos na árvore, custo em Dinheiro Macaco e "efeitos_jogo" (modificadores com os valores) tirados dos arquivos do jogo. "efeito_wiki" = texto do Bloons Wiki. "simulador" diz como o ponto entra na conta do Desafio do Dia (null = não entra; escrito à mão em scripts/knowledge-extra.json e conferido com os valores do jogo). Gerado por scripts/montar-knowledge.mjs ou scripts/aplicar-conhecimento.mjs.';
+  arquivo.versao_jogo = CONHECIMENTO_JOGO.versao_jogo;
+  arquivo.fonte = FONTE_CONHECIMENTO;
+  return resumo;
 }

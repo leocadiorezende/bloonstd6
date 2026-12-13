@@ -1,6 +1,9 @@
-// Monta data/rounds.json a partir da tabela "Rounds (BTD6)" do Bloons Wiki (rodadas normais 1 a 140)
+// Monta data/rounds.json a partir da tabela "Rounds (BTD6)" do Bloons Wiki (rodadas normais 1 a 140).
+// Se existir BloonsTD6-mapas/dados-rodadas.json (arquivos do jogo), os balões/RBE/dinheiro do jogo substituem os do wiki
+// e o data/rounds-abr.json é gerado de novo (mesmo que o aplicar-rodadas.mjs).
 import fs from 'node:fs';
 import { pagina, htmlParaTexto } from './wiki.mjs';
+import { ameacasRodada as ameacas, aplicarRodadasJogo, montarRodadasAbr, xpRodada } from './dados-jogo.mjs';
 
 const p = await pagina('Rounds (BTD6)', 'text');
 const h = p.conteudo;
@@ -31,32 +34,6 @@ function lerSpawns(texto) {
   return { baloes: out, problemas };
 }
 
-function xpRodada(r) {
-  if (r <= 20) return 40 + 20 * (r - 1);
-  if (r <= 50) return 420 + 40 * (r - 20);
-  return xpRodada(50) + 90 * (r - 50);
-}
-
-function ameacas(baloes, rodada) {
-  const a = new Set();
-  for (const b of baloes) {
-    if (b.props.includes('camo') || b.id === 'ddt' || b.id === 'bad') a.add('camo');
-    if (b.props.includes('fortified')) a.add('fortified');
-    if (b.props.includes('regrow')) a.add('regrow');
-    if (b.id === 'lead' || b.id === 'ddt' || b.id === 'bad') a.add('lead');
-    if (b.id === 'purple') a.add('purple');
-    if (['black', 'zebra', 'rainbow', 'ceramic', 'moab', 'bfb', 'zomg', 'lead'].includes(b.id)) a.add('black');
-    if (['white', 'zebra', 'rainbow', 'ceramic', 'moab', 'bfb', 'zomg'].includes(b.id)) a.add('white');
-    if (b.id === 'ceramic') a.add(rodada >= 81 ? 'super_ceramic' : 'ceramic');
-    if (['moab', 'bfb', 'zomg', 'ddt', 'bad'].includes(b.id)) a.add('moab');
-    if (['bfb', 'zomg', 'bad'].includes(b.id)) a.add('bfb');
-    if (['zomg', 'bad'].includes(b.id)) a.add('zomg');
-    if (b.id === 'ddt' || b.id === 'bad') a.add('ddt');
-    if (b.id === 'bad') a.add('bad');
-  }
-  return [...a];
-}
-
 const rodadas = [];
 const avisos = [];
 for (const l of linhas) {
@@ -81,7 +58,7 @@ for (const l of linhas) {
   });
 }
 
-fs.writeFileSync('data/rounds.json', JSON.stringify({
+const arquivo = {
   _sobre: 'Rodadas normais do Bloons TD 6 (modo Standard), da tabela "Rounds (BTD6)" do Bloons Wiki. dinheiro_estouros = dinheiro dos balões estourados (já com a taxa de fim de jogo). dinheiro_total = estouros + bônus de fim de rodada (100 + número da rodada). O bônus não sofre a taxa por estouro: assim dizem o texto do wiki, a calculadora do topper64 e o bot Cyber Quincy (github.com/hemisemidemipresent/cyberquincy, igual nas rodadas 1 a 100). A coluna "Total" da tabela do wiki corta o bônus da 51 em diante e por isso não é usada. Na rodada 1 o wiki soma os $650 iniciais; aqui eles foram tirados. Depois da rodada 140 o jogo sorteia as rodadas, por isso elas não estão aqui. Rodadas alternativas (ABR) e Apopalypse não estão incluídas.',
   versao_jogo: '58.2',
   consultado_em: new Date().toISOString().slice(0, 10),
@@ -99,5 +76,10 @@ fs.writeFileSync('data/rounds.json', JSON.stringify({
     taxa_por_estouro: [{ a_partir: 51, pct: 50 }, { a_partir: 61, pct: 20 }, { a_partir: 86, pct: 10 }, { a_partir: 101, pct: 5 }, { a_partir: 121, pct: 4 }],
   },
   rodadas,
-}, null, 2) + '\n');
+};
+const doJogo = aplicarRodadasJogo(arquivo);
+fs.writeFileSync('data/rounds.json', JSON.stringify(arquivo, null, 2) + '\n');
+const abr = montarRodadasAbr(arquivo);
+if (abr) fs.writeFileSync('data/rounds-abr.json', JSON.stringify(abr, null, 2) + '\n');
 console.log('Rodadas:', rodadas.length, '| avisos:', avisos.length ? '\n - ' + avisos.join('\n - ') : 'nenhum');
+if (doJogo) console.log(`Com os dados do jogo: ${doJogo.length} rodadas diferentes do wiki; ABR: ${abr?.rodadas.length ?? 0} rodadas`);

@@ -2,9 +2,11 @@
 // Uso: node scripts/montar-knowledge.mjs
 // - Tabelas da página "Monkey Knowledge (BTD6)" (134 pontos antigos).
 // - Os 11 pontos do update 58.0 ainda não estão nas tabelas: vêm das páginas de cada um.
-// - Nome PT e efeito pro simulador vêm de scripts/knowledge-extra.json (escrito à mão).
+// - Efeito pro simulador vem de scripts/knowledge-extra.json (escrito à mão).
+// - Se existir BloonsTD6-mapas/dados-conhecimento.json (arquivos do jogo), nome/texto PT oficiais e requisitos vêm de lá.
 import fs from 'node:fs';
 import { pagina, limparWiki } from './wiki.mjs';
+import { aplicarConhecimentoJogo } from './dados-jogo.mjs';
 
 const extra = JSON.parse(fs.readFileSync('scripts/knowledge-extra.json', 'utf8'));
 const slug = (s) => s.toLowerCase().replace(/&#39;|'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -72,6 +74,9 @@ const saida = {
   ultimo_update: { versao: '58.0', data: '2026-12-01', pontos_novos: novos },
   pontos,
 };
+// arquivos do jogo (Parte 5), se existirem: nome/texto oficiais, requisitos e efeitos com valores
+const doJogo = aplicarConhecimentoJogo(saida);
 fs.writeFileSync('data/knowledge.json', JSON.stringify(saida, null, 2) + '\n');
+if (doJogo) console.log(`Com os dados do jogo: ${doJogo.aplicados} pontos; simulador diferente do jogo: ${doJogo.simulador_diferente.length}; texto com outro número: ${doJogo.texto_diferente.length}`);
 const porArvore = Object.groupBy(pontos, (p) => p.arvore);
 console.log('Pontos:', pontos.length, Object.fromEntries(Object.entries(porArvore).map(([k, v]) => [k, v.length])), '· novos 58.0:', novos.length, '· entram no simulador:', pontos.filter((p) => p.simulador).length, '· ⚠ verificar:', pontos.filter((p) => p.verificar).length);

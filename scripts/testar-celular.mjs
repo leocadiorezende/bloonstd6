@@ -48,7 +48,7 @@ const clicarTexto = (seletor, texto) => js(`(() => { const el = [...document.que
 // elementos que passam da borda direita da tela (e não estão dentro de algo com rolagem horizontal)
 const vazando = (onde) => js(`(() => {
   const W = document.documentElement.clientWidth; const out = [];
-  const rola = (el) => { for (let p = el.parentElement; p; p = p.parentElement) { const c = (p.className?.baseVal ?? p.className ?? '').toString(); if (/overflow-x-auto|overflow-hidden|rolagem-x/.test(c)) return true; } return false; };
+  const rola = (el) => { for (let p = el.parentElement; p; p = p.parentElement) { const c = (p.className?.baseVal ?? p.className ?? '').toString(); if (/overflow-x-auto|overflow-auto|overflow-hidden|rolagem-x/.test(c)) return true; } return false; };
   for (const el of document.querySelectorAll('body *')) {
     const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
     if ((r.right > W + 1 || r.left < -1) && !rola(el)) out.push(el.tagName + '.' + (el.className?.baseVal ?? el.className).toString().slice(0, 60) + ' [' + (el.textContent || '').trim().slice(0, 30) + '] ' + Math.round(r.left) + '..' + Math.round(r.right));

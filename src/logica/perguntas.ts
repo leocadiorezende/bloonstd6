@@ -1,7 +1,7 @@
 // Busca local das PERGUNTAS: entende perguntas comuns e responde só com os dados do site (sem IA).
 // Também monta o "contexto" (pedaço dos dados) que vai pra IA quando a busca local não basta.
 import type { Balao, Dificuldade, Heroi, Macaco, Mapa, PontoMK, Rodada, Upgrade } from '../tipos';
-import { BALOES, HEROIS, MACACOS, MAPAS, MK, PROPRIEDADES, REGRAS_XP, RODADAS, balaoPorId } from '../dados';
+import { BALOES, HEROIS, MACACOS, MAPAS, MK, PROPRIEDADES, REGRAS_XP, RODADAS, RODADAS_ABR, balaoPorId } from '../dados';
 import { CAPS_TODAS, capsDe, crosspathValido, exigenciasCompletas, fmtDinheiro, precoTotal, primeiroTierCom, quemDaConta, type Crosspath } from './torres';
 import { INFO_CAP_NOMES } from './nomes';
 
@@ -51,7 +51,7 @@ const MACACOS_T: Ente<Macaco>[] = MACACOS.map((m) => ({ item: m, termos: termosD
 const HEROIS_T: Ente<Heroi>[] = HEROIS.map((h) => ({ item: h, termos: termosDe(h.nome) }));
 const BALOES_T: Ente<Balao>[] = BALOES.map((b) => ({ item: b, termos: [...new Set([normalizar(b.nome.pt).trim(), normalizar(b.nome.en).trim(), ...(b.id === 'super-ceramic' ? ['super ceramica', 'superceramica'] : []), ...(b.id === 'rainbow' ? ['arco iris'] : [])])] }));
 const MAPAS_T: Ente<Mapa>[] = MAPAS.map((m) => ({ item: m, termos: [...new Set([normalizar(m.nome.pt).trim(), normalizar(m.nome.en).trim()])].filter((t) => t.length >= 4) }));
-const MK_T: Ente<PontoMK>[] = MK.map((p) => ({ item: p, termos: [normalizar(p.nome.en).trim()].filter((t) => t.length >= 5) }));
+const MK_T: Ente<PontoMK>[] = MK.map((p) => ({ item: p, termos: [...new Set([normalizar(p.nome.pt).trim(), normalizar(p.nome.en).trim()])].filter((t) => t.length >= 5) }));
 interface UpgradeAchado { macaco: Macaco; caminho: number; u: Upgrade }
 const UPGRADES_T: Ente<UpgradeAchado>[] = MACACOS.flatMap((m) => m.caminhos.flatMap((c, i) => c.upgrades.map((u) => ({
   item: { macaco: m, caminho: i, u }, termos: [...new Set([normalizar(u.nome.pt).trim(), normalizar(u.nome.en).trim()])].filter((t) => t.length >= 6),
@@ -198,16 +198,16 @@ function respostaHeroi(h: Heroi, dif: Dificuldade): Bloco {
   };
 }
 
-function respostaRodada(r: Rodada): Bloco {
+function respostaRodada(r: Rodada, abr = false): Bloco {
   return {
-    titulo: `🎈 Rodada ${r.rodada}`,
+    titulo: `🎈 Rodada ${r.rodada}${abr ? ' do ABR (Rodadas Alternativas)' : ''}`,
     paragrafos: [
-      `Balões: ${r.texto_wiki}.`,
+      `Balões: ${r.texto}.`,
       `RBE (vida total): ${r.rbe?.toLocaleString('pt-BR') ?? '—'} · Dinheiro da rodada (estouros + bônus): ${fmtDinheiro(r.dinheiro_total)} · XP: ${r.xp.toLocaleString('pt-BR')}.`,
       r.ameacas.length ? `Precisa dar conta de: ${r.ameacas.join(', ')}.` : 'Sem ameaças especiais.',
       r.nota || '',
     ].filter(Boolean),
-    fontes: ['data/rounds.json (Bloons Wiki, modo Standard)'],
+    fontes: [abr ? 'data/rounds-abr.json (arquivos do jogo, Rodadas Alternativas)' : 'data/rounds.json (arquivos do jogo, rodadas normais)'],
   };
 }
 
@@ -226,15 +226,15 @@ function respostaMapa(m: Mapa): Bloco {
 
 function respostaMK(p: PontoMK): Bloco {
   return {
-    titulo: `🧠 ${p.nome.en}`,
+    titulo: `🧠 ${p.nome.pt}${p.nome.pt !== p.nome.en ? ` (${p.nome.en})` : ''}`,
     paragrafos: [
-      `Conhecimento Símio da árvore ${p.arvore}${p.adicionado_em ? ` (novo no ${p.adicionado_em})` : ''}.`,
+      `Conhecimento Símio da árvore ${({ Primary: 'Primários', Military: 'Militares', Magic: 'Mágicos', Support: 'Suporte', Heroes: 'Heróis', Powers: 'Poderes' } as Record<string, string>)[p.arvore] ?? p.arvore}${p.adicionado_em ? ` (novo no ${p.adicionado_em})` : ''}.`,
       `O que faz: ${p.efeito}`,
-      p.requisitos.length ? `Precisa antes: ${p.requisitos.map((r) => MK.find((x) => x.id === r)?.nome.en ?? r).join(', ')}.` : '',
+      p.requisitos.length ? `Precisa antes: ${p.requisitos.map((r) => MK.find((x) => x.id === r)?.nome.pt ?? r).join(', ')}.` : '',
       p.pontos_na_arvore ? `Precisa de ${p.pontos_na_arvore} pontos gastos nessa árvore.` : '',
       p.custo_mm ? `Custa ${p.custo_mm.toLocaleString('pt-BR')} de Monkey Money.` : '',
     ].filter(Boolean),
-    fontes: ['data/knowledge.json (Bloons Wiki)'],
+    fontes: ['data/knowledge.json (arquivos do jogo)'],
   };
 }
 
@@ -269,7 +269,7 @@ function montarContexto(achados: { macacos: Macaco[]; herois: Heroi[]; baloes: B
   macacos.forEach((m) => add(`Macaco ${m.nome.pt}`, resumoMacaco(m)));
   achados.herois.slice(0, 3).forEach((h) => add(`Herói ${h.nome.pt}`, { nome: h.nome, estilo: h.estilo, preco: h.preco, capacidades: h.capacidades, stats: h.stats, niveis: h.niveis.map((n) => ({ nivel: n.nivel, efeito: n.efeito })), habilidades: h.habilidades }));
   achados.mapas.slice(0, 3).forEach((m) => add(`Mapa ${m.nome.pt}`, { nome: m.nome, dificuldade: m.dificuldade, agua: m.agua, agua_nota: m.agua_nota, entradas: m.entradas, saidas: m.saidas, comprimento_rbs: m.comprimento_rbs, mecanica: m.mecanica, detalhes: m.detalhes_wiki }));
-  achados.rodadas.slice(0, 5).forEach((r) => add(`Rodada ${r.rodada}`, { texto: r.texto_wiki, rbe: r.rbe, dinheiro_total: r.dinheiro_total, xp: r.xp, ameacas: r.ameacas }));
+  achados.rodadas.slice(0, 5).forEach((r) => add(`Rodada ${r.rodada}`, { texto: r.texto, rbe: r.rbe, dinheiro_total: r.dinheiro_total, xp: r.xp, ameacas: r.ameacas }));
   achados.mk.slice(0, 5).forEach((p) => add(`Conhecimento Símio ${p.nome.en}`, { arvore: p.arvore, efeito: p.efeito, efeito_wiki: p.efeito_wiki, requisitos: p.requisitos, custo_mm: p.custo_mm }));
   // sempre: balões (pequeno) e um índice dos macacos e heróis
   add('Balões', BALOES.map((b) => ({ id: b.id, nome: b.nome, vida: b.vida, vida_fortified: b.vida_fortified, rbe: b.rbe, filhos: b.filhos, imunidades: b.imunidades, exige: b.exige })));
@@ -287,7 +287,9 @@ export function buscarLocal(pergunta: string, dif: Dificuldade): RespostaLocal {
   const herois = achar(q, HEROIS_T);
   const mapas = achar(q, MAPAS_T);
   const mk = achar(q, MK_T);
-  const rodadas = [...q.matchAll(/ (?:rodada|round|r) ?(\d{1,3}) /g)].map((m) => RODADAS.find((r) => r.rodada === Number(m[1]))).filter((r): r is Rodada => !!r);
+  // "rodada 30 abr" / "abr 30" / "rodadas alternativas": responde com a lista do ABR
+  const abr = algum(q, ['abr', 'alternativa', 'alternativas', 'alternate']);
+  const rodadas = [...q.matchAll(/ (?:rodada|round|r|abr) ?(\d{1,3}) /g)].map((m) => (abr ? RODADAS_ABR : RODADAS).find((r) => r.rodada === Number(m[1]))).filter((r): r is Rodada => !!r);
   const caps = Object.entries(PALAVRAS_CAP).filter(([, ps]) => algum(q, ps)).map(([c]) => c);
   const comoMatar = MATAR.some((m) => q.includes(` ${m} `) || q.includes(` ${m}`));
   const blocos: Bloco[] = [];
@@ -314,9 +316,9 @@ export function buscarLocal(pergunta: string, dif: Dificuldade): RespostaLocal {
   for (const m of macacos.filter((m) => !upgrades.some((u) => u.macaco === m)).slice(0, 2)) { blocos.push(respostaMacaco(m, q, dif)); entendi.push(m.nome.pt); confianca = Math.max(confianca, 0.75); }
   for (const h of herois.slice(0, 2)) { blocos.push(respostaHeroi(h, dif)); entendi.push(h.nome.pt); confianca = Math.max(confianca, 0.75); }
   if (!comoMatar && !perguntaCap) for (const b of baloes.slice(0, 2)) { blocos.push(respostaBalao(b, propsDaPergunta(q), dif, false)); entendi.push(b.nome.pt); confianca = Math.max(confianca, 0.75); }
-  for (const r of rodadas.slice(0, 3)) { blocos.push(respostaRodada(r)); entendi.push(`rodada ${r.rodada}`); confianca = Math.max(confianca, 1); }
+  for (const r of rodadas.slice(0, 3)) { blocos.push(respostaRodada(r, abr)); entendi.push(`rodada ${r.rodada}${abr ? ' do ABR' : ''}`); confianca = Math.max(confianca, 1); }
   for (const m of mapas.slice(0, 2)) { blocos.push(respostaMapa(m)); entendi.push(m.nome.pt); confianca = Math.max(confianca, 0.75); }
-  for (const p of mk.slice(0, 2)) { blocos.push(respostaMK(p)); entendi.push(p.nome.en); confianca = Math.max(confianca, 0.75); }
+  for (const p of mk.slice(0, 2)) { blocos.push(respostaMK(p)); entendi.push(p.nome.pt); confianca = Math.max(confianca, 0.75); }
   if (algum(q, ['xp', 'experiencia', 'nivel da conta', 'upar conta']) && !herois.length) { blocos.push(respostaXP()); entendi.push('XP de conta'); confianca = Math.max(confianca, 0.7); }
 
   // pergunta de opinião/estratégia ("qual o melhor...", "por que...") com só um nome achado: a IA ajuda mais

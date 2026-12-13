@@ -192,13 +192,15 @@ export interface AreasMapa {
 
 export interface Rodada extends ComVerificar {
   rodada: number;
-  texto_wiki: string;
+  texto: string; // balões da rodada em português (arquivos do jogo)
+  texto_wiki?: string; // como o Bloons Wiki escreve (só nas rodadas normais)
   baloes: { id: string; qtd: number; props: string[] }[];
   xp: number;
   rbe: number | null;
   dinheiro_estouros: number | null;
   dinheiro_total: number | null;
   ameacas: string[];
+  duracao_s?: number; // segundo em que sai o último balão (velocidade 1x)
   nota?: string;
 }
 
@@ -222,8 +224,12 @@ export interface PontoMK extends ComVerificar {
   requisitos: string[];
   pontos_na_arvore: number | null;
   custo_mm: number | null;
-  efeito: string;
+  efeito: string; // texto oficial em português (arquivos do jogo)
   efeito_wiki: string;
+  descricao_jogo?: string; // texto oficial em inglês
+  ordem?: number; // posição na árvore do jogo
+  efeitos_jogo?: Record<string, unknown>[]; // modificadores do jogo com os valores
+  nota_verificar?: string;
   adicionado_em: string | null;
   simulador: EfeitoMK | EfeitoMK[] | null;
 }

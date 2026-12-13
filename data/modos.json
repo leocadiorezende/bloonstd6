@@ -255,7 +255,7 @@
       "mult_preco": 1.08,
       "vel": 1.25,
       "venda": 0.7,
-      "indisponivel": "As rodadas alternativas (ABR) ainda não estão no site (vêm com a Parte 4 dos dados do jogo). Escolha outro modo.",
+      "nota": "Rodadas Alternativas (ABR): outros balões em cada rodada (lista \"AlternateRoundSet\" dos arquivos do jogo, em data/rounds-abr.json). Camo, chumbo e MOAB aparecem mais cedo.",
       "regras_jogo": [
         "usa as rodadas AlternateRoundSet"
       ]

@@ -2,7 +2,7 @@
 // É um PLANEJADOR (dinheiro, cobertura e força estimada), não a física do jogo.
 // Tudo que é estimativa está explicado em AVISOS_SIMULADOR (aparece na tela).
 import type { AreasMapa, Balao, Cap, Categoria, Dificuldade, EfeitoMK, Heroi, Macaco, Mapa, Tamanho } from '../tipos';
-import { HEROIS, MACACOS, MK, MK_ULTIMO, MODOS_JOGO, REGRAS_XP, RODADAS, VELOCIDADE_BALOES, balaoPorId, heroiPorId, macacoPorId, mapaPorId } from '../dados';
+import { HEROIS, MACACOS, MK, MK_ULTIMO, MODOS_JOGO, REGRAS_XP, RODADAS, RODADAS_ABR, VELOCIDADE_BALOES, balaoPorId, heroiPorId, macacoPorId, mapaPorId } from '../dados';
 import { CAPS, capsDe, crosspathValido, exigenciasCompletas, type Crosspath } from './torres';
 import { TAMANHO_PADRAO, X_MAX, X_MIN, Z_MAX, Z_MIN, caminhosAtivos, celulaDe, criarPosicionador, textoTamanho, type Ocupado, type Onde, type Posicionador } from './areas';
 
@@ -52,6 +52,8 @@ function regrasDeVelocidade(d: Desafio) {
   return { vel: base.vel ?? 1, moab_rodada: base.moab_rodada ?? {} };
 }
 export const modoPorId = (id: string) => MODOS.find((m) => m.id === id) || MODOS[0];
+/** Lista de rodadas do modo: o ABR tem a dele (data/rounds-abr.json); os outros usam as normais. */
+export const rodadasDoModo = (modoId: string) => (modoId === 'abr' ? RODADAS_ABR : RODADAS);
 
 export function desafioPadrao(): Desafio {
   const macacos: Record<string, ConfigMacaco> = {};
@@ -98,8 +100,8 @@ export const AVISOS_SIMULADOR = [
   `Os números de cada upgrade vêm do campo "muda" do towers.json (ataque principal, arquivos do jogo 58.2). Upgrade que não muda dano, perfuração, projéteis nem recarga do ataque principal (${UPGRADES_SEM_NUMERO} de ${TOTAL_UPGRADES}: alcance, Camo, habilidade, ataque extra, buff) conta como ${PESO_SEM_NUMERO * 100}% do que o macaco já rendia por dólar gasto.`,
   `Quando o desafio não limita, a estratégia usa no máximo ${MAX_COPIAS_PADRAO} do mesmo macaco (pra caber no mapa e ficar simples).`,
   'Herói entra no nível 1 (ou 3 com o Conhecimento "Empowered Heroes"): no jogo ele sobe de nível e fica mais forte.',
-  'Da rodada 81 em diante valem as regras de Freeplay (Bloons Wiki): Cerâmica vira Supercerâmica, balão comum solta só 1 filho, MOABs ganham vida (+2% por rodada até a 100, +5% da 101 à 124, +15% depois) e todos os balões ficam mais rápidos (+2% por rodada; na 101 pula pra 1,6×).',
-  'Dinheiro: estouros + bônus de fim de rodada (100 + rodada) do rounds.json. Da rodada 51 em diante só os estouros pagam menos; o bônus continua cheio. Banana Farm e outras rendas não são usadas nas estratégias.',
+  'Da rodada 81 em diante valem as regras de Freeplay (Bloons Wiki, conferidas com o RBE dos arquivos do jogo): Cerâmica vira Supercerâmica, balão comum solta só o 1º filho (a Zebra solta só o Preto), MOABs ganham vida (+2% por rodada até a 100, +5% da 101 à 124, +15% depois) e todos os balões ficam mais rápidos (+2% por rodada; na 101 pula pra 1,6×).',
+  'Dinheiro: estouros + bônus de fim de rodada (100 + rodada), arquivos do jogo (rounds.json; no ABR, rounds-abr.json). Da rodada 51 em diante só os estouros pagam menos (×0,5 até a 60, ×0,2 até a 85, ×0,1 até a 100, ×0,05 até a 120, ×0,04 até a 140); o bônus continua cheio. Banana Farm e outras rendas não são usadas nas estratégias.',
   `Reserva: em cada rodada o plano guarda ${FOLGA_DINHEIRO * 100}% do dinheiro que tinha no começo dela, a não ser que falte algo JÁ naquela rodada.`,
   `Posição: nos mapas com as áreas do jogo (✓ na lista), cada macaco vai num lugar livre de terra ou de água (conforme o macaco), sem encostar em pista, árvore, pedra ou outro macaco, onde o alcance dele pega o maior pedaço da pista. O espaço que cada macaco ocupa vem dos arquivos do jogo (o Dart é um círculo de raio 6, a Fazenda um quadrado de 30). Nos outros mapas a posição é só uma orientação.`,
   'Velocidade: os balões andam 1,1× mais rápido no Médio e 1,25× no Difícil, Inestourável e CHIMPS (arquivos do jogo). Nos mapas com as áreas do jogo, o tempo de travessia é a pista na tela ÷ 25 (velocidade do vermelho por segundo); nos outros, o tempo do wiki.',
@@ -265,8 +267,8 @@ function vidaBalao(ctx: Contexto, b0: Balao, props: string[], rodada: number): {
   const out = b.classe === 'moab' ? { normal: 0, moab: v } : { normal: v, moab: 0 };
   // filhos herdam camo, regrow e fortified (o RBE fortificado do wiki conta os filhos fortificados: MOAB 856 = 400 + 4 × 114)
   let filhos = b.filhos;
-  // Freeplay: balão comum solta só 1 filho (a Zebra solta só o Branco)
-  if (freeplay && b.classe !== 'moab' && filhos.length) filhos = [{ ...(filhos.find((f) => f.id === 'white') ?? filhos[0]), qtd: 1 }];
+  // Freeplay: balão comum solta só o 1º filho da lista (a Zebra solta só o Preto: arquivos do jogo e bloonswiki)
+  if (freeplay && b.classe !== 'moab' && filhos.length) filhos = [{ ...filhos[0], qtd: 1 }];
   for (const f of filhos) {
     const fb = balaoPorId(f.id);
     if (!fb) continue;
@@ -279,7 +281,7 @@ function vidaBalao(ctx: Contexto, b0: Balao, props: string[], rodada: number): {
 
 function infoRodadas(ctx: Contexto): Map<number, InfoRodada> {
   const out = new Map<number, InfoRodada>();
-  for (const r of RODADAS) {
+  for (const r of rodadasDoModo(ctx.d.modo)) {
     if (r.rodada < ctx.d.rodada_inicial || r.rodada > ctx.d.rodada_final) continue;
     const grupos: Grupo[] = [];
     let vn = 0, vm = 0;
@@ -833,7 +835,7 @@ export function gerarEstrategias(d: Desafio, areas: AreasMapa | null = null): Re
   }
 
   let xp = 0;
-  for (const r of RODADAS) if (r.rodada >= d.rodada_inicial && r.rodada <= d.rodada_final) xp += r.xp;
+  for (const r of rodadasDoModo(d.modo)) if (r.rodada >= d.rodada_inicial && r.rodada <= d.rodada_final) xp += r.xp;
   xp = Math.round(xp * (REGRAS_XP.bonus_mapa[ctx.mapa.dificuldade] ?? 1));
   return { ...base, estrategias: unicas.slice(0, 3), xpConta: xp, testadas: variantes.length, avisos };
 }
