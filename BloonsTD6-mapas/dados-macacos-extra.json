@@ -5,6 +5,7 @@
   "ataques_especiais": "Ataques ou projéteis que o jogo guarda fora dos AttackModel comuns (lança do Corvus, trituração do Sucateiro, pisoteio, fragmentos de gelo do Silas...). \"origem\" diz de onde veio. \"valores_do_comportamento\" são os números crus desse comportamento (nomes internos do jogo). \"para_outros_macacos\": true = é um ataque que o macaco DÁ pra outros macacos (ex.: Silas dá fragmentos de gelo aos Macacos de Gelo), não conta pra ele.",
   "condicional": "true = só existe em certa condição (ex.: ataques extras do Templo do Super Macaco, que dependem de quais macacos foram sacrificados). Não entra no pode_estourar_com_especiais.",
   "magias_do_corvus": "\"magia do Corvus: ...\" são as magias que gastam mana (pisoteio, Frostbound, Ember etc.); valores_do_comportamento traz custo de mana (initialManaCost), recarga (cooldown) e nível que libera (unlocksAtLevel).",
+  "dano_sem_arma": "Alguns ataques não têm arma (armas vazio) e o dano fica no comportamento do ataque (ex.: Gerifalte do Domador, que agarra o balão: initialDamageModel = dano ao pegar, grapplingDamageModel = dano enquanto segura, grabProjectileModel = projétil do agarrão). Cada item tem origem, campo e dano (ou projetil).",
   "sub_torres": "Coisas que atacam sozinhas e o jogo trata como torre separada: feras do Domador (Piranha, Microraptor, Gerifalte...), drones do Etienne, espírito do Corvus etc. Cada uma com alcance e ataques no mesmo formato.",
   "pode_estourar_com_especiais": "Igual ao pode_estourar, mas contando também ataques_especiais e sub_torres.",
   "ataques_corrigidos": "true = a lista \"ataques\" desta montagem substitui a do dados-macacos.json (ex.: Atirador 0-2-0 em diante agora tem os estilhaços como sub_projeteis \"ao causar dano (estilhaços)\").",
@@ -812,15 +813,113 @@
        "origem": "fera do Domador",
        "nome": "Gyrfalcon",
        "alcance": 60,
-       "ataques": []
+       "ataques": [
+        {
+         "nome": "Attack",
+         "alcance": 60,
+         "mira_camo": false,
+         "atravessa_paredes": true,
+         "nao_mira": [
+          "Cerâmica",
+          "MOABs (dirigíveis)"
+         ],
+         "de_aeronave": true,
+         "armas": [],
+         "dano_sem_arma": [
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "initialDamageModel",
+           "dano": 1,
+           "tipo_dano": "Sharp",
+           "nao_estoura": [
+            "chumbo",
+            "congelado"
+           ],
+           "valores_do_comportamento": {
+            "maxSpeed": 80,
+            "rotationSpeed": 720,
+            "beginMovementAnimationState": 1,
+            "hoverAnimationState": 2,
+            "snapDistance": 5,
+            "cooldown": 1,
+            "grappleDamageRate": 1,
+            "leadPiercePenalty": 1,
+            "ceramicPiercePenalty": 4,
+            "moabSpeedScale": 0.7,
+            "snatchHoverAnimationState": 3,
+            "snatchFlyingAnimationState": 3,
+            "handlerSendAnimationState": 8,
+            "handlerHoverAnimationState": 9,
+            "bloonTargetSpeedMultiplier": 2,
+            "idleMinTime": 3,
+            "idleMaxTime": 8,
+            "initialYOffset": 30,
+            "keepPickingBloonsRange": 32,
+            "grabRadius": 10,
+            "grabAmount": 3
+           }
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "grapplingDamageModel",
+           "dano": 1,
+           "tipo_dano": "Sharp",
+           "nao_estoura": [
+            "chumbo",
+            "congelado"
+           ]
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "grabProjectileModel",
+           "projetil": {
+            "id": "GrabProjectile",
+            "perfuracao": 3,
+            "dano": 0,
+            "acerta_camo": false
+           }
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "initialDamageModel",
+           "dano": 1,
+           "tipo_dano": "Sharp",
+           "nao_estoura": [
+            "chumbo",
+            "congelado"
+           ]
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "grapplingDamageModel",
+           "dano": 1,
+           "tipo_dano": "Sharp",
+           "nao_estoura": [
+            "chumbo",
+            "congelado"
+           ]
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "grabProjectileModel",
+           "projetil": {
+            "id": "GrabProjectile",
+            "perfuracao": 3,
+            "dano": 0,
+            "acerta_camo": false
+           }
+          }
+         ]
+        }
+       ]
       }
      ],
      "pode_estourar_com_especiais": {
       "camo": false,
       "chumbo": false,
-      "preto": false,
-      "branco": false,
-      "roxo": false,
+      "preto": true,
+      "branco": true,
+      "roxo": true,
       "congelado": false,
       "moab": false
      }
@@ -832,15 +931,112 @@
        "origem": "fera do Domador",
        "nome": "Gyrfalcon",
        "alcance": 60,
-       "ataques": []
+       "ataques": [
+        {
+         "nome": "Attack",
+         "alcance": 60,
+         "mira_camo": true,
+         "atravessa_paredes": true,
+         "nao_mira": [
+          "MOABs (dirigíveis)"
+         ],
+         "de_aeronave": true,
+         "armas": [],
+         "dano_sem_arma": [
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "initialDamageModel",
+           "dano": 1,
+           "tipo_dano": "Sharp",
+           "nao_estoura": [
+            "chumbo",
+            "congelado"
+           ],
+           "valores_do_comportamento": {
+            "maxSpeed": 80,
+            "rotationSpeed": 720,
+            "beginMovementAnimationState": 1,
+            "hoverAnimationState": 2,
+            "snapDistance": 5,
+            "cooldown": 1,
+            "grappleDamageRate": 1,
+            "leadPiercePenalty": 1,
+            "ceramicPiercePenalty": 4,
+            "moabSpeedScale": 0.7,
+            "snatchHoverAnimationState": 3,
+            "snatchFlyingAnimationState": 3,
+            "handlerSendAnimationState": 8,
+            "handlerHoverAnimationState": 9,
+            "bloonTargetSpeedMultiplier": 2,
+            "idleMinTime": 3,
+            "idleMaxTime": 8,
+            "initialYOffset": 30,
+            "keepPickingBloonsRange": 32,
+            "grabRadius": 20,
+            "grabAmount": 6
+           }
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "grapplingDamageModel",
+           "dano": 1,
+           "tipo_dano": "Sharp",
+           "nao_estoura": [
+            "chumbo",
+            "congelado"
+           ]
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "grabProjectileModel",
+           "projetil": {
+            "id": "GrabProjectile",
+            "perfuracao": 6,
+            "dano": 0,
+            "acerta_camo": true
+           }
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "initialDamageModel",
+           "dano": 1,
+           "tipo_dano": "Sharp",
+           "nao_estoura": [
+            "chumbo",
+            "congelado"
+           ]
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "grapplingDamageModel",
+           "dano": 1,
+           "tipo_dano": "Sharp",
+           "nao_estoura": [
+            "chumbo",
+            "congelado"
+           ]
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "grabProjectileModel",
+           "projetil": {
+            "id": "GrabProjectile",
+            "perfuracao": 6,
+            "dano": 0,
+            "acerta_camo": true
+           }
+          }
+         ]
+        }
+       ]
       }
      ],
      "pode_estourar_com_especiais": {
-      "camo": false,
+      "camo": true,
       "chumbo": false,
-      "preto": false,
-      "branco": false,
-      "roxo": false,
+      "preto": true,
+      "branco": true,
+      "roxo": true,
       "congelado": false,
       "moab": false
      }
@@ -852,15 +1048,112 @@
        "origem": "fera do Domador",
        "nome": "Gyrfalcon",
        "alcance": 60,
-       "ataques": []
+       "ataques": [
+        {
+         "nome": "Attack",
+         "alcance": 60,
+         "mira_camo": true,
+         "atravessa_paredes": true,
+         "nao_mira": [
+          "MOABs (dirigíveis)"
+         ],
+         "de_aeronave": true,
+         "armas": [],
+         "dano_sem_arma": [
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "initialDamageModel",
+           "dano": 1,
+           "tipo_dano": "Sharp",
+           "nao_estoura": [
+            "chumbo",
+            "congelado"
+           ],
+           "valores_do_comportamento": {
+            "maxSpeed": 80,
+            "rotationSpeed": 720,
+            "beginMovementAnimationState": 1,
+            "hoverAnimationState": 2,
+            "snapDistance": 5,
+            "cooldown": 1,
+            "grappleDamageRate": 0.5,
+            "ceramicPiercePenalty": 1,
+            "moabPiercePenalty": 1089,
+            "moabSpeedScale": 0.7,
+            "snatchHoverAnimationState": 3,
+            "snatchFlyingAnimationState": 3,
+            "handlerSendAnimationState": 8,
+            "handlerHoverAnimationState": 9,
+            "bloonTargetSpeedMultiplier": 2,
+            "idleMinTime": 3,
+            "idleMaxTime": 8,
+            "initialYOffset": 30,
+            "keepPickingBloonsRange": 32,
+            "grabRadius": 25,
+            "grabAmount": 30
+           }
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "grapplingDamageModel",
+           "dano": 1,
+           "tipo_dano": "Sharp",
+           "nao_estoura": [
+            "chumbo",
+            "congelado"
+           ]
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "grabProjectileModel",
+           "projetil": {
+            "id": "GrabProjectile",
+            "perfuracao": 30,
+            "dano": 0,
+            "acerta_camo": true
+           }
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "initialDamageModel",
+           "dano": 1,
+           "tipo_dano": "Sharp",
+           "nao_estoura": [
+            "chumbo",
+            "congelado"
+           ]
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "grapplingDamageModel",
+           "dano": 1,
+           "tipo_dano": "Sharp",
+           "nao_estoura": [
+            "chumbo",
+            "congelado"
+           ]
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "grabProjectileModel",
+           "projetil": {
+            "id": "GrabProjectile",
+            "perfuracao": 30,
+            "dano": 0,
+            "acerta_camo": true
+           }
+          }
+         ]
+        }
+       ]
       }
      ],
      "pode_estourar_com_especiais": {
-      "camo": false,
+      "camo": true,
       "chumbo": false,
-      "preto": false,
-      "branco": false,
-      "roxo": false,
+      "preto": true,
+      "branco": true,
+      "roxo": true,
       "congelado": false,
       "moab": false
      }
@@ -872,17 +1165,118 @@
        "origem": "fera do Domador",
        "nome": "Gyrfalcon",
        "alcance": 60,
-       "ataques": []
+       "ataques": [
+        {
+         "nome": "Attack",
+         "alcance": 60,
+         "mira_camo": true,
+         "atravessa_paredes": true,
+         "nao_mira": [
+          "BAD",
+          "ZOMG"
+         ],
+         "de_aeronave": true,
+         "armas": [],
+         "dano_sem_arma": [
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "initialDamageModel",
+           "dano": 2,
+           "tipo_dano": "Sharp",
+           "nao_estoura": [
+            "chumbo",
+            "congelado"
+           ],
+           "valores_do_comportamento": {
+            "maxSpeed": 80,
+            "rotationSpeed": 720,
+            "beginMovementAnimationState": 1,
+            "hoverAnimationState": 2,
+            "snapDistance": 5,
+            "cooldown": 1,
+            "grappleDamageRate": 0.5,
+            "ceramicPiercePenalty": 1,
+            "moabPiercePenalty": 14,
+            "bfbPiercePenalty": 29,
+            "zomgPiercePenalty": 59,
+            "ddtPiercePenalty": 29,
+            "moabSpeedScale": 0.7,
+            "snatchHoverAnimationState": 3,
+            "snatchFlyingAnimationState": 3,
+            "handlerSendAnimationState": 8,
+            "handlerHoverAnimationState": 9,
+            "bloonTargetSpeedMultiplier": 2,
+            "idleMinTime": 3,
+            "idleMaxTime": 8,
+            "initialYOffset": 30,
+            "keepPickingBloonsRange": 32,
+            "grabRadius": 25,
+            "grabAmount": 30
+           }
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "grapplingDamageModel",
+           "dano": 1,
+           "tipo_dano": "Sharp",
+           "nao_estoura": [
+            "chumbo",
+            "congelado"
+           ]
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "grabProjectileModel",
+           "projetil": {
+            "id": "GrabProjectile",
+            "perfuracao": 30,
+            "dano": 0,
+            "acerta_camo": true
+           }
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "initialDamageModel",
+           "dano": 2,
+           "tipo_dano": "Sharp",
+           "nao_estoura": [
+            "chumbo",
+            "congelado"
+           ]
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "grapplingDamageModel",
+           "dano": 1,
+           "tipo_dano": "Sharp",
+           "nao_estoura": [
+            "chumbo",
+            "congelado"
+           ]
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "grabProjectileModel",
+           "projetil": {
+            "id": "GrabProjectile",
+            "perfuracao": 30,
+            "dano": 0,
+            "acerta_camo": true
+           }
+          }
+         ]
+        }
+       ]
       }
      ],
      "pode_estourar_com_especiais": {
-      "camo": false,
+      "camo": true,
       "chumbo": false,
-      "preto": false,
-      "branco": false,
-      "roxo": false,
+      "preto": true,
+      "branco": true,
+      "roxo": true,
       "congelado": false,
-      "moab": false
+      "moab": true
      }
     },
     {
@@ -892,17 +1286,101 @@
        "origem": "fera do Domador",
        "nome": "Gyrfalcon",
        "alcance": 60,
-       "ataques": []
+       "ataques": [
+        {
+         "nome": "Attack",
+         "alcance": 60,
+         "mira_camo": true,
+         "atravessa_paredes": true,
+         "de_aeronave": true,
+         "armas": [],
+         "dano_sem_arma": [
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "initialDamageModel",
+           "dano": 10,
+           "tipo_dano": "Normal",
+           "nao_estoura": [],
+           "valores_do_comportamento": {
+            "maxSpeed": 80,
+            "rotationSpeed": 720,
+            "beginMovementAnimationState": 1,
+            "hoverAnimationState": 2,
+            "snapDistance": 5,
+            "cooldown": 0.8,
+            "grappleDamageRate": 0.5,
+            "moabPiercePenalty": 14,
+            "bfbPiercePenalty": 29,
+            "zomgPiercePenalty": 59,
+            "ddtPiercePenalty": 29,
+            "moabSpeedScale": 1,
+            "snatchHoverAnimationState": 3,
+            "snatchFlyingAnimationState": 3,
+            "handlerSendAnimationState": 8,
+            "handlerHoverAnimationState": 9,
+            "bloonTargetSpeedMultiplier": 2,
+            "idleMinTime": 3,
+            "idleMaxTime": 8,
+            "initialYOffset": 30,
+            "keepPickingBloonsRange": 32,
+            "grabRadius": 45,
+            "grabAmount": 150
+           }
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "grapplingDamageModel",
+           "dano": 10,
+           "tipo_dano": "Normal",
+           "nao_estoura": []
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "grabProjectileModel",
+           "projetil": {
+            "id": "GrabProjectile",
+            "perfuracao": 150,
+            "dano": 0,
+            "acerta_camo": true
+           }
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "initialDamageModel",
+           "dano": 10,
+           "tipo_dano": "Normal",
+           "nao_estoura": []
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "grapplingDamageModel",
+           "dano": 10,
+           "tipo_dano": "Normal",
+           "nao_estoura": []
+          },
+          {
+           "origem": "GyrfalconPattern",
+           "campo": "grabProjectileModel",
+           "projetil": {
+            "id": "GrabProjectile",
+            "perfuracao": 150,
+            "dano": 0,
+            "acerta_camo": true
+           }
+          }
+         ]
+        }
+       ]
       }
      ],
      "pode_estourar_com_especiais": {
-      "camo": false,
-      "chumbo": false,
-      "preto": false,
-      "branco": false,
-      "roxo": false,
-      "congelado": false,
-      "moab": false
+      "camo": true,
+      "chumbo": true,
+      "preto": true,
+      "branco": true,
+      "roxo": true,
+      "congelado": true,
+      "moab": true
      }
     }
    ]

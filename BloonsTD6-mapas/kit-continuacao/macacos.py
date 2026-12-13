@@ -204,6 +204,21 @@ def ataque(a):
         if ex: wo['extras'] = ex
         ws.append(wo)
     o['armas'] = ws
+    if not ws:
+        # ataques sem arma (ex.: Gerifalte do Domador): o dano fica no padrão de alvo
+        de = []
+        for b in (a.get('behaviors') or []) + ([a['targetProvider']] if isinstance(a.get('targetProvider'), dict) else []):
+            tb = T(b)
+            if tb in ('AttackFilterModel',) or any(x.get('origem') == tb for x in de): continue
+            nf = {k: num(v) for k, v in b.items() if isinstance(v, (int, float)) and not isinstance(v, bool) and v and not k.endswith('Frames') and k[0].islower()}
+            for k, v in b.items():
+                if isinstance(v, dict) and T(v) == 'DamageModel':
+                    de.append({'origem': tb.replace('Model', ''), 'campo': k, 'dano': num(v.get('damage')), 'tipo_dano': TIPOS.get(v.get('immuneBloonProperties', 0), 'personalizado'),
+                               'nao_estoura': nao_estoura(v.get('immuneBloonProperties', 0))})
+                elif isinstance(v, dict) and T(v) == 'ProjectileModel':
+                    de.append({'origem': tb.replace('Model', ''), 'campo': k, 'projetil': projetil(v)})
+            if de and nf and not any('valores' in x for x in de): de[0]['valores_do_comportamento'] = nf
+        if de: o['dano_sem_arma'] = de
     return o
 
 ATTACKS = ('AttackModel', 'AttackAirUnitModel')
@@ -293,6 +308,11 @@ def pode(ataques):
         if a.get('mira_camo') and any((w.get('projetil') or {}).get('acerta_camo') for w in a['armas']): r['camo'] = True
         if a.get('solta_na_pista') and any((w.get('projetil') or {}).get('acerta_camo') and (w['projetil'].get('dano') or w['projetil'].get('sub_projeteis')) for w in a['armas']): r['camo'] = True
         for w in a['armas']: proj(w.get('projetil'))
+        for x in a.get('dano_sem_arma', []):
+            if 'projetil' in x: proj(x['projetil'])
+            elif (x.get('dano') or 0) > 0:
+                proj({'dano': x['dano'], 'nao_estoura': x['nao_estoura'], 'nao_acerta': [y for y in a.get('nao_mira', []) if 'MOAB' in y]})
+                if a.get('mira_camo'): r['camo'] = True
     return r
 
 ORIGEM_PT = {'BeastHandlerLeashModel': 'fera do Domador', 'DroneSupportModel': 'drone', 'EchoModel': 'espírito duplicado (Eco)',
@@ -323,7 +343,7 @@ def escondidos(beh, depth=0):
                         if 'Temple' in T(b0): esp[-1]['condicional'] = True
                 elif tv == 'TowerModel' and depth < 2:
                     vb = v.get('behaviors') or []
-                    ats = [a for a in (ataque(y) for y in vb if T(y) in ATTACKS) if a['armas']]
+                    ats = [a for a in (ataque(y) for y in vb if T(y) in ATTACKS) if a['armas'] or a.get('dano_sem_arma')]
                     e2, s2 = escondidos(vb, depth + 1)
                     ats += [z['ataque'] for z in e2 if 'ataque' in z]
                     subt.append({'origem': lab, 'nome': v.get('name'), 'alcance': num(v.get('range')), 'ataques': ats,
@@ -351,7 +371,7 @@ def escondidos(beh, depth=0):
 
 def estado(t):
     beh = t.get('behaviors') or []
-    atk = [a for a in (ataque(b) for b in beh if T(b) in ATTACKS) if a['armas']]
+    atk = [a for a in (ataque(b) for b in beh if T(b) in ATTACKS) if a['armas'] or a.get('dano_sem_arma')]
     o = {'alcance': num(t.get('range')), 'tamanho_no_chao': footprint(t)}
     if any(T(b) == 'OverrideCamoDetectionModel' and b.get('detectCamo') for b in beh): o['detecta_camo_sempre'] = True
     o['pode_estourar'] = pode(atk)
