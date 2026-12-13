@@ -3265,10 +3265,8 @@
               },
               "ganha": [],
               "habilidade": null,
-              "verificar": true,
-              "verificar_campos": [
-                "efeito"
-              ],
+              "verificar": false,
+              "verificar_campos": [],
               "descricao_jogo_pt": "A escopeta solta estilhaços que podem afastar até mesmo MOABs. Quando vidas são perdidas, Bloons mais fracos só retiram um de vida cada por um curto período de tempo."
             },
             {
@@ -3552,10 +3550,8 @@
               },
               "ganha": [],
               "habilidade": null,
-              "verificar": true,
-              "verificar_campos": [
-                "efeito"
-              ],
+              "verificar": false,
+              "verificar_campos": [],
               "descricao_jogo_pt": "Bloons destruídos lançam estilhaços afiados em todas as direções."
             },
             {
@@ -3631,8 +3627,10 @@
               },
               "ganha": [],
               "habilidade": "Elite Supply Drop",
-              "verificar": false,
-              "verificar_campos": [],
+              "verificar": true,
+              "verificar_campos": [
+                "efeito"
+              ],
               "descricao_jogo_pt": "A Entrega de Suprimentos de Grana concede muito mais grana. A Entrega de Suprimentos de Munição melhora até 2 outros Snipers próximos. Concede prioridade de alvo Elite e recarga mais rápida para todos os snipers."
             }
           ]
@@ -9924,10 +9922,8 @@
               },
               "ganha": [],
               "habilidade": null,
-              "verificar": true,
-              "verificar_campos": [
-                "efeito"
-              ],
+              "verificar": false,
+              "verificar_campos": [],
               "descricao_jogo_pt": "A mordida do inverno se intensifica na presença de mais Bloons congelados, extraindo uma breve onda de dano dos inimigos fragmentados. MOABs congelados estouram em explosões de gelo destrutivas."
             }
           ]
@@ -12194,12 +12190,12 @@
               "muda": {
                 "perfuracao": 30
               },
-              "ganha": [],
-              "habilidade": null,
-              "verificar": true,
-              "verificar_campos": [
-                "ganha"
+              "ganha": [
+                "moab"
               ],
+              "habilidade": null,
+              "verificar": false,
+              "verificar_campos": [],
               "descricao_jogo_pt": "As garras imensas do temível Condor-Gigante podem pegar Bloons de classe MOAB menores."
             },
             {
@@ -12222,12 +12218,13 @@
                 "dano": 20,
                 "perfuracao": 150
               },
-              "ganha": [],
-              "habilidade": null,
-              "verificar": true,
-              "verificar_campos": [
-                "ganha"
+              "ganha": [
+                "lead",
+                "frozen"
               ],
+              "habilidade": null,
+              "verificar": false,
+              "verificar_campos": [],
               "descricao_jogo_pt": "O Pouākai lendário: um pássaro tão grande que pode pegar, carregar e destruir quase qualquer número de Bloons de quase qualquer tamanho. Necessita de mais 3 Domadores de Condor para controlar."
             }
           ]
