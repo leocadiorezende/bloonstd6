@@ -55,7 +55,7 @@ def filtros(fl):
     camo = True; fora = []; so = []
     for f in fl or []:
         t = T(f)
-        if t == 'FilterInvisibleModel' and f.get('isActive', True): camo = False
+        if t in ('FilterInvisibleModel', 'FilterInvisibleSubIntelModel') and f.get('isActive', True): camo = False
         elif t == 'FilterOutTagModel': fora.append(tag_pt(f['tag']))
         elif t == 'FilterWithTagModel':
             (so if f.get('inclusive') else fora).append(tag_pt(f['tag']))
@@ -82,6 +82,9 @@ SUBPROJ = {'CreateProjectileOnContactModel': 'ao acertar um balão',
            'CreateProjectileOnIntervalModel': 'de tempos em tempos',
            'CreateProjectileOnBlockerCollideModel': 'ao bater num obstáculo',
            'CreateProjectilesInAreaModel': 'espalhados na área'}
+
+QUANDO = {'EmitOnDamageModel': 'ao causar dano (estilhaços)', 'EmitOnPopModel': 'ao estourar um balão', 'EmitOnDestroyModel': 'quando é destruído',
+          'EmitOnDamageWithStateModel': 'ao causar dano em balão com estado', 'SilasApplyRimeModel': 'explosão da geada (Rime)'}
 
 def projetil(p, depth=0, seen=None):
     seen = seen if seen is not None else set()
@@ -145,6 +148,13 @@ def projetil(p, depth=0, seen=None):
             ef.append({'efeito': 'dá dinheiro', 'min': num(b.get('minimum')), 'max': num(b.get('maximum'))})
         elif t == 'CreateTowerModel' and isinstance(b.get('tower'), dict):
             ef.append({'efeito': 'cria torre', 'torre': b['tower'].get('name')})
+        if t not in SUBPROJ and depth < 4:
+            for kk, vv in b.items():
+                if isinstance(vv, dict) and T(vv) == 'ProjectileModel':
+                    subs.append({'quando': QUANDO.get(t, t.replace('Model', '')) + ('' if kk in ('projectile', 'projectileModel') else f' ({kk})'),
+                                 'quantidade': emissao(b.get('emission')), 'projetil': projetil(vv, depth + 1, seen)})
+                elif isinstance(vv, dict) and T(vv) == 'DamageModel' and t != 'DamageModel':
+                    ef.append({'efeito': 'dano extra (' + t.replace('Model', '') + ')', 'dano': num(vv.get('damage')), 'nao_estoura': nao_estoura(vv.get('immuneBloonProperties', 0))})
     if o.get('bonus'):
         o['bonus'] = [x for x in o['bonus'] if x.get('soma') or x.get('multiplica', 1) != 1] or None
         if not o['bonus']: del o['bonus']
@@ -184,6 +194,13 @@ def ataque(a):
                 ex.append({'critico': {'dano': num(wb.get('damage')), 'a_cada_tiros': f"{wb.get('lower')}-{wb.get('upper')}" if wb.get('lower') != wb.get('upper') else wb.get('lower')}})
             elif tt and not SKIP.search(tt):
                 ex.append(tt.replace('Model', ''))
+            for kk, vv in (wb.items() if isinstance(wb, dict) else []):
+                if isinstance(vv, dict) and T(vv) == 'ProjectileModel':
+                    wo.setdefault('projeteis_extras', []).append({'origem': tt.replace('Model', ''), 'projetil': projetil(vv)})
+        em = w.get('emission') or {}
+        for kk, vv in (em.items() if isinstance(em, dict) else []):
+            if isinstance(vv, dict) and T(vv) == 'ProjectileModel':
+                wo.setdefault('projeteis_extras', []).append({'origem': T(em).replace('Model', '') + '.' + kk, 'projetil': projetil(vv)})
         if ex: wo['extras'] = ex
         ws.append(wo)
     o['armas'] = ws
@@ -273,10 +290,64 @@ def pode(ataques):
             if not any('MOAB' in x for x in p.get('nao_acerta', [])): r['moab'] = True
         for s in p.get('sub_projeteis', []): proj(s['projetil'])
     for a in ataques:
-        if a.get('mira_camo') and any(w.get('projetil') for w in a['armas']): r['camo'] = True
+        if a.get('mira_camo') and any((w.get('projetil') or {}).get('acerta_camo') for w in a['armas']): r['camo'] = True
         if a.get('solta_na_pista') and any((w.get('projetil') or {}).get('acerta_camo') and (w['projetil'].get('dano') or w['projetil'].get('sub_projeteis')) for w in a['armas']): r['camo'] = True
         for w in a['armas']: proj(w.get('projetil'))
     return r
+
+ORIGEM_PT = {'BeastHandlerLeashModel': 'fera do Domador', 'DroneSupportModel': 'drone', 'EchoModel': 'espírito duplicado (Eco)',
+             'TowerCreateTowerModel': 'torre criada', 'SpearModel': 'lança', 'SilasIceFragmentsModel': 'fragmentos de gelo',
+             'BloonscrapperModel': 'trituração do Sucateiro', 'TrampleModel': 'magia do Corvus: pisoteio', 'RepelModel': 'magia do Corvus: repelir', 'FrostboundModel': 'magia do Corvus: Frostbound',
+             'TempleTowerMutatorGroupTierOneModel': 'Templo: ataque extra que depende do sacrifício (grupo 1)',
+             'TempleTowerMutatorGroupTierTwoModel': 'Templo: ataque extra que depende do sacrifício (grupo 2)',
+             'EmberModel': 'magia do Corvus: Ember', 'MalevolenceModel': 'magia do Corvus: Malevolence', 'AncestralMightModel': 'magia do Corvus: Ancestral Might',
+             'StormModel': 'magia do Corvus: Storm', 'OverloadModel': 'magia do Corvus: Overload', 'SubmergeModel': 'submerso',
+             'LinkProjectileRadiusToTowerRangeModel': 'aura no alcance do macaco', 'AddBehaviorToTowerTypeSupportModel': 'buff que dá ataque a outros macacos'}
+
+def escondidos(beh, depth=0):
+    """Ataques, projéteis e sub-torres guardados dentro de comportamentos que não são AttackModel."""
+    esp = []; subt = []
+    def num_fields(b):
+        return {k: num(v) for k, v in b.items() if isinstance(v, (int, float)) and not isinstance(v, bool) and v and k[0].islower()
+                and not k.endswith('Frames')}
+    def walk(x, origem, b0, lvl):
+        if lvl > 3: return
+        if isinstance(x, dict):
+            for k, v in x.items():
+                tv = T(v) if isinstance(v, dict) else ''
+                lab = ORIGEM_PT.get(T(b0), T(b0).replace('Model', '')) + ('' if lvl == 0 and k in ('attack', 'projectile', 'projectileModel', 'towerModel', 'droneModel', 'tower') else f' / {k}')
+                if tv in ATTACKS:
+                    a = ataque(v)
+                    if a['armas']:
+                        esp.append({'origem': lab, 'ataque': a})
+                        if 'Temple' in T(b0): esp[-1]['condicional'] = True
+                elif tv == 'TowerModel' and depth < 2:
+                    vb = v.get('behaviors') or []
+                    ats = [a for a in (ataque(y) for y in vb if T(y) in ATTACKS) if a['armas']]
+                    e2, s2 = escondidos(vb, depth + 1)
+                    ats += [z['ataque'] for z in e2 if 'ataque' in z]
+                    subt.append({'origem': lab, 'nome': v.get('name'), 'alcance': num(v.get('range')), 'ataques': ats,
+                                 **({'projeteis': [z for z in e2 if 'projetil' in z]} if any('projetil' in z for z in e2) else {}),
+                                 **({'sub_torres': s2} if s2 else {})})
+                elif tv == 'ProjectileModel':
+                    p = projetil(v)
+                    if p.get('dano') or p.get('sub_projeteis') or p.get('efeitos'):
+                        item = {'origem': lab, 'projetil': p}
+                        if T(b0) == 'AddBehaviorToTowerTypeSupportModel': item['para_outros_macacos'] = True
+                        if lvl == 0:
+                            nf = num_fields(b0)
+                            if nf: item['valores_do_comportamento'] = nf
+                        esp.append(item)
+                elif tv and tv not in ('AbilityModel',):
+                    walk(v, origem, b0, lvl + 1)
+                elif isinstance(v, list):
+                    for e in v:
+                        if isinstance(e, dict): walk({'item': e}, origem, b0, lvl + 1)
+    for b in beh:
+        t = T(b)
+        if not t or t in ATTACKS or t == 'AbilityModel' or SKIP.search(t) and t not in ORIGEM_PT: continue
+        walk(b, t, b, 0)
+    return esp, subt
 
 def estado(t):
     beh = t.get('behaviors') or []
@@ -293,6 +364,14 @@ def estado(t):
     ren = [RENDA[T(b)](b) for b in beh if T(b) in RENDA]
     # fazenda: dinheiro vem de projéteis com CashModel
     if ren: o['renda'] = ren
+    esp, subt = escondidos(beh)
+    if esp: o['ataques_especiais'] = esp
+    if subt: o['sub_torres'] = subt
+    if esp or subt:
+        o['pode_estourar_com_especiais'] = pode(atk + [x['ataque'] for x in esp if 'ataque' in x and not x.get('condicional')]
+                                                + [a for st in subt for a in st['ataques']]
+                                                + [{'mira_camo': True, 'armas': [{'projetil': x['projetil']}]} for x in esp if 'projetil' in x and not x.get('para_outros_macacos')])
+        if o.get('detecta_camo_sempre'): o['pode_estourar_com_especiais']['camo'] = True
     outros = resumo_outros(beh)
     if outros: o['outros_comportamentos'] = outros
     return o
