@@ -92,7 +92,7 @@ function DetalheMapa({ mapa, aoFechar }: { mapa: Mapa; aoFechar: () => void }) {
         <span className="rounded-full border-2 border-black/30 bg-white/70 px-2 py-0.5">🚪 Entradas: {mapa.detalhes_wiki.entradas || '—'}</span>
         <span className="rounded-full border-2 border-black/30 bg-white/70 px-2 py-0.5">🏁 Saídas: {mapa.detalhes_wiki.saidas || '—'}</span>
         <span className="rounded-full border-2 border-black/30 bg-white/70 px-2 py-0.5">🪨 Removíveis: {pt(mapa.detalhes_wiki.removiveis)}</span>
-        {mapa.comprimento_rbs && <span className="rounded-full border-2 border-black/30 bg-white/70 px-2 py-0.5">📏 Um vermelho leva {mapa.comprimento_rbs.toLocaleString('pt-BR')} s pra atravessar</span>}
+        {mapa.comprimento_rbs && <span className="rounded-full border-2 border-black/30 bg-white/70 px-2 py-0.5">📏 Um vermelho leva {mapa.comprimento_rbs.toLocaleString('pt-BR')} s pra atravessar (no Médio, wiki)</span>}
         {mapa.update && <span className="rounded-full border-2 border-black bg-pink-300 px-2 py-0.5">🆕 Update {mapa.update}</span>}
       </div>
       {mapa.agua_nota && <p className="mt-2 font-semibold">🌊 {mapa.agua_nota}</p>}

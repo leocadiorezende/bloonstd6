@@ -491,12 +491,14 @@ function contexto(d: Desafio, areas: AreasMapa | null): Contexto | string {
   // senão o "comprimento_rbs" do wiki. Nos dois casos dividido pela velocidade da dificuldade (Médio 1,1×, Difícil 1,25×).
   const { vel, moab_rodada } = regrasDeVelocidade(d);
   const comp = doMapa && doMapa.caminho_confiavel !== false ? doMapa.comprimento_na_tela ?? comprimentoNaTela(doMapa) : 0;
-  const base = comp > 0 ? comp / (VELOCIDADE_BALOES.Red || 25) / (doMapa?.velocidade_mapa ?? 1) : tempoWiki(mapa) ?? TEMPO_PADRAO_S;
+  // "base" = tempo no Fácil (velocidade 1). O tempo do wiki é do Médio (1,1×), por isso × 1,1.
+  const base = comp > 0 ? comp / (VELOCIDADE_BALOES.Red || 25) / (doMapa?.velocidade_mapa ?? 1) : (tempoWiki(mapa) ?? TEMPO_PADRAO_S) * VEL_MEDIO;
   const tempo = (base / vel) * (100 / Math.max(10, d.modificadores.velocidade_baloes_pct));
   return { d, dif: d.dificuldade, mapa, efeitos, tempo, multRenda: mult, semRenda: !!modo.sem_renda, categorias: modo.categorias || null, pos, agua, moabRodada: moab_rodada, vel };
 }
 
 /** Tempo de travessia do wiki ("comprimento_rbs"); abaixo de 5 s não é um valor de verdade (ex.: Equilíbrio = 1). */
+const VEL_MEDIO = 1.1; // velocidade dos balões no Médio (arquivos do jogo)
 const tempoWiki = (m: Mapa) => (m.comprimento_rbs && m.comprimento_rbs >= 5 ? m.comprimento_rbs : null);
 
 /** Quanto da pista aparece na tela (média das pistas que os balões comuns usam no começo), em unidades do mapa. */

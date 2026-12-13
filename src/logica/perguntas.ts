@@ -217,7 +217,7 @@ function respostaMapa(m: Mapa): Bloco {
     titulo: `🗺 ${nomeComEn(m.nome)}`,
     paragrafos: [
       `Dificuldade: ${dif} (bônus de XP ${m.bonus_xp.toLocaleString('pt-BR')}×).`,
-      `Água: ${m.agua === null ? '—' : m.agua ? 'sim' : 'não'}${m.agua_nota ? ` (${m.agua_nota})` : ''} · Entradas: ${m.entradas ?? '—'} · Saídas: ${m.saidas ?? '—'}${m.comprimento_rbs ? ` · um vermelho leva ${m.comprimento_rbs.toLocaleString('pt-BR')} s pra atravessar` : ''}.`,
+      `Água: ${m.agua === null ? '—' : m.agua ? 'sim' : 'não'}${m.agua_nota ? ` (${m.agua_nota})` : ''} · Entradas: ${m.entradas ?? '—'} · Saídas: ${m.saidas ?? '—'}${m.comprimento_rbs ? ` · um vermelho leva ${m.comprimento_rbs.toLocaleString('pt-BR')} s pra atravessar no Médio (wiki)` : ''}.`,
       m.mecanica ? `Mecânica: ${m.mecanica}` : '',
     ].filter(Boolean),
     fontes: ['data/maps.json'],

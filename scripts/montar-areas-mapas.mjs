@@ -137,11 +137,12 @@ for (const m of src.mapas) {
   const listaPrincipal = m.caminhos.filter((c) => principais.has(c.nome));
   const comp = comprimentoRota(listaPrincipal);
   const vel = velocidadeDoMapa(m);
-  const razao = mapa.comprimento_rbs ? comp / 25 / vel / mapa.comprimento_rbs : null;
+  // tempo do wiki é do Médio (balões 1,1× mais rápidos que no Fácil, onde o vermelho anda 25 por segundo)
+  const razao = mapa.comprimento_rbs ? comp / 25 / 1.1 / vel / mapa.comprimento_rbs : null;
   const buraco = Math.max(...listaPrincipal.map((c) => maiorTrechoNaTela(c.pontos)));
   const confiavel = comp >= 50 && buraco <= 12;
   if (!confiavel) avisos.push(`${m.numero} ${m.nome}: caminho parece quebrado (trecho de ${Math.round(buraco)} unidades sem ponto, ${Math.round(comp)} na tela). O site usa a área da pista no lugar.`);
-  if (confiavel && razao !== null && (razao < 0.85 || razao > 1.4)) diferentes.push(`${m.numero} ${m.nome}: ${(comp / 25 / vel).toFixed(1)} s pelo caminho do jogo × ${mapa.comprimento_rbs} s no wiki`);
+  if (confiavel && razao !== null && (razao < 0.85 || razao > 1.4)) diferentes.push(`${m.numero} ${m.nome}: ${(comp / 25 / 1.1 / vel).toFixed(1)} s pelo caminho do jogo × ${mapa.comprimento_rbs} s no wiki (Médio)`);
   const saida = {
     _sobre: `Áreas do mapa ${mapa.nome.en}, tiradas dos arquivos do jogo (${ORIGEM}). Coordenadas do jogo: x de -155 (esquerda) a 155 (direita), z de -115 (baixo) a 115 (cima). Em % da imagem do mapa: x% = (x + 155) / 310 × 100; y% = (115 - z) / 230 × 100. Regra: num ponto vale a área mais alta ("altura"); empate: terra < água < proibido < pista; onde nenhuma área cobre, vale o terreno_padrao. Área "desligada" só vale quando um evento do mapa liga ela. "principal" = pista dos balões comuns no começo da partida. "comprimento_na_tela" = quanto da rota de um balão aparece na tela (soma os trechos em sequência; média das pistas que se revezam). "velocidade_mapa" = o mapa acelera os balões. "pista_pelo_caminho" = a faixa do caminho vale como pista mesmo onde a área diz outra coisa (Erosão). Gerado por scripts/montar-areas-mapas.mjs.`,
     versao_jogo: src.versao_jogo ?? null,

@@ -28,7 +28,7 @@ const AGUA_COND = {
   'Ship Capture': { agua: true, nota: 'A água só fica livre depois de remover a escotilha (custa dinheiro).' },
   Skates: { agua: true, nota: 'Parte da água já começa livre; a água da direita só libera depois de tirar o gelo (removível de $500 no Médio).' },
   '#Ouch': { agua: true, nota: 'O wiki diz "Yes (Removable)": a água depende de um objeto removível. ⚠ Conferir no jogo.' },
-  Ravine: { agua: true, nota: 'Tem rio com água livre pra macaco de água segundo os arquivos do jogo (o wiki dizia "fully blocked"). ⚠ Conferir no jogo.' },
+  Ravine: { agua: true, nota: 'A água do rio é livre pra macaco de água, mas fica cercada por paredes que bloqueiam a visão: lá embaixo o macaco quase não enxerga os balões (é isso que o wiki chama de "bloqueada").' },
 };
 
 const sim = (t) => (/^yes/i.test(t) ? true : /^no/i.test(t) ? false : null);

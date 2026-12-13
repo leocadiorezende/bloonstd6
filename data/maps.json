@@ -1,5 +1,5 @@
 {
-  "_sobre": "Mapas do Bloons TD 6. A lista e a dificuldade vêm do docs/regras-base.md e foram conferidas com o Bloons Wiki. \"caminho\" = lista de trilhas; cada trilha é uma lista de pontos [x, y] em % da imagem do mapa (0 a 100, da esquerda pra direita e de cima pra baixo), na ordem em que os balões andam. Mapas sem caminho mostram só a grade. A grade tem 20 colunas (A a T) e 12 linhas (1 a 12). Imagem do mapa: public/img/maps/<id>.png (você coloca o print). comprimento_rbs = quantos segundos um balão vermelho leva pra atravessar o mapa (wiki).",
+  "_sobre": "Mapas do Bloons TD 6. A lista e a dificuldade vêm do docs/regras-base.md e foram conferidas com o Bloons Wiki. \"caminho\" = lista de trilhas; cada trilha é uma lista de pontos [x, y] em % da imagem do mapa (0 a 100, da esquerda pra direita e de cima pra baixo), na ordem em que os balões andam. Mapas sem caminho mostram só a grade. A grade tem 20 colunas (A a T) e 12 linhas (1 a 12). Imagem do mapa: public/img/maps/<id>.png (você coloca o print). comprimento_rbs = quantos segundos um balão vermelho leva pra atravessar o mapa no Médio (wiki; no Fácil é × 1,1 e no Difícil ÷ 1,25 × 1,1).",
   "versao_jogo": "58.2",
   "consultado_em": "2026-12-12",
   "mapas": [
@@ -19414,7 +19414,7 @@
       "bonus_xp": 1.3,
       "update": null,
       "agua": true,
-      "agua_nota": "Tem rio com água livre pra macaco de água segundo os arquivos do jogo (o wiki dizia \"fully blocked\"). ⚠ Conferir no jogo.",
+      "agua_nota": "A água do rio é livre pra macaco de água, mas fica cercada por paredes que bloqueiam a visão: lá embaixo o macaco quase não enxerga os balões (é isso que o wiki chama de \"bloqueada\").",
       "entradas": 2,
       "saidas": 4,
       "comprimento_rbs": 13.76,
