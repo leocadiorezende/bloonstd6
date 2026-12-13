@@ -252,7 +252,8 @@ def build(key, num, nome, nome_en, dif, agua_flag, cur, img_name, img_size):
             item['rodadas_para_terminar'] = raw.get('durationRounds'); item['dinheiro_que_devolve'] = raw.get('cashReward')
         item['aparece_no_inicio'] = bool(r['active'])
         if r['pid'] in rem_fx: item['quando_aparece'] = '; '.join(rem_fx[r['pid']])
-        if raw.get('textKey'): item['easter_egg'] = True
+        egg = bool(raw.get('textKey')) and not (cost or 0)
+        if egg: item['easter_egg'] = True
         if pts:
             P = np.array(pts); mn = P.min(0); mx = P.max(0)
             item['posicao'] = {'centro': [round(float((mn[0]+mx[0])/2), 1), round(float((mn[1]+mx[1])/2), 1)],
@@ -262,7 +263,7 @@ def build(key, num, nome, nome_en, dif, agua_flag, cur, img_name, img_size):
             item['formato'] = 'círculos' if circ and not any(a['polys'] and not (a['blocker'] and a['circles']) for a in own) else 'polígono'
             item['areas_do_objeto'] = [a['name'] for a in own]
             # terreno depois de remover
-            destroyed = set(a['pid'] for a in own) if raw.get('destroyArea', 1) else set()
+            destroyed = set(a['pid'] for a in own)  # a área do próprio removível sai quando ele é vendido
             created = []
             for e in evs:
                 if any(m.cls.get(t) == 'RemoveableSoldTrigger' and m.ref(m.mbs[t]['removeable']) == r['pid'] for t in e['triggers']):
@@ -287,9 +288,15 @@ def build(key, num, nome, nome_en, dif, agua_flag, cur, img_name, img_size):
                         for gz in np.arange(cz - rr, cz + rr, st):
                             if (gx-cx)**2 + (gz-cz)**2 <= rr*rr: samp.append((gx, gz))
             samp = samp[::max(1, len(samp)//600)]
-            ts = [] if (raw.get('textKey') or r['cls'] == 'RegenRemovable') else [terrain_at(s_, base, [a for a in after if a['type'] != 0]) for s_ in samp]
+            ts = [] if (egg or r['cls'] == 'RegenRemovable') else [terrain_at(s_, base, [a for a in after if a['type'] != 0]) for s_ in samp]
             if ts:
                 vals, cnt = np.unique(ts, return_counts=True)
+                fica = {}
+                for s_ in samp[::max(1, len(samp)//60)]:
+                    for a2 in after:
+                        if a2['type'] == 3 and a2['pid'] not in destroyed and inside(a2, s_): fica[a2['name']] = fica.get(a2['name'], 0) + 1
+                if fica and sum(1 for t_ in ts if t_ == 3) > len(ts) / 2:
+                    item['obs_dados'] = 'Pelos dados, outras áreas proibidas continuam embaixo depois de remover (' + ', '.join(sorted(fica, key=lambda n: -fica[n])[:3]) + '). Pode ser que no jogo elas saiam junto; os arquivos não dizem.'
                 item['vira_depois_de_remover'] = ', '.join(f'{TNH[v]} ({round(100*c/len(ts))}%)' for v, c in sorted(zip(vals, cnt), key=lambda x: -x[1]) if round(100*c/len(ts)) >= 1)
             item['areas_liberadas'] = [names.get(x, '?') for x in destroyed if x in names]
             if created: item['areas_criadas'] = [names.get(x, '?') for x in created]

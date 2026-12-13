@@ -182,3 +182,21 @@ CUR.update({
  'xfactor': {'muda': ['Oito pistas organizadas em 4 grupos de 4 que se revezam por RODADA; dentro do grupo os balões revezam um a um. Os chefões usam a pista própria.',
                       'O bloco do meio ("Removable") custa $2.000 (Médio) pra remover.']},
 })
+
+CUR.update({
+ 'mesa': {'muda': ['3 pedras removíveis (preços na lista de removíveis). O mapa tem andares (ver "altura"). Duas pistas (os balões revezam um a um) e uma pista própria pros chefões.']},
+ 'geared': {'muda': ['O terreno padrão é PROIBIDO. As duas engrenagens giram no fim de cada rodada: a grande gira 45° e a pequena 108°, levando junto as áreas de colocar macaco que estão em cima delas (e os macacos). O giro dura 4 segundos.',
+                     'Este mapa não tem uma imagem do chão visto de cima nos arquivos do jogo, então a imagem __3-areas é desenhada sobre fundo cinza (e mostra as engrenagens na posição inicial).']},
+ 'spillway': {'muda': ['Quatro pistas (os balões revezam um a um entre elas) e uma pista própria pros chefões.', '4 pedaços de muro removíveis (preços na lista de removíveis).']},
+ 'cargo': {'muda': ['O terreno padrão é ÁGUA. A pista especial (PathSpecial) é dos MOABs e chefões: ela abre depois da rodada 39 ou quando vai nascer o primeiro MOAB (o que vier primeiro).',
+                    'Nesse mesmo momento, os caminhões do meio saem (a área proibida deles some) e aparecem 2 removíveis novos ("RoundRemovable", $500 cada no Médio).']},
+ 'patspond': {'muda': ['Duas pistas (os balões revezam um a um) e uma pista própria pros chefões.', '2 grupos de pedras e 2 grupos de árvores removíveis (preços na lista de removíveis).']},
+ 'peninsula': {'muda': ['O terreno padrão é ÁGUA.', '3 grupos de algas removíveis ($500 cada no Médio).',
+                        'Este mapa não tem uma imagem do chão visto de cima nos arquivos do jogo, então a imagem __3-areas é desenhada sobre fundo cinza.']},
+ 'highfinance': {'muda': ['Duas pistas que se revezam por RODADA (uma rodada numa, a próxima na outra). Os chefões usam a pista própria.',
+                          'Aqui os "removíveis" são ao contrário: são 15 quarteirões onde você paga pra CONSTRUIR um prédio (o jogo chama de "Build Map Object" / "Construa aquele arranha-céu!"). Os preços estão na lista de removíveis. Os dados não mostram áreas novas de colocar macaco aparecendo depois de construir.']},
+ 'anotherbrick': {'muda': ['2 montes de tijolos removíveis (médio e grande; preços na lista de removíveis).', 'Nada mais muda durante a partida.']},
+ 'offthecoast': {'muda': ['Nada muda durante a partida (o mapa não tem eventos que mexem no jogo).']},
+ 'cornfield': {'muda': ['Quase todo o mapa é milharal: 13 pedaços de milho removíveis, com preços diferentes (de $100 a $1.500 no Médio; ver a lista). Depois de cortar, o lugar vira terra.']},
+ 'underground': {'muda': ['Duas pistas (os balões revezam um a um) e uma pista própria pros chefões. Nada muda durante a partida.']},
+})
