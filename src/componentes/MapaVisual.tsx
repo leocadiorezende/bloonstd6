@@ -1,5 +1,5 @@
-import { useContext, useState } from 'react';
-import type { AreasMapa, Mapa } from '../tipos';
+import { useContext, useState, type MouseEvent, type PointerEvent } from 'react';
+import type { AreasMapa, Mapa, Tamanho } from '../tipos';
 import { IconeTorre, ImagensCtx, arquivo, useTelaPequena } from './ui';
 import { MAPAS_COM_AREAS, macacoPorId } from '../dados';
 import { MEIA_FAIXA_PISTA, areasEmOrdem, caminhosAtivos } from '../logica/areas';
@@ -12,7 +12,13 @@ export interface Marcador {
   rotulo?: string; // ex.: "2-0-3"
   destaque?: boolean;
   tipo?: string; // 'towers' (padrão) ou 'heroes'
+  id?: string; // marcações feitas à mão (pra tirar uma sem mexer nas outras da mesma casa)
+  fantasma?: boolean; // prévia de onde o macaco vai ficar (segue o mouse)
+  erro?: boolean; // em lugar que o jogo não deixa
 }
+
+/** Espaço que um macaco ocupa no chão (coordenadas do jogo), desenhado em cima do mapa. */
+export interface Pegada { x: number; z: number; tamanho: Tamanho; ok: boolean; fantasma?: boolean }
 
 const LETRAS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 export const nomeCelula = (col: number, lin: number) => `${LETRAS[col]}${lin + 1}`;
@@ -24,6 +30,11 @@ export function lerCelula(c: string): { col: number; lin: number } | null {
 export const COR_TERRENO: Record<string, string> = { terra: '#22c55e', agua: '#2563eb', proibido: '#ef4444', pista: '#facc15' };
 export const NOME_TERRENO: Record<string, string> = { terra: 'Terra (pode macaco)', agua: 'Água (só macaco de água)', proibido: 'Proibido', pista: 'Pista dos balões' };
 const pts = (p: [number, number][]) => p.map(([x, z]) => `${x},${-z}`).join(' ');
+/** Onde o clique caiu, em % da imagem do mapa. */
+function pctDoEvento(e: { clientX: number; clientY: number; currentTarget: Element }): [number, number] {
+  const r = e.currentTarget.getBoundingClientRect();
+  return [Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100)), Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100))];
+}
 
 /** Áreas do jogo por cima da imagem (coordenadas do jogo: x -155..155, z -115..115; o eixo z sobe). */
 function CamadaAreas({ a }: { a: AreasMapa }) {
@@ -60,10 +71,13 @@ function CamadaAreas({ a }: { a: AreasMapa }) {
 }
 
 /** Mapa com imagem (se existir) ou esquema do caminho, grade de coordenadas e macacos marcados. */
-export default function MapaVisual({ mapa, marcadores = [], aoClicar, celulaSelecionada, mostrarGrade = true, miniatura = false, areasInicial = false }: {
+export default function MapaVisual({ mapa, marcadores = [], aoClicar, aoClicarPonto, aoMoverPonto, pegadas = [], celulaSelecionada, mostrarGrade = true, miniatura = false, areasInicial = false }: {
   mapa: Mapa;
   marcadores?: Marcador[];
   aoClicar?: (celula: string) => void;
+  aoClicarPonto?: (pct: [number, number]) => void; // clique no ponto exato (em % da imagem), em vez da casa da grade
+  aoMoverPonto?: (pct: [number, number] | null) => void; // mouse passando por cima (null = saiu do mapa)
+  pegadas?: Pegada[];
   celulaSelecionada?: string | null;
   mostrarGrade?: boolean;
   miniatura?: boolean;
@@ -127,13 +141,44 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, celulaSele
 
       {temAreas && verAreas && areas && <CamadaAreas a={areas} />}
 
+      {/* espaço que cada macaco ocupa no chão: verde = pode, vermelho = o jogo não deixa */}
+      {pegadas.length > 0 && (
+        <svg viewBox="-155 -115 310 230" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 z-[1] h-full w-full" aria-hidden>
+          {pegadas.map((p, i) => {
+            const cor = p.ok ? '#22c55e' : '#ef4444';
+            const comum = { fill: cor, fillOpacity: p.fantasma ? 0.35 : 0.28, stroke: p.ok ? '#14532d' : '#7f1d1d', strokeWidth: 1.5, strokeDasharray: p.fantasma ? '3 2' : undefined, vectorEffect: 'non-scaling-stroke' as const };
+            return p.tamanho.formato === 'circulo'
+              ? <circle key={i} cx={p.x} cy={-p.z} r={p.tamanho.raio} {...comum} />
+              : <rect key={i} x={p.x - p.tamanho.largura_x / 2} y={-p.z - p.tamanho.largura_z / 2} width={p.tamanho.largura_x} height={p.tamanho.largura_z} rx={2} {...comum} />;
+          })}
+        </svg>
+      )}
+
       {/* grade */}
       {mostrarGrade && (
-        <div className="absolute inset-0 grid" style={{ gridTemplateColumns: `repeat(${colunas}, 1fr)`, gridTemplateRows: `repeat(${linhas}, 1fr)` }}>
+        <div
+          className={`absolute inset-0 grid ${aoClicarPonto ? 'cursor-crosshair' : ''}`}
+          style={{ gridTemplateColumns: `repeat(${colunas}, 1fr)`, gridTemplateRows: `repeat(${linhas}, 1fr)` }}
+          {...(aoClicarPonto ? {
+            onClick: (e: MouseEvent<HTMLDivElement>) => aoClicarPonto(pctDoEvento(e)),
+            onPointerMove: (e: PointerEvent<HTMLDivElement>) => { if (e.pointerType === 'mouse') aoMoverPonto?.(pctDoEvento(e)); },
+            onPointerLeave: () => aoMoverPonto?.(null),
+          } : {})}
+        >
           {Array.from({ length: colunas * linhas }, (_, k) => {
             const col = k % colunas, lin = Math.floor(k / colunas);
             const nome = nomeCelula(col, lin);
             const sel = celulaSelecionada === nome;
+            if (aoClicarPonto) {
+              // clique vai pro ponto exato (o div de fora): a casa só aparece como referência
+              return (
+                <div key={nome} title={nome} className="pointer-events-none relative border-[0.5px] border-white/25">
+                  {(lin === 0 || col === 0) && (
+                    <span className="absolute left-0.5 top-0 text-[9px] font-black text-white/80 [text-shadow:0_0_2px_#000]">{lin === 0 && col === 0 ? 'A1' : lin === 0 ? LETRAS[col] : lin + 1}</span>
+                  )}
+                </div>
+              );
+            }
             return (
               <button
                 key={nome}
@@ -159,11 +204,11 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, celulaSele
         const m = macacoPorId(mk.macacoId);
         return (
           <div
-            key={`${mk.celula}-${mk.macacoId}-${i}`}
-            className={`pointer-events-none absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center anima-pop ${mk.destaque ? 'z-10' : ''}`}
+            key={mk.id ?? `${mk.celula}-${mk.macacoId}-${i}`}
+            className={`pointer-events-none absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center ${mk.fantasma ? 'z-10 opacity-60' : 'anima-pop'} ${mk.destaque ? 'z-10' : ''}`}
             style={{ left: `${lugar[0]}%`, top: `${lugar[1]}%` }}
           >
-            <div className={mk.destaque ? 'anima-brilho rounded-full' : ''}><IconeTorre id={mk.macacoId} categoria={m?.categoria} tipo={mk.tipo} tamanho={pequena ? 24 : 34} /></div>
+            <div className={`${mk.destaque ? 'anima-brilho rounded-full' : ''} ${mk.erro ? 'anima-tremer rounded-full ring-2 ring-red-500' : ''}`}><IconeTorre id={mk.macacoId} categoria={m?.categoria} tipo={mk.tipo} tamanho={pequena ? 24 : 34} /></div>
             {mk.rotulo && <span className={`texto-jogo-fino -mt-1 whitespace-nowrap rounded bg-black/50 px-1 ${pequena ? 'text-[8px]' : 'text-[10px]'}`}>{mk.rotulo}</span>}
           </div>
         );

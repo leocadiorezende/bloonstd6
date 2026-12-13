@@ -99,10 +99,37 @@ if (roteiro.includes('mapas')) {
   await passo('abrir guia de XP', () => clicarTexto('button', 'Ver tabela'));
   await foto('6-mapas.png');
   await passo('abrir Campo dos Símios (Monkey Meadow)', () => clicarTexto('button', 'Campo dos Símios'));
-  await passo('marcar C7 com o primeiro macaco', () => js(`(() => { const b = document.querySelector('.fundo-modal button[title="C7"]'); if (!b) return false; b.click(); return true; })()`));
-  await passo('marcar K5', () => js(`(() => { const b = document.querySelector('.fundo-modal button[title="K5"]'); b.click(); return true; })()`));
-  await passo('marcações salvas', () => js(`localStorage.getItem('btd6:marcacoes:monkey-meadow')`));
+  await sleep(1000);
+  await passo('mapa clicável no ponto exato (regras do jogo)', () => js(`!!document.querySelector('.fundo-modal .cursor-crosshair')`)); // marcar: ROTEIRO=colocar
   await foto('7-monkey-meadow.png');
+  await passo('fechar', () => clicarTexto('button[aria-label="Fechar"]', 'X'));
+}
+if (roteiro.includes('colocar')) {
+  // marcar macaco à mão no mapa: só onde o jogo deixa (Campo dos Símios: não tem água)
+  const clicarNoMapa = async (px, py) => {
+    const r = await js(`(() => { const g = document.querySelector('.fundo-modal .cursor-crosshair'); if (!g) return null; const b = g.getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; })()`);
+    if (!r) return 'sem mapa clicável';
+    const x = r[0] + (px / 100) * r[2], y = r[1] + (py / 100) * r[3];
+    for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await cdp('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+    await sleep(350);
+    return true;
+  };
+  const aviso = () => js(`document.querySelector('.fundo-modal [role="alert"]')?.textContent ?? null`);
+  const noMapa = () => js(`[...document.querySelectorAll('.fundo-modal .texto-jogo-fino')].map(e => e.textContent).find(t => t.startsWith('No mapa'))`);
+  await js(`localStorage.removeItem('btd6:marcacoes:monkey-meadow')`);
+  await passo('aba mapas', () => clicarTexto('nav button', 'Mapas'));
+  await passo('abrir Campo dos Símios', () => clicarTexto('button', 'Campo dos Símios'));
+  await sleep(1200);
+  await passo('Macaco Dardo na pista', async () => { await clicarNoMapa(17.74, 73.43); return [await aviso(), await noMapa()]; });
+  await passo('Macaco Dardo na grama', async () => { await clicarNoMapa(11.29, 84.78); return [await aviso(), await noMapa()]; });
+  await passo('outro Dardo quase encostado (vai pro lado)', async () => { await clicarNoMapa(14.19, 84.78); return [await aviso(), await noMapa(), await js(`JSON.parse(localStorage.getItem('btd6:marcacoes:monkey-meadow')).map(m => m.pct.map(v => v.toFixed(1)).join(','))`)]; });
+  await passo('escolher Macaco Sub', () => js(`(() => { const b = document.querySelector('.fundo-modal .card-torre[aria-label^="Macaco Sub"]'); b?.click(); return !!b; })()`));
+  await sleep(300);
+  await passo('Macaco Sub na grama', async () => { await clicarNoMapa(30, 30); return [await aviso(), await noMapa()]; });
+  await passo('prévia (mouse em cima da pista)', async () => { await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1, y: 1 }); return true; });
+  await foto('15-colocar.png');
+  await passo('tocar no Dardo do mapa tira ele', async () => { await clicarNoMapa(11.29, 84.78); return await noMapa(); });
+  await passo('marcações salvas', () => js(`localStorage.getItem('btd6:marcacoes:monkey-meadow')`));
   await passo('fechar', () => clicarTexto('button[aria-label="Fechar"]', 'X'));
 }
 if (roteiro.includes('areas')) {

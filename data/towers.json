@@ -12581,7 +12581,6 @@
               "efeito": "Segura os balões por mais tempo e puxa de mais longe.",
               "efeito_wiki": "Increases range, and sucks more Bloons.",
               "muda": {
-                "projeteis": 2,
                 "alcance": 45
               },
               "ganha": [],
@@ -12635,14 +12634,15 @@
               "efeito_wiki": "Replaces its Scrapper into a Hovering Unit similar to the Heli Pilot while sucking up Bloons. This aircraft has more pierce.",
               "muda": {
                 "dano": 3,
-                "projeteis": 5,
                 "recarga_s": 0.5,
                 "alcance": 60
               },
               "ganha": [],
               "habilidade": null,
-              "verificar": false,
-              "verificar_campos": [],
+              "verificar": true,
+              "verificar_campos": [
+                "efeito"
+              ],
               "descricao_jogo_pt": "O Sucateiro de balões Montável permite ao Macaco segurar e rasgar por mais tempo enquanto avança, varrendo Bloons por uma grande área."
             },
             {
@@ -12688,7 +12688,11 @@
               "efeito_wiki": "Replaces its suction to a Metallic Sawblade that can stagger any MOAB-Class bloons, the RAGE Upgrade still applies whenever the Red Bloon layer is popped, dealing more damage overall, Adds more pierce and damage if Metal Muncher upgrade when crosspathed.",
               "muda": {
                 "dano": 25,
-                "recarga_s": 0.25
+                "perfuracao": 24,
+                "recarga_s": 0.25,
+                "tipo_dano": [
+                  "Normal"
+                ]
               },
               "ganha": [
                 "lead",

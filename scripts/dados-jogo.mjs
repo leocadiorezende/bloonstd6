@@ -77,7 +77,9 @@ export const RESUMO_EXTRA = { montagens: 0, ataques_novos: 0, sem_par: [] };
 
 /** Ataques especiais que contam na força: os que têm ataque próprio, menos os condicionais (Templo), os que são pra outros macacos
  *  (Silas), as magias do Corvus (gastam mana) e a zona do Necromante (só alcance). A trituração do Sucateiro vira um ataque:
- *  a cada shredRate s, dano nos balões guardados (até maxCapacity). Auras sem recarga ficam de fora. */
+ *  a cada shredRate s, 1 acerto em cada balão guardado (até maxCapacity) ao mesmo tempo. shredBloonHits é quantos acertos
+ *  o balão leva antes de ser solto (não é acerto a mais por trituração): resposta do outro assistente em 13/12, por dedução
+ *  (os arquivos não dizem; ver como_ler.sucateiro do dados-macacos-extra.json). Auras sem recarga ficam de fora. */
 function ataquesDoEspecial(es, alcance) {
   if (es.condicional || es.para_outros_macacos || /^magia do Corvus/.test(es.origem) || /attackUsedForRange/.test(es.origem)) return [];
   if (es.ataque) return [{ ...es.ataque, extra: es.origem }];
@@ -85,7 +87,7 @@ function ataquesDoEspecial(es, alcance) {
   if (es.projetil && v.shredRate) {
     return [{
       nome: es.origem, extra: es.origem, alcance, mira_camo: !!es.projetil.acerta_camo, atravessa_paredes: false,
-      armas: [{ recarga_s: v.shredRate, projeteis_por_tiro: v.shredBloonHits || 1, projetil: { ...es.projetil, perfuracao: v.maxCapacity || es.projetil.perfuracao || 1 } }],
+      armas: [{ recarga_s: v.shredRate, projeteis_por_tiro: 1, projetil: { ...es.projetil, perfuracao: v.maxCapacity || es.projetil.perfuracao || 1 } }],
     }];
   }
   return [];
@@ -527,8 +529,10 @@ export function aplicarConhecimentoJogo(arquivo) {
     const valores = k.efeitos.flatMap((e) => [e.amountReduced, e.subtraction, e.addition]).filter((v) => typeof v === 'number' && v >= 5);
     const textoErrado = valores.filter((v) => !new RegExp(`(^|\\D)${v}(\\D|$)`).test(k.descricao.pt.replace(/\./g, '')));
     const notas = [];
+    // o outro assistente conferiu: vale o valor do modificador (o texto PT do jogo está desatualizado) → não precisa conferir de novo
+    if (textoErrado.length && k.obs_texto) p.efeito = `${k.descricao.pt} (O texto em português do jogo está desatualizado: o valor certo é ${textoErrado.join(', ')}, como no texto em inglês.)`;
     if (dif) { campos.push('simulador'); notas.push(`O número da conta não bate com o do jogo (${dif}).`); resumo.simulador_diferente.push(`${p.id}: ${dif}`); }
-    if (textoErrado.length) { campos.push('efeito'); notas.push(`O texto do jogo não fala em ${textoErrado.join(', ')}, mas é esse o valor do modificador (a conta usa o valor).`); resumo.texto_diferente.push(`${p.id}: valor ${textoErrado.join(', ')} · texto "${k.descricao.pt}"`); }
+    if (textoErrado.length && !k.obs_texto) { campos.push('efeito'); notas.push(`O texto do jogo não fala em ${textoErrado.join(', ')}, mas é esse o valor do modificador (a conta usa o valor).`); resumo.texto_diferente.push(`${p.id}: valor ${textoErrado.join(', ')} · texto "${k.descricao.pt}"`); }
     if (notas.length) p.nota_verificar = notas.join(' '); else delete p.nota_verificar;
     p.verificar = campos.length > 0;
     p.verificar_campos = campos;

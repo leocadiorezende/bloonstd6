@@ -82,13 +82,21 @@ if (quer('baloes')) {
 }
 if (quer('mapas')) {
   await aba('Mapas'); await foto('06-mapas.jpg'); await vazando('mapas');
+  // marcações antigas (por casa da grade, de antes das regras): devem aparecer em vermelho
+  await js(`localStorage.setItem('btd6:marcacoes:monkey-meadow', JSON.stringify([{ celula: 'F6', macacoId: 'dart-monkey' }, { celula: 'G6', macacoId: 'monkey-sub' }]))`);
   await clicarTexto('main button', 'Campo dos Símios'); await sleep(1500);
   console.log('cards na grade de macacos:', await js(`document.querySelectorAll('.fundo-modal .card-torre').length`));
+  const tocar = async (px, py) => {
+    const r = await js(`(() => { const g = document.querySelector('.fundo-modal .cursor-crosshair'); const b = g.getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; })()`);
+    const x = r[0] + (px / 100) * r[2], y = r[1] + (py / 100) * r[3];
+    await cdp('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    await cdp('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await sleep(400);
+  };
   await js(`document.querySelector('.fundo-modal .card-torre[aria-label^="Macaco Ninja"]')?.click()`); await sleep(300);
-  await js(`document.querySelector('.fundo-modal button[title="F6"]')?.click()`); await sleep(200);
-  await clicarTexto('.fundo-modal button', '⭐ Heróis'); await sleep(400);
-  await js(`document.querySelector('.fundo-modal .card-torre[aria-label^="Quincy"]')?.click()`); await sleep(300);
-  await js(`document.querySelector('.fundo-modal button[title="M9"]')?.click()`); await sleep(500);
+  await tocar(11.29, 84.78); // grama
+  await tocar(17.74, 73.43); // pista: aviso
+  console.log('aviso:', await js(`document.querySelector('.fundo-modal [role="alert"]')?.textContent ?? null`));
   console.log('marcações:', await js(`localStorage.getItem('btd6:marcacoes:monkey-meadow')`));
   await foto('07-mapa.jpg'); await vazando('detalhe mapa'); await foto('07b-mapa.jpg', true);
   await clicarTexto('.fundo-modal button', 'Ampliar'); await sleep(500); await foto('07c-mapa-ampliado.jpg');

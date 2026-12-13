@@ -65,7 +65,7 @@ export default function GradeTorres({ escolha, aoEscolher }: { escolha: Escolha;
         </div>
       )}
 
-      <div key={aba + cat} className="rolagem rolagem-x grid auto-cols-[68px] grid-flow-col grid-rows-2 gap-2 p-1 pb-2 lg:max-h-[22rem] lg:auto-cols-auto lg:grid-flow-row lg:grid-cols-3 lg:grid-rows-none lg:overflow-x-hidden lg:overflow-y-auto">
+      <div key={aba + cat} className="rolagem rolagem-x grid auto-cols-[68px] grid-flow-col grid-rows-[auto_auto] gap-2 p-1 pb-2 lg:max-h-[22rem] lg:auto-cols-auto lg:grid-flow-row lg:grid-cols-3 lg:grid-rows-none lg:overflow-x-hidden lg:overflow-y-auto">
         {aba === 'towers'
           ? macacos.map((m, i) => card({ id: m.id, tipo: 'towers' }, m.nome.pt, m.preco[dif], m.categoria, i))
           : HEROIS.map((h, i) => card({ id: h.id, tipo: 'heroes' }, h.nome.pt, h.preco[dif], undefined, i))}

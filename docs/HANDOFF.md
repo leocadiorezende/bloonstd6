@@ -11,6 +11,16 @@ Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 - Resultado: testar-navegador (macacos, galeria, balões, mapas, áreas, desafio, perguntas) sem erro no console; tsc ok; build ok.
 - Publicado no link em 13/12 (dono aprovou).
 
+## Marcar macaco no mapa com as regras do jogo (13/12/2026, noite) — ainda NÃO publicado
+- O dono viu que dava pra marcar macaco em qualquer casa (pista, Sub na terra, um em cima do outro): a marcação era só "casa da grade", sem regra.
+- Agora (mapas com áreas = os 89): o toque vai pro ponto exato (`aoClicarPonto` no MapaVisual) e `src/logica/colocar.ts` usa o mesmo `criarPosicionador` do Desafio: terra/água conforme o macaco, sem pista/proibido, áreas com regra, sem encostar em outro (tamanho do jogo). Se o toque erra por pouco, vai pro lugar bom mais perto (até 7 unidades). Recusa = aviso vermelho com o motivo + macaco tremendo no ponto. Tocar num macaco do mapa tira ele. Mouse: prévia verde/vermelha seguindo o cursor. Espaço no chão desenhado (`pegadas`). Marcações antigas (por casa) continuam, mas aparecem em vermelho com o motivo na lista.
+- Teste: `ROTEIRO=colocar` no testar-navegador (pista, grama, quase encostado, Sub na grama, tirar) e o `testar-celular.mjs` (toque de verdade).
+
+## Respostas do outro assistente (13/12, noite)
+- `BloonsTD6-mapas/kit-continuacao/como-extrair.txt` chegou (+ programas, encaixes-mapas.json, textos-mapas.json): é pra etapa 6 (`npm run atualizar`). Ainda não usado.
+- Sucateiro: cada balão guardado leva 1 acerto a cada `shredRate` (todos ao mesmo tempo); `shredBloonHits` = quantos acertos até soltar (não multiplica). Mudei `ataquesDoEspecial` (projeteis_por_tiro 1, antes era shredBloonHits): Sucateiro 0-0-1+ ficou mais fraco na conta.
+- Tiros Duplos mais baratos: vale $50 (texto PT do jogo desatualizado). O dados-conhecimento.json tem `obs_texto`; o aplicador usa e escreve a correção no `efeito`. ⚠ verificar do Conhecimento Símio: 0.
+
 ## Partes 4 e 5 aplicadas (13/12/2026, noite) — todas as partes de dados (1 a 5) entregues
 - **Rodadas (Parte 4):** `node scripts/aplicar-rodadas.mjs` (lógica no fim do `scripts/dados-jogo.mjs`: `rodadaDoJogo`, `aplicarRodadasJogo`, `montarRodadasAbr`; o `montar-rodadas.mjs` chama a mesma no fim). `data/rounds.json`: balões, RBE, dinheiro (com centavos) e `duracao_s` do jogo; campo novo `texto` (balões em PT, usado nas Perguntas); `texto_wiki` e `nota` ficam. Mesmo balão em grupos diferentes é somado. **ABR em `data/rounds-abr.json`** (aprovado pelo dono, mesmo formato). `RODADAS_ABR` em dados.ts, `rodadasDoModo()` no simulador; o ABR saiu do `indisponivel` (agora tem `nota`). Perguntas: "rodada 30 abr".
 - Diferenças com o fandom: DDT vem marcado Camo no jogo (já contava); estouros com centavos; rodadas 121-140 pagam ×0,04 (o fandom usava ×0,02; o bloonswiki e o jogo dizem 0,04: o dinheiro dessas rodadas dobrou). Freeplay: Zebra solta o **Preto** (1º filho; jogo + bloonswiki; o fandom dizia Branco) — mudado no `vidaBalao`.

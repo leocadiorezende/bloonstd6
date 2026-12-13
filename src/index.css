@@ -214,10 +214,18 @@ body {
   100% { transform: translateX(0); }
 }
 @keyframes girar { to { transform: rotate(360deg); } }
+@keyframes tremer {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px) rotate(-4deg); }
+  40% { transform: translateX(4px) rotate(4deg); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
 @keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
 .anima-pop { animation: pop-entrar 320ms cubic-bezier(.3,1.4,.5,1) backwards; }
 .anima-direita { animation: deslizar-direita 280ms ease-out backwards; }
 .anima-esquerda { animation: deslizar-esquerda 280ms ease-out backwards; }
+.anima-tremer { animation: tremer 380ms ease-in-out; }
 .anima-girar { display: inline-block; animation: girar 900ms linear infinite; }
 .anima-numero { display: inline-block; animation: estouro 260ms ease-out; }
 .anima-subir { animation: subir-entrar 300ms ease-out backwards; }

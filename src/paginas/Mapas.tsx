@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
+import { celulaDe, criarPosicionador, encostam, paraPct } from '../logica/areas';
+import { deJogo, infoTorre, lugarPerto, motivo, type InfoTorre, type Torre, type Vizinho } from '../logica/colocar';
 import { MACACOS, MAPAS, MAPAS_COM_AREAS, NUMERO_NO_JOGO, RODADAS } from '../dados';
 import type { DificuldadeMapa, Mapa } from '../tipos';
 import { Botao, DIFICULDADES, IconeTorre, Modal, Selo, Titulo, useDificuldade, useTelaPequena } from '../componentes/ui';
 import { useAreas } from '../logica/carregarAreas';
 import { fmtDinheiro } from '../logica/torres';
-import MapaVisual, { type Marcador } from '../componentes/MapaVisual';
+import MapaVisual, { lerCelula, type Marcador, type Pegada } from '../componentes/MapaVisual';
 import GradeTorres, { nomeEscolha, type Escolha } from '../componentes/GradeTorres';
 
 const DIFS: { id: DificuldadeMapa; nome: string; cor: string }[] = [
@@ -67,20 +69,83 @@ function GuiaXP() {
 const pt = (t: string | null | undefined) => (t ? t.replace(/^Yes\b/, 'Sim').replace(/^No\b/, 'Não').replace(/^None\b/, 'Nenhum') : '—');
 const chave = (id: string) => `btd6:marcacoes:${id}`;
 
+/** Uma marcação: onde fica no jogo (x, z) e por que está num lugar ruim (null = lugar bom). */
+interface Checada { mk: Marcador; x: number; z: number; info: InfoTorre; erro: string | null }
+const torreDe = (mk: Marcador): Torre => ({ id: mk.macacoId, tipo: mk.tipo === 'heroes' ? 'heroes' : 'towers' });
+let contador = 0;
+const novoId = () => `${Date.now().toString(36)}-${(contador++).toString(36)}`;
+
 function DetalheMapa({ mapa, aoFechar }: { mapa: Mapa; aoFechar: () => void }) {
   const [marcas, setMarcas] = useState<Marcador[]>(() => {
-    try { return JSON.parse(localStorage.getItem(chave(mapa.id)) || '[]'); } catch { return []; }
+    try {
+      const lidas = JSON.parse(localStorage.getItem(chave(mapa.id)) || '[]') as Marcador[];
+      return lidas.map((m, i) => ({ ...m, id: m.id ?? `antiga-${i}` }));
+    } catch { return []; }
   });
   const [escolha, setEscolha] = useState<Escolha>({ id: MACACOS[0].id, tipo: 'towers' });
   const [celula, setCelula] = useState<string | null>(null);
   const [ampliado, setAmpliado] = useState(false);
+  const [mira, setMira] = useState<[number, number] | null>(null); // mouse em cima do mapa (prévia)
+  const [aviso, setAviso] = useState<{ texto: string; pct: [number, number]; n: number } | null>(null);
   const pequena = useTelaPequena();
-  useEffect(() => { localStorage.setItem(chave(mapa.id), JSON.stringify(marcas)); }, [marcas, mapa.id]);
+  // com as áreas do jogo, só deixa colocar onde o jogo deixa (mesmas regras do Desafio)
+  const areas = useAreas(mapa.id, MAPAS_COM_AREAS.has(mapa.id));
+  const pos = useMemo(() => (areas && areas.id === mapa.id ? criarPosicionador(areas) : null), [areas, mapa.id]);
+  useEffect(() => { localStorage.setItem(chave(mapa.id), JSON.stringify(marcas.map(({ fantasma: _f, erro: _e, ...m }) => m))); }, [marcas, mapa.id]);
+  useEffect(() => { if (!aviso) return; const t = setTimeout(() => setAviso(null), 2600); return () => clearTimeout(t); }, [aviso]);
 
+  const { colunas, linhas } = mapa.grade;
+  const ondeFica = (mk: Marcador): [number, number] => {
+    if (mk.pct) return deJogo(mk.pct);
+    const c = lerCelula(mk.celula); // marcação antiga (por casa da grade): o meio da casa
+    return deJogo(c ? [((c.col + 0.5) / colunas) * 100, ((c.lin + 0.5) / linhas) * 100] : [50, 50]);
+  };
+  // confere cada marcação (inclusive as antigas, feitas antes das regras)
+  const checadas: Checada[] = useMemo(() => marcas.map((mk, i) => {
+    const [x, z] = ondeFica(mk);
+    const info = infoTorre(torreDe(mk));
+    const outros: Vizinho[] = marcas.filter((_, j) => j < i).map((o) => { const [ox, oz] = ondeFica(o); const io = infoTorre(torreDe(o)); return { x: ox, z: oz, tamanho: io.tamanho, nome: io.nome }; });
+    return { mk, x, z, info, erro: pos ? motivo(pos, info, x, z, outros) : null };
+  }), [marcas, pos]); // eslint-disable-line react-hooks/exhaustive-deps
+  const vizinhos: Vizinho[] = checadas.map((c) => ({ x: c.x, z: c.z, tamanho: c.info.tamanho, nome: c.info.nome }));
+  const infoEscolha = infoTorre(escolha);
+
+  // mapa sem as áreas do jogo: marca a casa da grade, como antes
   const clicar = (c: string) => {
     setCelula(c);
-    setMarcas((m) => (m.some((x) => x.celula === c) ? m.filter((x) => x.celula !== c) : [...m, { celula: c, macacoId: escolha.id, ...(escolha.tipo === 'heroes' ? { tipo: 'heroes' } : {}) }]));
+    setMarcas((m) => (m.some((x) => x.celula === c) ? m.filter((x) => x.celula !== c) : [...m, { id: novoId(), celula: c, macacoId: escolha.id, ...(escolha.tipo === 'heroes' ? { tipo: 'heroes' } : {}) }]));
   };
+  const clicarPonto = (pct: [number, number]) => {
+    if (!pos) return;
+    const [x, z] = deJogo(pct);
+    // tocar num macaco que já está no mapa tira ele
+    const tocado = checadas.find((c) => encostam({ x: c.x, z: c.z, tamanho: c.info.tamanho }, { x, z, tamanho: { formato: 'circulo', raio: 1 } }));
+    if (tocado) { setMarcas((m) => m.filter((o) => o.id !== tocado.mk.id)); setAviso(null); return; }
+    const lugar = lugarPerto(pos, infoEscolha, x, z, vizinhos);
+    if (!lugar) { setAviso({ texto: motivo(pos, infoEscolha, x, z, vizinhos) ?? 'Não dá pra colocar aqui.', pct, n: Date.now() }); return; }
+    setAviso(null);
+    setMarcas((m) => [...m, { id: novoId(), celula: celulaDe(lugar[0], lugar[1], mapa.grade), pct: paraPct(lugar[0], lugar[1]), macacoId: escolha.id, ...(escolha.tipo === 'heroes' ? { tipo: 'heroes' } : {}) }]);
+  };
+
+  // prévia (mouse): onde o macaco vai ficar e se pode
+  const previa = (() => {
+    if (!pos || !mira) return null;
+    const [x, z] = deJogo(mira);
+    if (checadas.some((c) => encostam({ x: c.x, z: c.z, tamanho: c.info.tamanho }, { x, z, tamanho: { formato: 'circulo', raio: 1 } }))) return null; // em cima de um macaco: o clique tira
+    const lugar = lugarPerto(pos, infoEscolha, x, z, vizinhos);
+    const [px, pz] = lugar ?? [x, z];
+    return { x: px, z: pz, ok: !!lugar };
+  })();
+  const pegadas: Pegada[] = [
+    ...checadas.map((c) => ({ x: c.x, z: c.z, tamanho: c.info.tamanho, ok: !c.erro })),
+    ...(previa ? [{ x: previa.x, z: previa.z, tamanho: infoEscolha.tamanho, ok: previa.ok, fantasma: true }] : []),
+  ];
+  const marcadores: Marcador[] = [
+    ...checadas.map((c) => ({ ...c.mk, erro: !!c.erro })),
+    ...(previa ? [{ celula: '', pct: paraPct(previa.x, previa.z), macacoId: escolha.id, tipo: escolha.tipo, fantasma: true }] : []),
+    ...(aviso ? [{ id: `aviso-${aviso.n}`, celula: '', pct: aviso.pct, macacoId: escolha.id, tipo: escolha.tipo, erro: true, fantasma: true }] : []),
+  ];
+  const ruins = checadas.filter((c) => c.erro).length;
   const zoom = pequena && ampliado;
 
   return (
@@ -112,13 +177,20 @@ function DetalheMapa({ mapa, aoFechar }: { mapa: Mapa; aoFechar: () => void }) {
           )}
           <div className={zoom ? 'rolagem overflow-x-auto rounded-2xl' : ''}>
             <div style={zoom ? { width: '220%' } : undefined}>
-              <MapaVisual mapa={mapa} marcadores={marcas} aoClicar={clicar} celulaSelecionada={celula} areasInicial />
+              {pos
+                ? <MapaVisual mapa={mapa} marcadores={marcadores} pegadas={pegadas} aoClicarPonto={clicarPonto} aoMoverPonto={setMira} areasInicial />
+                : <MapaVisual mapa={mapa} marcadores={marcas} aoClicar={clicar} celulaSelecionada={celula} areasInicial />}
             </div>
           </div>
+          {aviso && <p key={aviso.n} role="alert" className="anima-tremer mt-2 rounded-xl border-2 border-red-800 bg-red-100 px-3 py-1.5 text-sm font-extrabold text-red-800">🚫 {aviso.texto}</p>}
+          {!aviso && ruins > 0 && <p className="mt-2 rounded-xl border-2 border-amber-700 bg-amber-100 px-3 py-1.5 text-sm font-extrabold text-amber-900">⚠ {ruins === 1 ? '1 macaco está' : `${ruins} macacos estão`} num lugar que o jogo não deixa (em vermelho). Foram marcados antes dessa regra: toque neles pra tirar.</p>}
+          {MAPAS_COM_AREAS.has(mapa.id) && !pos && <p className="mt-2 text-xs font-bold text-black/60">Carregando as áreas do mapa…</p>}
         </div>
         <div className="painel-madeira min-w-0 p-3">
           <p className="texto-jogo-fino text-lg">Marcar posições</p>
-          <p className="mb-2 text-xs font-bold text-white/90">Toque num macaco e depois num quadrado do mapa. Toque de novo no quadrado pra tirar. Fica salvo neste navegador.</p>
+          <p className="mb-2 text-xs font-bold text-white/90">{pos
+            ? 'Toque num macaco e depois no mapa. Igual no jogo: não vai na pista, nem em lugar proibido, nem encostado em outro macaco; macaco de água só na água. Toque num macaco do mapa pra tirar. Fica salvo neste navegador.'
+            : 'Toque num macaco e depois num quadrado do mapa. Toque de novo no quadrado pra tirar. Fica salvo neste navegador.'}</p>
           <GradeTorres escolha={escolha} aoEscolher={setEscolha} />
           <div className="mt-2 flex items-center gap-2">
             <p className="texto-jogo-fino flex-1 text-base">No mapa ({marcas.length})</p>
@@ -126,12 +198,15 @@ function DetalheMapa({ mapa, aoFechar }: { mapa: Mapa; aoFechar: () => void }) {
           </div>
           <div className="rolagem mt-1 max-h-48 space-y-1 overflow-y-auto lg:max-h-60">
             {marcas.length === 0 && <p className="text-sm font-bold text-white/80">Nenhuma marcação.</p>}
-            {marcas.map((mk) => (
-              <div key={mk.celula} className="anima-subir flex items-center gap-2 rounded-lg bg-white/80 px-2 py-1">
+            {checadas.map(({ mk, erro }) => (
+              <div key={mk.id} className={`anima-subir flex items-center gap-2 rounded-lg px-2 py-1 ${erro ? 'bg-red-100' : 'bg-white/80'}`} title={erro ?? undefined}>
                 <IconeTorre id={mk.macacoId} tipo={mk.tipo} tamanho={26} categoria={MACACOS.find((m) => m.id === mk.macacoId)?.categoria} />
                 <span className="font-jogo">{mk.celula}</span>
-                <span className="min-w-0 truncate text-xs font-bold">{nomeEscolha({ id: mk.macacoId, tipo: mk.tipo === 'heroes' ? 'heroes' : 'towers' })}</span>
-                <button type="button" aria-label={`Tirar a marcação ${mk.celula}`} className="ml-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-black text-red-600 transition-transform hover:bg-red-100 active:scale-90" onClick={() => setMarcas((m) => m.filter((x) => x.celula !== mk.celula))}>X</button>
+                <span className="min-w-0 flex-1 leading-tight">
+                  <span className="block truncate text-xs font-bold">{nomeEscolha(torreDe(mk))}</span>
+                  {erro && <span className="block text-[10px] font-extrabold text-red-700">⚠ {erro}</span>}
+                </span>
+                <button type="button" aria-label={`Tirar ${nomeEscolha(torreDe(mk))} de ${mk.celula}`} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-black text-red-600 transition-transform hover:bg-red-100 active:scale-90" onClick={() => setMarcas((m) => m.filter((x) => x.id !== mk.id))}>X</button>
               </div>
             ))}
           </div>

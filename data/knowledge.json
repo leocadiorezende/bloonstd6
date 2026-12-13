@@ -5371,7 +5371,7 @@
       "efeito_wiki": "Ninja Double Shot cost reduced by 100.",
       "nota_wiki": "Discount is applied after price multiplier for other difficulties: the costs will always be $100 less than normal regardless of the difficulty.",
       "adicionado_em": null,
-      "efeito": "Tiros Duplos do Ninja têm custo reduzido em 100.",
+      "efeito": "Tiros Duplos do Ninja têm custo reduzido em 100. (O texto em português do jogo está desatualizado: o valor certo é 50, como no texto em inglês.)",
       "simulador": {
         "tipo": "desconto_upgrade",
         "torre": "ninja-monkey",
@@ -5379,10 +5379,8 @@
         "tier": 3,
         "valor": 50
       },
-      "verificar": true,
-      "verificar_campos": [
-        "efeito"
-      ],
+      "verificar": false,
+      "verificar_campos": [],
       "fontes": [
         "BloonsTD6-mapas/dados-conhecimento.json (arquivos do jogo, versão 58.2.12456)",
         "https://bloons.fandom.com/wiki/Monkey_Knowledge_(BTD6)"
@@ -5396,8 +5394,7 @@
           "percentageReduced": 0,
           "upgradeName": "Double Shot"
         }
-      ],
-      "nota_verificar": "O texto do jogo não fala em 50, mas é esse o valor do modificador (a conta usa o valor)."
+      ]
     },
     {
       "id": "heavy-knockback",
