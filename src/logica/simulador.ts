@@ -486,12 +486,12 @@ function contexto(d: Desafio, areas: AreasMapa | null): Contexto | string {
   const efeitos = efeitosMK(pontosMKAtivos(d));
   const doMapa = areas && areas.id === mapa.id ? areas : null;
   const pos = doMapa ? criarPosicionador(doMapa) : null;
-  const agua = pos ? pos.temAgua && mapa.agua !== false : mapa.agua;
+  const agua = pos ? pos.temAgua : mapa.agua; // com as áreas do jogo: tem água livre pra macaco no começo da partida?
   // tempo que um vermelho leva pra atravessar: com as áreas do jogo = pista na tela ÷ velocidade do vermelho (25 por segundo);
   // senão o "comprimento_rbs" do wiki. Nos dois casos dividido pela velocidade da dificuldade (Médio 1,1×, Difícil 1,25×).
   const { vel, moab_rodada } = regrasDeVelocidade(d);
   const comp = doMapa && doMapa.caminho_confiavel !== false ? doMapa.comprimento_na_tela ?? comprimentoNaTela(doMapa) : 0;
-  const base = comp > 0 ? comp / (VELOCIDADE_BALOES.Red || 25) : tempoWiki(mapa) ?? TEMPO_PADRAO_S;
+  const base = comp > 0 ? comp / (VELOCIDADE_BALOES.Red || 25) / (doMapa?.velocidade_mapa ?? 1) : tempoWiki(mapa) ?? TEMPO_PADRAO_S;
   const tempo = (base / vel) * (100 / Math.max(10, d.modificadores.velocidade_baloes_pct));
   return { d, dif: d.dificuldade, mapa, efeitos, tempo, multRenda: mult, semRenda: !!modo.sem_renda, categorias: modo.categorias || null, pos, agua, moabRodada: moab_rodada, vel };
 }
@@ -546,13 +546,13 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
   const tierMax = (id: string) => d.macacos[id]?.tier_max ?? [5, 5, 5];
 
   const ocupados: Ocupado[] = [];
-  const posicaoPara = (m: { onde_coloca?: string; tamanho?: Tamanho; categoria?: string; classe_tamanho?: string; stats: { alcance: number | string | null } }): { celula: string | null; pos: [number, number] | null; texto: string } => {
+  const posicaoPara = (m: { id: string; onde_coloca?: string; tamanho?: Tamanho; categoria?: string; classe_tamanho?: string; stats: { alcance: number | string | null } }): { celula: string | null; pos: [number, number] | null; texto: string } => {
     const onde = (m.onde_coloca || 'terra') as Onde;
     if (ctx.pos) {
       // mapa com as áreas do jogo: lugar livre de verdade, onde o alcance pega mais pista
       const alcance = m.stats.alcance === 'infinito' ? null : num(m.stats.alcance);
       const tamanho = m.tamanho ?? TAMANHO_PADRAO;
-      const p = ctx.pos.escolher(onde, tamanho, alcance, ocupados, { categoria: m.categoria, classe_tamanho: m.classe_tamanho ?? null });
+      const p = ctx.pos.escolher(onde, tamanho, alcance, ocupados, { id: m.id, categoria: m.categoria, classe_tamanho: m.classe_tamanho ?? null });
       if (!p) return { celula: null, pos: null, texto: onde === 'agua' ? 'Na água (não sobrou lugar livre na água)' : 'Sem lugar livre perto da pista' };
       ocupados.push({ x: p[0], z: p[1], tamanho });
       const c = celulaDe(p[0], p[1], ctx.mapa.grade);

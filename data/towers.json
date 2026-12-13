@@ -490,7 +490,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 6
-      }
+      },
+      "classe_tamanho": "pequeno"
     },
     {
       "id": "boomerang-monkey",
@@ -964,7 +965,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "bomb-shooter",
@@ -1430,7 +1432,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "tack-shooter",
@@ -1918,7 +1921,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 6
-      }
+      },
+      "classe_tamanho": "pequeno"
     },
     {
       "id": "ice-monkey",
@@ -2409,7 +2413,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 6
-      }
+      },
+      "classe_tamanho": "pequeno"
     },
     {
       "id": "glue-gunner",
@@ -2880,7 +2885,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 6
-      }
+      },
+      "classe_tamanho": "pequeno"
     },
     {
       "id": "desperado",
@@ -3353,7 +3359,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "sniper-monkey",
@@ -3842,7 +3849,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 6
-      }
+      },
+      "classe_tamanho": "pequeno"
     },
     {
       "id": "monkey-sub",
@@ -4330,7 +4338,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "monkey-buccaneer",
@@ -4810,7 +4819,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 8
-      }
+      },
+      "classe_tamanho": "grande"
     },
     {
       "id": "monkey-ace",
@@ -5318,7 +5328,8 @@
         "formato": "retangulo",
         "largura_x": 28,
         "largura_z": 18
-      }
+      },
+      "classe_tamanho": "extra_grande"
     },
     {
       "id": "heli-pilot",
@@ -5821,9 +5832,11 @@
             "formato": "circulo",
             "raio": 9
           },
-          "onde_coloca": "terra"
+          "onde_coloca": "terra",
+          "classe_tamanho": "grande"
         }
-      ]
+      ],
+      "classe_tamanho": "extra_grande"
     },
     {
       "id": "mortar-monkey",
@@ -6308,7 +6321,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 11
-      }
+      },
+      "classe_tamanho": "grande"
     },
     {
       "id": "dartling-gunner",
@@ -6810,7 +6824,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "wizard-monkey",
@@ -7315,7 +7330,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "super-monkey",
@@ -7825,7 +7841,8 @@
             "largura_x": 37,
             "largura_z": 40
           },
-          "onde_coloca": "ambos"
+          "onde_coloca": "ambos",
+          "classe_tamanho": "extra_grande"
         },
         {
           "versao": "SuperMonkey-401",
@@ -7834,7 +7851,8 @@
             "largura_x": 37,
             "largura_z": 40
           },
-          "onde_coloca": "ambos"
+          "onde_coloca": "ambos",
+          "classe_tamanho": "extra_grande"
         },
         {
           "versao": "SuperMonkey-402",
@@ -7843,7 +7861,8 @@
             "largura_x": 37,
             "largura_z": 40
           },
-          "onde_coloca": "ambos"
+          "onde_coloca": "ambos",
+          "classe_tamanho": "extra_grande"
         },
         {
           "versao": "SuperMonkey-410",
@@ -7852,7 +7871,8 @@
             "largura_x": 37,
             "largura_z": 40
           },
-          "onde_coloca": "ambos"
+          "onde_coloca": "ambos",
+          "classe_tamanho": "extra_grande"
         },
         {
           "versao": "SuperMonkey-420",
@@ -7861,7 +7881,8 @@
             "largura_x": 37,
             "largura_z": 40
           },
-          "onde_coloca": "ambos"
+          "onde_coloca": "ambos",
+          "classe_tamanho": "extra_grande"
         },
         {
           "versao": "SuperMonkey-500",
@@ -7870,7 +7891,8 @@
             "largura_x": 37,
             "largura_z": 40
           },
-          "onde_coloca": "ambos"
+          "onde_coloca": "ambos",
+          "classe_tamanho": "extra_grande"
         },
         {
           "versao": "SuperMonkey-501",
@@ -7879,7 +7901,8 @@
             "largura_x": 37,
             "largura_z": 40
           },
-          "onde_coloca": "ambos"
+          "onde_coloca": "ambos",
+          "classe_tamanho": "extra_grande"
         },
         {
           "versao": "SuperMonkey-502",
@@ -7888,7 +7911,8 @@
             "largura_x": 37,
             "largura_z": 40
           },
-          "onde_coloca": "ambos"
+          "onde_coloca": "ambos",
+          "classe_tamanho": "extra_grande"
         },
         {
           "versao": "SuperMonkey-510",
@@ -7897,7 +7921,8 @@
             "largura_x": 37,
             "largura_z": 40
           },
-          "onde_coloca": "ambos"
+          "onde_coloca": "ambos",
+          "classe_tamanho": "extra_grande"
         },
         {
           "versao": "SuperMonkey-520",
@@ -7906,9 +7931,11 @@
             "largura_x": 37,
             "largura_z": 40
           },
-          "onde_coloca": "ambos"
+          "onde_coloca": "ambos",
+          "classe_tamanho": "extra_grande"
         }
-      ]
+      ],
+      "classe_tamanho": "grande"
     },
     {
       "id": "ninja-monkey",
@@ -8370,7 +8397,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 6
-      }
+      },
+      "classe_tamanho": "pequeno"
     },
     {
       "id": "alchemist",
@@ -8801,7 +8829,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 6
-      }
+      },
+      "classe_tamanho": "pequeno"
     },
     {
       "id": "druid",
@@ -9277,7 +9306,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "mermonkey",
@@ -9750,7 +9780,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 8
-      }
+      },
+      "classe_tamanho": "grande"
     },
     {
       "id": "skywarden",
@@ -10244,7 +10275,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 6
-      }
+      },
+      "classe_tamanho": "pequeno"
     },
     {
       "id": "banana-farm",
@@ -10670,7 +10702,8 @@
         "formato": "retangulo",
         "largura_x": 30,
         "largura_z": 30
-      }
+      },
+      "classe_tamanho": "extra_grande"
     },
     {
       "id": "spike-factory",
@@ -11176,7 +11209,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 8
-      }
+      },
+      "classe_tamanho": "grande"
     },
     {
       "id": "monkey-village",
@@ -11646,7 +11680,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 11
-      }
+      },
+      "classe_tamanho": "grande"
     },
     {
       "id": "engineer-monkey",
@@ -12109,7 +12144,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "beast-handler",
@@ -12619,7 +12655,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "bloonscrapper",
@@ -13089,7 +13126,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 8
-      }
+      },
+      "classe_tamanho": "grande"
     }
   ]
 }

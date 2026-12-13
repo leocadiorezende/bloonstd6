@@ -32,8 +32,11 @@ function aplicarComum(alvo, j) {
   alvo.nome.pt = j.nome_pt;
   alvo.onde_coloca = ONDE(j.onde_pode_colocar);
   alvo.tamanho = forma(j.tamanho_no_chao);
+  // classe de tamanho (pequeno, medio, grande, extra_grande): algumas áreas só aceitam algumas classes.
+  // O jogo não guarda a classe; o outro assistente calculou pelo tamanho no chão (raio até 6 = pequeno, 7 = medio, 8 a 11 = grande, retângulo = extra_grande).
+  if (j.classe_tamanho) alvo.classe_tamanho = j.classe_tamanho;
   if (j.muda_em_upgrades?.length) {
-    alvo.tamanho_upgrades = j.muda_em_upgrades.map((u) => ({ versao: u.versao, tamanho: forma(u.tamanho), onde_coloca: ONDE(u.onde) }));
+    alvo.tamanho_upgrades = j.muda_em_upgrades.map((u) => ({ versao: u.versao, tamanho: forma(u.tamanho), onde_coloca: ONDE(u.onde), ...(u.classe_tamanho ? { classe_tamanho: u.classe_tamanho } : {}) }));
   }
   alvo.preco = Object.fromEntries(Object.entries(j.preco_por_dificuldade).map(([k, v]) => [DIF[k], v]));
   alvo.verificar_campos = (alvo.verificar_campos || []).filter((c) => c !== 'nome.pt' && c !== 'preco');

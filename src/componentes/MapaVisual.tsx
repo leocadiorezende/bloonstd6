@@ -2,7 +2,7 @@ import { useContext, useState } from 'react';
 import type { AreasMapa, Mapa } from '../tipos';
 import { IconeTorre, ImagensCtx, arquivo } from './ui';
 import { MAPAS_COM_AREAS, macacoPorId } from '../dados';
-import { areasEmOrdem, caminhosAtivos } from '../logica/areas';
+import { MEIA_FAIXA_PISTA, areasEmOrdem, caminhosAtivos } from '../logica/areas';
 import { useAreas } from '../logica/carregarAreas';
 
 export interface Marcador {
@@ -29,7 +29,8 @@ const pts = (p: [number, number][]) => p.map(([x, z]) => `${x},${-z}`).join(' ')
 function CamadaAreas({ a }: { a: AreasMapa }) {
   // desenha da área mais baixa pra mais alta: a de cima cobre a de baixo (mesma regra do jogo)
   const ordem = areasEmOrdem(a);
-  const comRegra = ordem.filter((ar) => ar.so_categorias || ar.so_tamanhos);
+  const comRegra = ordem.filter((ar) => ar.so_categorias || ar.so_tamanhos || ar.nao_tamanhos || ar.nao_macacos);
+  const nomeDe = (id: string) => macacoPorId(id)?.nome.pt ?? id;
   return (
     <svg viewBox="-155 -115 310 230" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" aria-label="Onde pode colocar macaco">
       <g opacity={0.42}>
@@ -40,11 +41,15 @@ function CamadaAreas({ a }: { a: AreasMapa }) {
             {ar.circulos.map(([x, z, r], j) => <circle key={`c${j}`} cx={x} cy={-z} r={r} />)}
           </g>
         ))}
+        {/* Erosão: a faixa do caminho vale como pista (mesma largura usada no Desafio) */}
+        {a.pista_pelo_caminho && caminhosAtivos(a).map((c) => (
+          <polyline key={`faixa-${c.nome}`} points={pts(c.pontos)} fill="none" stroke={COR_TERRENO.pista} strokeWidth={MEIA_FAIXA_PISTA * 2} strokeLinecap="round" strokeLinejoin="round" />
+        ))}
       </g>
       {/* áreas que só aceitam alguns macacos: contorno roxo */}
       {comRegra.map((ar, i) => ar.poligonos.map((p, j) => (
         <polygon key={`r${i}-${j}`} points={pts(p)} fill="none" stroke="#a21caf" strokeWidth={2} strokeDasharray="4 3" vectorEffect="non-scaling-stroke">
-          <title>{[ar.so_categorias && `Só ${ar.so_categorias.join(', ')}`, ar.so_tamanhos && `Só tamanho ${ar.so_tamanhos.join(', ')}`, ...(ar.bonus || [])].filter(Boolean).join(' · ')}</title>
+          <title>{[ar.so_categorias && `Só ${ar.so_categorias.join(', ')}`, ar.so_tamanhos && `Só tamanho ${ar.so_tamanhos.join(', ')}`, ar.nao_tamanhos && `Não aceita tamanho ${ar.nao_tamanhos.join(', ')}`, ar.nao_macacos && `Não aceita ${ar.nao_macacos.map(nomeDe).join(', ')}`, ...(ar.bonus || [])].filter(Boolean).join(' · ')}</title>
         </polygon>
       )))}
       {a.caminho_confiavel !== false && caminhosAtivos(a).map((c) => (

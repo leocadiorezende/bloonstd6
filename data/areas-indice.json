@@ -156,6 +156,206 @@
     "encrypted": {
       "nome_pt": "Criptografado",
       "numero_no_jogo": 39
+    },
+    "bazaar": {
+      "nome_pt": "Bazar",
+      "numero_no_jogo": 40
+    },
+    "adoras-temple": {
+      "nome_pt": "Templo de Adora",
+      "numero_no_jogo": 41
+    },
+    "spring-spring": {
+      "nome_pt": "Primavera Saltitante",
+      "numero_no_jogo": 42
+    },
+    "kartsndarts": {
+      "nome_pt": "Karts e Dardos",
+      "numero_no_jogo": 43
+    },
+    "moon-landing": {
+      "nome_pt": "Pouso Lunar",
+      "numero_no_jogo": 44
+    },
+    "haunted": {
+      "nome_pt": "Assombrado",
+      "numero_no_jogo": 45
+    },
+    "downstream": {
+      "nome_pt": "Correnteza Abaixo",
+      "numero_no_jogo": 46
+    },
+    "firing-range": {
+      "nome_pt": "Estande de Tiro",
+      "numero_no_jogo": 47
+    },
+    "cracked": {
+      "nome_pt": "Partido",
+      "numero_no_jogo": 48
+    },
+    "streambed": {
+      "nome_pt": "Leito do Rio",
+      "numero_no_jogo": 49
+    },
+    "chutes": {
+      "nome_pt": "Canaletas",
+      "numero_no_jogo": 50
+    },
+    "rake": {
+      "nome_pt": "Ancinho",
+      "numero_no_jogo": 51
+    },
+    "spice-islands": {
+      "nome_pt": "Ilhas das Especiarias",
+      "numero_no_jogo": 52
+    },
+    "ship-capture": {
+      "nome_pt": "Captura de Navio",
+      "numero_no_jogo": 53
+    },
+    "ascent": {
+      "nome_pt": "Ascensão",
+      "numero_no_jogo": 54
+    },
+    "mushroom-grotto": {
+      "nome_pt": "Gruta dos Cogumelos",
+      "numero_no_jogo": 55
+    },
+    "party-parade": {
+      "nome_pt": "Desfile da Festa",
+      "numero_no_jogo": 56
+    },
+    "sunset-gulch": {
+      "nome_pt": "Desfiladeiro do Pôr do Sol",
+      "numero_no_jogo": 57
+    },
+    "enchanted-glade": {
+      "nome_pt": "Clareira Encantada",
+      "numero_no_jogo": 58
+    },
+    "last-resort": {
+      "nome_pt": "Última Estância",
+      "numero_no_jogo": 59
+    },
+    "castle-revenge": {
+      "nome_pt": "Vingança do Castelo",
+      "numero_no_jogo": 60
+    },
+    "dark-path": {
+      "nome_pt": "Caminho Sombrio",
+      "numero_no_jogo": 61
+    },
+    "erosion": {
+      "nome_pt": "Erosão",
+      "numero_no_jogo": 62
+    },
+    "midnight-mansion": {
+      "nome_pt": "Mansão da Meia-Noite",
+      "numero_no_jogo": 63
+    },
+    "sunken-columns": {
+      "nome_pt": "Colunas Submersas",
+      "numero_no_jogo": 64
+    },
+    "x-factor": {
+      "nome_pt": "Fator X",
+      "numero_no_jogo": 65
+    },
+    "mesa": {
+      "nome_pt": "Mesa",
+      "numero_no_jogo": 66
+    },
+    "geared": {
+      "nome_pt": "Engrenado",
+      "numero_no_jogo": 67
+    },
+    "spillway": {
+      "nome_pt": "Vertedouro",
+      "numero_no_jogo": 68
+    },
+    "cargo": {
+      "nome_pt": "Carga",
+      "numero_no_jogo": 69
+    },
+    "pats-pond": {
+      "nome_pt": "Lago do Pat",
+      "numero_no_jogo": 70
+    },
+    "peninsula": {
+      "nome_pt": "Península",
+      "numero_no_jogo": 71
+    },
+    "high-finance": {
+      "nome_pt": "Altas Finanças",
+      "numero_no_jogo": 72
+    },
+    "another-brick": {
+      "nome_pt": "Outro Tijolo",
+      "numero_no_jogo": 73
+    },
+    "off-the-coast": {
+      "nome_pt": "Litoral",
+      "numero_no_jogo": 74
+    },
+    "cornfield": {
+      "nome_pt": "Milharal",
+      "numero_no_jogo": 75
+    },
+    "underground": {
+      "nome_pt": "Subterrâneo",
+      "numero_no_jogo": 76
+    },
+    "tricky-tracks": {
+      "nome_pt": "Pistas Complicadas",
+      "numero_no_jogo": 77
+    },
+    "glacial-trail": {
+      "nome_pt": "Trilha Glacial",
+      "numero_no_jogo": 78
+    },
+    "dark-dungeons": {
+      "nome_pt": "Masmorras Sombrias",
+      "numero_no_jogo": 79
+    },
+    "sanctuary": {
+      "nome_pt": "Santuário",
+      "numero_no_jogo": 80
+    },
+    "ravine": {
+      "nome_pt": "Ravina",
+      "numero_no_jogo": 81
+    },
+    "flooded-valley": {
+      "nome_pt": "Vale Inundado",
+      "numero_no_jogo": 82
+    },
+    "infernal": {
+      "nome_pt": "Infernal",
+      "numero_no_jogo": 83
+    },
+    "bloody-puddles": {
+      "nome_pt": "Lamaçal Terrível",
+      "numero_no_jogo": 84
+    },
+    "workshop": {
+      "nome_pt": "Oficina",
+      "numero_no_jogo": 85
+    },
+    "quad": {
+      "nome_pt": "Quadra",
+      "numero_no_jogo": 86
+    },
+    "dark-castle": {
+      "nome_pt": "Castelo Sombrio",
+      "numero_no_jogo": 87
+    },
+    "muddy-puddles": {
+      "nome_pt": "Lamaçal",
+      "numero_no_jogo": 88
+    },
+    "ouch": {
+      "nome_pt": "#Ai",
+      "numero_no_jogo": 89
     }
   }
 }

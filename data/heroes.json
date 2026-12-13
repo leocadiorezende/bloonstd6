@@ -239,7 +239,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "gwendolin",
@@ -477,7 +478,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "striker-jones",
@@ -719,7 +721,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "obyn-greenfoot",
@@ -957,7 +960,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "captain-churchill",
@@ -1195,7 +1199,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 8
-      }
+      },
+      "classe_tamanho": "grande"
     },
     {
       "id": "benjamin",
@@ -1437,7 +1442,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "ezili",
@@ -1681,7 +1687,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 6
-      }
+      },
+      "classe_tamanho": "pequeno"
     },
     {
       "id": "pat-fusty",
@@ -1917,7 +1924,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 8
-      }
+      },
+      "classe_tamanho": "grande"
     },
     {
       "id": "adora",
@@ -2157,7 +2165,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "admiral-brickell",
@@ -2402,7 +2411,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "etienne",
@@ -2645,7 +2655,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "sauda",
@@ -2885,7 +2896,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "psi",
@@ -3127,7 +3139,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "geraldo",
@@ -3359,7 +3372,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "corvus",
@@ -3599,7 +3613,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 7
-      }
+      },
+      "classe_tamanho": "medio"
     },
     {
       "id": "rosalia",
@@ -3843,7 +3858,8 @@
         "formato": "retangulo",
         "largura_x": 27,
         "largura_z": 27
-      }
+      },
+      "classe_tamanho": "extra_grande"
     },
     {
       "id": "silas",
@@ -4086,7 +4102,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 6
-      }
+      },
+      "classe_tamanho": "pequeno"
     },
     {
       "id": "dan-d-monke",
@@ -4331,7 +4348,8 @@
       "tamanho": {
         "formato": "circulo",
         "raio": 8
-      }
+      },
+      "classe_tamanho": "grande"
     }
   ]
 }

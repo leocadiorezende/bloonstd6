@@ -142,12 +142,12 @@ function DadosDoJogo({ id }: { id: string }) {
       {a.o_que_muda?.length ? <ul className="list-disc space-y-0.5 pl-5 font-semibold">{a.o_que_muda.map((t) => <li key={t}>{t}</li>)}</ul> : null}
       {removiveis.length > 0 && (
         <>
-          <p className="mt-2 font-black">🪓 Objetos removíveis (preço no {DIFICULDADES.find((d) => d.id === dif)?.nome})</p>
+          <p className="mt-2 font-black">{a.removiveis_constroem ? '🏗 Prédios pra construir' : '🪓 Objetos removíveis'} (preço no {DIFICULDADES.find((d) => d.id === dif)?.nome})</p>
           <ul className="space-y-0.5 font-semibold">
             {removiveis.map((r, i) => (
               <li key={`${r.nome}-${i}`}>
                 {r.posicao?.lado ? `Objeto ${r.posicao.lado}` : r.nome}: <b>{fmtDinheiro(r.preco_por_dificuldade?.[DIF_REMOVIVEL[dif]] ?? r.preco_base)}</b>
-                {r.vira_depois_de_remover ? ` → vira ${r.vira_depois_de_remover}` : ''}
+                {r.vira_depois_de_remover && !a.removiveis_constroem ? ` → vira ${r.vira_depois_de_remover}${r.obs_dados ? ' (⚠ pode não bater com o jogo)' : ''}` : ''}
                 {r.rodadas_para_terminar ? ` · leva ${r.rodadas_para_terminar} rodadas` : ''}
                 {r.dinheiro_que_devolve ? ` · devolve ${fmtDinheiro(r.dinheiro_que_devolve)}` : ''}
                 {r.aumento_de_preco ? ' · fica mais caro a cada remoção' : ''}

@@ -42,7 +42,9 @@ export function areasEmOrdem(a: AreasMapa) {
     .map((p) => p.ar);
 }
 /** Quem vai ser colocado: algumas áreas só aceitam certas categorias ou tamanhos de macaco. */
-export interface Quem { categoria?: string; classe_tamanho?: string | null }
+export interface Quem { id?: string; categoria?: string; classe_tamanho?: string | null }
+/** Meia largura da faixa do caminho que vale como pista nos mapas com "pista_pelo_caminho" (Erosão). */
+export const MEIA_FAIXA_PISTA = 6;
 
 function dentroPoligono(x: number, z: number, p: [number, number][]) {
   let dentro = false;
@@ -98,15 +100,31 @@ export function criarPosicionador(a: AreasMapa): Posicionador {
           if ((x - cx) ** 2 + (z - cz) ** 2 <= r * r) marca(x, z);
     }
   });
-  // área com restrição (só algumas categorias ou tamanhos de macaco)
+  // Erosão: a área de pista só cobre as beiradas do gelo; a faixa do caminho dos balões vale como pista
+  if (a.pista_pelo_caminho) {
+    const R = MEIA_FAIXA_PISTA;
+    for (const c of caminhosAtivos(a)) for (let i = 0; i + 1 < c.pontos.length; i++) {
+      const [x1, z1] = c.pontos[i], [x2, z2] = c.pontos[i + 1];
+      const n = Math.max(1, Math.ceil(Math.hypot(x2 - x1, z2 - z1)));
+      for (let k = 0; k <= n; k++) {
+        const px = x1 + ((x2 - x1) * k) / n, pz = z1 + ((z2 - z1) * k) / n;
+        for (let z = Math.max(Z_MIN, Math.floor(pz - R)); z <= Math.min(Z_MAX, Math.ceil(pz + R)); z++)
+          for (let x = Math.max(X_MIN, Math.floor(px - R)); x <= Math.min(X_MAX, Math.ceil(px + R)); x++)
+            if ((x - px) ** 2 + (z - pz) ** 2 <= R * R) ras[(z - Z_MIN) * W + (x - X_MIN)] = COD.pista;
+      }
+    }
+  }
+  // área com restrição (só algumas categorias ou tamanhos de macaco, ou que recusa alguns)
   const aceitaArea = (idx: number, quem?: Quem) => {
     if (idx < 0) return true;
     const ar = ordem[idx];
     if (ar.so_categorias && !(quem?.categoria && ar.so_categorias.includes(quem.categoria))) return false;
     if (ar.so_tamanhos && !(quem?.classe_tamanho && ar.so_tamanhos.includes(quem.classe_tamanho))) return false;
+    if (ar.nao_tamanhos && quem?.classe_tamanho && ar.nao_tamanhos.includes(quem.classe_tamanho)) return false;
+    if (ar.nao_macacos && quem?.id && ar.nao_macacos.includes(quem.id)) return false;
     return true;
   };
-  const temRestricao = ordem.some((ar) => ar.so_categorias || ar.so_tamanhos);
+  const temRestricao = ordem.some((ar) => ar.so_categorias || ar.so_tamanhos || ar.nao_tamanhos || ar.nao_macacos);
   const idxEm = (x: number, z: number) => {
     const ix = Math.round(x) - X_MIN, iz = Math.round(z) - Z_MIN;
     return ix < 0 || iz < 0 || ix >= W || iz >= H ? -1 : qual[iz * W + ix];
@@ -158,7 +176,7 @@ export function criarPosicionador(a: AreasMapa): Posicionador {
 
   const validos = new Map<string, number[]>();
   const lugaresValidos = (onde: Onde, t: Tamanho, quem?: Quem) => {
-    const k = `${onde}:${JSON.stringify(t)}:${temRestricao ? `${quem?.categoria}:${quem?.classe_tamanho}` : ''}`;
+    const k = `${onde}:${JSON.stringify(t)}:${temRestricao ? `${quem?.id}:${quem?.categoria}:${quem?.classe_tamanho}` : ''}`;
     if (!validos.has(k)) validos.set(k, cx.map((_, i) => i).filter((i) => cabe(onde, t, cx[i], cz[i], quem)));
     return validos.get(k)!;
   };

@@ -108,7 +108,7 @@ if (roteiro.includes('mapas')) {
 if (roteiro.includes('areas')) {
   // mapas com as áreas do jogo: abre cada um com a camada "onde pode colocar macaco"
   await passo('aba mapas', () => clicarTexto('nav button', 'Mapas'));
-  for (const [nome, arq] of [['Campo dos Símios', 'a1-campo-dos-simios'], ['No Loop', 'a2-no-loop'], ['Ajuste da Caveira', 'a3-ajuste-da-caveira'], ['Um Dois Três', 'a10-um-dois-tres'], ['Ilha de Lótus', 'a15-ilha-de-lotus'], ['Fontes Sulfúricas', 'a31-fontes-sulfuricas'], ['Rodada de Três Minas', 'a4-tres-minas']]) {
+  for (const [nome, arq] of [['Campo dos Símios', 'a1-campo-dos-simios'], ['No Loop', 'a2-no-loop'], ['Ajuste da Caveira', 'a3-ajuste-da-caveira'], ['Um Dois Três', 'a10-um-dois-tres'], ['Ilha de Lótus', 'a15-ilha-de-lotus'], ['Fontes Sulfúricas', 'a31-fontes-sulfuricas'], ['Rodada de Três Minas', 'a4-tres-minas'], ['Portal Antigo', 'a30-portal-antigo'], ['Equilíbrio', 'a38-equilibrio'], ['Erosão', 'a62-erosao'], ['Mesa', 'a66-mesa'], ['Altas Finanças', 'a72-altas-financas'], ['Oficina', 'a85-oficina']]) {
     await passo('abrir ' + nome, () => clicarTexto('button', nome));
     await sleep(1200);
     await passo('camada de áreas desenhada', () => js(`document.querySelectorAll('svg[aria-label="Onde pode colocar macaco"] polygon, svg[aria-label="Onde pode colocar macaco"] circle').length`));

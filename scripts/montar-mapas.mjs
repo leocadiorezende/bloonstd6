@@ -26,9 +26,9 @@ const AGUA_COND = {
   Cracked: { agua: true, nota: 'A água só fica livre depois de remover a pedra (custa dinheiro).' },
   Encrypted: { agua: true, nota: 'A água do altar militar só aceita macacos Militares; as outras águas aceitam qualquer macaco de água.' },
   'Ship Capture': { agua: true, nota: 'A água só fica livre depois de remover a escotilha (custa dinheiro).' },
-  Skates: { agua: true, nota: 'A água só libera depois (docs/regras-base.md). ⚠ Conferir no jogo quando.' },
+  Skates: { agua: true, nota: 'Parte da água já começa livre; a água da direita só libera depois de tirar o gelo (removível de $500 no Médio).' },
   '#Ouch': { agua: true, nota: 'O wiki diz "Yes (Removable)": a água depende de um objeto removível. ⚠ Conferir no jogo.' },
-  Ravine: { agua: false, nota: 'Tem rio, mas o wiki diz que a água é toda bloqueada: não dá pra colocar macaco de água. ⚠ Conferir no jogo.' },
+  Ravine: { agua: true, nota: 'Tem rio com água livre pra macaco de água segundo os arquivos do jogo (o wiki dizia "fully blocked"). ⚠ Conferir no jogo.' },
 };
 
 const sim = (t) => (/^yes/i.test(t) ? true : /^no/i.test(t) ? false : null);

@@ -136,6 +136,8 @@ export interface AreaMapa {
   bloqueia_visao?: boolean;
   so_categorias?: string[]; // só aceita macacos dessas categorias (Primary, Military, Magic, Support)
   so_tamanhos?: string[]; // só aceita macacos desses tamanhos (pequeno, medio, grande, extra_grande)
+  nao_tamanhos?: string[]; // não aceita macacos desses tamanhos
+  nao_macacos?: string[]; // não aceita esses macacos (ids)
   bonus?: string[]; // bônus pro macaco que fica aqui
   poligonos: [number, number][][];
   circulos: [number, number, number][]; // [x, z, raio]
@@ -162,6 +164,7 @@ export interface RemovivelMapa {
   rodadas_para_terminar?: number;
   dinheiro_que_devolve?: number;
   aumento_de_preco?: number;
+  obs_dados?: string; // aviso: o resultado de remover pode não bater com o jogo
 }
 export interface AreasMapa {
   id: string;
@@ -174,6 +177,9 @@ export interface AreasMapa {
   terreno_padrao: 'terra' | 'agua' | 'proibido';
   comprimento_na_tela?: number; // quanto da rota de um balão aparece na tela (unidades do mapa)
   caminho_confiavel?: boolean; // false = o caminho veio incompleto dos arquivos: usa a área da pista
+  velocidade_mapa?: number; // o mapa acelera os balões (Oficina 1,5×)
+  pista_pelo_caminho?: boolean; // a faixa do caminho vale como pista (Erosão)
+  removiveis_constroem?: boolean; // os "removíveis" são prédios pra construir (Altas Finanças)
   ordem_das_pistas?: string | null;
   o_que_muda?: string[];
   caminhos: CaminhoMapa[];
