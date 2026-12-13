@@ -1,6 +1,18 @@
-# Handoff: onde paramos (12/12/2026)
+# Handoff: onde paramos (13/12/2026)
 
 Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
+
+## Parte 3 aplicada (13/12/2026) — ainda NÃO publicada
+- `BloonsTD6-mapas/dados-macacos.json` (27 macacos: 0-0-0 + 15 upgrades de um caminho; 19 heróis níveis 1-20). Aplicado por `node scripts/aplicar-dados-gerais.mjs` (a lógica está em `scripts/dados-jogo.mjs`: `aplicarMacacoJogo` / `aplicarHeroiJogo`, chamadas dentro do `aplicarTorre`/`aplicarHeroi`; rodar duas vezes dá o mesmo arquivo).
+- Upgrades: nome PT oficial (acabou o "verificar nome.pt"), `descricao_jogo_pt` (novo), preço por dificuldade e XP do jogo (os 18 preços que mudaram batem com a lista do outro assistente), `muda` = diferença do ATAQUE PRINCIPAL pro tier anterior, `ganha` = o que passa a estourar (pode_estourar do jogo) + `apoio_*`/`remove_camo` do texto.
+- Ataque principal (`principal()` no dados-jogo): de cada ataque vale a 1ª arma de dano (Apache Prime tem um gatilho de 0,05 s na 3ª); dentro da arma, o projétil que mais rende (respingo da Ezili/Geraldo); entre os ataques, o que mais estoura por segundo (Pistoleiro com rifle). Pula arma que só dispara junto com outra (Bucaneiro: usa a recarga da outra), arma limitada (por rodada, Necromante, feitiço, cipó) e arma com filtro de MOAB. Alcance "infinito" só se o 1º ataque mira no mapa todo (Atirador, Arma de Dardos, Morteiro, Vila 5-0-0).
+- Camo: o `pode_estourar.camo` do arquivo marca o Sub 0-0-0 (o wiki diz que não vê). Regra usada: ataque mira Camo (ou solta na pista, ou `detecta_camo_sempre`) E o projétil que sai da arma tem `acerta_camo` E causa dano.
+- Ficaram com os números/capacidades do wiki (a exportação não traz o dano): Sucateiro de balões, Domador de Feras 1-0-0 em diante (as feras não vêm), Cola (dano só contínuo), heróis Etienne, Corvus, Silas, Psi, Benjamin. Dano contínuo (efeitos) ainda não entra em nenhum cálculo.
+- 176 de 405 upgrades não mudam o ataque principal (alcance, Camo, habilidade, ataque extra, buff, fazenda): continuam com o peso de 50%. 75 upgrades marcados `verificar_campos: ["efeito"]` (⚠ na tela): o texto PT foi escrito com número do wiki e o jogo diz outro.
+- Motor: os planos ficaram mais fracos no fim de jogo (CHIMPS 6-100 em Toras: 13 vermelhas, antes 4; Ravina 1-80: 5, antes 0). Motivo: o dado antigo herdava "8 projéteis" do Cospe Tachinha no Anel de Fogo/Anel Infernal (força 8× maior que a real) e outros números inflados do wiki (Foguetes da Arma de Dardos). O novo é o do jogo.
+- Heróis: stats do nível 1, `xp` (deste nível; o wiki tinha 23242 no nível 11 de 7 heróis, o jogo diz 23342), `xp_total` (novo), textos PT/EN e `muda`/`ganha` por nível. Sheriff não entrou (só nível 1 nos arquivos).
+- Teste do motor recriado em `.wiki-cache/t/teste.ts` (405 upgrades com nome/preço, alcance infinito dos 3, 4 desafios sem erro). Navegador: `CHROME=/inner_container/opt/playwright/chromium-1232/chrome-linux64/chrome` (não existe `chrome` no PATH); servidor e teste no MESMO comando (processo em segundo plano morre entre comandos).
+- Aviso do script: "Large Caliber" (jogo) x "Large Calibre" (site), só grafia.
 
 ## Estado (fim da sessão de 12/12/2026, tarde)
 - Site original: as 6 etapas da especificação + imagens de todos os upgrades. Guia do dono: `COMO-USAR.md`.
@@ -8,7 +20,7 @@ Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 - **Dados do jogo:** o dono tem outro Claude que mexe no PC dele e extrai os dados dos arquivos do jogo (58.2.12456). Ele sobe em `BloonsTD6-mapas/` neste branch e o dono me avisa. Partes pedidas: 1 dados gerais ✅ aplicada; 2 outros mapas ⏳; 3 macacos/upgrades/heróis (stats reais, resolve os 171 upgrades sem número e nomes PT dos upgrades); 4 rodadas normais + ABR com tempos; 5 Conhecimento Símio + poderes; por último como-extrair.txt. Quando chegar um lote: `git pull`, `node scripts/montar-areas-mapas.mjs` (mapas) ou `node scripts/aplicar-dados-gerais.mjs` (gerais), testes, commit, perguntar se publica.
 - Coordenadas: x -155..155, z -115..115 (confirmado pelo outro assistente; o "-150..150" do dados-gerais era só texto).
 - Publicado no link com os 89 mapas (13/12). Depois disso só mudou texto (nota da Ravina, "no Médio" no tempo do wiki): publicar junto com a próxima entrega.
-- Próximo: o outro assistente está fazendo a Parte 3 (dados-macacos.json: stats de cada upgrade e níveis dos heróis). Quando chegar: aplicar no towers/heroes (nomes PT dos upgrades, "muda" com números → acaba o "171 de 405 sem número"), testar o motor, perguntar se publica.
+- Parte 3 aplicada em 13/12 (ver seção acima). Próximo: perguntar se publica; depois Parte 4 (rodadas + ABR).
 - Publicado no link em 12/12 com tudo acima. Última verificação no link: áreas dos 3 mapas e Desafio sem erro.
 - Pendentes de conversa: a IA nunca foi testada com chave real.
 - Código no branch `etapa-2-macacos-baloes` (é o branch padrão do repositório), PR #1 aberto pra `main` (https://github.com/leocadiorezende/bloonstd6/pull/1). Continue commitando no mesmo branch e atualize o corpo do PR com prints novos (`docs/prints/etapa-N/`).

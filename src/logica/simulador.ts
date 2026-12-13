@@ -87,12 +87,15 @@ export const PERFURACAO_MAX = 6; // um tiro raramente pega mais que isso de uma 
 const TEMPO_PADRAO_S = 30; // mapa sem "comprimento_rbs"
 export const PESO_SEM_NUMERO = 0.5; // upgrade sem número no towers.json
 export const MAX_COPIAS_PADRAO = 4; // quando o desafio não limita, no máximo 4 do mesmo macaco
+const TODOS_UPGRADES = MACACOS.flatMap((m) => m.caminhos.flatMap((c) => c.upgrades));
+const TOTAL_UPGRADES = TODOS_UPGRADES.length;
+const UPGRADES_SEM_NUMERO = TODOS_UPGRADES.filter((u) => !(['dano', 'perfuracao', 'projeteis', 'recarga_s'] as const).some((k) => u.muda[k] !== undefined)).length;
 
 export const AVISOS_SIMULADOR = [
   'Tudo aqui é ESTIMATIVA, não garantia: o simulador não joga a partida, ele faz contas rodada a rodada.',
   `Força = estouros por segundo da defesa × tempo que um balão vermelho leva pra atravessar o mapa. Cada tiro conta no máximo ${PERFURACAO_MAX} balões. Contra MOABs conta só o dano por tiro (perfuração não ajuda).`,
   'O alcance e a posição dos macacos não entram na força. Habilidades, buffs de outros macacos e ataques extras de alguns upgrades também não.',
-  `Os números de cada upgrade vêm do campo "muda" do towers.json. Upgrade sem número (171 de 405) conta como ${PESO_SEM_NUMERO * 100}% do que o macaco já rendia por dólar gasto.`,
+  `Os números de cada upgrade vêm do campo "muda" do towers.json (ataque principal, arquivos do jogo 58.2). Upgrade que não muda dano, perfuração, projéteis nem recarga do ataque principal (${UPGRADES_SEM_NUMERO} de ${TOTAL_UPGRADES}: alcance, Camo, habilidade, ataque extra, buff) conta como ${PESO_SEM_NUMERO * 100}% do que o macaco já rendia por dólar gasto.`,
   `Quando o desafio não limita, a estratégia usa no máximo ${MAX_COPIAS_PADRAO} do mesmo macaco (pra caber no mapa e ficar simples).`,
   'Herói entra no nível 1 (ou 3 com o Conhecimento "Empowered Heroes"): no jogo ele sobe de nível e fica mais forte.',
   'Da rodada 81 em diante valem as regras de Freeplay (Bloons Wiki): Cerâmica vira Supercerâmica, balão comum solta só 1 filho, MOABs ganham vida (+2% por rodada até a 100, +5% da 101 à 124, +15% depois) e todos os balões ficam mais rápidos (+2% por rodada; na 101 pula pra 1,6×).',

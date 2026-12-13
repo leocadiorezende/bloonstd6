@@ -50,6 +50,7 @@ export function aplicarTorre(t) {
   for (const c of t.caminhos) for (const u of c.upgrades) u.preco = precoPorDificuldade(u.preco.medium);
   if (!j) return false;
   aplicarComum(t, j);
+  aplicarMacacoJogo(t);
   return true;
 }
 
@@ -58,6 +59,198 @@ export function aplicarHeroi(h) {
   const j = noJogo(h.id, h.nome.en);
   if (!j) return false;
   aplicarComum(h, j);
+  aplicarHeroiJogo(h);
+  return true;
+}
+
+// ---------- Parte 3: stats de cada upgrade e níveis dos heróis (BloonsTD6-mapas/dados-macacos.json) ----------
+const ARQ_M = 'BloonsTD6-mapas/dados-macacos.json';
+export const MACACOS_JOGO = fs.existsSync(ARQ_M) ? JSON.parse(fs.readFileSync(ARQ_M, 'utf8')) : null;
+export const FONTE_MACACOS = `${ARQ_M} (arquivos do jogo, versão ${MACACOS_JOGO?.versao_jogo ?? '?'})`;
+const PERF_MAX_ESCOLHA = 6; // mesma trava do simulador (PERFURACAO_MAX) pra escolher o ataque principal
+const INFINITO = 1e6; // 9999999 no jogo = infinito (alcance no mapa todo, perfuração ilimitada)
+const r4 = (x) => Math.round(x * 1e4) / 1e4;
+const LIMITADAS = ['EmissionsPerRoundFilter', 'NecroEmissionFilter', 'LimitByHauntSpell', 'JungleVineLimitProjectile', 'LimitProjectile', 'PsiLimitProjectile'];
+const CAP_JOGO = { camo: 'camo', chumbo: 'lead', roxo: 'purple', preto: 'black', branco: 'white', congelado: 'frozen', moab: 'moab' };
+
+/** Projéteis que causam dano (o próprio ou os sub-projéteis, ex.: a explosão da bomba), com quantos saem por tiro. */
+function danosos(p, mult = 1, out = []) {
+  if (!p) return out;
+  if ((p.dano || 0) > 0) out.push({ p, mult });
+  for (const s of p.sub_projeteis || []) danosos(s.projetil, mult * (s.quantidade || 1), out);
+  return out;
+}
+
+/** Cada arma de dano da montagem (sem habilidades). A arma que só dispara junto com outra (FireWhenAlternateWeaponIsReady) usa a recarga da outra. */
+function armasDe(b) {
+  const lista = [];
+  for (const a of b?.ataques || []) {
+    const alternada = a.armas.find((w) => (w.extras || []).includes('FireAlternateWeapon'));
+    for (const w of a.armas) {
+      const ex = (w.extras || []).filter((e) => typeof e === 'string');
+      const acompanha = ex.includes('FireWhenAlternateWeaponIsReady');
+      const rec = acompanha && alternada ? alternada.recarga_s : w.recarga_s;
+      for (const { p, mult } of danosos(w.projetil)) {
+        const n = (w.projeteis_por_tiro || 1) * mult;
+        // arma com filtro de MOAB (só MOAB, ou o míssil anti-MOAB do Ás) não serve de ataque principal contra balão comum
+        const soMoab = [...(p.so_acerta || []), ...(p.nao_acerta || [])].some((x) => /MOAB/i.test(x)) || p.dano >= INFINITO;
+        const perfEsc = Math.min(p.perfuracao >= INFINITO ? PERF_MAX_ESCOLHA : p.perfuracao || 1, PERF_MAX_ESCOLHA);
+        lista.push({
+          ataque: a, arma: w, rec, n, p, acompanha, soMoab,
+          // armas que só disparam algumas vezes (por rodada, por estouro, por feitiço): não contam como ataque principal
+          limitada: ex.some((e) => LIMITADAS.includes(e)),
+          valor: rec > 0 ? (p.dano * perfEsc * n) / rec : 0,
+        });
+      }
+    }
+  }
+  return lista;
+}
+
+/** Ataque principal da montagem: de cada ataque vale a primeira arma de dano (no Apache Prime a 3ª arma é um gatilho de 0,05 s);
+ *  entre os ataques, o que mais estoura por segundo (dano × perfuração até 6 × projéteis ÷ recarga). Ex.: Pistoleiro com rifle.
+ *  Pula arma que só dispara junto com outra, arma limitada e arma de MOAB. */
+function principal(b) {
+  const todas = armasDe(b);
+  const boas = todas.filter((w) => !w.acompanha && !w.soMoab && !w.limitada && w.rec > 0);
+  const lista = boas.length ? boas : todas.filter((w) => w.rec > 0);
+  if (!lista.length) return null;
+  // dentro da arma, o projétil que mais rende (Ezili e Geraldo: o tiro acerta 1 e o respingo acerta 5)
+  const maior = (l) => l.reduce((a, x) => (x.valor > a.valor ? x : a));
+  const primeiraDeCada = lista.filter((w) => lista.find((x) => x.ataque === w.ataque) === w)
+    .map((w) => maior(lista.filter((x) => x.arma === w.arma)));
+  const w = maior(primeiraDeCada);
+  return {
+    dano: w.p.dano,
+    perfuracao: w.p.perfuracao >= INFINITO ? 'infinito' : w.p.perfuracao,
+    projeteis: w.n,
+    recarga_s: r4(w.rec),
+    // alcance do macaco = o círculo do jogo; "infinito" só quando o ataque de sempre (o 1º) mira no mapa todo (Atirador, Arma de Dardos, Morteiro).
+    // As lâminas que giram em volta do Senhor das Lâminas também têm 9999999, mas não são alcance.
+    alcance: b.ataques[0]?.alcance >= INFINITO && !b.ataques[0].de_aeronave ? 'infinito' : b.alcance,
+    tipo_dano: w.p.tipo_dano ? [w.p.tipo_dano] : [],
+  };
+}
+
+/** Capacidades do site a partir do pode_estourar do jogo. lead_e_preto = um MESMO projétil de dano estoura chumbo e preto (o DDT exige). */
+function capsJogo(b) {
+  const c = Object.fromEntries(Object.entries(CAP_JOGO).map(([k, v]) => [v, !!b.pode_estourar?.[k]]));
+  // Camo: o pode_estourar.camo olha só o mira_camo do ataque, e isso marca o Sub 0-0-0 (o wiki diz que ele não vê Camo).
+  // Nos que veem de verdade, o projétil que sai da arma também tem acerta_camo. Então: ataque mira Camo (ou solta na pista, ou o
+  // macaco detecta sempre: Super Macaco e Mago x-x-2+) + projétil com acerta_camo + essa arma causa dano.
+  c.camo = (b.ataques || []).some((a) => (a.mira_camo || a.solta_na_pista || b.detecta_camo_sempre)
+    && a.armas.some((w) => (w.projetil?.acerta_camo || b.detecta_camo_sempre) && danosos(w.projetil).length > 0));
+  c.lead_e_preto = armasDe(b).some((w) => !(w.p.nao_estoura || []).includes('chumbo') && !(w.p.nao_estoura || []).includes('preto'));
+  c.lead_e_preto = c.lead_e_preto && c.lead && c.black;
+  return c;
+}
+const algumaCap = (c) => Object.values(c).some(Boolean);
+
+const STATS = ['dano', 'perfuracao', 'projeteis', 'recarga_s', 'alcance'];
+function diferenca(antes, agora) {
+  const muda = {};
+  if (!agora) return muda;
+  for (const k of STATS) if (agora[k] !== (antes?.[k] ?? null)) muda[k] = agora[k];
+  if (agora.tipo_dano.join() !== (antes?.tipo_dano || []).join() && agora.tipo_dano.length) muda.tipo_dano = agora.tipo_dano;
+  return muda;
+}
+const statsDoSite = (s) => Object.fromEntries(STATS.map((k) => [k, s[k]]));
+const ORDEM_CAPS = ['camo', 'lead', 'purple', 'black', 'white', 'frozen', 'moab', 'lead_e_preto'];
+const novas = (antes, agora) => ORDEM_CAPS.filter((k) => agora[k] && !antes[k]);
+// o que não vem do pode_estourar (texto do jogo: apoio pros outros macacos, tirar Camo) continua
+const extrasDoTexto = (g) => (g || []).filter((x) => x.startsWith('apoio_') || x === 'remove_camo');
+const DIF_SITE = (p) => Object.fromEntries(Object.entries(p).map(([k, v]) => [DIF[k], v]));
+const tirarVerif = (o, campos) => {
+  o.verificar_campos = (o.verificar_campos || []).filter((c) => !campos.includes(c));
+  o.verificar = o.verificar_campos.length > 0;
+};
+const comFonte = (o) => { if (!o.fontes.includes(FONTE_MACACOS)) o.fontes = [...o.fontes.filter((f) => !f.startsWith(ARQ_M)), FONTE_MACACOS]; };
+
+/** Upgrades do towers.json com os dados do jogo: nome PT oficial, textos PT/EN, preço, XP, números do ataque principal e o que passa a estourar. */
+export function aplicarMacacoJogo(t) {
+  const j = MACACOS_JOGO?.macacos.find((x) => x.nome.en === t.nome.en);
+  if (!j) return false;
+  const base = j.montagem_0_0_0;
+  const pBase = principal(base);
+  const capBase = capsJogo(base);
+  // Sucateiro de balões: o dano fica num comportamento próprio e o pode_estourar vem todo false. Aí ficam os números e capacidades do wiki.
+  const semDanoNoJogo = !pBase && !algumaCap(capBase) && !!t.stats.dano;
+  const usarCaps = !semDanoNoJogo;
+  if (pBase) {
+    t.stats = statsDoSite(pBase);
+    t.tipo_dano = [...new Set(armasDe(base).map((w) => w.p.tipo_dano).filter(Boolean))];
+    if (pBase.tipo_dano[0]) t.tipo_dano = [pBase.tipo_dano[0], ...t.tipo_dano.filter((x) => x !== pBase.tipo_dano[0])];
+  } else if (t.stats.alcance !== 'infinito') t.stats.alcance = base.alcance;
+  if (usarCaps) t.capacidades = capBase;
+  t.descricao_jogo = j.descricao.en;
+  t.descricao_jogo_pt = j.descricao.pt;
+  for (let c = 0; c < 3; c++) {
+    let antes = pBase, capAntes = usarCaps ? capBase : { ...t.capacidades };
+    for (let i = 0; i < 5; i++) {
+      const u = t.caminhos[c].upgrades[i];
+      const g = j.caminhos[c].upgrades[i];
+      if (g.nome.en.toLowerCase() !== u.nome.en.toLowerCase()) console.warn(`⚠ ${t.nome.en} ${g.montagem}: jogo "${g.nome.en}" x site "${u.nome.en}"`);
+      u.nome.pt = g.nome.pt;
+      u.descricao_jogo = g.descricao.en;
+      u.descricao_jogo_pt = g.descricao.pt;
+      u.preco = DIF_SITE(g.preco_por_dificuldade);
+      u.xp_desbloqueio = g.xp_para_desbloquear;
+      const agora = principal(g);
+      // Sem ataque de dano na exportação (Cola: dano só contínuo; Domador de Feras: as feras não vêm; Sucateiro): fica o "muda" do wiki.
+      if (agora && !semDanoNoJogo) {
+        // o "efeito" (texto PT do site) foi escrito com os números do wiki: se o jogo diz outro número, marca pra conferir o texto
+        if (STATS.slice(0, 4).some((k) => typeof u.muda[k] === 'number' && typeof agora[k] === 'number' && Math.abs(u.muda[k] - agora[k]) > 0.01)
+          && !u.verificar_campos.includes('efeito')) u.verificar_campos.push('efeito');
+        u.muda = diferenca(antes, agora);
+        antes = agora;
+      }
+      // montagem sem nenhum ataque na exportação, mas o macaco ataca (Domador de Feras 1-0-0 em diante): o que estoura fica o do site
+      const semAtaques = !g.ataques?.length && !!pBase;
+      if (usarCaps && !semAtaques) {
+        const cap = capsJogo(g);
+        u.ganha = [...novas(capAntes, cap), ...extrasDoTexto(u.ganha)];
+        capAntes = cap;
+      }
+      tirarVerif(u, ['nome.pt', ...(usarCaps && !semAtaques ? ['ganha'] : [])]);
+    }
+  }
+  t.verificar = t.verificar_campos.length > 0 || t.caminhos.some((c) => c.upgrades.some((u) => u.verificar));
+  comFonte(t);
+  return true;
+}
+
+/** Heróis do heroes.json: stats do nível 1, XP e textos de cada nível, números que mudam e o que passa a estourar (dados do jogo). */
+export function aplicarHeroiJogo(h) {
+  const j = MACACOS_JOGO?.herois.find((x) => x.nome.en === h.nome.en);
+  if (!j) return false;
+  const n1 = j.niveis.find((n) => n.nivel === 1);
+  const p1 = principal(n1);
+  if (p1) h.stats = statsDoSite(p1);
+  const cap1 = capsJogo(n1);
+  // Etienne (drones), Corvus (lança), Silas: o dano não vem nos ataques da exportação. Aí ficam as capacidades do site.
+  const usarCaps = algumaCap(cap1) || !algumaCap(h.capacidades);
+  if (usarCaps) h.capacidades = cap1;
+  h.descricao_jogo = j.descricao.en;
+  h.descricao_jogo_pt = j.descricao.pt;
+  let antes = p1, capAntes = usarCaps ? cap1 : { ...h.capacidades };
+  for (const nv of h.niveis) {
+    const g = j.niveis.find((n) => n.nivel === nv.nivel);
+    if (!g || g.faltando_no_arquivo) continue;
+    nv.xp = nv.nivel === 1 ? 0 : g.xp_deste_nivel;
+    nv.xp_total = nv.nivel === 1 ? 0 : g.xp_total;
+    if (g.descricao) { nv.descricao_jogo = g.descricao.en; nv.descricao_jogo_pt = g.descricao.pt; }
+    if (nv.nivel > 1) {
+      const agora = principal(g);
+      if (agora) { nv.muda = diferenca(antes, agora); antes = agora; }
+      if (usarCaps && (g.ataques?.length || !p1)) {
+        const cap = capsJogo(g);
+        nv.ganha = [...novas(capAntes, cap), ...extrasDoTexto(nv.ganha)];
+        capAntes = cap;
+      }
+    }
+  }
+  tirarVerif(h, [...(p1 ? ['stats'] : []), ...(usarCaps ? ['capacidades'] : [])]);
+  comFonte(h);
   return true;
 }
 

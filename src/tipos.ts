@@ -25,6 +25,7 @@ export interface Upgrade extends ComVerificar {
   descricao_jogo: string | null;
   efeito: string;
   efeito_wiki: string | null;
+  descricao_jogo_pt?: string | null; // texto oficial em português (arquivos do jogo)
   muda: Partial<Stats> & { tipo_dano?: string[]; [k: string]: unknown };
   ganha: string[];
   habilidade: string | null;
@@ -57,8 +58,10 @@ export interface Macaco extends ComVerificar {
 
 export interface NivelHeroi {
   nivel: number;
-  xp: number | null;
+  xp: number | null; // XP pra subir do nível anterior pra este
+  xp_total?: number; // XP somado desde o nível 1 (arquivos do jogo)
   descricao_jogo: string | null;
+  descricao_jogo_pt?: string | null;
   efeito: string;
   efeito_wiki: string | null;
   muda: Record<string, unknown>;
