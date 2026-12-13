@@ -34,7 +34,7 @@ Versão do jogo: 58.2.12456 (Steam). Tudo sai dos arquivos do jogo, sem abrir o 
 - gerais.py gera dados-gerais.json (precisa das pastas do zip 1 e do zip 2 como z2/, e loc.py com English.txt/Portuguese.txt extraídos do bundle de localização).
 
 ## Parte 2 — como continuar (programas novos, pasta de trabalho /home/claude/w)
-- Mapas já feitos: 1 a 76 (lotes 1 a 6). geared e peninsula: fundo cinza. ascent: fundo cinza. adorastemple: sem textura útil (fundo cinza); moonlanding: textura repetida 3x3 com encaixe da malha. fit_manual usado: tinkerton [10.952, 2064.6, -7.32, 1024], candyfalls [5.6669, 1024.49, -3.7106, 522.01], cubism [11.184, 2040.46, -10.187, 2731.5], luminouscove [4.9252, 1019.18, -4.6119, 537.73], bloonariusprime [5.3227, 1021.14, -4.8771, 1258.49]. Sem textura do chão (fundo cinza): sulfursprings, quarry.
+- PARTE 2 COMPLETA: os 89 mapas estão no dados-mapas.json, no anotacoes.txt e com imagem __3-areas (mapas 1 a 3 em PNG da Parte 1; 4 a 89 em JPG). Fundo cinza (sem textura útil do chão): sulfursprings, quarry, adorastemple, springspring, ascent, geared, peninsula, sanctuary, infernal.
 - Bundles: os mapas são copiados do PC (pasta Full do jogo) pra /mnt/user-data/uploads/Full/. extract.py e os outros leem dali.
 - locx.py: tira English.txt/Portuguese.txt do bundle de localização pra /home/claude/exp (loc.py lê dali).
 - prep.py <ids>: extract (agora pega Removeable, RoundRemoveable, RegenRemovable e o caminho do objeto de cada área) + exporta a textura do terreno + encaixe pela malha do terreno (quando a malha está no bundle).

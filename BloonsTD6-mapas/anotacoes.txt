@@ -1124,3 +1124,230 @@ Objetos removíveis: nenhum.
 Muda alguma coisa no meio da partida?
   - Duas pistas (os balões revezam um a um) e uma pista própria pros chefões. Nada muda durante a partida.
 Imagem: 76-subterraneo__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+77 — Pistas Complicadas (Tricky Tracks) — Especialista
+============================================================
+Pista 1: Os balões entram pela direita, na parte de cima e saem por baixo, à esquerda.
+Pista 2: Os balões entram pela esquerda, na parte de baixo e saem por cima, à direita.
+Pista 3: Os balões entram pela direita, na parte de cima e saem pela esquerda, na parte de baixo.
+Pista 4: Os balões entram por cima, à direita e saem pela esquerda, na parte de baixo.
+Pista 5: Os balões entram por baixo, à esquerda e saem pela direita, na parte de cima.
+Pista 6: Os balões entram pela esquerda, na parte de baixo e saem pela direita, na parte de cima.
+Quantidade de pistas no início: 6
+Ordem das pistas: Os balões (menos chefões) se revezam um a um entre: Path 1, Path 2, Path 3, Path 4, Path 5, Path 6.
+Água onde dá pra colocar macaco: NÃO.
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Seis pistas (os balões revezam um a um entre elas) e uma pista própria pros chefões.
+  - Trem do mapa: você paga pra chamar o trem, que passa pelos trilhos acertando os balões no caminho (10 de dano por balão, +120 contra Cerâmica, sem limite de balões). O primeiro custa $2.500 e cada chamada seguinte custa +$2.500. Depois de usar, espera 60 segundos.
+Imagem: 77-pistas-complicadas__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+78 — Trilha Glacial (Glacial Trail) — Especialista
+============================================================
+Os balões entram pela esquerda, no meio e saem pela direita, no meio.
+Quantidade de pistas no início: 1
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - A cada 10 rodadas, os seus macacos CONGELAM e ficam parados por 2 rodadas. O Macaco de Gelo e o herói Silas não congelam.
+Imagem: 78-trilha-glacial__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+79 — Masmorras Sombrias (Dark Dungeons) — Especialista
+============================================================
+Pista 1: Os balões entram por baixo, um pouco à direita do meio e saem por baixo, no meio.
+Pista 2: Os balões entram por baixo, à direita e saem por cima, à direita.
+Pista 3: Os balões entram por baixo, à esquerda e saem por cima, à esquerda.
+Pista 4: Os balões entram pela direita, no meio e saem pela esquerda, na parte de cima.
+Quantidade de pistas no início: 4
+Ordem das pistas: Os balões comuns se revezam um a um entre: PathLeft, PathMiddle, PathRight. Os balões comuns se revezam um a um entre: PathLeft, PathMiddle, PathRight no modo Reverso.
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Duas fogueiras clicáveis (esquerda e direita): cada clique solta fogo na pista por 10 segundos (5 de dano, +5 contra um tipo de balão). Depois espera 60 segundos de rodada pra usar de novo.
+  - A estátua do meio: as fogueiras ativam a estátua por 10 segundos cada; os dados ligam a estátua a um preço de $30.000 e à criação de um macaco especial do mapa ("DungeonStatue") perto da pista.
+  - Pistas: os balões comuns revezam entre esquerda, meio e direita; os MOABs usam as pistas próprias deles.
+Imagem: 79-masmorras-sombrias__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+80 — Santuário (Sanctuary) — Especialista
+============================================================
+Pista 1: Os balões entram por cima, à esquerda e saem por baixo, no meio.
+Pista 2: Os balões entram por cima, à esquerda e saem pela esquerda, na parte de baixo.
+Pista 3: Os balões entram por baixo, no meio e saem por baixo, à esquerda.
+Pista 4: Os balões entram por baixo, no meio e saem por baixo, à direita.
+Pista 5: Os balões entram por baixo, no meio e saem pela direita, na parte de baixo.
+Pista 6: Os balões entram por baixo, no meio e saem pela esquerda, na parte de baixo.
+Pista 7: Os balões entram por cima, à direita e saem por baixo, no meio.
+Quantidade de pistas no início: 7
+Ordem das pistas: Os balões se revezam um a um entre: PathEntranceL, PathEntranceR. Os balões se revezam um a um entre: PathExit1, PathExit2. Os balões se revezam um a um entre: PathExit3, PathExit4. Os balões se revezam um a um entre: PathExit1, PathExit2, PathExit3, PathExit4 no modo Reverso.
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+O terreno padrão é PROIBIDO: só dá pra pôr macaco nas áreas marcadas como terra/água.
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - O terreno padrão é PROIBIDO. As plataformas do santuário se MEXEM no começo de cada rodada (cada uma tem um ciclo de posições), levando junto os macacos que estão nelas.
+  - Os balões entram por 2 lados e saem por 4 saídas, revezando. Os chefões usam a pista própria.
+  - Este mapa não tem uma imagem do chão visto de cima nos arquivos do jogo, então a imagem __3-areas é desenhada sobre fundo cinza (com as plataformas na posição inicial).
+Imagem: 80-santuario__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+81 — Ravina (Ravine) — Especialista
+============================================================
+Pista 1: Os balões entram por baixo, à direita e saem por baixo, à esquerda.
+Pista 2: Os balões entram por baixo, um pouco à esquerda do meio e saem por baixo, um pouco à direita do meio.
+Pista 3: Os balões entram por baixo, um pouco à esquerda do meio e saem pela esquerda, na parte de baixo.
+Pista 4: Os balões entram por baixo, à direita e saem pela esquerda, no meio.
+Pista 5: Os balões entram por cima, à direita e saem por baixo, à direita.
+Pista 6: Os balões entram por cima, um pouco à esquerda do meio e saem por baixo, um pouco à esquerda do meio.
+Quantidade de pistas no início: 6
+Ordem das pistas: As pistas se revezam por rodada: Path2, Path1 (1 rodada(s) cada, e depois recomeça). Os balões se revezam um a um entre: Path1-split2, Path1-split1. Os balões se revezam um a um entre: Path2-split2, Path2-split1. Grupos de pistas se revezam por rodada no modo Reverso: grupo 1: Path2-split2 + Path2-split1 | grupo 2: Path1-split1 + Path1-split2. Dentro do grupo, os balões revezam um a um.
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Dois lados que se revezam por RODADA; em cada lado os balões se dividem em 2 faixas e depois juntam de novo.
+  - Easter egg da espada: clicar na espada e depois no lugar dela solta um ataque que acerta todos os balões no caminho (3 de dano). Só uma vez.
+Imagem: 81-ravina__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+82 — Vale Inundado (Flooded Valley) — Especialista
+============================================================
+Pista 1: Os balões entram por cima, no meio e saem por baixo, à direita.
+Pista 2: Os balões entram por baixo, à direita e saem por cima, no meio.
+Quantidade de pistas no início: 2
+Ordem das pistas: Os balões (menos chefões) se revezam um a um entre: Path, Path (1).
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+O terreno padrão é ÁGUA: fora das ilhas/áreas marcadas, só macaco de água.
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - RemovablePlate (no centro): $4.250 / $5.000 / $5.400 / $6.050 — depois vira: água (89%), proibido (8%), terra (2%)
+Muda alguma coisa no meio da partida?
+  - O terreno padrão é ÁGUA.
+  - Easter egg da inundação: uma sequência secreta de cliques faz aparecer um removível de $5.000 (Médio). Ao remover, a represa abre: a terra e as plataformas da esquerda somem e tudo vira ÁGUA.
+Imagem: 82-vale-inundado__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+83 — Infernal (Infernal) — Especialista
+============================================================
+Pista 1: Os balões entram pela esquerda, na parte de cima e saem pela direita, na parte de cima.
+Pista 2: Os balões entram pela esquerda, na parte de baixo e saem pela direita, na parte de baixo.
+Quantidade de pistas no início: 2
+Ordem das pistas: As pistas se revezam por rodada: PathTop, PathBottom (1 rodada(s) cada, e depois recomeça).
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+O terreno padrão é PROIBIDO: só dá pra pôr macaco nas áreas marcadas como terra/água.
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - O terreno padrão é PROIBIDO. Duas pistas que se revezam por RODADA.
+  - Este mapa não tem uma imagem do chão visto de cima nos arquivos do jogo, então a imagem __3-areas é desenhada sobre fundo cinza.
+Imagem: 83-infernal__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+84 — Lamaçal Terrível (Bloody Puddles) — Especialista
+============================================================
+Pista 1: Os balões entram por baixo, um pouco à esquerda do meio e saem por cima, no meio.
+Pista 2: Os balões entram por baixo, à direita e saem por cima, à direita.
+Pista 3: Os balões entram por cima, no meio e saem por baixo, um pouco à esquerda do meio.
+Pista 4: Os balões entram por cima, à esquerda e saem por baixo, à esquerda.
+Pista 5: Os balões entram por baixo, um pouco à direita do meio e saem por cima, à direita.
+Quantidade de pistas no início: 5
+Ordem das pistas: Grupos de pistas se revezam por rodada: grupo 1: Path1 + Path5 | grupo 2: Path2 + Path4 | grupo 3: Path3 + Path3R | grupo 4: Path2 + Path4. Dentro do grupo, os balões revezam um a um.
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - RemoveableFakeHaha (no centro): $850 / $1.000 / $1.080 / $1.210 — depois vira: proibido (90%), terra (10%)
+  - RemoveableHelicopter (no centro): $425 / $500 / $540 / $605 — depois vira: terra (100%)
+  - RemoveableJeep (embaixo, no centro): $425 / $500 / $540 / $605 — depois vira: proibido (88%), terra (12%), água (1%)
+Muda alguma coisa no meio da partida?
+  - Pistas em grupos que se revezam por RODADA (dentro do grupo, um a um). Os chefões usam a pista própria.
+  - O removível "RemoveableFakeHaha" ($1.000 no Médio) é uma pegadinha: ao remover, aparece uma área bloqueada nova e surgem 2 removíveis (Jeep e Helicóptero, $500 cada). Remover qualquer um dos dois remove o outro junto (e o Jeep tira a área bloqueada).
+Imagem: 84-lamacal-terrivel__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+85 — Oficina (Workshop) — Especialista
+============================================================
+Pista 1: Os balões entram por baixo, à esquerda e saem por baixo, à esquerda.
+Pista 2: Os balões entram por baixo, à direita e saem por baixo, à direita.
+Pista 3: Os balões entram por baixo, à direita e saem pela direita, no meio.
+Pista 4: Os balões entram por baixo, à esquerda e saem por baixo, à direita.
+Pista 5: Os balões entram pela esquerda, no meio e saem por baixo, à esquerda.
+Quantidade de pistas no início: 5
+Ordem das pistas: Os balões se revezam um a um entre: P3, P3-Extra. Os balões se revezam um a um entre: P4, P4-Extra. Os balões se revezam um a um entre: P1, P1-Extra. Os balões se revezam um a um entre: P2, P2-Extra.
+Água onde dá pra colocar macaco: NÃO.
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Neste mapa os balões andam 1,5x mais rápido (ajuste do próprio mapa).
+  - A esteira tem trechos normais (P1 a P4) e trechos mais longos ("-Extra"). Núcleo de energia: ao clicar, os balões passam a usar os trechos longos por 20 segundos. O primeiro uso é grátis; depois o preço sobe $150 a cada uso e +$100 a cada 15 rodadas (valores dos dados).
+  - A rampa dos MOABs (MoabRamp) abre depois da rodada 39 ou quando vai nascer o primeiro MOAB (o que vier primeiro).
+Imagem: 85-oficina__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+86 — Quadra (Quad) — Especialista
+============================================================
+Pista 1: Os balões entram por cima, no meio e saem por baixo, no meio.
+Pista 2: Os balões entram pela direita, no meio e saem pela esquerda, no meio.
+Pista 3: Os balões entram por baixo, no meio e saem por cima, no meio.
+Pista 4: Os balões entram pela esquerda, no meio e saem pela direita, no meio.
+Quantidade de pistas no início: 4
+Ordem das pistas: Os balões (menos chefões) se revezam um a um entre: LefttoRight, RighttoLeft, BottomtoTop, TopToBottom.
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - RemovableGazeboTop (em cima, no centro): $1.275 / $1.500 / $1.620 / $1.815 — depois vira: terra (87%), proibido (13%)
+  - RemovableGazeboBottom (embaixo, no centro): $1.275 / $1.500 / $1.620 / $1.815 — depois vira: terra (78%), proibido (22%)
+  - RemovableGazeboLeft (no meio, esquerda): $1.275 / $1.500 / $1.620 / $1.815 — depois vira: terra (94%), proibido (6%)
+  - RemovableGazeboRight (no meio, direita): $1.275 / $1.500 / $1.620 / $1.815 — depois vira: terra (77%), proibido (23%)
+Muda alguma coisa no meio da partida?
+  - Quatro pistas cruzadas (esquerda→direita, direita→esquerda, baixo→cima e cima→baixo); os balões revezam um a um. Os chefões usam a pista própria.
+  - 4 jardins removíveis (preços na lista).
+Imagem: 86-quadra__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+87 — Castelo Sombrio (Dark Castle) — Especialista
+============================================================
+Pista 1: Os balões entram pela esquerda, na parte de baixo e saem por baixo, um pouco à direita do meio.
+Pista 2: Os balões entram por baixo, um pouco à direita do meio e saem pela direita, no meio.
+Pista 3: Os balões entram pela esquerda, na parte de cima e saem pela direita, no meio.
+Pista 4: Os balões entram por baixo, um pouco à esquerda do meio e saem por baixo, um pouco à direita do meio.
+Pista 5: Os balões entram pela esquerda, no meio e saem por baixo, um pouco à esquerda do meio.
+Pista 6: Os balões entram pela esquerda, na parte de cima e saem por baixo, um pouco à direita do meio.
+Quantidade de pistas no início: 6
+Ordem das pistas: Os balões (menos chefões) se revezam um a um entre: Path1, Path2, Path3, Path4.
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - Trees2 (no meio, esquerda): $850 / $1.000 / $1.080 / $1.210 — depois vira: terra (100%)
+  - Trees1 (em cima, esquerda): $850 / $1.000 / $1.080 / $1.210 — depois vira: terra (100%)
+  - Trees3 (no meio, esquerda): $850 / $1.000 / $1.080 / $1.210 — depois vira: terra (100%)
+  - Trees4 (embaixo, esquerda): $850 / $1.000 / $1.080 / $1.210 — depois vira: terra (100%)
+Muda alguma coisa no meio da partida?
+  - Quatro entradas que se juntam antes do castelo (os balões revezam entre elas). Os chefões usam a pista própria.
+  - 4 florestas removíveis ($1.000 cada no Médio).
+Imagem: 87-castelo-sombrio__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+88 — Lamaçal (Muddy Puddles) — Especialista
+============================================================
+Pista 1: Os balões entram por cima, no meio e saem pela esquerda, na parte de baixo.
+Pista 2: Os balões entram por cima, à direita e saem por baixo, à esquerda.
+Pista 3: Os balões entram por cima, à direita e saem por baixo, um pouco à esquerda do meio.
+Pista 4: Os balões entram por cima, à esquerda e saem pela esquerda, na parte de baixo.
+Quantidade de pistas no início: 4
+Ordem das pistas: As pistas se revezam por rodada: Path1, Path2, Path3, Path4, Path3, Path2 (1 rodada(s) cada, e depois recomeça).
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis: nenhum.
+Muda alguma coisa no meio da partida?
+  - Quatro pistas que se revezam por RODADA, na ordem 1, 2, 3, 4, 3, 2 (e repete). Os chefões usam a pista própria.
+Imagem: 88-lamacal__3-areas.jpg (onde pode/não pode colocar macaco).
+
+============================================================
+89 — #Ai (#Ouch) — Especialista
+============================================================
+Pista 1: Os balões entram pela esquerda, no meio e saem pela direita, no meio.
+Pista 2: Os balões entram por cima, um pouco à esquerda do meio e saem por baixo, um pouco à esquerda do meio.
+Pista 3: Os balões entram por cima, um pouco à direita do meio e saem por baixo, um pouco à direita do meio.
+Quantidade de pistas no início: 3
+Ordem das pistas: Os balões (menos chefões) se revezam um a um entre: Path1, Path2, Path3, Path4.
+Água onde dá pra colocar macaco: SIM (macacos de água, tipo Submarino e Bucaneiro).
+Objetos removíveis (preço Fácil / Médio / Difícil / Impoppable):
+  - Water (no centro): $850 / $1.000 / $1.080 / $1.210 — depois vira: terra (100%)
+Muda alguma coisa no meio da partida?
+  - Quatro pistas (os balões revezam um a um) e uma pista própria pros chefões.
+  - A poça ("Water") custa $1.000 (Médio) pra remover.
+Imagem: 89-ai__3-areas.jpg (onde pode/não pode colocar macaco).
