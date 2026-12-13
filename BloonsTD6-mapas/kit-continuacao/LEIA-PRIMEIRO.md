@@ -22,7 +22,7 @@ Versão do jogo: 58.2.12456 (Steam). Tudo sai dos arquivos do jogo, sem abrir o 
 - Parte 3: FEITA (ver "Parte 3 — como foi feita" lá embaixo).
 - Parte 4: FEITA (ver "Parte 4 — rodadas" lá embaixo).
 - Parte 5: FEITA (ver "Parte 5" lá embaixo). Todas as partes pedidas estão feitas.
-- Por último: como-extrair.txt.
+- como-extrair.txt: FEITO (passo a passo pra extrair tudo de novo quando o jogo atualizar).
 - Em todo arquivo: "versao_jogo" e "como_ler". Avisar o Leo no fim de cada parte.
 
 ## Como os programas funcionam (pip install UnityPy)

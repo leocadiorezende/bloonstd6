@@ -51,6 +51,9 @@ def conhecimentos():
                     'pontos_na_arvore_necessarios': d['investmentRequired'], 'custo_dinheiro_macaco': d['monkeyMoneyCost'] or 0,
                     'pre_requisitos': [{'id': p, 'nome_pt': pt(p)} for p in d.get('prerequisiteIds') or []],
                     'efeitos': efeitos})
+        npt = re.findall(r'\d+(?:[.,]\d+)?', out[-1]['descricao']['pt'] or ''); nen = re.findall(r'\d+(?:[.,]\d+)?', out[-1]['descricao']['en'] or '')
+        if npt and nen and set(x.replace(',', '.') for x in npt) != set(x.replace(',', '.') for x in nen):
+            out[-1]['obs_texto'] = f'Os números da descrição PT ({", ".join(npt)}) não batem com os da EN ({", ".join(nen)}). Vale o que está em "efeitos" (o texto PT do jogo pode estar desatualizado).'
     return out
 
 def poderes():
@@ -87,6 +90,7 @@ COMO_LER = {
     'conhecimento': 'categoria = árvore (Primary, Military, Magic, Support, Heroes, Powers); ordem = posição na árvore (idx do jogo); pontos_na_arvore_necessarios = quantos pontos você já precisa ter gasto NAQUELA árvore pra liberar; pre_requisitos = conhecimentos que precisam estar comprados antes; custo_dinheiro_macaco = só alguns são comprados com Dinheiro Macaco (o resto custa 1 ponto de conhecimento).',
     'efeitos': 'Como estão no jogo: "regra" é o nome interno do modificador (ex.: UpgradeCostModModel = desconto em upgrade, RangeModModel = alcance, ProjectilePierceModModel = perfuração, DamageModifierForTagModModel = dano extra contra um tipo, WeaponReloadPercentageModModel = recarga, SimTowerDiscountModModel = desconto na torre, AddAbilityToTowerModModel = dá habilidade). Os outros campos são os valores e alvos (tower/towerId = macaco afetado, multiplier/increase/percentage = quanto). A descrição PT explica em palavras. Atenção: em vários conhecimentos o macaco afetado não está nos valores (o jogo liga o conhecimento ao macaco pelo código); aí só a descrição diz qual é (ex.: FastTackAttacks = +8% de velocidade do Dispara Tachinhas).',
     'poderes': 'preco_dinheiro_macaco = preço na loja; quantidade_por_compra = quantos vêm; pro = poder Pro (versão melhor de outro poder); comportamentos = o que o poder faz (nomes internos e valores, ex.: MonkeyBoost rateScale 0.5 = recarga x0,5 por duration 15 s; DamageAll amount = dano em todos os balões); torre = poderes que colocam um macaco/objeto no mapa (mesmo formato do dados-macacos.json: alcance, ataques, suporte...).',
+    'obs_texto': 'Aparece quando os números da descrição em português são diferentes dos da descrição em inglês. Nesses casos vale o número de "efeitos" (ex.: Cheaper Doubles: o texto PT diz 100, mas o jogo e o texto EN dizem 50).',
     'descricoes_com_chaves': 'Algumas descrições têm {0}: o jogo troca pelo valor na hora. Quando deu pra saber qual é o valor (uma duração só), já trocamos; senão ficou o {0}.',
 }
 
