@@ -6,15 +6,16 @@ import type { Tamanho } from '../tipos';
 import { TAMANHO_PADRAO, X_MAX, X_MIN, Z_MAX, Z_MIN, encostam, type Ocupado, type Onde, type Posicionador, type Quem } from './areas';
 
 export interface Torre { id: string; tipo: 'towers' | 'heroes' }
-export interface InfoTorre { nome: string; onde: Onde; tamanho: Tamanho; quem: Quem }
+export interface InfoTorre { nome: string; onde: Onde; tamanho: Tamanho; quem: Quem; alcance: number | null } // alcance null = mapa todo (ou sem número)
+const numero = (v: unknown) => (typeof v === 'number' && v > 0 ? v : null);
 
 export function infoTorre(t: Torre): InfoTorre {
   if (t.tipo === 'heroes') {
     const h = heroiPorId(t.id);
-    return { nome: h?.nome.pt ?? t.id, onde: h?.onde_coloca ?? 'terra', tamanho: h?.tamanho ?? TAMANHO_PADRAO, quem: { id: t.id, classe_tamanho: h?.classe_tamanho } };
+    return { nome: h?.nome.pt ?? t.id, onde: h?.onde_coloca ?? 'terra', tamanho: h?.tamanho ?? TAMANHO_PADRAO, quem: { id: t.id, classe_tamanho: h?.classe_tamanho }, alcance: numero(h?.stats.alcance) };
   }
   const m = macacoPorId(t.id);
-  return { nome: m?.nome.pt ?? t.id, onde: m?.onde_coloca ?? 'terra', tamanho: m?.tamanho ?? TAMANHO_PADRAO, quem: { id: t.id, categoria: m?.categoria, classe_tamanho: m?.classe_tamanho } };
+  return { nome: m?.nome.pt ?? t.id, onde: m?.onde_coloca ?? 'terra', tamanho: m?.tamanho ?? TAMANHO_PADRAO, quem: { id: t.id, categoria: m?.categoria, classe_tamanho: m?.classe_tamanho }, alcance: numero(m?.stats.alcance) };
 }
 
 /** % da imagem -> coordenada do jogo (o contrário do paraPct). */
@@ -37,18 +38,4 @@ export function motivo(pos: Posicionador, t: InfoTorre, x: number, z: number, ou
   }
   const bate = outros.find((o) => encostam(o, { x, z, tamanho: t.tamanho }));
   return bate ? `Encosta no ${bate.nome}.` : null;
-}
-
-/** Lugar bom mais perto do toque (até 7 unidades): no celular o dedo raramente acerta o ponto exato. */
-export function lugarPerto(pos: Posicionador, t: InfoTorre, x: number, z: number, outros: Vizinho[]): [number, number] | null {
-  if (!motivo(pos, t, x, z, outros)) return [x, z];
-  for (let r = 1; r <= 7; r++) {
-    const n = Math.max(8, Math.round(r * 6));
-    for (let k = 0; k < n; k++) {
-      const a = (k / n) * Math.PI * 2;
-      const px = x + r * Math.cos(a), pz = z + r * Math.sin(a);
-      if (!motivo(pos, t, px, pz, outros)) return [Math.round(px * 10) / 10, Math.round(pz * 10) / 10];
-    }
-  }
-  return null;
 }

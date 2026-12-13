@@ -1,4 +1,4 @@
-import { useContext, useState, type MouseEvent, type PointerEvent } from 'react';
+import { useContext, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
 import type { AreasMapa, Mapa, Tamanho } from '../tipos';
 import { IconeTorre, ImagensCtx, arquivo, useTelaPequena } from './ui';
 import { MAPAS_COM_AREAS, macacoPorId } from '../dados';
@@ -18,7 +18,7 @@ export interface Marcador {
 }
 
 /** Espaço que um macaco ocupa no chão (coordenadas do jogo), desenhado em cima do mapa. */
-export interface Pegada { x: number; z: number; tamanho: Tamanho; ok: boolean; fantasma?: boolean }
+export interface Pegada { x: number; z: number; tamanho: Tamanho; ok: boolean; fantasma?: boolean; alcance?: number | null }
 
 const LETRAS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 export const nomeCelula = (col: number, lin: number) => `${LETRAS[col]}${lin + 1}`;
@@ -30,11 +30,14 @@ export function lerCelula(c: string): { col: number; lin: number } | null {
 export const COR_TERRENO: Record<string, string> = { terra: '#22c55e', agua: '#2563eb', proibido: '#ef4444', pista: '#facc15' };
 export const NOME_TERRENO: Record<string, string> = { terra: 'Terra (pode macaco)', agua: 'Água (só macaco de água)', proibido: 'Proibido', pista: 'Pista dos balões' };
 const pts = (p: [number, number][]) => p.map(([x, z]) => `${x},${-z}`).join(' ');
-/** Onde o clique caiu, em % da imagem do mapa. */
-function pctDoEvento(e: { clientX: number; clientY: number; currentTarget: Element }): [number, number] {
+/** Onde o clique caiu, em % da imagem do mapa (sem limitar: fora do mapa dá menos de 0 ou mais de 100). */
+function pctBruto(e: { clientX: number; clientY: number; currentTarget: Element }): [number, number] {
   const r = e.currentTarget.getBoundingClientRect();
-  return [Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100)), Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100))];
+  return [((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100];
 }
+const dentro = (p: [number, number]) => p[0] >= 0 && p[0] <= 100 && p[1] >= 0 && p[1] <= 100;
+const limitar = (p: [number, number]): [number, number] => [Math.min(100, Math.max(0, p[0])), Math.min(100, Math.max(0, p[1]))];
+const pctDoEvento = (e: { clientX: number; clientY: number; currentTarget: Element }) => limitar(pctBruto(e));
 
 /** Áreas do jogo por cima da imagem (coordenadas do jogo: x -155..155, z -115..115; o eixo z sobe). */
 function CamadaAreas({ a }: { a: AreasMapa }) {
@@ -90,6 +93,36 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, aoClicarPo
   const temImagem = imgs.maps?.includes(mapa.id);
   const { colunas, linhas } = mapa.grade;
   const pequena = useTelaPequena();
+  // toque (celular): encosta o dedo, arrasta vendo o círculo e solta pra colocar, como no jogo. Mouse: clique.
+  const ponteiro = useRef<string>('mouse');
+  const arrastando = useRef<number | null>(null);
+  const toque = aoClicarPonto ? {
+    style: { touchAction: 'none' as const },
+    onPointerDown: (e: PointerEvent<HTMLDivElement>) => {
+      ponteiro.current = e.pointerType;
+      if (e.pointerType === 'mouse') return;
+      arrastando.current = e.pointerId;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      aoMoverPonto?.(pctDoEvento(e));
+    },
+    onPointerMove: (e: PointerEvent<HTMLDivElement>) => {
+      if (e.pointerType === 'mouse') return aoMoverPonto?.(pctDoEvento(e));
+      if (arrastando.current !== e.pointerId) return;
+      const p = pctBruto(e);
+      aoMoverPonto?.(dentro(p) ? p : null); // dedo fora do mapa: some a prévia (soltar ali = desistir)
+    },
+    onPointerUp: (e: PointerEvent<HTMLDivElement>) => {
+      if (e.pointerType === 'mouse' || arrastando.current !== e.pointerId) return;
+      arrastando.current = null;
+      const p = pctBruto(e);
+      aoMoverPonto?.(null);
+      if (dentro(p)) aoClicarPonto(p);
+    },
+    onPointerCancel: () => { arrastando.current = null; aoMoverPonto?.(null); },
+    onPointerLeave: (e: PointerEvent<HTMLDivElement>) => { if (e.pointerType === 'mouse') aoMoverPonto?.(null); },
+    // o toque também gera um "click" depois: só o mouse coloca pelo click
+    onClick: (e: MouseEvent<HTMLDivElement>) => { if (ponteiro.current === 'mouse') aoClicarPonto(pctDoEvento(e)); },
+  } : {};
   const legenda = (
     <>
       {Object.entries(NOME_TERRENO).map(([k, n]) => (
@@ -144,6 +177,10 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, aoClicarPo
       {/* espaço que cada macaco ocupa no chão: verde = pode, vermelho = o jogo não deixa */}
       {pegadas.length > 0 && (
         <svg viewBox="-155 -115 310 230" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 z-[1] h-full w-full" aria-hidden>
+          {/* círculo do alcance (só na prévia, como no jogo): claro onde pode, vermelho onde não pode */}
+          {pegadas.filter((p) => p.fantasma && p.alcance).map((p, i) => (
+            <circle key={`alc${i}`} cx={p.x} cy={-p.z} r={p.alcance!} fill={p.ok ? '#ffffff' : '#ef4444'} fillOpacity={p.ok ? 0.22 : 0.3} stroke={p.ok ? '#ffffff' : '#b91c1c'} strokeOpacity={0.9} strokeWidth={2} vectorEffect="non-scaling-stroke" />
+          ))}
           {pegadas.map((p, i) => {
             const cor = p.ok ? '#22c55e' : '#ef4444';
             const comum = { fill: cor, fillOpacity: p.fantasma ? 0.35 : 0.28, stroke: p.ok ? '#14532d' : '#7f1d1d', strokeWidth: 1.5, strokeDasharray: p.fantasma ? '3 2' : undefined, vectorEffect: 'non-scaling-stroke' as const };
@@ -157,13 +194,9 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, aoClicarPo
       {/* grade */}
       {mostrarGrade && (
         <div
-          className={`absolute inset-0 grid ${aoClicarPonto ? 'cursor-crosshair' : ''}`}
-          style={{ gridTemplateColumns: `repeat(${colunas}, 1fr)`, gridTemplateRows: `repeat(${linhas}, 1fr)` }}
-          {...(aoClicarPonto ? {
-            onClick: (e: MouseEvent<HTMLDivElement>) => aoClicarPonto(pctDoEvento(e)),
-            onPointerMove: (e: PointerEvent<HTMLDivElement>) => { if (e.pointerType === 'mouse') aoMoverPonto?.(pctDoEvento(e)); },
-            onPointerLeave: () => aoMoverPonto?.(null),
-          } : {})}
+          className={`absolute inset-0 grid select-none ${aoClicarPonto ? 'cursor-crosshair' : ''}`}
+          {...toque}
+          style={{ gridTemplateColumns: `repeat(${colunas}, 1fr)`, gridTemplateRows: `repeat(${linhas}, 1fr)`, ...toque.style }}
         >
           {Array.from({ length: colunas * linhas }, (_, k) => {
             const col = k % colunas, lin = Math.floor(k / colunas);

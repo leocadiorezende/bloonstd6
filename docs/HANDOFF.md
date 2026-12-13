@@ -14,7 +14,8 @@ Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 ## Marcar macaco no mapa com as regras do jogo (13/12/2026, noite) — ainda NÃO publicado
 - O dono viu que dava pra marcar macaco em qualquer casa (pista, Sub na terra, um em cima do outro): a marcação era só "casa da grade", sem regra.
 - Agora (mapas com áreas = os 89): o toque vai pro ponto exato (`aoClicarPonto` no MapaVisual) e `src/logica/colocar.ts` usa o mesmo `criarPosicionador` do Desafio: terra/água conforme o macaco, sem pista/proibido, áreas com regra, sem encostar em outro (tamanho do jogo). Se o toque erra por pouco, vai pro lugar bom mais perto (até 7 unidades). Recusa = aviso vermelho com o motivo + macaco tremendo no ponto. Tocar num macaco do mapa tira ele. Mouse: prévia verde/vermelha seguindo o cursor. Espaço no chão desenhado (`pegadas`). Marcações antigas (por casa) continuam, mas aparecem em vermelho com o motivo na lista.
-- Teste: `ROTEIRO=colocar` no testar-navegador (pista, grama, quase encostado, Sub na grama, tirar) e o `testar-celular.mjs` (toque de verdade).
+- Pedido seguinte do dono (feito): **círculo do alcance** na prévia (branco = pode, vermelho = não pode; Atirador/Arma de Dardos/Morteiro/Psi = mapa todo, sem círculo) + espaço no chão; e no **celular arrastar o dedo** e soltar pra colocar (soltar fora do mapa = desistir; `touch-action: none` no mapa; no modo ampliado a tela rola por uma faixa embaixo do mapa). Tirei o "vai pro lugar bom mais perto": como no jogo, fica onde soltou, e o círculo vermelho mostra antes.
+- Teste: `ROTEIRO=colocar` no testar-navegador (pista, grama, encostado, com espaço, prévia vermelha na pista, Sub na grama, tirar) e o `testar-celular.mjs` (toque e arrasto de verdade).
 
 ## Respostas do outro assistente (13/12, noite)
 - `BloonsTD6-mapas/kit-continuacao/como-extrair.txt` chegou (+ programas, encaixes-mapas.json, textos-mapas.json): é pra etapa 6 (`npm run atualizar`). Ainda não usado.

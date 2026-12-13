@@ -122,7 +122,14 @@ if (roteiro.includes('colocar')) {
   await sleep(1200);
   await passo('Macaco Dardo na pista', async () => { await clicarNoMapa(17.74, 73.43); return [await aviso(), await noMapa()]; });
   await passo('Macaco Dardo na grama', async () => { await clicarNoMapa(11.29, 84.78); return [await aviso(), await noMapa()]; });
-  await passo('outro Dardo quase encostado (vai pro lado)', async () => { await clicarNoMapa(14.19, 84.78); return [await aviso(), await noMapa(), await js(`JSON.parse(localStorage.getItem('btd6:marcacoes:monkey-meadow')).map(m => m.pct.map(v => v.toFixed(1)).join(','))`)]; });
+  await passo('outro Dardo encostado no primeiro', async () => { await clicarNoMapa(14.19, 84.78); return [await aviso(), await noMapa()]; });
+  await passo('outro Dardo com espaço', async () => { await clicarNoMapa(15.2, 84.78); return [await aviso(), await noMapa()]; });
+  await passo('prévia com o mouse em cima da pista', async () => {
+    const r = await js(`(() => { const b = document.querySelector('.fundo-modal .cursor-crosshair').getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; })()`);
+    await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: r[0] + 0.1774 * r[2], y: r[1] + 0.7343 * r[3] }); await sleep(300);
+    return js(`[...document.querySelectorAll('.fundo-modal svg[aria-hidden] circle')].map(c => c.getAttribute('fill') + '/' + c.getAttribute('r')).join(' ')`);
+  });
+  await foto('15b-previa-pista.png');
   await passo('escolher Macaco Sub', () => js(`(() => { const b = document.querySelector('.fundo-modal .card-torre[aria-label^="Macaco Sub"]'); b?.click(); return !!b; })()`));
   await sleep(300);
   await passo('Macaco Sub na grama', async () => { await clicarNoMapa(30, 30); return [await aviso(), await noMapa()]; });

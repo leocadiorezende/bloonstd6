@@ -97,6 +97,22 @@ if (quer('mapas')) {
   await tocar(11.29, 84.78); // grama
   await tocar(17.74, 73.43); // pista: aviso
   console.log('aviso:', await js(`document.querySelector('.fundo-modal [role="alert"]')?.textContent ?? null`));
+  // arrastar o dedo (como no jogo): encosta na pista, arrasta pra grama e solta
+  const rect = await js(`(() => { const b = document.querySelector('.fundo-modal .cursor-crosshair').getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; })()`);
+  const ponto = (px, py) => ({ x: rect[0] + (px / 100) * rect[2], y: rect[1] + (py / 100) * rect[3] });
+  await js(`document.querySelector('.fundo-modal .card-torre[aria-label^="Macaco Dardo"]')?.click()`); await sleep(300);
+  await cdp('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [ponto(30, 40)] }); await sleep(150);
+  await cdp('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [ponto(30, 36.5)] }); await sleep(300);
+  console.log('arrastando em cima da pista: círculos', await js(`[...document.querySelectorAll('.fundo-modal svg[aria-hidden] circle')].map(c => c.getAttribute('fill') + '/' + c.getAttribute('r')).join(' ')`));
+  await foto('07e-arrastando-pista.jpg');
+  await cdp('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [ponto(30, 16)] }); await sleep(300);
+  console.log('arrastando na grama: círculos', await js(`[...document.querySelectorAll('.fundo-modal svg[aria-hidden] circle')].map(c => c.getAttribute('fill') + '/' + c.getAttribute('r')).join(' ')`));
+  await foto('07f-arrastando-grama.jpg');
+  await cdp('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await sleep(400);
+  // arrastar pra fora do mapa e soltar = desistir
+  await cdp('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [ponto(60, 20)] }); await sleep(100);
+  await cdp('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [ponto(60, 130)] }); await sleep(200);
+  await cdp('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await sleep(400);
   console.log('marcações:', await js(`localStorage.getItem('btd6:marcacoes:monkey-meadow')`));
   await foto('07-mapa.jpg'); await vazando('detalhe mapa'); await foto('07b-mapa.jpg', true);
   await clicarTexto('.fundo-modal button', 'Ampliar'); await sleep(500); await foto('07c-mapa-ampliado.jpg');
