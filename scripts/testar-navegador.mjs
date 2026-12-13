@@ -52,7 +52,7 @@ if (roteiro.includes('macacos')) {
   await passo('cards de macacos', () => js(`document.querySelectorAll('.card-torre').length`));
   await foto('1-macacos.png');
   await passo('abrir Dart Monkey', () => clicarTexto('.card-torre', 'Macaco Dardo'));
-  await passo('clicar tier 2 de baixo (Visão Aprimorada)', () => clicarTexto('button', 'Visão Aprimorada'));
+  await passo('clicar tier 2 de baixo (Mira Melhorada)', () => clicarTexto('button', 'Mira Melhorada'));
   await passo('clicar tier 4 de cima (Juggernaut)', () => clicarTexto('button', 'Juggernaut'));
   await passo('montagem mostrada', () => js(`[...document.querySelectorAll('.texto-jogo')].map(e=>e.textContent).find(t=>/^\\d-\\d-\\d$/.test(t))`));
   await foto('2-dart-detalhe.png');
