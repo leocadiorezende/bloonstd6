@@ -31,12 +31,11 @@ export default function GradeTorres({ escolha, aoEscolher }: { escolha: Escolha;
       aria-pressed={escolhido(e)}
       aria-label={`${nome} (${fmtDinheiro(preco)})`}
       title={nome}
-      className={`card-torre anima-pop flex aspect-[4/5] flex-col items-center justify-between px-0.5 pt-1.5 pb-1 ${e.tipo === 'heroes' ? 'card-heroi' : ''} ${escolhido(e) ? 'selecionado' : ''}`}
+      className={`card-torre anima-pop flex aspect-[4/5] flex-col items-center justify-between px-0.5 pt-1.5 pb-1 ${e.tipo === 'heroes' ? 'card-heroi' : categoria ? `cat-${categoria}` : ''} ${escolhido(e) ? 'selecionado' : ''}`}
       style={{ animationDelay: `${Math.min(i, 30) * 12}ms` }}
     >
-      {categoria && <span className="absolute left-1 top-1 h-2.5 w-2.5 rounded-full border-2 border-black/60" style={{ background: COR_CATEGORIA[categoria] }} />}
-      <IconeTorre id={e.id} tipo={e.tipo} categoria={categoria} tamanho={48} />
-      <span key={dif} className="texto-jogo-fino anima-numero text-[13px] leading-none">{fmtDinheiro(preco)}</span>
+      <span className="imagem-card"><IconeTorre id={e.id} tipo={e.tipo} categoria={categoria} tamanho={48} /></span>
+      <span key={dif} className="texto-dinheiro anima-numero text-[13px] leading-none">{fmtDinheiro(preco)}</span>
     </button>
   );
 

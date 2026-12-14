@@ -2,7 +2,17 @@
 
 Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 
-## COMECE AQUI (fim da sessão de 14/12/2026)
+## COMECE AQUI (14/12/2026, tarde): plano novo do dono, etapa 1 feita
+- Dono mandou 13 prints do jogo (Regras do Desafio com 765.000/4 macacos/modificadores; Território Contestado; tela de macacos por categoria; árvore de upgrades com Paragon). Combinado em 4 etapas (parar no fim de cada):
+  1. ✅ **Visual igual ao jogo** (commitado, AINDA NÃO publicado: perguntar se publica).
+  2. **Regras do Desafio completas + jeito FÁCIL de montar o desafio sem IA** (o dono acha a tela atual difícil). Tela igual ao print "Regras do Desafio": macacos disponíveis com limite (5-5-1 etc.) e quantidade, máximo de macacos no total, modificadores (velocidade dos balões/MOAB, regeneração, recarga de habilidade, vida Cerâmica/MOAB, custo de remover), regras (sem Conhecimento Símio, sem poderes, sem vender, sem continuar, nenhuma vida perdida, todos Camo, todos Regeneradores, sem recompensa na 100), dinheiro dobrado/via rápida desabilitados, limite de excelência (Paragon), relíquias. **Território Contestado**: o dono cola as regras e avisa que é TC; a estratégia deve buscar mais pontos (pontuação "menos dinheiro"/"menos níveis" etc.) pra o outro time não conquistar a área.
+  3. **Mandar print e a IA montar o desafio** (visão da API; a chave nunca foi testada de verdade). O dono confere antes de gerar.
+  4. **Fazendas e Vila:** "usar todos os macacos" = o motor pode usar TODAS as torres liberadas, inclusive Fazenda de Bananas e Vila (resposta A). Decidir se compra fazenda, qual caminho e quando (só se se paga antes do fim). CHIMPS: fazenda continua fora (sem renda).
+- **Etapa 1 (feita 14/12):** painéis azuis, placa prateada nos títulos, fundo de cenário desfocado com balões subindo, menu do topo com botões redondos, logo "Meu BTD6" com letras pulando; Macacos: bolinhas de categoria com setas amarelas (troca desliza), cards por categoria com nome em cima (`CardTorre`); heróis dourados; detalhe do macaco = cartão do macaco montado + árvore roxa (bolinhas, ✓ no comprado, travado escuro, onda ao comprar) + Paragon brilhando + balão creme com a explicação; grade do mapa com cores por categoria. Contraste: regras no `index.css` (texto branco no azul, escuro nas caixas claras).
+- **Paragons:** `node scripts/baixar-paragons.mjs` → `data/paragons.json` (nome EN, PT só o da Usina "Fábrica de Munições Megamassivas", preço nas 4 dificuldades e frase do jogo, do Bloons Wiki) + `public/img/paragons/<id>.png` (14). Ainda não entram no motor.
+- Testes de 14/12 (tarde): tsc ok, build ok, testar-navegador (todos os roteiros) sem erro, testar-celular sem nada vazando.
+
+## Antes (manhã de 14/12)
 - **Tudo publicado** no link (https://leocadiorezende.github.io/bloonstd6/) e commitado no branch `etapa-2-macacos-baloes` (PR #1 aberto pra `main`). Nada pendente de commit.
 - **Dados do jogo: todas as partes entregues** pelo outro assistente (1 gerais, 2 mapas, 3 macacos/heróis + extra, 4 rodadas + ABR, 5 Conhecimento Símio + poderes, 6 chefões) + `kit-continuacao/como-extrair.txt`. Não há pedido em aberto com ele.
 - **Feito nesta sessão** (detalhes nas seções abaixo): visual/animações/celular; grade de macacos com imagem no mapa; marcar macaco só onde o jogo deixa, com círculo do alcance e arrastar o dedo; rodadas e ABR do jogo; Conhecimento Símio oficial; passo a passo por fase (dinheiro, o que comprar, onde, por quê); "Montar estratégia" no mapa escolhendo o modo; chefões (ficha em Balões + "Evento de Chefão" no Desafio).

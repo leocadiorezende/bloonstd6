@@ -171,7 +171,7 @@ export function PrecosPorDificuldade({ precos, dif, fundo = 'bg-white/80' }: { p
   return (
     <div className="grid grid-cols-2 gap-1.5 min-[480px]:grid-cols-4">
       {DIFICULDADES.map((d) => (
-        <div key={d.id} className={`min-w-0 rounded-lg border-2 border-black/70 px-1.5 py-1 text-center transition-transform ${d.id === dif ? 'scale-105 bg-yellow-300' : fundo}`}>
+        <div key={d.id} className={`min-w-0 rounded-lg border-2 border-black/70 px-1.5 py-1 text-center transition-transform ${d.id === dif ? 'scale-105 bg-yellow-300 text-black' : fundo}`}>
           <div className="truncate text-[10px] font-extrabold uppercase">{d.nome}</div>
           <div key={d.id === dif ? dif : undefined} className={`font-jogo text-lg ${d.id === dif ? 'anima-numero' : ''}`}>{fmtDinheiro(precos[d.id])}</div>
         </div>
@@ -180,8 +180,54 @@ export function PrecosPorDificuldade({ precos, dif, fundo = 'bg-white/80' }: { p
   );
 }
 
+/** Título da tela numa placa prateada pendurada, igual ao "REGRAS DO DESAFIO" do jogo. */
 export function Titulo({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <h2 className={`texto-jogo text-3xl sm:text-4xl ${className}`}>{children}</h2>;
+  return <h2 className={`placa texto-jogo text-2xl sm:text-4xl ${className}`}>{children}</h2>;
+}
+
+/* ---------- Card de macaco/herói igual à tela de escolher macaco do jogo ---------- */
+/** Classe com as cores da categoria (Primário azul, Militar verde, Mágico roxo, Suporte laranja; herói dourado). */
+export const classeCategoria = (c?: Categoria | 'heroi') => (c === 'heroi' ? 'card-heroi' : c ? `cat-${c}` : '');
+
+export function CardTorre({ id, tipo = 'towers', categoria, nome, rodape, onClick, i = 0, selecionado = false, tamanho = 84, className = '', titulo, canto, rotulo }: {
+  id: string; tipo?: 'towers' | 'heroes'; categoria?: Categoria; nome: string; rodape?: ReactNode; onClick?: () => void; i?: number;
+  selecionado?: boolean; tamanho?: number; className?: string; titulo?: string; canto?: ReactNode; rotulo?: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      title={titulo ?? nome}
+      aria-label={rotulo}
+      aria-pressed={selecionado || undefined}
+      className={`card-torre anima-pop flex flex-col items-center ${classeCategoria(tipo === 'heroes' ? 'heroi' : categoria)} ${selecionado ? 'selecionado' : ''} ${className}`}
+      style={{ animationDelay: `${Math.min(i, 30) * 22}ms` }}
+    >
+      <span className="nome-card line-clamp-2 flex min-h-[2.1em] w-full items-center justify-center px-1 pt-1.5 text-center text-[13px] sm:text-[15px]">{nome}</span>
+      <span className="imagem-card flex flex-1 items-center justify-center py-1"><IconeTorre id={id} tipo={tipo} categoria={categoria} tamanho={tamanho} /></span>
+      {rodape !== undefined && <span className="faixa-card w-full py-1 text-center">{rodape}</span>}
+      {canto}
+    </button>
+  );
+}
+
+/* ---------- Balões subindo devagar no fundo da tela (enfeite) ---------- */
+const BALOES_FUNDO = [
+  { cor: 'red', x: 4, t: 26, a: 0, w: 46 }, { cor: 'blue', x: 18, t: 31, a: -9, w: 40 }, { cor: 'green', x: 33, t: 24, a: -17, w: 44 },
+  { cor: 'yellow', x: 52, t: 29, a: -4, w: 42 }, { cor: 'pink', x: 67, t: 27, a: -21, w: 40 }, { cor: 'red', x: 81, t: 33, a: -12, w: 48 },
+  { cor: 'rainbow', x: 93, t: 30, a: -26, w: 44 }, { cor: 'zebra', x: 42, t: 36, a: -30, w: 42 },
+];
+export function BaloesFundo() {
+  const imgs = useContext(ImagensCtx);
+  return (
+    <div className="baloes-fundo overflow-hidden" aria-hidden>
+      {BALOES_FUNDO.filter((b) => imgs.bloons?.includes(b.cor)).map((b, i) => (
+        <span key={i} className="balao-fundo" style={{ left: `${b.x}%`, width: b.w, ['--tempo' as string]: `${b.t}s`, ['--atraso' as string]: `${b.a}s` }}>
+          <img src={arquivo(`img/bloons/${b.cor}.png`)} alt="" />
+        </span>
+      ))}
+    </div>
+  );
 }
 
 /* Valor que pode faltar */

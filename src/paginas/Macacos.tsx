@@ -1,19 +1,45 @@
 import { useMemo, useState } from 'react';
 import { HEROIS, MACACOS } from '../dados';
 import type { Categoria, Heroi, Macaco } from '../tipos';
-import { Botao, COR_CATEGORIA, IconeTorre, NOME_CATEGORIA, Selo, useDificuldade, Titulo } from '../componentes/ui';
+import { Botao, CardTorre, COR_CATEGORIA, IconeTorre, NOME_CATEGORIA, Selo, arquivo, useDificuldade, useTelaPequena, Titulo } from '../componentes/ui';
 import { fmtDinheiro } from '../logica/torres';
 import DetalheMacaco from './DetalheMacaco';
 import { GaleriaMacaco } from '../componentes/ImagensUpgrade';
 import DetalheHeroi from './DetalheHeroi';
 
 const CATEGORIAS: Categoria[] = ['Primary', 'Military', 'Magic', 'Support'];
+// macaco que aparece na bolinha de cada categoria (como os botões de baixo da tela de macacos do jogo)
+const ROSTO: Record<Categoria, string> = { Primary: 'dart-monkey', Military: 'sniper-monkey', Magic: 'wizard-monkey', Support: 'monkey-village' };
+const ORDEM: (Categoria | 'todas')[] = ['todas', ...CATEGORIAS];
+
+/** Botões redondos de categoria + setas amarelas dos lados, como no jogo. */
+function EscolherCategoria({ cat, setCat }: { cat: Categoria | 'todas'; setCat: (c: Categoria | 'todas', lado: 'dir' | 'esq') => void }) {
+  const i = ORDEM.indexOf(cat);
+  const ir = (passo: number) => setCat(ORDEM[(i + passo + ORDEM.length) % ORDEM.length], passo > 0 ? 'dir' : 'esq');
+  return (
+    <div className="mb-4 flex items-center justify-center gap-1 sm:gap-3">
+      <button type="button" className="seta-jogo shrink-0 scale-75 sm:scale-100" onClick={() => ir(-1)} aria-label="Categoria anterior"><span /></button>
+      <div className="rolagem-x flex items-start gap-2.5 px-2 pt-3 pb-4 sm:gap-6">
+        {ORDEM.map((c, k) => (
+          <button key={c} type="button" onClick={() => setCat(c, k > i ? 'dir' : 'esq')} aria-pressed={cat === c} className={`botao-redondo shrink-0 ${cat === c ? 'ativo' : ''}`} style={{ ['--cor' as string]: c === 'todas' ? '#ffd23f' : COR_CATEGORIA[c] }}>
+            <span className="bola">{c === 'todas' ? <span className="text-3xl sm:text-4xl">⭐</span> : <img src={arquivo(`img/towers/${ROSTO[c]}.png`)} alt="" />}</span>
+            <span className="texto-jogo-fino mt-1 text-[12px] sm:text-base">{c === 'todas' ? 'Todos' : NOME_CATEGORIA[c]}</span>
+          </button>
+        ))}
+      </div>
+      <button type="button" className="seta-jogo direita shrink-0 scale-75 sm:scale-100" onClick={() => ir(1)} aria-label="Próxima categoria"><span /></button>
+    </div>
+  );
+}
 const tirarAcento = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 export default function Macacos() {
   const { dif } = useDificuldade();
+  const pequena = useTelaPequena();
   const [aba, setAba] = useState<'macacos' | 'galeria' | 'herois'>('macacos');
-  const [cat, setCat] = useState<Categoria | 'todas'>('todas');
+  const [cat, setCatBruto] = useState<Categoria | 'todas'>('todas');
+  const [ladoCat, setLadoCat] = useState<'dir' | 'esq'>('dir');
+  const setCat = (c: Categoria | 'todas', lado: 'dir' | 'esq' = 'dir') => { setLadoCat(lado); setCatBruto(c); };
   const [busca, setBusca] = useState('');
   const [aberto, setAberto] = useState<Macaco | null>(null);
   const [heroi, setHeroi] = useState<Heroi | null>(null);
@@ -47,14 +73,7 @@ export default function Macacos() {
 
       {aba === 'galeria' && (
         <>
-          <div className="rolagem-x -mx-2 mb-3 flex gap-2 px-2 pt-1 pb-2 sm:mx-0 sm:mb-4 sm:flex-wrap sm:px-0">
-            <Botao cor="botao-cinza" className="shrink-0 text-sm sm:text-base" ativo={cat === 'todas'} onClick={() => setCat('todas')}>Todos</Botao>
-            {CATEGORIAS.map((c) => (
-              <button key={c} type="button" onClick={() => setCat(c)} className={`botao-jogo shrink-0 text-sm sm:text-base ${cat === c ? 'apertado ring-4 ring-yellow-300' : ''}`} style={{ background: COR_CATEGORIA[c] }}>
-                {NOME_CATEGORIA[c]}
-              </button>
-            ))}
-          </div>
+          <EscolherCategoria cat={cat} setCat={setCat} />
           <p className="texto-jogo-fino mb-3 text-base sm:text-lg">Cada macaco com a aparência sem upgrade, os 15 upgrades (ícone, como fica, nome em português e inglês, preço e o que ganha) e as cenas de crosspath. Clique no nome do macaco pra abrir os detalhes.</p>
           {lista.map((m) => (
             <section key={m.id} className="painel mb-5 p-3 sm:p-4">
@@ -71,31 +90,23 @@ export default function Macacos() {
 
       {aba === 'macacos' && (
         <>
-          <div className="rolagem-x -mx-2 mb-3 flex gap-2 px-2 pt-1 pb-2 sm:mx-0 sm:mb-4 sm:flex-wrap sm:px-0">
-            <Botao cor="botao-cinza" className="shrink-0 text-sm sm:text-base" ativo={cat === 'todas'} onClick={() => setCat('todas')}>Todos</Botao>
-            {CATEGORIAS.map((c) => (
-              <button key={c} type="button" onClick={() => setCat(c)} className={`botao-jogo shrink-0 text-sm sm:text-base ${cat === c ? 'apertado ring-4 ring-yellow-300' : ''}`} style={{ background: COR_CATEGORIA[c] }}>
-                {NOME_CATEGORIA[c]}
-              </button>
-            ))}
-          </div>
-          <div className="painel-madeira p-3 sm:p-4">
-            <div className="grid grid-cols-3 gap-2 min-[480px]:grid-cols-4 sm:grid-cols-5 sm:gap-3 md:grid-cols-7 lg:grid-cols-9">
+          <EscolherCategoria cat={cat} setCat={setCat} />
+          <div className="painel p-2.5 sm:p-4">
+            <div key={cat} className={`grid grid-cols-3 gap-2 min-[480px]:grid-cols-4 sm:grid-cols-5 sm:gap-3 md:grid-cols-6 lg:grid-cols-7 ${ladoCat === 'dir' ? 'anima-cards-dir' : 'anima-cards-esq'}`}>
               {lista.map((m, i) => (
-                <button
+                <CardTorre
                   key={m.id}
-                  type="button"
+                  id={m.id}
+                  categoria={m.categoria}
+                  nome={m.nome.pt}
+                  titulo={`${m.nome.pt} (${m.nome.en})`}
+                  i={i}
                   onClick={() => setAberto(m)}
-                  className="card-torre anima-pop flex flex-col items-center px-1 pt-2 pb-1"
-                  style={{ animationDelay: `${i * 18}ms` }}
-                  title={`${m.nome.pt} (${m.nome.en})`}
-                >
-                  <span className="absolute left-1 top-1 h-3 w-3 rounded-full border-2 border-black/60" style={{ background: COR_CATEGORIA[m.categoria] }} />
-                  <IconeTorre id={m.id} categoria={m.categoria} tamanho={56} />
-                  <span className="texto-jogo-fino mt-1 line-clamp-2 min-h-[2.2em] text-center text-[12px] leading-tight">{m.nome.pt}</span>
-                  <span key={dif} className="texto-jogo-fino anima-numero text-[15px]">{fmtDinheiro(m.preco[dif])}</span>
-                  {m.verificar && <span className="absolute right-1 top-1 text-xs" title="Tem item pra conferir">⚠</span>}
-                </button>
+                  tamanho={pequena ? 62 : 84}
+                  className="min-h-[9.5rem] sm:min-h-[12rem]"
+                  rodape={<span key={dif} className="texto-dinheiro anima-numero text-[15px] sm:text-lg">{fmtDinheiro(m.preco[dif])}</span>}
+                  canto={m.verificar ? <span className="absolute right-1 top-1 text-xs" title="Tem item pra conferir">⚠</span> : undefined}
+                />
               ))}
             </div>
             {lista.length === 0 && <p className="texto-jogo-fino p-6 text-center text-xl">Nenhum macaco encontrado.</p>}
@@ -104,16 +115,23 @@ export default function Macacos() {
       )}
 
       {aba === 'herois' && (
-        <div className="painel-madeira p-3 sm:p-4">
+        <div className="painel p-2.5 sm:p-4">
           <div className="grid grid-cols-2 gap-2 min-[480px]:grid-cols-3 sm:gap-3 md:grid-cols-4 lg:grid-cols-6">
             {herois.map((h, i) => (
-              <button key={h.id} type="button" onClick={() => setHeroi(h)} className="card-torre card-heroi anima-pop flex flex-col items-center p-2" style={{ animationDelay: `${i * 22}ms` }}>
-                <IconeTorre id={h.id} tipo="heroes" tamanho={60} />
-                <span className="texto-jogo-fino mt-1 text-center text-sm leading-tight">{h.nome.pt}</span>
-                <span key={dif} className="texto-jogo-fino anima-numero text-base">{fmtDinheiro(h.preco[dif])}</span>
-                <span className="mt-1 line-clamp-2 text-center text-[11px] font-semibold text-black/80">{h.estilo}</span>
-                <span className="absolute right-1 top-1"><Selo item={h} /></span>
-              </button>
+              <CardTorre
+                key={h.id}
+                id={h.id}
+                tipo="heroes"
+                nome={h.nome.pt}
+                i={i}
+                tamanho={pequena ? 72 : 92}
+                onClick={() => setHeroi(h)}
+                rodape={<>
+                  <span key={dif} className="texto-dinheiro anima-numero block text-base sm:text-lg">{fmtDinheiro(h.preco[dif])}</span>
+                  <span className="line-clamp-2 block px-1 text-center text-[11px] font-bold leading-tight text-white [text-shadow:0_1px_0_#000]">{h.estilo}</span>
+                </>}
+                canto={<span className="absolute right-1 top-1"><Selo item={h} /></span>}
+              />
             ))}
           </div>
         </div>

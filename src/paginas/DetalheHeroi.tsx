@@ -22,11 +22,11 @@ export default function DetalheHeroi({ heroi: h, aoFechar }: { heroi: Heroi; aoF
 
   return (
     <Modal aberto aoFechar={aoFechar}>
-      <div className="flex items-start gap-3 pr-8 sm:gap-4 sm:pr-0">
-        <div className="anima-balancar shrink-0 rounded-2xl bg-gradient-to-b from-yellow-200 to-amber-500 p-1.5 sm:p-2"><IconeTorre id={h.id} tipo="heroes" tamanho={pequena ? 64 : 96} /></div>
+      <div className="flex flex-col items-center gap-3 pr-8 text-center sm:flex-row sm:items-start sm:pr-0 sm:text-left">
+        <div className="card-retrato card-heroi anima-pop shrink-0 p-2"><span className="anima-flutuar block"><IconeTorre id={h.id} tipo="heroes" tamanho={pequena ? 96 : 130} /></span></div>
         <div className="min-w-0 flex-1">
-          <h2 className="texto-jogo quebra text-3xl leading-none sm:text-4xl">{h.nome.pt}</h2>
-          <p className="mt-1 font-bold text-black/70">{h.estilo} <Selo item={h} /></p>
+          <h2 className="placa texto-jogo quebra text-2xl leading-none sm:text-4xl">{h.nome.pt}</h2>
+          <p className="mt-2 font-bold text-black/70">{h.estilo} <Selo item={h} /></p>
           {!pequena && habilidades}
         </div>
         {!pequena && <BotaoIdioma ingles={ingles} trocar={() => setIngles((v) => !v)} />}
@@ -38,8 +38,8 @@ export default function DetalheHeroi({ heroi: h, aoFechar }: { heroi: Heroi; aoF
           <p className="texto-jogo-fino mb-1 text-lg">Preço</p>
           <PrecosPorDificuldade precos={h.preco} dif={dif} />
         </div>
-        <div className="rounded-xl border-[3px] border-[var(--color-madeira-escura)] bg-white/60 p-3 text-sm font-semibold">
-          <p className="mb-1 font-extrabold">Nível 1:</p>
+        <div className="painel-madeira p-3 text-sm font-semibold">
+          <p className="texto-jogo-fino mb-1 text-lg">Nível 1</p>
           <div className="flex flex-wrap gap-x-5 gap-y-1">
             <span>💥 Dano: {mostra(h.stats.dano)}</span><span>🎯 Perfuração: {mostra(h.stats.perfuracao)}</span>
             <span>⏱️ Ataca a cada: {mostra(h.stats.recarga_s, ' s')}</span><span>📏 Alcance: {mostra(h.stats.alcance)}</span>

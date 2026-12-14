@@ -8,7 +8,12 @@ import roundsAbrJson from '../data/rounds-abr.json';
 import knowledgeJson from '../data/knowledge.json';
 import areasIndiceJson from '../data/areas-indice.json';
 import modosJson from '../data/modos.json';
+import paragonsJson from '../data/paragons.json';
 import type { Balao, Heroi, Macaco, Mapa, PontoMK, Propriedade, Rodada } from './tipos';
+
+/** Paragon de cada macaco (pelo id do macaco): nome, preço por dificuldade e frase do jogo. */
+export interface Paragon { nome: { en: string; pt: string | null }; preco: Record<'easy' | 'medium' | 'hard' | 'impoppable', number>; descricao_jogo: string | null }
+export const PARAGONS = (paragonsJson as unknown as { paragons: Record<string, Paragon> }).paragons;
 
 export const MACACOS = (towersJson as unknown as { macacos: Macaco[] }).macacos;
 export const HEROIS = (heroesJson as unknown as { herois: Heroi[] }).herois;

@@ -6,14 +6,18 @@
   font-display: swap;
 }
 
+/* Cores tiradas dos prints do jogo (tela "Regras do Desafio", escolha de macacos e árvore de upgrades).
+   As variáveis "madeira" ficaram com o nome antigo pra não mexer no site todo: agora são os azuis dos painéis. */
 @theme {
   --font-jogo: 'Luckiest Guy', 'Arial Black', system-ui, sans-serif;
   --color-grama: #6bbf3a;
   --color-grama-escura: #3f8f22;
-  --color-madeira: #a0612b;
-  --color-madeira-escura: #6b3c15;
-  --color-madeira-clara: #d79a55;
-  --color-creme: #fbefd5;
+  --color-madeira: #3d6db0;
+  --color-madeira-escura: #1f3f73;
+  --color-madeira-clara: #86b9f0;
+  --color-creme: #f6f9ff;
+  --color-azul-painel: #4d84cf;
+  --color-azul-caixa: #3a69ab;
   --color-azul-torre: #3aa0e8;
   --color-azul-torre-escuro: #1d6fb3;
   --color-verde-botao: #4fd24a;
@@ -36,25 +40,41 @@ button, a, input, select, label, summary { touch-action: manipulation; }
 body {
   margin: 0;
   font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
-  color: #2b1a0a;
-  background-color: var(--color-grama);
-  background-image:
-    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.10) 0 6px, transparent 7px),
-    radial-gradient(circle at 70% 80%, rgba(255,255,255,0.08) 0 4px, transparent 5px),
-    radial-gradient(circle at 40% 60%, rgba(0,0,0,0.05) 0 10px, transparent 11px),
-    linear-gradient(180deg, #7fd04a 0%, #5fb534 60%, #4ea52a 100%);
-  background-size: 140px 140px, 90px 90px, 200px 200px, 100% 100%;
-  background-attachment: fixed;
+  color: #1d2433;
+  background: #3fb6e6;
+  overflow-x: hidden;
 }
-/* celular: fundo "fixo" trava a rolagem em alguns aparelhos */
-@media (hover: none) { body { background-attachment: scroll; } }
+/* fundo = cenário do jogo desfocado (céu, mato, areia e mar), igual atrás dos menus */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -60px;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 30% 22% at 12% 38%, #2f7f2a 0 40%, transparent 72%),
+    radial-gradient(ellipse 26% 20% at 88% 34%, #2b7a27 0 40%, transparent 72%),
+    radial-gradient(ellipse 22% 14% at 50% 44%, #9b6a3a 0 35%, transparent 70%),
+    radial-gradient(ellipse 18% 30% at 30% 25%, #3f9b35 0 35%, transparent 70%),
+    radial-gradient(ellipse 18% 30% at 72% 22%, #3f9b35 0 35%, transparent 70%),
+    radial-gradient(ellipse 80% 18% at 50% 74%, #f1d896 0 45%, transparent 75%),
+    linear-gradient(180deg, #86d6ff 0%, #b7e9ff 18%, #6bbd47 34%, #4f9a34 56%, #e9d18f 70%, #36b8e6 84%, #1b98cc 100%);
+  filter: blur(14px) saturate(1.1);
+}
+/* véu claro por cima do cenário, pra o painel e o texto aparecerem melhor */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 40%, rgba(255,255,255,0.12), rgba(0,30,60,0.18));
+  pointer-events: none;
+}
 
 /* ---------- Texto do jogo: letra grossa branca com contorno preto ---------- */
 .texto-jogo {
   font-family: var(--font-jogo);
   color: #fff;
   letter-spacing: 0.02em;
-  -webkit-text-stroke: 0;
   text-shadow:
     2px 2px 0 #000, -2px 2px 0 #000, 2px -2px 0 #000, -2px -2px 0 #000,
     0 2px 0 #000, 2px 0 0 #000, 0 -2px 0 #000, -2px 0 0 #000,
@@ -63,29 +83,89 @@ body {
 .texto-jogo-fino {
   font-family: var(--font-jogo);
   color: #fff;
-  text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000, 0 2px 0 rgba(0,0,0,0.3);
+  letter-spacing: 0.02em;
+  text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000, 0 2px 0 rgba(0,0,0,0.35);
+}
+.texto-ouro { color: #ffd23f; }
+.texto-dinheiro { color: #ffd23f; font-family: var(--font-jogo); text-shadow: 1px 1px 0 #5a3300, -1px 1px 0 #5a3300, 1px -1px 0 #5a3300, -1px -1px 0 #5a3300, 0 2px 0 rgba(0,0,0,0.4); }
+
+/* ---------- Painel azul (igual à tela "Regras do Desafio") ---------- */
+.painel {
+  position: relative;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.18), transparent 60%),
+    linear-gradient(180deg, #5a93dc, var(--color-azul-painel) 40%, #426fb8);
+  border: 4px solid var(--color-madeira-escura);
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 3px var(--color-madeira-clara), inset 0 6px 0 rgba(255,255,255,0.18), 0 7px 0 rgba(10, 30, 70, 0.55);
+}
+/* caixa azul escura de dentro (como "Macacos disponíveis" e os quadros de dinheiro/rodada) */
+.painel-madeira {
+  position: relative;
+  color: #fff;
+  background: linear-gradient(180deg, #3a69ab, #345f9e);
+  border: 3px solid #26497f;
+  border-radius: 14px;
+  box-shadow: inset 0 3px 0 rgba(0,0,0,0.18), inset 0 -2px 0 rgba(255,255,255,0.12), 0 3px 0 rgba(10, 30, 70, 0.35);
+}
+/* barra do topo */
+.barra-topo {
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba(255,255,255,0.35), transparent 60%),
+    linear-gradient(180deg, #5a93dc, #3f74c0);
+  border: 4px solid var(--color-madeira-escura);
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 3px var(--color-madeira-clara), 0 7px 0 rgba(10, 30, 70, 0.55);
 }
 
-/* ---------- Painel de madeira ---------- */
-.painel {
-  background: linear-gradient(180deg, var(--color-creme), #f1dcb0);
-  border: 4px solid var(--color-madeira-escura);
-  border-radius: 18px;
-  box-shadow: inset 0 0 0 3px var(--color-madeira-clara), 0 6px 0 rgba(60, 30, 5, 0.45);
+/* Contraste: o texto direto no azul fica branco; nas caixas claras (inputs, avisos, cards brancos) fica escuro. */
+:is(.painel, .painel-madeira) :is(.bg-white\/40, .bg-white\/50, .bg-white\/60, .bg-white\/70) {
+  background-color: rgba(18, 42, 92, 0.38) !important;
+  border-color: #2a4f8a !important;
+  color: #fff;
 }
-.painel-madeira {
-  background:
-    repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0 2px, transparent 2px 38px),
-    linear-gradient(180deg, #b8763a, var(--color-madeira));
-  border: 4px solid var(--color-madeira-escura);
-  border-radius: 18px;
-  box-shadow: inset 0 3px 0 rgba(255,255,255,0.25), 0 6px 0 rgba(60, 30, 5, 0.5);
+:is(.painel, .painel-madeira) :is(.bg-white, .bg-white\/80, .bg-white\/85, .bg-white\/90, [class*="bg-yellow"], [class*="bg-amber"], [class*="bg-sky"], [class*="bg-red-"], [class*="bg-green-"], [class*="bg-lime"], [class*="bg-purple-"], [class*="bg-orange"], [class*="bg-[var(--color-creme)]"], [class*="from-yellow"], [class*="from-amber"], [class*="from-lime"], [class*="from-sky"], .claro, input, select, textarea) {
+  color: #1d2433;
+}
+:is(.painel, .painel-madeira) :is(.text-black\/50, .text-black\/60, .text-black\/70, .text-black\/80):not(:is(.bg-white, .bg-white\/80, .bg-white\/85, .bg-white\/90, [class*="bg-yellow"], [class*="bg-amber"], [class*="bg-sky"], [class*="bg-red-"], [class*="bg-green-"], [class*="bg-lime"], [class*="bg-purple-"], [class*="bg-orange"], [class*="bg-[var(--color-creme)]"], [class*="from-yellow"], [class*="from-amber"], [class*="from-lime"], [class*="from-sky"], .claro) *) {
+  color: rgba(235, 244, 255, 0.86);
+}
+:is(.painel, .painel-madeira) :is(.text-amber-800, .text-amber-900):not(:is(.bg-white, .bg-white\/80, .bg-white\/85, .bg-white\/90, [class*="bg-yellow"], [class*="bg-amber"], [class*="bg-sky"], [class*="bg-red-"], [class*="bg-green-"], [class*="bg-lime"], [class*="bg-purple-"], [class*="bg-orange"], [class*="bg-[var(--color-creme)]"], [class*="from-yellow"], [class*="from-amber"], .claro) *) { color: #ffe08a; }
+:is(.painel, .painel-madeira) :is(.text-red-600, .text-red-700, .text-red-800):not(:is(.bg-white, .bg-white\/80, .bg-white\/85, .bg-white\/90, [class*="bg-yellow"], [class*="bg-amber"], [class*="bg-sky"], [class*="bg-red-"], [class*="bg-green-"], [class*="bg-lime"], [class*="bg-orange"], [class*="from-yellow"], [class*="from-amber"], .claro) *) { color: #ffb4a8; }
+:is(.painel, .painel-madeira) :is(.text-green-800, .text-sky-800):not(:is(.bg-white, .bg-white\/80, .bg-white\/85, .bg-white\/90, [class*="bg-yellow"], [class*="bg-amber"], [class*="bg-sky"], [class*="bg-green-"], [class*="bg-lime"], [class*="from-yellow"], [class*="from-amber"], .claro) *) { color: #c9f7ff; }
+/* caixa clara que já escolheu a cor do próprio texto (aviso amarelo, erro vermelho...): fica com a cor dela */
+:is(.painel, .painel-madeira) :is(.bg-white, .bg-white\/80, .bg-white\/85, .bg-white\/90, [class*="bg-yellow"], [class*="bg-amber"], [class*="bg-sky"], [class*="bg-red-"], [class*="bg-green-"], [class*="bg-lime"], [class*="bg-purple-"], [class*="bg-orange"], [class*="from-yellow"], [class*="from-amber"], .claro):is([class*="text-amber"], [class*="text-red"], [class*="text-green"], [class*="text-sky"], [class*="text-black"]) { color: revert-layer; }
+:is(.painel, .painel-madeira) :is(input, select, textarea) { background-color: #f6f9ff; border-color: #1f3f73; }
+:is(.painel, .painel-madeira) .bg-black\/5 { background-color: rgba(0, 20, 60, 0.25); }
+
+/* ---------- Placa prateada do título (a "REGRAS DO DESAFIO" pendurada) ---------- */
+.placa {
+  position: relative;
+  display: inline-block;
+  padding: 0.35rem 1.4rem 0.45rem;
+  background: linear-gradient(180deg, #f7f9fb, #d7dde4 45%, #b4bec9);
+  border: 3px solid #4e5864;
+  border-radius: 14px 14px 10px 10px;
+  box-shadow: inset 0 2px 0 #fff, inset 0 -4px 0 rgba(0,0,0,0.12), 0 5px 0 #353d46;
+  transform-origin: 50% -14px;
+  animation: placa-cair 520ms cubic-bezier(.3,1.5,.5,1) backwards;
+}
+.placa::before {
+  content: '';
+  position: absolute;
+  left: 50%; top: -12px;
+  width: 16px; height: 16px; margin-left: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fff, #b9c2cc 55%, #6b7581);
+  border: 3px solid #4e5864;
 }
 
 /* ---------- Botões "gordinhos" que afundam ao clicar ---------- */
 .botao-jogo {
   font-family: var(--font-jogo);
   color: #fff;
+  letter-spacing: 0.02em;
   text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000, 0 2px 0 #000;
   border: 3px solid #1b1b1b;
   border-radius: 14px;
@@ -97,7 +177,7 @@ body {
   box-shadow: inset 0 3px 0 rgba(255,255,255,0.45), inset 0 -4px 0 rgba(0,0,0,0.18), 0 5px 0 #1b1b1b;
 }
 @media (hover: hover) {
-  .botao-jogo:hover { filter: brightness(1.08); transform: translateY(-1px) scale(1.03); }
+  .botao-jogo:hover { filter: brightness(1.08); transform: translateY(-1px) scale(1.04); }
 }
 .botao-jogo:active, .botao-jogo.apertado {
   transform: translateY(4px) scale(0.97);
@@ -105,65 +185,253 @@ body {
 }
 .botao-jogo:active { transition-duration: 60ms; }
 .botao-jogo:disabled { filter: grayscale(0.4) brightness(0.95); cursor: wait; }
-.botao-verde { background: linear-gradient(180deg, #7cf06a, var(--color-verde-botao) 55%, var(--color-verde-botao-escuro)); }
+.botao-verde { background: linear-gradient(180deg, #8cf57a, var(--color-verde-botao) 55%, var(--color-verde-botao-escuro)); }
 .botao-amarelo { background: linear-gradient(180deg, #ffe680, var(--color-amarelo-botao) 55%, var(--color-amarelo-botao-escuro)); }
 .botao-azul { background: linear-gradient(180deg, #8fd3ff, var(--color-azul-torre) 55%, var(--color-azul-torre-escuro)); }
-.botao-cinza { background: linear-gradient(180deg, #d8d8d8, #a9a9a9 55%, #7a7a7a); }
+.botao-cinza { background: linear-gradient(180deg, #e4e8ec, #aeb6bf 55%, #7b848e); }
 .botao-vermelho { background: linear-gradient(180deg, #ff8a7a, var(--color-vermelho) 55%, #9e1f15); }
+.botao-roxo { background: linear-gradient(180deg, #d9a8ff, var(--color-magic) 55%, #5d23a0); }
+.botao-laranja { background: linear-gradient(180deg, #ffd08a, var(--color-support) 55%, #b45a0a); }
 
-/* ---------- Card de torre (igual à barra de torres do jogo) ---------- */
-.card-torre {
+/* ---------- Seta amarela (trocar de categoria, como no jogo) ---------- */
+.seta-jogo {
+  width: 46px; height: 58px;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 0 rgba(0,0,0,0.45));
+  transition: transform 200ms cubic-bezier(.34,1.9,.5,1);
+}
+.seta-jogo > span {
+  display: block; width: 100%; height: 100%;
+  background: linear-gradient(180deg, #ffe680, #ffc928 50%, #f08c00);
+  clip-path: polygon(0 50%, 100% 0, 82% 50%, 100% 100%);
+}
+.seta-jogo.direita > span { clip-path: polygon(100% 50%, 0 0, 18% 50%, 0 100%); }
+@media (hover: hover) { .seta-jogo:hover { transform: scale(1.12); } .seta-jogo:not(.direita):hover { animation: cutucar-esq 600ms ease-in-out infinite; } .seta-jogo.direita:hover { animation: cutucar-dir 600ms ease-in-out infinite; } }
+.seta-jogo:active { transform: scale(0.88); }
+
+/* ---------- Botão redondo de categoria (Primário, Militar, Mágico, Suporte) ---------- */
+.botao-redondo {
+  display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
+  cursor: pointer; user-select: none;
+  transition: transform 240ms cubic-bezier(.34,1.9,.5,1);
+}
+.botao-redondo .bola {
   position: relative;
-  background: linear-gradient(180deg, #7cc8ff 0%, var(--color-azul-torre) 50%, var(--color-azul-torre-escuro) 100%);
-  border: 3px solid #12406b;
+  display: flex; align-items: center; justify-content: center;
+  width: 70px; height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, rgba(255,255,255,0.55), transparent 45%), var(--cor, #3aa0e8);
+  border: 3px solid #3b2408;
+  box-shadow: 0 0 0 5px #d9a65a, 0 0 0 8px #6b4515, 0 6px 0 8px rgba(0,0,0,0.35);
+  overflow: hidden;
+}
+.botao-redondo .bola img { width: 86%; height: 86%; object-fit: contain; transform: translateY(6%); filter: drop-shadow(0 2px 0 rgba(0,0,0,0.35)); }
+@media (hover: hover) { .botao-redondo:hover { transform: translateY(-4px) scale(1.06); } .botao-redondo:hover .bola img { animation: balancar 700ms ease-in-out infinite; } }
+.botao-redondo:active { transform: scale(0.9); transition-duration: 60ms; }
+.botao-redondo.ativo { transform: translateY(-6px) scale(1.08); }
+.botao-redondo.ativo .bola { box-shadow: 0 0 0 5px #fff3b0, 0 0 0 8px #e0a000, 0 0 22px 10px rgba(255, 230, 90, 0.75), 0 6px 0 8px rgba(0,0,0,0.3); animation: pop-entrar 360ms cubic-bezier(.3,1.4,.5,1) both; }
+.botao-redondo.ativo .bola img { animation: quicar 1.4s ease-in-out infinite; }
+@media (max-width: 639px) { .botao-redondo .bola { width: 46px; height: 46px; box-shadow: 0 0 0 4px #d9a65a, 0 0 0 6px #6b4515, 0 4px 0 6px rgba(0,0,0,0.35); } }
+
+/* ---------- Menu do topo com botões redondos (como o menu principal do jogo) ---------- */
+.botao-menu { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; cursor: pointer; transition: transform 240ms cubic-bezier(.34,1.9,.5,1); }
+.botao-menu .bola {
+  display: flex; align-items: center; justify-content: center;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, rgba(255,255,255,0.6), transparent 45%), var(--cor, #3aa0e8);
+  border: 3px solid #2b1a08;
+  box-shadow: 0 0 0 4px #e2b46a, 0 0 0 7px #6b4515, 0 5px 0 7px rgba(0,0,0,0.35);
+  font-size: 26px; line-height: 1; overflow: hidden;
+}
+.botao-menu .bola img { width: 90%; height: 90%; object-fit: contain; filter: drop-shadow(0 2px 0 rgba(0,0,0,0.35)); }
+@media (hover: hover) { .botao-menu:hover { transform: translateY(-3px) scale(1.07); } .botao-menu:hover .bola > * { animation: balancar 700ms ease-in-out infinite; } }
+.botao-menu:active { transform: scale(0.9); transition-duration: 60ms; }
+.botao-menu.ativo { transform: translateY(-4px); }
+.botao-menu.ativo .bola { box-shadow: 0 0 0 4px #fff3b0, 0 0 0 7px #e0a000, 0 0 18px 8px rgba(255,230,90,0.7), 0 5px 0 7px rgba(0,0,0,0.3); animation: pop-entrar 340ms cubic-bezier(.3,1.4,.5,1) both; }
+
+/* logo "Meu BTD6" com as cores do logo do jogo */
+.logo-meu { color: #4cc3ff; }
+.logo-btd6 { color: #ffb21c; }
+.logo-letra { display: inline-block; animation: letra-pular 600ms cubic-bezier(.3,1.6,.5,1) backwards; }
+
+/* ---------- Card de torre (igual à tela de escolher macaco do jogo) ---------- */
+.card-torre {
+  --c1: #8fd6ff; --c2: #3aa0e8; --c3: #1f6db5; --borda: #12406b; --sombra: #0c2c4a;
+  position: relative;
+  color: #fff;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 38%, rgba(255,255,255,0.42), transparent 70%),
+    linear-gradient(180deg, var(--c1) 0%, var(--c2) 55%, var(--c3) 100%);
+  border: 3px solid var(--borda);
   border-radius: 12px;
-  box-shadow: inset 0 2px 0 rgba(255,255,255,0.5), 0 5px 0 #0c2c4a;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35), inset 0 -10px 14px rgba(0,0,0,0.12), 0 5px 0 var(--sombra);
   cursor: pointer;
   overflow: hidden;
-  transition: transform 200ms cubic-bezier(.3,1.8,.5,1), box-shadow 100ms ease;
+  transition: transform 220ms cubic-bezier(.3,1.8,.5,1), box-shadow 100ms ease;
 }
+.cat-Primary { --c1: #a6e0ff; --c2: #45a9ee; --c3: #1f6db5; --borda: #12406b; --sombra: #0c2c4a; }
+.cat-Military { --c1: #b6f08c; --c2: #63bd3f; --c3: #2f7d1f; --borda: #1f4d12; --sombra: #143509; }
+.cat-Magic { --c1: #dcb2ff; --c2: #a066e6; --c3: #6a2fb0; --borda: #3f1873; --sombra: #2a0f4d; }
+.cat-Support { --c1: #ffd896; --c2: #f7a03a; --c3: #c4650f; --borda: #6b3205; --sombra: #4a2203; }
 /* brilho que passa pelo card quando o mouse entra */
 .card-torre::after {
   content: '';
   position: absolute;
   top: -10%; bottom: -10%; left: -45%;
   width: 35%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
   transform: skewX(-20deg);
   pointer-events: none;
   opacity: 0;
 }
 @media (hover: hover) {
-  .card-torre:hover { transform: translateY(-4px) scale(1.06) rotate(-1deg); }
+  .card-torre:hover { transform: translateY(-5px) scale(1.06) rotate(-1deg); box-shadow: inset 0 0 0 2px rgba(255,255,255,0.5), inset 0 -10px 14px rgba(0,0,0,0.12), 0 9px 0 var(--sombra); }
   .card-torre:hover::after { animation: brilho-passar 650ms ease-out; }
+  .card-torre:hover .imagem-card { animation: balancar 800ms ease-in-out infinite; }
 }
-.card-torre:active { transform: translateY(3px) scale(0.96); box-shadow: inset 0 2px 0 rgba(255,255,255,0.5), 0 1px 0 #0c2c4a; transition-duration: 60ms; }
+.card-torre:active { transform: translateY(3px) scale(0.95); box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35), 0 1px 0 var(--sombra); transition-duration: 60ms; }
 .card-torre.selecionado {
   outline: 4px solid #ffe14d; outline-offset: 2px;
-  background: linear-gradient(180deg, #a6dcff 0%, #4fb2f5 50%, #2481c9 100%);
+  filter: brightness(1.12);
   animation: selecionar 380ms cubic-bezier(.3,1.6,.5,1);
 }
-.card-torre.selecionado > img, .card-torre.selecionado > div { animation: quicar 1.4s ease-in-out infinite; }
-.card-heroi {
-  background: linear-gradient(180deg, #ffe680, #ffc928 50%, #c77a00);
-  border-color: #6b4200;
-  box-shadow: inset 0 2px 0 rgba(255,255,255,0.5), 0 5px 0 #4a2e00;
+.card-torre.selecionado > img, .card-torre.selecionado > div, .card-torre.selecionado .imagem-card { animation: quicar 1.4s ease-in-out infinite; }
+.card-heroi { --c1: #fff1a6; --c2: #ffc928; --c3: #c77a00; --borda: #6b4200; --sombra: #4a2e00; }
+.imagem-card { transform-origin: 50% 90%; }
+/* nome do card em cima, letra do jogo (com espaço pra 2 linhas) */
+.nome-card { font-family: var(--font-jogo); color: #fff; letter-spacing: 0.02em; line-height: 1; text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000, 0 2px 0 rgba(0,0,0,0.4); }
+/* faixa escura embaixo do card (onde o jogo mostra o XP; aqui vai o preço) */
+.faixa-card { background: linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.28)); }
+
+/* ---------- Árvore de upgrades (tela roxa do jogo) ---------- */
+.arvore {
+  position: relative;
+  color: #fff;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.045) 0 14px, transparent 14px 28px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,0.05) 0 14px, transparent 14px 28px),
+    radial-gradient(ellipse at 50% 0%, #9446dc, #6a24b5 55%, #4a1786);
+  border: 4px solid #2a0b55;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 3px #b77bf0, 0 7px 0 rgba(30, 5, 60, 0.55);
 }
-.card-heroi.selecionado { background: linear-gradient(180deg, #fff2b0, #ffd84d 50%, #e08c00); }
+.linha-caminho { position: relative; }
+/* fio que liga as bolinhas da mesma linha */
+.linha-caminho::before {
+  content: '';
+  position: absolute;
+  left: 20px; right: 20px; top: var(--meio, 34px);
+  height: 6px; margin-top: -3px;
+  background: linear-gradient(180deg, #2a0b55, #3d1478);
+  border-radius: 3px;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.2);
+}
+.bolinha-up {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 28%, #4f86e6, #224a9e 62%, #15306e);
+  border: 3px solid #0b1a40;
+  box-shadow: inset 0 0 0 3px rgba(130, 180, 255, 0.55), inset 0 -6px 10px rgba(0,0,0,0.35), 0 4px 0 rgba(0,0,0,0.45);
+  transition: transform 220ms cubic-bezier(.34,1.9,.5,1), filter 150ms ease, box-shadow 150ms ease;
+}
+.bolinha-up.ouro { background: radial-gradient(circle at 40% 28%, #fff0a0, #ffc23a 55%, #d27a00); border-color: #6b3a00; box-shadow: inset 0 0 0 3px rgba(255,250,200,0.7), inset 0 -6px 10px rgba(120,50,0,0.35), 0 4px 0 rgba(0,0,0,0.45); }
+.bolinha-up.comprado { box-shadow: 0 0 0 4px #8dff5a, 0 0 16px 4px rgba(140, 255, 90, 0.8), inset 0 0 0 3px rgba(200,255,180,0.6), 0 4px 0 rgba(0,0,0,0.45); }
+.bolinha-up.travado { filter: grayscale(0.55) brightness(0.72); }
+.botao-up { cursor: pointer; transition: transform 220ms cubic-bezier(.34,1.9,.5,1); }
+@media (hover: hover) { .botao-up:hover .bolinha-up { transform: scale(1.1) rotate(-3deg); } }
+.botao-up:active .bolinha-up { transform: scale(0.88); transition-duration: 60ms; }
+.botao-up.ativo .bolinha-up { outline: 4px solid #fff36b; outline-offset: 2px; }
+.bolinha-up.anima-comprar { animation: comprar 480ms cubic-bezier(.3,1.6,.5,1); }
+.bolinha-up.anima-comprar::after {
+  content: '';
+  position: absolute; inset: -6px;
+  border-radius: 50%;
+  border: 4px solid #fff36b;
+  animation: onda 520ms ease-out forwards;
+  pointer-events: none;
+}
+.selo-check { position: absolute; right: -6px; bottom: -4px; width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(#9dff6a, #2fb41f); border: 2px solid #0e3d08; color: #fff; font-weight: 900; font-size: 13px; display: flex; align-items: center; justify-content: center; text-shadow: 0 1px 0 #000; animation: pop-entrar 300ms cubic-bezier(.3,1.4,.5,1) both; }
+@media (max-width: 639px) {
+  .bolinha-up { width: 52px; height: 52px; }
+  .linha-caminho { --meio: 26px !important; }
+}
+
+/* card do Paragon: coluna roxa brilhando, com borda azul clara */
+.card-paragon {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0.25), transparent 60%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0 10px, transparent 10px 20px),
+    linear-gradient(180deg, #b86cf2, #8a3fd6 50%, #5d1fa6);
+  border: 4px solid #e6fbff;
+  border-radius: 16px;
+  box-shadow: 0 0 0 3px #3fd0ff, 0 0 20px 6px rgba(80, 220, 255, 0.65), 0 6px 0 rgba(30,5,60,0.6);
+  animation: paragon-brilhar 2.4s ease-in-out infinite;
+  cursor: pointer;
+  transition: transform 220ms cubic-bezier(.34,1.9,.5,1);
+}
+@media (hover: hover) { .card-paragon:hover { transform: scale(1.04); } }
+.card-paragon:active { transform: scale(0.96); }
+.card-paragon img { animation: flutuar 2.8s ease-in-out infinite; }
+
+/* cartão grande do macaco (o da esquerda na tela de upgrades) */
+.card-retrato {
+  --c1: #a6e0ff; --c2: #45a9ee; --c3: #1f6db5; --borda: #12406b; --sombra: #0c2c4a;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 40%, rgba(255,255,255,0.45), transparent 70%),
+    linear-gradient(180deg, var(--c1), var(--c2) 55%, var(--c3));
+  border: 4px solid var(--borda);
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,0.4), 0 6px 0 var(--sombra);
+}
+
+/* balão de explicação (o creme que aparece em cima do upgrade no jogo) */
+.balao-dica {
+  position: relative;
+  color: #2b1d0e;
+  background: linear-gradient(180deg, #fffaf0, #f6ead2);
+  border: 3px solid #3b2a14;
+  border-radius: 16px;
+  box-shadow: 0 5px 0 rgba(40, 25, 5, 0.45);
+}
+.balao-dica::before {
+  content: '';
+  position: absolute;
+  left: var(--rabo, 40px); top: -14px;
+  width: 22px; height: 22px;
+  background: #fffaf0;
+  border-left: 3px solid #3b2a14; border-top: 3px solid #3b2a14;
+  transform: rotate(45deg);
+  border-radius: 4px 0 0 0;
+}
+.balao-dica :is(.text-black\/50, .text-black\/60, .text-black\/70) { color: rgba(43, 29, 14, 0.7) !important; }
 
 /* barra de abas embaixo da tela (só no celular) */
 .barra-abas {
   background:
-    repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0 2px, transparent 2px 38px),
-    linear-gradient(180deg, #b8763a, var(--color-madeira));
+    radial-gradient(ellipse at 50% -30%, rgba(255,255,255,0.35), transparent 60%),
+    linear-gradient(180deg, #5a93dc, #3f74c0);
   border-top: 4px solid var(--color-madeira-escura);
-  box-shadow: 0 -4px 0 rgba(60, 30, 5, 0.35), inset 0 3px 0 rgba(255,255,255,0.25);
+  box-shadow: 0 -4px 0 rgba(10, 30, 70, 0.35), inset 0 3px 0 rgba(255,255,255,0.3);
   padding-bottom: env(safe-area-inset-bottom);
 }
 .aba-baixo { transition: transform 220ms cubic-bezier(.34,1.9,.5,1); }
 .aba-baixo:active { transform: scale(0.9); transition-duration: 60ms; }
 .aba-baixo.ativa { transform: translateY(-10px); }
-.aba-baixo.ativa .bolha { animation: pop-entrar 320ms cubic-bezier(.3,1.4,.5,1) both; box-shadow: 0 0 0 3px #ffe14d, 0 4px 0 #1b1b1b; }
+.aba-baixo.ativa .bolha { animation: pop-entrar 320ms cubic-bezier(.3,1.4,.5,1) both; box-shadow: 0 0 0 3px #ffe14d, 0 0 14px 4px rgba(255,230,90,0.7), 0 4px 0 #1b1b1b; }
+
+/* ---------- Balões subindo no fundo (só enfeite; não dá pra clicar) ---------- */
+.baloes-fundo { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.balao-fundo {
+  position: absolute;
+  bottom: -140px;
+  opacity: 0.55;
+  animation: subir-balao var(--tempo, 24s) linear infinite;
+  animation-delay: var(--atraso, 0s);
+}
+.balao-fundo img { width: 100%; animation: balancar 3s ease-in-out infinite; filter: drop-shadow(0 6px 4px rgba(0,0,0,0.2)); }
 
 /* ---------- Animações ---------- */
 @keyframes pop-entrar {
@@ -184,6 +452,10 @@ body {
 @keyframes balancar {
   0%, 100% { transform: rotate(-3deg); }
   50% { transform: rotate(3deg); }
+}
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-7px) scale(1.03); }
 }
 @keyframes brilho {
   0% { box-shadow: 0 0 0 0 rgba(255, 225, 77, 0.9); }
@@ -222,24 +494,70 @@ body {
   80% { transform: translateX(3px); }
 }
 @keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+/* painel do jogo descendo de cima e quicando */
+@keyframes painel-cair {
+  0% { transform: translateY(-70px) scale(0.92); opacity: 0; }
+  55% { transform: translateY(10px) scale(1.01); opacity: 1; }
+  75% { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}
+@keyframes placa-cair {
+  0% { transform: translateY(-40px) rotate(-8deg); opacity: 0; }
+  50% { transform: translateY(4px) rotate(4deg); opacity: 1; }
+  75% { transform: rotate(-2deg); }
+  100% { transform: rotate(0); }
+}
+@keyframes letra-pular {
+  0% { transform: translateY(-30px) scale(0.4); opacity: 0; }
+  60% { transform: translateY(4px) scale(1.15); opacity: 1; }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes comprar {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.32) rotate(6deg); }
+  60% { transform: scale(0.92) rotate(-3deg); }
+  100% { transform: scale(1); }
+}
+@keyframes onda {
+  0% { transform: scale(0.9); opacity: 1; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes paragon-brilhar {
+  0%, 100% { box-shadow: 0 0 0 3px #3fd0ff, 0 0 16px 4px rgba(80, 220, 255, 0.5), 0 6px 0 rgba(30,5,60,0.6); }
+  50% { box-shadow: 0 0 0 3px #8ff0ff, 0 0 30px 10px rgba(120, 235, 255, 0.85), 0 6px 0 rgba(30,5,60,0.6); }
+}
+@keyframes subir-balao {
+  0% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-60vh) translateX(30px); }
+  100% { transform: translateY(-125vh) translateX(-10px); }
+}
+@keyframes cutucar-esq { 0%, 100% { transform: translateX(0) scale(1.1); } 50% { transform: translateX(-5px) scale(1.1); } }
+@keyframes cutucar-dir { 0%, 100% { transform: translateX(0) scale(1.1); } 50% { transform: translateX(5px) scale(1.1); } }
+@keyframes deslizar-cards-dir { 0% { transform: translateX(60px); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
+@keyframes deslizar-cards-esq { 0% { transform: translateX(-60px); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
+
 .anima-pop { animation: pop-entrar 320ms cubic-bezier(.3,1.4,.5,1) backwards; }
 .anima-direita { animation: deslizar-direita 280ms ease-out backwards; }
 .anima-esquerda { animation: deslizar-esquerda 280ms ease-out backwards; }
+.anima-cards-dir { animation: deslizar-cards-dir 300ms cubic-bezier(.2,1.2,.4,1) backwards; }
+.anima-cards-esq { animation: deslizar-cards-esq 300ms cubic-bezier(.2,1.2,.4,1) backwards; }
 .anima-tremer { animation: tremer 380ms ease-in-out; }
 .anima-girar { display: inline-block; animation: girar 900ms linear infinite; }
 .anima-numero { display: inline-block; animation: estouro 260ms ease-out; }
 .anima-subir { animation: subir-entrar 300ms ease-out backwards; }
 .anima-quicar { animation: quicar 1.6s ease-in-out infinite; }
+.anima-flutuar { animation: flutuar 2.8s ease-in-out infinite; }
 .anima-balancar { animation: balancar 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
 .anima-brilho { animation: brilho 700ms ease-out 1; }
 .anima-estouro { animation: estouro 260ms ease-out; }
 
-/* fundo escuro do detalhe */
-.fundo-modal { background: rgba(20, 40, 10, 0.55); backdrop-filter: blur(2px); animation: aparecer 180ms ease-out both; overscroll-behavior: contain; }
+/* fundo escuro do detalhe; o painel desce de cima quicando */
+.fundo-modal { background: rgba(8, 25, 55, 0.55); backdrop-filter: blur(3px); animation: aparecer 180ms ease-out both; overscroll-behavior: contain; }
+.fundo-modal > .painel { animation: painel-cair 460ms cubic-bezier(.3,1.3,.5,1) backwards; }
 
-/* barra de rolagem com cara de madeira */
+/* barra de rolagem azul */
 .rolagem::-webkit-scrollbar { width: 12px; height: 12px; }
-.rolagem::-webkit-scrollbar-thumb { background: var(--color-madeira); border-radius: 8px; border: 2px solid var(--color-creme); }
+.rolagem::-webkit-scrollbar-thumb { background: #2a5596; border-radius: 8px; border: 2px solid #9cc6f5; }
 /* faixa que rola pro lado (celular): esconde a barra e "gruda" em cada card */
 .rolagem-x { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: thin; }
 .rolagem-x > * { scroll-snap-align: start; }
@@ -249,4 +567,5 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .baloes-fundo { display: none; }
 }
