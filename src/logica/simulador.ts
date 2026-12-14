@@ -1091,6 +1091,8 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
     if (t.tipo !== 'macaco') return false;
     const novo = [...t.cp] as Crosspath; novo[i]++;
     if (!(novo[i] <= 5 && novo[i] <= tierMax(t.id)[i] && crosspathValido(novo))) return false;
+    // no jogo, cada caminho só pode ter UM tier 5 por tipo de macaco (ex.: só um Cospe Tachinha 5-x-x)
+    if (novo[i] === 5 && torres.some((o) => o.idx !== t.idx && o.tipo === 'macaco' && o.id === t.id && o.cp[i] === 5)) return false;
     // upgrade que deixa o macaco maior no chão (Templo do Sol...): só se não for encostar em outro
     if (t.pos) {
       const depois = tamanhoNoChao({ ...t, cp: novo });
@@ -1357,6 +1359,8 @@ function planejarCobertura(
       for (let a = de[0]; a <= max[0]; a++) for (let b = de[1]; b <= max[1]; b++) for (let c = de[2]; c <= max[2]; c++) {
         const alvo: Crosspath = [a, b, c];
         if (!crosspathValido(alvo)) continue;
+        // só um tier 5 por caminho de cada macaco no mapa
+        if (alvo.some((t5, i) => t5 === 5 && existentes.some((o) => o !== base && o.cp[i] === 5))) continue;
         let custo = base ? 0 : m.preco[ctx.dif];
         for (let i = 0; i < 3; i++) for (let t = de[i]; t < alvo[i]; t++) custo += m.caminhos[i].upgrades[t].preco[ctx.dif];
         if (base && custo === 0) continue;

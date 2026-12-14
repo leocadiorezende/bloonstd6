@@ -59,6 +59,12 @@ function rodar(nome: string, d: Desafio) {
   const r = gerarEstrategias(d, areas(d.mapa));
   if (r.erro) { console.log(`❌ ${nome}: ${r.erro}`); return; }
   const e = r.estrategias[0];
+  // regra do jogo: só um tier 5 por caminho de cada macaco
+  for (const est of r.estrategias) {
+    const t5 = est.torres.filter((x) => x.tipo === 'macaco').flatMap((x) => x.cp.map((t, i) => (t === 5 ? `${x.id} caminho ${i + 1}` : null)).filter(Boolean));
+    const rep = t5.filter((x, i) => t5.indexOf(x) !== i);
+    ok(rep.length === 0, `${nome} · ${est.nome}: nenhum tier 5 repetido${rep.length ? ' (repetidos: ' + rep.join(', ') + ')' : ''}`);
+  }
   const fora = e.torres.filter((x) => x.celula === null).length;
   console.log(`• ${nome}: ${e.vermelhas} vermelhas, ${e.amarelas} amarelas · ${e.nome} · ${e.torres.length} torres · XP ${r.xpConta} · ${Date.now() - t} ms${fora ? ` · ${fora} sem casa` : ''}`);
   return e;
