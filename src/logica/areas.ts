@@ -73,6 +73,8 @@ export function encostam(a: Ocupado, b: Ocupado): boolean {
 export interface Posicionador {
   /** Melhor lugar livre pra um macaco: o que alcança mais pista (alcance null = infinito: um lugar fora do caminho dos outros). */
   escolher(onde: Onde, tamanho: Tamanho, alcance: number | null, ocupados: Ocupado[], quem?: Quem): [number, number] | null;
+  /** Lugar livre que deixa o maior número de alvos (outros macacos) dentro do raio. Usado pra Vila. */
+  escolherPerto(onde: Onde, tamanho: Tamanho, raio: number, alvos: [number, number][], ocupados: Ocupado[], quem?: Quem): [number, number] | null;
   terreno(x: number, z: number): Terreno;
   /** Se um macaco desse tamanho cabe nesse ponto (sem contar os outros macacos). */
   cabe(onde: Onde, tamanho: Tamanho, x: number, z: number, quem?: Quem): boolean;
@@ -208,6 +210,20 @@ export function criarPosicionador(a: AreasMapa): Posicionador {
         // alcance infinito: fora do alcance de 30 da pista (deixa os lugares bons pros outros), mas não no canto do mapa
         const n = alcance === null ? (perto[i] === 0 ? 100000 : 0) + longe![i] : perto[i];
         if (n > nota) { nota = n; melhor = i; }
+      }
+      return melhor < 0 ? null : [cx[melhor], cz[melhor]];
+    },
+    escolherPerto(onde, tamanho, raio, alvos, ocupados, quem) {
+      // lugar livre que deixa mais alvos (outros macacos) dentro do raio; empate = mais perto do grupo
+      const lugares = lugaresValidos(onde, tamanho, quem);
+      const R2 = raio * raio;
+      let melhor = -1, nota = -Infinity;
+      for (const i of lugares) {
+        if (ocupados.some((o) => encostam(o, { x: cx[i], z: cz[i], tamanho }))) continue;
+        let n = 0, soma = 0;
+        for (const [ax, az] of alvos) { const d2 = (ax - cx[i]) ** 2 + (az - cz[i]) ** 2; if (d2 <= R2) n++; soma += Math.sqrt(d2); }
+        const v = n * 10000 - soma;
+        if (v > nota) { nota = v; melhor = i; }
       }
       return melhor < 0 ? null : [cx[melhor], cz[melhor]];
     },

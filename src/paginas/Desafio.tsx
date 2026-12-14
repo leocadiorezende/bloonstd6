@@ -4,7 +4,7 @@ import { MK, MK_ULTIMO, MK_VERSAO, heroiPorId, macacoPorId, mapaPorId } from '..
 import { Botao, IconeTorre, Titulo, useDificuldade } from '../componentes/ui';
 import MapaVisual, { type Marcador } from '../componentes/MapaVisual';
 import PassoAPasso from '../componentes/PassoAPasso';
-import { Caixa, EscolherTipo, MacacosDisponiveis, Modificadores, PontuacaoDesafio, QuadrosPartida, Regras, tipoDo } from '../componentes/RegrasDesafio';
+import { Caixa, EscolherTipo, MacacosDisponiveis, Modificadores, PartidaEmAndamento, PontuacaoDesafio, QuadrosPartida, Regras, tipoDo } from '../componentes/RegrasDesafio';
 import { carregarAreas } from '../logica/carregarAreas';
 import { carregarChefoes, useChefoes } from '../logica/carregarChefoes';
 import { GradeChefoes } from '../componentes/Chefoes';
@@ -107,6 +107,7 @@ export default function Desafio() {
           <Regras d={d} mudaMod={mudaMod} setD={setD} chimps={!!modo.chimps} />
         </div>
 
+        <div className="mt-3"><PartidaEmAndamento d={d} setD={setD} /></div>
         {d.modificadores.monkey_knowledge !== 'nenhum' && <SecaoMK d={d} mudaMod={mudaMod} chimps={!!modo.chimps} />}
       </div>
 
@@ -242,6 +243,8 @@ export function Resultados({ r, d }: { r: Resultado; d: TDesafio }) {
         </div>
       )}
 
+      {r.soComOQueTem && <Veredito r={r} />}
+
       <div className="mb-4 grid gap-3 md:grid-cols-3">
         {r.estrategias.map((x, i) => (
           <button key={x.id} type="button" onClick={() => setSel(i)} className={`painel anima-pop p-3 text-left transition-transform duration-200 ease-[cubic-bezier(.3,1.8,.5,1)] hover:-translate-y-1 hover:scale-[1.02] active:scale-95 active:duration-75 ${i === sel ? '-translate-y-1 ring-4 ring-yellow-300' : ''}`} style={{ animationDelay: `${i * 70}ms` }}>
@@ -259,6 +262,25 @@ export function Resultados({ r, d }: { r: Resultado; d: TDesafio }) {
       </div>
 
       {e && <DetalheEstrategia key={e.id + sel} e={e} d={d} />}
+    </div>
+  );
+}
+
+/** Partida em andamento: ainda dá pra vencer? Compara "sem comprar nada" com o melhor plano daqui pra frente. */
+function Veredito({ r }: { r: Resultado }) {
+  const so = r.soComOQueTem!;
+  const melhor = r.estrategias[0];
+  const primeiraRuim = (e: Estrategia) => e.rodadas.find((x) => x.status === 'vermelho')?.rodada;
+  const ok = melhor && melhor.vermelhas === 0;
+  const soOk = so.vermelhas === 0;
+  return (
+    <div className={`painel anima-pop mb-4 p-3 sm:p-4 ${ok ? 'ring-4 ring-green-400' : 'ring-4 ring-red-400'}`}>
+      <div className="texto-jogo text-2xl sm:text-3xl">{ok ? '✅ Dá pra vencer daqui!' : '⚠ Pelo cálculo, fica difícil daqui'}</div>
+      <ul className="mt-2 space-y-1 text-sm font-bold">
+        <li>{soOk ? '🟢 Mesmo sem comprar mais nada, a defesa que você tem aguenta até o fim.' : `🔴 Sem comprar mais nada, o plano fica fraco a partir da rodada ${primeiraRuim(so)}.`}</li>
+        {melhor && <li>{ok ? `🟢 Comprando o que o plano "${melhor.nome}" manda, não fica nenhuma rodada vermelha.` : `🔴 Mesmo comprando, o melhor plano ("${melhor.nome}") ainda fica fraco em ${melhor.vermelhas} rodada(s), a primeira é a ${primeiraRuim(melhor)}.`}</li>}
+      </ul>
+      {!ok && <p className="mt-2 text-xs font-semibold text-black/60">Isso não quer dizer que é impossível: a conta ainda não usa habilidades, Paragon nem a mira certinha. Se a primeira rodada fraca está longe, siga o plano e confira de novo mais pra frente. Se está perto e não sobra dinheiro, recomeçar costuma ser melhor.</p>}
     </div>
   );
 }
@@ -311,7 +333,7 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
         {e.rodadas.map((x) => (
           <button key={x.rodada} type="button" onClick={() => setRodada(x.rodada)} title={`Rodada ${x.rodada}: ${NOME_STATUS[x.status]}${x.motivos.length ? ' — ' + x.motivos.join('; ') : ''}`}
             className={`h-6 min-w-6 rounded border-2 px-0.5 text-[10px] font-black transition-transform hover:scale-110 ${x.rodada === rodada ? 'scale-110 border-black ring-2 ring-yellow-300' : 'border-black/40'}`}
-            style={{ background: COR_STATUS[x.status] }}>{x.rodada}</button>
+            style={{ background: COR_STATUS[x.status], boxShadow: x.perigosa ? 'inset 0 -3px 0 #ff7a00' : undefined }}>{x.rodada}</button>
         ))}
       </div>
 
@@ -381,6 +403,10 @@ function CartaoRodada({ l }: { l: RodadaSim }) {
   return (
     <div className="anima-pop rounded-2xl border-4 border-black/60 p-3" style={{ background: COR_STATUS[l.status] + '55' }}>
       <div className="texto-jogo text-xl">{NOME_STATUS[l.status]}</div>
+      {(l.perigosa || l.nivelHeroi) && <div className="mt-1 flex flex-wrap gap-1.5 text-xs font-black">
+        {l.perigosa && <span className="rounded-full border-2 border-black bg-orange-300 px-2 py-0.5" title="Ameaça nova ou muito mais vida que as rodadas anteriores. Sem poder perder vida, o plano pede 2× a vida dela.">⚠ Rodada perigosa</span>}
+        {l.nivelHeroi && <span key={l.nivelHeroi} className="anima-estouro rounded-full border-2 border-black bg-yellow-300 px-2 py-0.5" title="O herói ganha XP no fim de cada rodada e sobe de nível sozinho">⭐ Herói nível {l.nivelHeroi}</span>}
+      </div>}
       <div className="mt-1 grid grid-cols-2 gap-1 text-sm font-extrabold">
         <span>💰 Início: {fmtDinheiro(l.dinheiroInicio)}</span>
         <span>🛒 Gasto: {fmtDinheiro(l.gasto)}</span>

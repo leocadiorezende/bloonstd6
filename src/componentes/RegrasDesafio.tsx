@@ -6,8 +6,8 @@ import type { Categoria, Dificuldade } from '../tipos';
 import { HEROIS, MACACOS, MAPAS, MAPAS_COM_AREAS, mapaPorId } from '../dados';
 import { CardTorre, COR_CATEGORIA, DIFICULDADES, IconeTorre, Modal, NOME_CATEGORIA, arquivo, classeCategoria, useTelaPequena } from './ui';
 import { IconeUpgrade } from './ImagensUpgrade';
-import { fmtDinheiro, type Crosspath } from '../logica/torres';
-import { MAX_COPIAS_PADRAO, MODOS, NOME_PONTUACAO, desafioParaModo, modoPorId, type Desafio, type Pontuacao } from '../logica/simulador';
+import { crosspathValido, fmtDinheiro, type Crosspath } from '../logica/torres';
+import { MAX_COPIAS_PADRAO, MODOS, NOME_PONTUACAO, desafioParaModo, modoPorId, type Desafio, type Pontuacao, type TorreEmJogo } from '../logica/simulador';
 
 type SetD = (f: (x: Desafio) => Desafio) => void;
 type Mods = Desafio['modificadores'];
@@ -181,6 +181,13 @@ export function MacacosDisponiveis({ d, setD }: { d: Desafio; setD: SetD }) {
           {HEROIS.filter((h) => d.herois.includes(h.id)).slice(0, 7).map((h) => <span key={h.id} className="rounded-full border-2 border-black bg-yellow-300"><IconeTorre id={h.id} tipo="heroes" tamanho={26} /></span>)}
         </span>
         <span className="text-xs font-extrabold">{d.herois.length === HEROIS.length ? 'qualquer um' : d.herois.length === 0 ? 'nenhum' : `${d.herois.length} liberados`}</span>
+        <label className="flex items-center gap-1 text-xs font-extrabold" title="O herói favorito entra sempre nas estratégias testadas">
+          ❤ Favorito:
+          <select value={d.herois_favoritos?.[0] ?? ''} onChange={(e) => setD((x) => ({ ...x, herois_favoritos: e.target.value ? [e.target.value] : [] }))} className="rounded-md border-2 px-1 py-0.5 text-xs font-bold" aria-label="Herói favorito">
+            <option value="">nenhum</option>
+            {HEROIS.map((h) => <option key={h.id} value={h.id}>{h.nome.pt}</option>)}
+          </select>
+        </label>
         <span className="ml-auto flex gap-1">
           <button type="button" className="botao-jogo botao-amarelo !px-2 !py-0.5 text-xs" onClick={() => setEscolhendo('heroes')}>Escolher</button>
           <button type="button" className="botao-jogo botao-cinza !px-2 !py-0.5 text-xs" onClick={() => setD((x) => ({ ...x, herois: x.herois.length ? [] : HEROIS.map((h) => h.id) }))}>{d.herois.length ? 'Nenhum' : 'Todos'}</button>
@@ -424,6 +431,97 @@ export function PontuacaoDesafio({ d, setD }: { d: Desafio; setD: SetD }) {
           Relíquias (opcional, só anotação)
           <input value={d.reliquias ?? ''} onChange={(e) => muda({ reliquias: e.target.value })} placeholder="Ex.: Camo Trap, Abilitized..." className="mt-1 w-full rounded-lg border-2 px-2 py-1 font-bold" />
         </label>
+      )}
+    </Caixa>
+  );
+}
+
+/* ---------- Partida em andamento: "já estou na rodada X com estes macacos" ---------- */
+export function PartidaEmAndamento({ d, setD }: { d: Desafio; setD: SetD }) {
+  const [escolhendo, setEscolhendo] = useState(false);
+  const a = d.em_andamento ?? { ativo: false, rodada: d.rodada_inicial, dinheiro: d.dinheiro_inicial, vidas: d.vidas, torres: [] };
+  const muda = (p: Partial<typeof a>) => setD((x) => ({ ...x, em_andamento: { ...a, ...(x.em_andamento ?? {}), ...p } }));
+  const mudaTorre = (i: number, p: Partial<TorreEmJogo>) => muda({ torres: a.torres.map((t, k) => (k === i ? { ...t, ...p } : t)) });
+  const tier = (i: number, c: number, mais: boolean) => {
+    const t = a.torres[i];
+    const novo = [...t.cp] as Crosspath;
+    novo[c] = Math.max(0, Math.min(5, novo[c] + (mais ? 1 : -1)));
+    if (crosspathValido(novo)) mudaTorre(i, { cp: novo });
+  };
+  return (
+    <Caixa titulo="🎮 Já estou jogando" className={a.ativo ? 'ring-4 ring-green-400/70' : ''} extra={
+      <button type="button" onClick={() => muda({ ativo: !a.ativo, rodada: a.ativo ? a.rodada : Math.max(a.rodada, d.rodada_inicial) })} aria-pressed={a.ativo} className={`botao-jogo ${a.ativo ? 'botao-verde' : 'botao-cinza'} !px-3 !py-1 text-xs`}>{a.ativo ? 'Ligado' : 'Desligado'}</button>
+    }>
+      {!a.ativo && <p className="text-sm font-semibold">Ligue se você já está no meio da partida: diga a rodada, o dinheiro, as vidas e os macacos que já pôs. O site responde se ainda dá pra vencer e o que comprar daqui pra frente. Também serve pra testar uma estratégia que você viu: coloque os macacos e veja onde ela fica fraca.</p>}
+      {a.ativo && <>
+        <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-3">
+          <Quadro icone="▶️" cor="#6bd35a" rotulo="Vou jogar a rodada">
+            <Passos rotulo="Rodada atual" valor={a.rodada} min={1} max={140} passo={passoFixo(1)} mudar={(v) => muda({ rodada: v ?? 1 })} />
+          </Quadro>
+          <Quadro icone="🪙" cor="#ffd23f" rotulo="Dinheiro agora">
+            <Passos rotulo="Dinheiro agora" valor={a.dinheiro} min={0} max={99999999} passo={passoDinheiro} mudar={(v) => muda({ dinheiro: v ?? 0 })} />
+          </Quadro>
+          <Quadro icone="❤️" cor="#ff7a7a" rotulo="Vidas agora">
+            <Passos rotulo="Vidas agora" valor={a.vidas} min={1} max={99999} passo={passoFixo(1)} mudar={(v) => muda({ vidas: v ?? 1 })} />
+          </Quadro>
+        </div>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <span className="texto-jogo-fino text-sm">Macacos que já estão no mapa ({a.torres.length})</span>
+          <button type="button" className="botao-jogo botao-verde ml-auto !px-2 !py-1 text-xs" onClick={() => setEscolhendo(true)}>＋ Adicionar</button>
+          {a.torres.length > 0 && <button type="button" className="botao-jogo botao-cinza !px-2 !py-1 text-xs" onClick={() => muda({ torres: [] })}>Limpar</button>}
+        </div>
+        <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
+          {a.torres.map((t, i) => {
+            const m = t.tipo === 'macaco' ? MACACOS.find((x) => x.id === t.id) : null;
+            const h = t.tipo === 'heroi' ? HEROIS.find((x) => x.id === t.id) : null;
+            return (
+              <div key={i} className="anima-pop flex items-center gap-2 rounded-xl bg-black/20 p-1.5">
+                <span className={`card-torre !rounded-lg p-0.5 ${h ? 'card-heroi' : classeCategoria(m?.categoria)}`}><IconeTorre id={t.id} tipo={h ? 'heroes' : 'towers'} categoria={m?.categoria} tamanho={36} /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-center gap-1.5"><span className="nome-card truncate text-xs">{(m ?? h)?.nome.pt}</span>{m && <span key={t.cp.join()} className="limite-card anima-numero text-sm">{t.cp.join('-')}</span>}</span>
+                  {m ? (
+                    <span className="mt-0.5 flex items-center gap-1">
+                      {[0, 1, 2].map((c) => (
+                        <span key={c} className="flex items-center gap-0.5">
+                          <button type="button" className="botao-passo menos !h-5 !w-5 !text-xs" aria-label={`Diminuir caminho ${NOME_CAMINHO[c]}`} onClick={() => tier(i, c, false)}>−</button>
+                          <span className="texto-jogo-fino w-9 text-center text-[10px] leading-none">{NOME_CAMINHO[c]}</span>
+                          <button type="button" className="botao-passo !h-5 !w-5 !text-xs" aria-label={`Aumentar caminho ${NOME_CAMINHO[c]}`} onClick={() => tier(i, c, true)}>+</button>
+                        </span>
+                      ))}
+                    </span>
+                  ) : (
+                    <span className="mt-0.5 flex items-center gap-1 text-xs font-black">Nível
+                      <button type="button" className="botao-passo menos !h-5 !w-5 !text-xs" aria-label="Diminuir nível" onClick={() => mudaTorre(i, { nivel: Math.max(1, (t.nivel ?? 1) - 1) })}>−</button>
+                      <span key={t.nivel} className="texto-jogo-fino anima-numero w-5 text-center">{t.nivel ?? 1}</span>
+                      <button type="button" className="botao-passo !h-5 !w-5 !text-xs" aria-label="Aumentar nível" onClick={() => mudaTorre(i, { nivel: Math.min(20, (t.nivel ?? 1) + 1) })}>+</button>
+                    </span>
+                  )}
+                </span>
+                <button type="button" className="botao-jogo botao-vermelho !h-7 !w-7 !p-0 text-xs" aria-label="Tirar" onClick={() => muda({ torres: a.torres.filter((_, k) => k !== i) })}>✕</button>
+              </div>
+            );
+          })}
+        </div>
+        <p className="mt-2 text-[11px] font-bold text-black/60">O lugar de cada macaco o site escolhe sozinho (o melhor lugar livre). Se a Vila estiver longe de algum macaco no seu jogo, o buff dela não vale pra ele.</p>
+      </>}
+      {escolhendo && (
+        <Modal aberto aoFechar={() => setEscolhendo(false)}>
+          <div className="text-center"><h2 className="placa texto-jogo text-2xl sm:text-3xl">O que já está no mapa?</h2></div>
+          <p className="texto-jogo-fino mt-3 text-center text-sm">Toque pra adicionar (toque de novo pra pôr outro igual). Depois ajuste os upgrades na lista.</p>
+          <div className="mt-3 grid grid-cols-3 gap-2 min-[480px]:grid-cols-4 sm:grid-cols-6 md:grid-cols-8">
+            {MACACOS.map((m, i) => {
+              const n = a.torres.filter((t) => t.id === m.id).length;
+              return <CardTorre key={m.id} id={m.id} categoria={m.categoria} nome={m.nome.pt} i={i} tamanho={48} className="min-h-[7rem]" rotulo={`Adicionar ${m.nome.pt}`}
+                onClick={() => muda({ torres: [...a.torres, { tipo: 'macaco', id: m.id, cp: [0, 0, 0] }] })} canto={n ? <span className="selo-qtd">{n}</span> : undefined} />;
+            })}
+            {HEROIS.map((h, i) => {
+              const tem = a.torres.some((t) => t.tipo === 'heroi');
+              return <CardTorre key={h.id} id={h.id} tipo="heroes" nome={h.nome.pt} i={i + 27} tamanho={48} className={`min-h-[7rem] ${tem && !a.torres.some((t) => t.id === h.id) ? 'opacity-40' : ''}`} rotulo={`Adicionar ${h.nome.pt}`}
+                onClick={() => { if (!tem) muda({ torres: [...a.torres, { tipo: 'heroi', id: h.id, cp: [0, 0, 0], nivel: 1 }] }); }} canto={a.torres.some((t) => t.id === h.id) ? <span className="selo-check !right-1 !bottom-1">✓</span> : undefined} />;
+            })}
+          </div>
+          <div className="mt-4 flex justify-center"><button type="button" className="botao-jogo botao-verde px-8 text-xl" onClick={() => setEscolhendo(false)}>Pronto</button></div>
+        </Modal>
       )}
     </Caixa>
   );

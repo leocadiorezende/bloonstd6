@@ -123,3 +123,19 @@ const r765 = regras('Desafio 765.000, 4 macacos, rodada 76, todos Camo e Regener
   modificadores: { ...base.modificadores, monkey_knowledge: 'nenhum', poderes: false, vender: false, velocidade_baloes_pct: 76, velocidade_moab_pct: 500, regeneracao_pct: 1500, recarga_habilidade_pct: 50, vida_ceramica_pct: 25, vida_moab_pct: 2000, custo_remover_pct: null, todos_camo: true, todos_regen: true, nenhuma_vida_perdida: true, sem_continuar: true, sem_recompensa_100: true },
 });
 if (r765) ok(r765.avisos.some((a) => /Todos são camuflados/.test(a)) && r765.avisos.some((a) => /guardadas/.test(a)), 'avisos de Camo e das regras guardadas aparecem');
+
+// 8) CHIMPS: Vila, herói subindo de nível, rodadas perigosas e partida em andamento
+{
+  const chimps: Desafio = { ...desafioPadrao(), mapa: 'logs', modo: 'chimps', dificuldade: 'hard', rodada_inicial: 6, rodada_final: 100, dinheiro_inicial: 650, vidas: 1, modificadores: { ...desafioPadrao().modificadores, monkey_knowledge: 'nenhum', poderes: false, vender: false, renda_extra: false } };
+  const r = gerarEstrategias(chimps, areas('logs'));
+  const comHeroi = r.estrategias.find((e) => e.torres.some((t) => t.tipo === 'heroi'));
+  if (comHeroi) ok((comHeroi.rodadas.at(-1)?.nivelHeroi ?? 0) > 1, `herói sobe de nível (nível ${comHeroi.rodadas.at(-1)?.nivelHeroi} na rodada 100)`);
+  ok(r.estrategias[0].rodadas.some((x) => x.perigosa), `rodadas perigosas marcadas: ${r.estrategias[0].rodadas.filter((x) => x.perigosa).map((x) => x.rodada).join(', ')}`);
+  ok(r.estrategias.every((e) => e.acoes.filter((a) => a.tipo === 'colocar').every((a) => a.motivo.includes('Mira:'))), 'todo macaco colocado tem sugestão de mira');
+  const vilas = r.estrategias.flatMap((e) => e.torres.filter((t) => t.id === 'monkey-village').map((t) => t.cp.join('-')));
+  console.log('   vilas nas 3 estratégias:', vilas.join(', ') || 'nenhuma');
+  const andamento = gerarEstrategias({ ...chimps, em_andamento: { ativo: true, rodada: 40, dinheiro: 3000, vidas: 1, torres: [{ tipo: 'macaco', id: 'ninja-monkey', cp: [4, 0, 2] }, { tipo: 'macaco', id: 'alchemist', cp: [3, 2, 0] }, { tipo: 'heroi', id: 'etienne', cp: [0, 0, 0], nivel: 8 }] } }, areas('logs'));
+  const so = andamento.soComOQueTem;
+  ok(!!so && so.acoes.length === 0 && so.rodadas[0]?.rodada === 40, `partida em andamento: "só com o que tem" começa na 40 e não compra nada (${so?.vermelhas} vermelhas, 1ª na ${so?.rodadas.find((x) => x.status === 'vermelho')?.rodada})`);
+  ok(andamento.estrategias[0].rodadas[0].rodada === 40 && andamento.estrategias[0].torres.length >= 3, `partida em andamento: plano a partir da 40 com os macacos que já tem (${andamento.estrategias[0].vermelhas} vermelhas)`);
+}
