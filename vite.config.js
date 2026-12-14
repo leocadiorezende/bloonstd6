@@ -11,7 +11,7 @@ function listaImagens() {
   const ID = 'virtual:imagens';
   const ler = () => {
     const out = {};
-    for (const tipo of ['towers', 'heroes', 'bloons', 'maps']) {
+    for (const tipo of ['towers', 'heroes', 'bloons', 'maps', 'bosses']) {
       const pasta = path.resolve('public/img', tipo);
       out[tipo] = fs.existsSync(pasta)
         ? fs.readdirSync(pasta).filter((f) => f.toLowerCase().endsWith('.png')).map((f) => f.slice(0, -4))

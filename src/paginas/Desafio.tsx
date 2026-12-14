@@ -4,11 +4,14 @@ import type { Dificuldade } from '../tipos';
 import { HEROIS, MACACOS, MAPAS, MAPAS_COM_AREAS, MK, MK_ULTIMO, MK_VERSAO, heroiPorId, macacoPorId, mapaPorId } from '../dados';
 import { Botao, DIFICULDADES, IconeTorre, Titulo, useDificuldade } from '../componentes/ui';
 import MapaVisual, { type Marcador } from '../componentes/MapaVisual';
+import PassoAPasso from '../componentes/PassoAPasso';
 import { carregarAreas } from '../logica/carregarAreas';
+import { carregarChefoes, useChefoes } from '../logica/carregarChefoes';
+import { GradeChefoes } from '../componentes/Chefoes';
 import { paraPct } from '../logica/areas';
 import { fmtDinheiro, type Crosspath } from '../logica/torres';
 import {
-  AVISOS_SIMULADOR, MODOS, desafioDeTeste, desafioPadrao, gerarEstrategias, modoPorId, pontosMKAtivos,
+  AVISOS_SIMULADOR, MODOS, desafioDeTeste, desafioPadrao, desafioParaModo, fimDoEventoChefe, gerarEstrategias, modoPorId, pontosMKAtivos,
   type Desafio as TDesafio, type Estrategia, type OpcaoMK, type Resultado, type RodadaSim, type Status,
 } from '../logica/simulador';
 
@@ -69,22 +72,15 @@ export default function Desafio() {
   const mudaMod = (p: Partial<TDesafio['modificadores']>) => setD((x) => ({ ...x, modificadores: { ...x.modificadores, ...p } }));
   const modo = modoPorId(d.modo);
 
-  const escolherModo = (id: string) => {
-    const m = modoPorId(id);
-    setD((x) => ({
-      ...x, modo: id, dificuldade: m.dif, rodada_inicial: m.ini, rodada_final: m.fim, vidas: m.vidas,
-      dinheiro_inicial: m.dinheiro * (x.modificadores.dinheiro_dobro && !m.sem_renda ? 2 : 1),
-      modificadores: { ...x.modificadores, vida_moab_pct: 100, ...(m.chimps ? { monkey_knowledge: 'nenhum' as OpcaoMK, poderes: false, vender: false, renda_extra: false } : {}) },
-    }));
-  };
+  const escolherModo = (id: string) => setD((x) => desafioParaModo(x, id));
 
   const gerar = () => {
     setCalculando(true);
     setDif(d.dificuldade); // o resto do site passa a mostrar os preços dessa dificuldade
     const usado = structuredClone(d);
-    // áreas do jogo do mapa (se tiver): o arquivo do mapa é baixado só agora
-    carregarAreas(usado.mapa).then((areas) => {
-      setTimeout(() => { setResultado({ r: gerarEstrategias(usado, areas), d: usado }); setCalculando(false); }, 30);
+    // áreas do jogo do mapa (se tiver) e os chefões: os arquivos são baixados só agora
+    Promise.all([carregarAreas(usado.mapa), usado.modo === 'chefe' ? carregarChefoes() : Promise.resolve(null)]).then(([areas, chefes]) => {
+      setTimeout(() => { setResultado({ r: gerarEstrategias(usado, areas, chefes), d: usado }); setCalculando(false); }, 30);
     });
   };
 
@@ -140,6 +136,8 @@ export default function Desafio() {
             {modo.indisponivel && <p className="mt-1 text-sm font-extrabold text-red-700">⛔ {modo.indisponivel}</p>}
           </Secao>
 
+          {d.modo === 'chefe' && <SecaoChefe d={d} setD={setD} />}
+
           <Secao titulo="⚙ Modificadores">
             <div className="grid gap-2 sm:grid-cols-2">
               <Marcar v={d.modificadores.dinheiro_dobro} on={(v) => { mudaMod({ dinheiro_dobro: v }); if (modo.sem_renda) return; if (v && d.dinheiro_inicial === modo.dinheiro) muda({ dinheiro_inicial: modo.dinheiro * 2 }); if (!v && d.dinheiro_inicial === modo.dinheiro * 2) muda({ dinheiro_inicial: modo.dinheiro }); }} texto="💰 Dinheiro em dobro" dica="Dobra estouros e bônus de fim de rodada (e o dinheiro inicial do modo)" />
@@ -193,6 +191,50 @@ export default function Desafio() {
       )}
       {resultado && <Resultados r={resultado.r} d={resultado.d} />}
     </div>
+  );
+}
+
+/* ---------- Evento de Chefão ---------- */
+function SecaoChefe({ d, setD }: { d: TDesafio; setD: (f: (x: TDesafio) => TDesafio) => void }) {
+  const dados = useChefoes();
+  const ch = d.chefe ?? { id: 'bloonarius', elite: false, tiers: 5, jogadores: 1 };
+  const muda = (p: Partial<typeof ch>) => setD((x) => {
+    const novo = { ...ch, ...p };
+    return { ...x, chefe: novo, rodada_final: p.tiers ? fimDoEventoChefe(novo.tiers) : x.rodada_final };
+  });
+  const c = dados?.chefoes.find((x) => x.id === ch.id);
+  const lista = c ? (ch.elite ? c.elite : c.normal) : [];
+  return (
+    <Secao titulo="👑 Chefão" extra={<>
+      <Botao cor="botao-azul" ativo={!ch.elite} className="!px-2 !py-1 text-xs" onClick={() => muda({ elite: false })}>Normal</Botao>
+      <Botao cor="botao-vermelho" ativo={ch.elite} className="!px-2 !py-1 text-xs" onClick={() => muda({ elite: true })}>Elite</Botao>
+    </>}>
+      <GradeChefoes escolhido={ch.id} elite={ch.elite} aoEscolher={(x) => muda({ id: x.id })} />
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        <Campo rotulo="Até qual tier">
+          <select value={ch.tiers} onChange={(e) => muda({ tiers: Number(e.target.value) })} className={estiloEntrada}>
+            {[1, 2, 3, 4, 5].map((t) => <option key={t} value={t}>Tier {t} (até a rodada {fimDoEventoChefe(t)})</option>)}
+          </select>
+        </Campo>
+        <Campo rotulo="Jogadores" dica="No cooperativo o chefe tem +20% de vida por jogador a mais">
+          <select value={ch.jogadores} onChange={(e) => muda({ jogadores: Number(e.target.value) })} className={estiloEntrada}>
+            {[1, 2, 3, 4].map((j) => <option key={j} value={j}>{j === 1 ? 'Sozinho' : `${j} jogadores (+${(j - 1) * 20}% de vida)`}</option>)}
+          </select>
+        </Campo>
+      </div>
+      {c && (
+        <div key={`${ch.id}-${ch.elite}`} className="anima-pop mt-3 rounded-xl border-2 border-black/40 bg-white/70 p-2 text-sm font-bold">
+          <p><b>{c.nome.pt}{ch.elite ? ' Elite' : ''}</b> · {c.titulo.pt}</p>
+          <div className="mt-1 flex flex-wrap gap-1.5">
+            {lista.slice(0, ch.tiers).map((t) => (
+              <span key={t.tier} className="rounded-full border-2 border-black/50 bg-purple-100 px-2 py-0.5 text-xs">Tier {t.tier} · rodada {40 + 20 * (t.tier - 1)} · ❤️ {Math.round(t.vida * (1 + (ch.jogadores - 1) * 0.2)).toLocaleString('pt-BR')}</span>
+            ))}
+          </div>
+          {lista[0]?.nao_estouram.length ? <p className="mt-1 text-red-700">Não leva dano de {lista[0].nao_estouram.join(', ')}.</p> : null}
+        </div>
+      )}
+      <p className="mt-2 text-xs font-bold text-black/60">Dinheiro inicial, vidas, dificuldade e mapa mudam a cada evento (vêm do servidor do jogo): copie da tela do evento nos campos de cima.</p>
+    </Secao>
   );
 }
 
@@ -310,7 +352,7 @@ function SecaoMK({ d, mudaMod, chimps }: { d: TDesafio; mudaMod: (p: Partial<TDe
 }
 
 /* ======================= Resultados ======================= */
-function Resultados({ r, d }: { r: Resultado; d: TDesafio }) {
+export function Resultados({ r, d }: { r: Resultado; d: TDesafio }) {
   const [sel, setSel] = useState(0);
   const [verAvisos, setVerAvisos] = useState(false);
   useEffect(() => setSel(0), [r]);
@@ -380,6 +422,7 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
   return (
     <div className="painel anima-subir p-3 sm:p-4">
       <h3 className="texto-jogo mb-2 text-2xl">{e.nome}</h3>
+      <PassoAPasso e={e} d={d} rodada={rodada} irPara={setRodada} />
 
       {/* rodadas coloridas */}
       <div className="mb-3 flex flex-wrap gap-0.5" aria-label="Rodadas">

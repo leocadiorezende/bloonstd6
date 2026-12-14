@@ -3,6 +3,7 @@ import { BALOES, PROPRIEDADES, TIPOS_DANO, balaoPorId } from '../dados';
 import type { Balao } from '../tipos';
 import { Botao, Cap, IconeTorre, ImagensCtx, arquivo, Modal, Selo, Titulo, mostra, useDificuldade, useTelaPequena } from '../componentes/ui';
 import { exigenciasCompletas, fmtCrosspath, fmtDinheiro, quemDaConta } from '../logica/torres';
+import SecaoChefoes from '../componentes/Chefoes';
 
 const CORES: Record<string, [string, string]> = {
   red: ['#ff4b3a', '#b81d12'], blue: ['#46a8ff', '#1661b3'], green: ['#7fe04b', '#3b8d16'], yellow: ['#ffe94a', '#c9a400'],
@@ -170,6 +171,8 @@ export default function Baloes() {
         <h3 className="texto-jogo mb-3 mt-6 text-2xl">Dirigíveis (classe MOAB)</h3>
         {grade(moabs)}
       </div>
+
+      <SecaoChefoes />
 
       <div className="painel mt-5 p-4">
         <h3 className="texto-jogo mb-3 text-2xl">Propriedades</h3>

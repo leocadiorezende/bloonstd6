@@ -3,8 +3,10 @@ import { celulaDe, criarPosicionador, encostam, paraPct } from '../logica/areas'
 import { deJogo, infoTorre, motivo, type InfoTorre, type Torre, type Vizinho } from '../logica/colocar';
 import { MACACOS, MAPAS, MAPAS_COM_AREAS, NUMERO_NO_JOGO, RODADAS } from '../dados';
 import type { DificuldadeMapa, Mapa } from '../tipos';
-import { Botao, DIFICULDADES, IconeTorre, Modal, Selo, Titulo, useDificuldade, useTelaPequena } from '../componentes/ui';
-import { useAreas } from '../logica/carregarAreas';
+import { Botao, DIFICULDADES, IconeTorre, Modal, NOME_CATEGORIA, Selo, Titulo, useDificuldade, useTelaPequena } from '../componentes/ui';
+import { carregarAreas, useAreas } from '../logica/carregarAreas';
+import { MODOS as MODOS_SIM, desafioPadrao, desafioParaModo, gerarEstrategias, modoPorId, type Desafio as TDesafio, type Resultado } from '../logica/simulador';
+import { Resultados } from './Desafio';
 import { fmtDinheiro } from '../logica/torres';
 import MapaVisual, { lerCelula, type Marcador, type Pegada } from '../componentes/MapaVisual';
 import GradeTorres, { nomeEscolha, type Escolha } from '../componentes/GradeTorres';
@@ -85,6 +87,7 @@ function DetalheMapa({ mapa, aoFechar }: { mapa: Mapa; aoFechar: () => void }) {
   const [escolha, setEscolha] = useState<Escolha>({ id: MACACOS[0].id, tipo: 'towers' });
   const [celula, setCelula] = useState<string | null>(null);
   const [ampliado, setAmpliado] = useState(false);
+  const [aba, setAba] = useState<'marcar' | 'estrategia'>('marcar');
   const [mira, setMira] = useState<[number, number] | null>(null); // mouse em cima do mapa (prévia)
   const [aviso, setAviso] = useState<{ texto: string; pct: [number, number]; n: number } | null>(null);
   const pequena = useTelaPequena();
@@ -166,7 +169,12 @@ function DetalheMapa({ mapa, aoFechar }: { mapa: Mapa; aoFechar: () => void }) {
       {mapa.agua_nota && <p className="mt-2 font-semibold">🌊 {mapa.agua_nota}</p>}
       {mapa.mecanica && <p className="mt-2 font-semibold">⚙️ {mapa.mecanica}</p>}
 
-      <div className="mt-4 grid gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="mt-4 flex gap-2" role="tablist">
+        <Botao cor="botao-azul" ativo={aba === 'marcar'} className="flex-1 text-sm sm:flex-none sm:text-base" onClick={() => setAba('marcar')}>✏️ Marcar posições</Botao>
+        <Botao cor="botao-verde" ativo={aba === 'estrategia'} className="flex-1 text-sm sm:flex-none sm:text-base" onClick={() => setAba('estrategia')}>🎯 Montar estratégia</Botao>
+      </div>
+      {aba === 'estrategia' && <EstrategiaNoMapa mapa={mapa} />}
+      {aba === 'marcar' && <div className="anima-subir mt-3 grid gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0">
           {pequena && (
             <div className="mb-2 flex items-center gap-2">
@@ -212,11 +220,72 @@ function DetalheMapa({ mapa, aoFechar }: { mapa: Mapa; aoFechar: () => void }) {
             ))}
           </div>
         </div>
-      </div>
+      </div>}
       {MAPAS_COM_AREAS.has(mapa.id) && <DadosDoJogo id={mapa.id} />}
       {mapa.caminho_fonte && <p className="mt-2 text-xs text-black/50">Caminho: {mapa.caminho_fonte}</p>}
       <p className="mt-1 text-xs text-black/50">Fontes: {mapa.fontes.join(' · ')}</p>
     </Modal>
+  );
+}
+
+/* ---------- Montar estratégia neste mapa, escolhendo o modo ---------- */
+const MODOS_MAPA = MODOS_SIM.filter((m) => m.id !== 'desafio' && m.id !== 'chefe'); // chefão: no Desafio do Dia (tem mais opções)
+function EstrategiaNoMapa({ mapa }: { mapa: Mapa }) {
+  const { setDif } = useDificuldade();
+  const [modoId, setModoId] = useState('medium-standard');
+  const [mk, setMk] = useState<'todos' | 'nenhum'>('todos');
+  const [calc, setCalc] = useState(false);
+  const [res, setRes] = useState<{ r: Resultado; d: TDesafio } | null>(null);
+  const modo = modoPorId(modoId);
+  const montar = () => {
+    if (modo.indisponivel) return;
+    setCalc(true);
+    const base = desafioPadrao();
+    const d = desafioParaModo({ ...base, mapa: mapa.id, modificadores: { ...base.modificadores, monkey_knowledge: mk } }, modoId);
+    setDif(d.dificuldade);
+    carregarAreas(mapa.id).then((areas) => setTimeout(() => { setRes({ r: gerarEstrategias(d, areas), d }); setCalc(false); }, 30));
+  };
+  const porDif = (['easy', 'medium', 'hard', 'impoppable'] as const).map((dif) => ({ dif, modos: MODOS_MAPA.filter((m) => m.dif === dif) })).filter((g) => g.modos.length);
+  const NOME_DIF_JOGO = { easy: 'Fácil', medium: 'Médio', hard: 'Difícil', impoppable: 'Inestourável' } as const;
+  return (
+    <div className="anima-subir mt-3">
+      <div className="painel p-3">
+        <p className="texto-jogo mb-2 text-xl">Escolha o modo</p>
+        <div className="space-y-2">
+          {porDif.map((g) => (
+            <div key={g.dif} className="flex flex-wrap items-center gap-1.5">
+              <span className="w-24 shrink-0 text-xs font-black uppercase text-black/60">{NOME_DIF_JOGO[g.dif]}</span>
+              {g.modos.map((m) => (
+                <button key={m.id} type="button" onClick={() => { setModoId(m.id); setRes(null); }} aria-pressed={modoId === m.id}
+                  className={`rounded-full border-2 border-black px-2.5 py-0.5 text-xs font-extrabold transition-transform duration-200 ease-[cubic-bezier(.3,1.8,.5,1)] active:scale-90 ${modoId === m.id ? 'scale-105 bg-yellow-300 shadow-[0_3px_0_#000]' : m.indisponivel ? 'bg-white/50 text-black/50' : 'bg-white/85'}`}>
+                  {m.nome_pt ?? m.nome}{m.indisponivel ? ' 🚫' : ''}
+                </button>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div key={modoId} className="anima-pop mt-3 rounded-xl border-2 border-black/40 bg-white/70 p-2 text-sm font-bold">
+          <p><b>{modo.nome}</b>: rodadas {modo.ini} a {modo.fim} · {fmtDinheiro(modo.dinheiro)} no começo · {modo.vidas} vida{modo.vidas === 1 ? '' : 's'}{modo.categorias ? ` · só macacos ${modo.categorias.map((c) => NOME_CATEGORIA[c]).join(', ')}` : ''}</p>
+          {modo.nota && <p className="mt-1 text-amber-800">ℹ {modo.nota}</p>}
+          {modo.indisponivel && <p className="mt-1 text-red-700">⛔ {modo.indisponivel}</p>}
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          {!modo.chimps && (
+            <label className="flex items-center gap-2 text-sm font-extrabold">
+              <input type="checkbox" checked={mk === 'todos'} onChange={(e) => setMk(e.target.checked ? 'todos' : 'nenhum')} className="h-4 w-4 accent-green-600" />
+              Tenho todo o Conhecimento Símio
+            </label>
+          )}
+          <span className="text-xs font-bold text-black/60">Usa todos os macacos e heróis que o modo deixa. Pra limitar (tier, quantidade, heróis) ou pra Evento de Chefão, use o Desafio do Dia.</span>
+        </div>
+        <div className="mt-3 flex justify-center">
+          <button type="button" onClick={montar} disabled={calc || !!modo.indisponivel} className="botao-jogo botao-verde w-full max-w-sm px-6 py-2 text-xl disabled:opacity-60">
+            {calc ? <><span className="anima-girar">🎯</span> Montando o plano...</> : '▶ Montar o plano'}
+          </button>
+        </div>
+      </div>
+      {res && <div className="mt-3"><Resultados r={res.r} d={res.d} /></div>}
+    </div>
   );
 }
 

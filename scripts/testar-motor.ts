@@ -3,8 +3,9 @@
 import fs from 'node:fs';
 import { MACACOS, RODADAS, mapaPorId } from '../src/dados';
 import * as dados from '../src/dados';
-import { desafioDeTeste, desafioPadrao, gerarEstrategias, modoPorId, type Desafio } from '../src/logica/simulador';
-import type { AreasMapa } from '../src/tipos';
+import { desafioDeTeste, desafioPadrao, desafioParaModo, gerarEstrategias, modoPorId, type Desafio } from '../src/logica/simulador';
+import type { AreasMapa, ArquivoChefes } from '../src/tipos';
+const CHEFES = JSON.parse(fs.readFileSync('data/chefoes.json', 'utf8')) as ArquivoChefes;
 
 const areas = (id: string): AreasMapa | null => {
   const f = `data/areas/${id}.json`;
@@ -68,3 +69,22 @@ rodar('CHIMPS 6-100 em Toras', { ...desafioPadrao(), mapa: 'logs', modo: 'chimps
 rodar('Ravina 1-80 (Difícil)', { ...desafioPadrao(), mapa: 'ravine', modo: 'hard-standard', dificuldade: 'hard', rodada_inicial: 1, rodada_final: 80, vidas: 100 });
 rodar('ABR 3-80 no Campo dos Símios', { ...desafioPadrao(), modo: 'abr', dificuldade: 'hard', rodada_inicial: 3, rodada_final: 80, vidas: 100 });
 console.log('mapa padrão existe:', !!mapaPorId('monkey-meadow'));
+
+// 6) Evento de Chefão
+function chefe(nome: string, id: string, elite: boolean, tiers: number, mapa = 'monkey-meadow') {
+  const d = desafioParaModo({ ...desafioPadrao(), mapa, chefe: { id, elite, tiers, jogadores: 1 } }, 'chefe');
+  const t = Date.now();
+  const r = gerarEstrategias(d, areas(d.mapa), CHEFES);
+  if (r.erro) { console.log(`❌ ${nome}: ${r.erro}`); return; }
+  const e = r.estrategias[0];
+  const comChefe = e.rodadas.filter((x) => x.rodada >= 40);
+  console.log(`• ${nome}: rodadas ${d.rodada_inicial}-${d.rodada_final} · ${e.vermelhas} vermelhas, ${e.amarelas} amarelas · ${e.nome} · ${e.torres.length} torres · gasta $${e.gastoTotal} · ${Date.now() - t} ms`);
+  console.log('   ' + r.avisos.filter((a) => /tier 1 na rodada/.test(a)).map((a) => a.slice(0, 260)).join(''));
+  const ruim = comChefe.find((x) => x.motivos.some((m) => /tier/.test(m)));
+  if (ruim) console.log(`   1ª rodada com chefão apertado: ${ruim.rodada}: ${ruim.motivos.find((m) => /tier/.test(m))}`);
+}
+chefe('Bloonarius normal 5 tiers', 'bloonarius', false, 5);
+chefe('Bloonarius Elite 2 tiers', 'bloonarius', true, 2);
+chefe('Dreadbloon normal 3 tiers', 'dreadbloon', false, 3);
+chefe('Lych normal 2 tiers', 'lych', false, 2);
+chefe('Blastapopoulos normal 1 tier', 'blastapopoulos', false, 1);

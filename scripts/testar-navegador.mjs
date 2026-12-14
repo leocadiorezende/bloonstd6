@@ -139,6 +139,54 @@ if (roteiro.includes('colocar')) {
   await passo('marcações salvas', () => js(`localStorage.getItem('btd6:marcacoes:monkey-meadow')`));
   await passo('fechar', () => clicarTexto('button[aria-label="Fechar"]', 'X'));
 }
+if (roteiro.includes('estrategia')) {
+  // montar estratégia no mapa escolhendo o modo, com o passo a passo por fase
+  await passo('aba mapas', () => clicarTexto('nav button', 'Mapas'));
+  await passo('abrir Campo dos Símios', () => clicarTexto('button', 'Campo dos Símios'));
+  await sleep(800);
+  await passo('aba Montar estratégia', () => clicarTexto('.fundo-modal button', 'Montar estratégia'));
+  for (const modo of ['Apenas Macacos Mágicos', 'CHIMPS', 'Reverso', 'Estouralipse']) {
+    await passo(`modo ${modo}`, () => js(`(() => { const b = [...document.querySelectorAll('.fundo-modal button[aria-pressed]')].find(b => b.textContent.startsWith(${JSON.stringify(modo)})); if (!b) return false; b.click(); return true; })()`));
+    await sleep(300);
+    await passo('resumo do modo', () => js(`[...document.querySelectorAll('.fundo-modal .anima-pop p')].map(p => p.textContent).join(' | ').slice(0, 160)`));
+    const pode = await js(`!document.querySelector('.fundo-modal button.botao-verde.w-full')?.disabled`);
+    if (!pode) { passos.push(`  (${modo} indisponível, como esperado)`); continue; }
+    await passo('montar', () => clicarTexto('.fundo-modal button', 'Montar o plano'));
+    await sleep(modo === 'CHIMPS' ? 6000 : 4000);
+    await passo('estratégias', () => js(`[...document.querySelectorAll('.fundo-modal button .texto-jogo')].map(e=>e.textContent).filter(t=>/^\\dº/.test(t))`));
+    await passo('fases', () => js(`[...document.querySelectorAll('.fundo-modal [role="tablist"][aria-label="Fases"] button')].map(b => b.textContent).join(' | ')`));
+    await passo('macacos usados (categorias)', () => js(`[...new Set([...document.querySelectorAll('.fundo-modal .painel-madeira ol li')].map(li => li.querySelector('.font-extrabold')?.textContent.replace(/^(Coloque|Compre)\\s+/, '').split(/ #| em | no /)[0]))].slice(0, 8)`));
+    await passo('primeiro passo', () => js(`(() => { const li = document.querySelector('.fundo-modal .painel-madeira ol li'); return li ? li.innerText.replace(/\\n+/g, ' / ').slice(0, 420) : null; })()`));
+    await foto(`16-estrategia-${modo.replace(/\W+/g, '_')}.png`);
+  }
+  await passo('fechar', () => clicarTexto('button[aria-label="Fechar"]', 'X'));
+}
+if (roteiro.includes('chefe')) {
+  // chefões: ficha na tela Balões e Evento de Chefão no Desafio do Dia
+  await passo('aba balões', () => clicarTexto('nav button', 'Balões'));
+  await sleep(1200);
+  await passo('cartões de chefão', () => js(`[...document.querySelectorAll('main .card-torre')].map(b => b.textContent.split('❤')[0]).join(', ')`));
+  await passo('imagens dos chefões', () => js(`[...document.querySelectorAll('main img[src*="img/bosses/"]')].filter(i => i.complete && i.naturalWidth > 0).length`));
+  await passo('abrir Lych', () => clicarTexto('main .card-torre', 'Lych'));
+  await sleep(600);
+  await passo('tier 3 Elite', async () => { await clicarTexto('.fundo-modal button', 'Elite'); await sleep(200); await js(`[...document.querySelectorAll('.fundo-modal button')].find(b => b.textContent === '3')?.click()`); await sleep(300); return js(`[...document.querySelectorAll('.fundo-modal .painel-madeira')].map(p => p.innerText.replace(/\\n/g, ' ')).join(' | ')`); });
+  await foto('17-chefe-lych.png');
+  await passo('fechar', () => clicarTexto('button[aria-label="Fechar"]', 'X'));
+  await passo('aba desafio', () => clicarTexto('nav button', 'Desafio do Dia'));
+  await passo('modo Evento de Chefão', () => js(`(() => { const s = [...document.querySelectorAll('select')].find(s => [...s.options].some(o => o.value === 'chefe')); const set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set; set.call(s, 'chefe'); s.dispatchEvent(new Event('change', { bubbles: true })); return s.value; })()`));
+  await sleep(1200);
+  await passo('escolher Dreadbloon', () => clicarTexto('.card-torre', 'Dreadbloon'));
+  await passo('até o tier 2', () => js(`(() => { const s = [...document.querySelectorAll('select')].find(s => [...s.options].some(o => o.textContent.startsWith('Tier 2 '))); const set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set; set.call(s, '2'); s.dispatchEvent(new Event('change', { bubbles: true })); return s.value; })()`));
+  await passo('resumo do chefão', () => js(`[...document.querySelectorAll('section .anima-pop')].map(e => e.innerText).find(t => t.includes('Dreadbloon'))?.replace(/\\n/g, ' ')`));
+  await passo('rodada final', () => js(`[...document.querySelectorAll('input[type=number]')][1]?.value`));
+  await passo('gerar', () => clicarTexto('button', 'Gerar estratégias'));
+  await sleep(6000);
+  await passo('estratégias', () => js(`[...document.querySelectorAll('button .texto-jogo')].map(e=>e.textContent).filter(t=>/^\\dº/.test(t))`));
+  await passo('avisos do chefão', () => js(`[...document.querySelectorAll('p')].map(p => p.textContent).filter(t => /Dreadbloon/.test(t)).map(t => t.slice(0, 220))`));
+  await passo('fases', () => js(`[...document.querySelectorAll('[role="tablist"][aria-label="Fases"] button')].map(b => b.textContent).join(' | ')`));
+  await passo('rodada 40 na tabela', () => js(`[...document.querySelectorAll('tbody tr')].find(tr => tr.firstElementChild.textContent === '40')?.lastElementChild.textContent.slice(0, 240)`));
+  await foto('18-desafio-chefe.png');
+}
 if (roteiro.includes('areas')) {
   // mapas com as áreas do jogo: abre cada um com a camada "onde pode colocar macaco"
   await passo('aba mapas', () => clicarTexto('nav button', 'Mapas'));

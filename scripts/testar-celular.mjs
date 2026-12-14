@@ -119,6 +119,22 @@ if (quer('mapas')) {
   await js(`document.querySelector('.fundo-modal').scrollTo(0, 2000)`); await sleep(400); await foto('07d-mapa-rolado.jpg');
   await clicarTexto('button[aria-label="Fechar"]', 'X');
 }
+if (so.includes('estrategia')) {
+  await aba('Mapas');
+  await clicarTexto('main button', 'Campo dos Símios'); await sleep(1200);
+  await clicarTexto('.fundo-modal button', 'Montar estratégia'); await sleep(400);
+  await js(`[...document.querySelectorAll('.fundo-modal button[aria-pressed]')].find(b => b.textContent.startsWith('CHIMPS'))?.click()`); await sleep(300);
+  await clicarTexto('.fundo-modal button', 'Montar o plano'); await sleep(7000);
+  await vazando('estratégia no mapa'); await foto('11-estrategia.jpg', true);
+}
+if (so.includes('chefe')) {
+  await aba('Balões'); await sleep(800);
+  await clicarTexto('main .card-torre', 'Dreadbloon'); await sleep(800); await vazando('ficha do chefão'); await foto('12-chefe.jpg', true);
+  await clicarTexto('button[aria-label="Fechar"]', 'X'); await sleep(300);
+  await aba('Desafio');
+  await js(`(() => { const s = [...document.querySelectorAll('select')].find(s => [...s.options].some(o => o.value === 'chefe')); const set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set; set.call(s, 'chefe'); s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await sleep(1500); await vazando('desafio chefão'); await foto('13-desafio-chefe.jpg', true);
+}
 if (quer('desafio')) {
   await aba('Desafio'); await foto('08-desafio.jpg', true); await vazando('desafio');
   await clicarTexto('button', 'Desafio de teste'); await sleep(300);

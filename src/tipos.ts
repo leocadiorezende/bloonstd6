@@ -233,3 +233,32 @@ export interface PontoMK extends ComVerificar {
   adicionado_em: string | null;
   simulador: EfeitoMK | EfeitoMK[] | null;
 }
+
+/* ---------- Chefões (data/chefoes.json, arquivos do jogo) ---------- */
+export interface SoltoChefe {
+  balao?: string; props?: string[]; // balão normal do site (red, ceramic...)
+  lacaio?: string; vida?: number; moab?: boolean; // lacaio do chefe (alma do Lych, rocha do Dreadbloon...)
+  qtd: number;
+  vezes?: number; por_pct?: number; a_cada_s?: number; // uma vez / a cada 1% de vida perdida / de tempos em tempos
+  origem: string;
+}
+export interface TierChefe {
+  tier: number; vida: number; velocidade: number; velocidade_x_vermelho: number; raio: number;
+  camo: boolean; fortificado: boolean; exige: Cap[]; propriedades: string[]; nao_estouram: string[];
+  invulneravel_de_inicio: boolean; pausa_s: number; armadura: number; cura: { pct: number; a_cada_s: number } | null;
+  soltos: SoltoChefe[]; incertos: string[];
+  caveiras: { pct: number; textos: string[] }[];
+  habilidades: { quando: string; textos: string[] }[];
+  passivos: string[];
+}
+export interface Chefe {
+  id: string; id_jogo: string; ordem: number; nome: Nome; titulo: Nome; descricao: Nome;
+  normal: TierChefe[]; elite: TierChefe[];
+  diferencas_elite: { tier: number; muda: unknown[] }[];
+  lacaios: { id_jogo: string; vida: number; velocidade_x_vermelho: number }[];
+}
+export interface ArquivoChefes {
+  versao_jogo: string; fonte: string;
+  regras: { texto: { pt: string; en: string }; resumo: string; rodada_primeiro_tier: number; rodadas_entre_tiers: number; rodadas_pra_derrotar: number; vida_coop_por_jogador_pct: number; fonte_rodadas: string };
+  chefoes: Chefe[];
+}

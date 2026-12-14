@@ -547,3 +547,103 @@ export function aplicarConhecimentoJogo(arquivo) {
   arquivo.fonte = FONTE_CONHECIMENTO;
   return resumo;
 }
+
+// ---------- Chefões (Parte 6: BloonsTD6-mapas/dados-chefoes.json) ----------
+const ARQ_CHEFOES = 'BloonsTD6-mapas/dados-chefoes.json';
+export const CHEFOES_JOGO = fs.existsSync(ARQ_CHEFOES) ? JSON.parse(fs.readFileSync(ARQ_CHEFOES, 'utf8')) : null;
+export const FONTE_CHEFOES = `${ARQ_CHEFOES} (arquivos do jogo, versão ${CHEFOES_JOGO?.versao_jogo ?? '?'})`;
+
+const BASES_BALAO = ['Red', 'Blue', 'Green', 'Yellow', 'Pink', 'Black', 'White', 'Purple', 'Lead', 'Zebra', 'Rainbow', 'Ceramic', 'Moab', 'Bfb', 'Zomg', 'Ddt', 'Bad'];
+/** "CeramicFortified" → { id: 'ceramic', props: ['fortified'] }; lacaio do chefe (MiniLych3, Tombstone1...) → null. */
+function balaoDoTipo(tipo) {
+  const base = BASES_BALAO.find((b) => tipo.startsWith(b));
+  if (!base) return null;
+  const resto = tipo.slice(base.length);
+  const props = ['Regrow', 'Fortified', 'Camo'].filter((p) => resto.includes(p)).map((p) => p.toLowerCase());
+  if (resto.replace(/Regrow|Fortified|Camo/g, '') !== '') return null;
+  return { id: base.toLowerCase(), props: props.sort((a, b) => ORDEM_PROPS.indexOf(a) - ORDEM_PROPS.indexOf(b)) };
+}
+const PROP_CAP = { chumbo: 'lead', roxo: 'purple', preto: 'black', branco: 'white', congelado: 'frozen' };
+
+/** Um tier do chefe no formato do site: números pra conta + textos pra tela. */
+function tierDoChefe(t, lacaios) {
+  const lacaio = (id) => lacaios.find((l) => l.id_jogo === id);
+  const soltos = [];
+  const incertos = [];
+  let pausa = 0, armadura = 0;
+  let cura = null;
+  const solto = (a, vezes, origem) => {
+    const v = a.valores || {};
+    const tipo = v.bloonType;
+    if (!tipo) return;
+    const qtd = v.spawnCount ?? v.initialSpawnPackSize ?? null;
+    if (!qtd) { incertos.push(`${origem}: ${a.texto} (o arquivo não diz quantos)`); return; }
+    const b = balaoDoTipo(tipo);
+    const l = b ? null : lacaio(tipo);
+    if (!b && !l) { incertos.push(`${origem}: ${a.texto} (balão sem ficha)`); return; }
+    soltos.push({
+      ...(b ? { balao: b.id, props: b.props } : { lacaio: tipo, vida: l.vida, moab: (l.tags || []).includes('Moabs') }),
+      qtd, ...vezes, origem,
+    });
+    if (a.acao === 'SpawnBloonsUntilArmourBreaks') incertos.push(`${origem}: depois dos ${qtd} primeiros, solta mais 1 a cada ${v.timeBetweenSpawns} s até a armadura quebrar (não entra na conta)`);
+  };
+  for (const c of t.caveiras.lista) {
+    for (const a of c.acoes) {
+      pausa += a.valores?.pauseMovementDuration ?? 0;
+      if (a.acao === 'GenerateArmour') armadura += a.valores?.amount ?? 0;
+      if (a.acao === 'GenerateShield') armadura += a.valores?.amount ?? 0;
+      solto(a, { vezes: 1 }, `caveira de ${c.porcentagem_da_vida}%`);
+    }
+  }
+  for (const h of t.habilidades) {
+    const q = h.quando;
+    const porPct = /a cada 1% de vida|provavelmente a cada 1%/.test(q);
+    const aCada = Number(q.match(/a cada ([\d.]+) s/)?.[1]) || null;
+    const umaVez = /^quando /.test(q);
+    for (const a of h.acoes) {
+      if (umaVez) pausa += a.valores?.pauseMovementDuration ?? 0;
+      if (a.acao === 'HealSelf' && aCada && a.valores?.healPercent) cura = { pct: a.valores.healPercent * 100, a_cada_s: aCada };
+      if (!a.valores?.bloonType) continue;
+      if (porPct) solto(a, { por_pct: 1 }, q);
+      else if (aCada) solto(a, { a_cada_s: aCada }, q);
+      else if (umaVez) solto(a, { vezes: 1 }, q);
+      else incertos.push(`${q}: ${a.texto} (não sei quantas vezes acontece: não entra na conta)`);
+    }
+  }
+  return {
+    tier: t.tier, vida: t.vida, velocidade: t.velocidade, velocidade_x_vermelho: t.velocidade_x_vermelho, raio: t.raio,
+    camo: !!t.camo, fortificado: !!t.fortificado,
+    exige: ['moab', ...(t.camo ? ['camo'] : []), ...t.propriedades.map((p) => PROP_CAP[p]).filter(Boolean)],
+    propriedades: t.propriedades, nao_estouram: t.tipos_de_dano_que_nao_estouram,
+    invulneravel_de_inicio: !!t.invulneravel_de_inicio,
+    pausa_s: Math.round(pausa * 100) / 100, armadura, cura,
+    soltos, incertos,
+    caveiras: t.caveiras.lista.map((c) => ({ pct: c.porcentagem_da_vida, textos: c.acoes.map((a) => a.texto) })),
+    habilidades: t.habilidades.map((h) => ({ quando: h.quando, textos: h.acoes.map((a) => a.texto) })),
+    passivos: (t.passivos || []).map((p) => p.texto),
+  };
+}
+
+/** data/chefoes.json: os 7 chefões, normal e Elite, tiers 1 a 5, e as regras do evento. */
+export function montarChefoes() {
+  if (!CHEFOES_JOGO) return null;
+  const ev = CHEFOES_JOGO.regras_do_evento;
+  return {
+    _sobre: 'Chefões (Boss Bloons) dos arquivos do jogo: vida (solo), velocidade (vermelho = 25 por segundo), caveiras, habilidades e lacaios de cada tier, normal e Elite. "soltos" = balões e lacaios que ele solta (vezes = uma vez; por_pct = a cada 1% de vida perdida; a_cada_s = de tempos em tempos), usados na conta do Desafio. "incertos" = o que o arquivo não deixa contar. Rodada de cada tier, dinheiro, vidas e mapa do evento NÃO estão nos arquivos (vêm do servidor): o site usa o wiki (tier 1 na rodada 40, depois a cada 20). Gerado por scripts/aplicar-chefoes.mjs.',
+    versao_jogo: CHEFOES_JOGO.versao_jogo,
+    fonte: FONTE_CHEFOES,
+    regras: {
+      texto: ev.texto_oficial, resumo: ev.texto_oficial.resumo,
+      rodada_primeiro_tier: 40, rodadas_entre_tiers: 20, rodadas_pra_derrotar: 20, vida_coop_por_jogador_pct: 20,
+      fonte_rodadas: 'Bloons Wiki (não está nos arquivos do jogo)',
+    },
+    chefoes: CHEFOES_JOGO.chefoes.map((c) => ({
+      // nome PT do jogo às vezes vem em minúscula ("cascavel-diamante"): só a primeira letra vira maiúscula
+      id: c.id.toLowerCase(), id_jogo: c.id, ordem: c.ordem_no_jogo, nome: { ...c.nome, pt: c.nome.pt.charAt(0).toUpperCase() + c.nome.pt.slice(1) }, titulo: c.titulo, descricao: c.descricao,
+      normal: c.normal.map((t) => tierDoChefe(t, c.lacaios || [])),
+      elite: c.elite.map((t) => tierDoChefe(t, c.lacaios || [])),
+      diferencas_elite: c.diferencas_elite,
+      lacaios: (c.lacaios || []).filter((l) => l.vida < 1e8).map((l) => ({ id_jogo: l.id_jogo, vida: l.vida, velocidade_x_vermelho: l.velocidade_x_vermelho })),
+    })),
+  };
+}
