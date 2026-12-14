@@ -71,3 +71,7 @@ Versão do jogo: 58.2.12456 (Steam). Tudo sai dos arquivos do jogo, sem abrir o 
 
 ## Parte 5 — Conhecimento Símio e poderes (dados-conhecimento.json)
 - conhecimento.py (cópia no kit; usa o macacos.py pro formato das torres dos poderes): 145 conhecimentos de Knowledge/*/ (zip 2) com árvore, ordem, pontos necessários, pré-requisitos, efeitos (modificadores internos e valores) e textos PT/EN (chave <id> e <id>Description); 28 poderes de Powers/ (zip 1) com preço, quantidade, comportamentos e a torre (quando o poder coloca algo no mapa). Textos dos poderes: <id> e "<id> Description".
+
+## Parte 6 — chefões (dados-chefoes.json)
+- chefoes.py (cópia no kit, pasta de trabalho /home/claude/b): lista dos chefões em Bosses/ (zip 2; LocsKey = chave dos textos: <id>, <id>TagLine, <id>TagLine2, <id>InfoPanelDescription), fichas em Bloons/<Chefe>/<Chefe>N.json e <Chefe>EliteN.json (zip 1). Gatilhos (HealthPercentTrigger = caveiras, TimeTrigger, DamageTakenTrigger, LychBossSuperScript, DiamondbackBehavior...) apontam pra ações pelo actionId; o programa resolve isso e escreve cada ação em português com os números.
+- Não estão nos arquivos: rodadas de cada tier, dinheiro inicial, vidas e recompensas do evento (vêm do servidor). O texto oficial BossInfoPanelDescription dá as regras gerais (5 tiers, 20 rodadas por tier).

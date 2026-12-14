@@ -3,7 +3,7 @@ COMO EXTRAIR TUDO DE NOVO QUANDO O BLOONS TD 6 ATUALIZAR
 Versão usada da última vez: 58.2.12456 (Steam, dezembro de 2026).
 Arquivos que saem no fim (pasta BloonsTD6-mapas do repositório, branch etapa-2-macacos-baloes):
   dados-gerais.json, dados-mapas.json + anotacoes.txt + NN-slug__3-areas.jpg, dados-macacos.json,
-  dados-macacos-extra.json, dados-rodadas.json, dados-conhecimento.json.
+  dados-macacos-extra.json, dados-rodadas.json, dados-conhecimento.json, dados-chefoes.json.
 NUNCA subir no GitHub os zips com os dados crus do jogo (arquivo 1.zip e arquivo 2.zip) nem os .bundle do jogo.
 
 Este passo a passo foi pensado pra quem vai rodar os programas (o Leo com ajuda de um assistente, ou o próprio assistente).
@@ -145,6 +145,11 @@ PARTE D — RODAR, NESTA ORDEM
 8) PARTE 5 — dados-conhecimento.json (dentro de /home/claude/m)
      python3 conhecimento.py dados-conhecimento.json  -> copiar pro repo
 
+9) PARTE 6 — dados-chefoes.json (dentro de /home/claude/b)
+     python3 chefoes.py dados-chefoes.json  -> copiar pro repo
+     Chefão novo aparece sozinho (vem da pasta Bosses do zip 2). Ação de tipo novo sai com o nome interno + valores:
+     escrever o texto dela na função acao_txt do chefoes.py.
+
 
 ----------------------------------------------------------
 PARTE E — COMO CONFERIR SE DEU CERTO
@@ -152,7 +157,7 @@ PARTE E — COMO CONFERIR SE DEU CERTO
 1) Todos os JSON abrem sem erro e têm "versao_jogo" com a versão nova e "como_ler".
 2) Contagens da versão 58.2 (se mudar, é porque o jogo mudou; ver o que entrou ou saiu):
      dados-mapas.json: 89 mapas | dados-macacos.json: 27 macacos e 19 heróis | dados-rodadas.json: 140 normais e 140 ABR
-     dados-conhecimento.json: 145 conhecimentos e 28 poderes
+     dados-conhecimento.json: 145 conhecimentos e 28 poderes | dados-chefoes.json: 7 chefões, 5 tiers normal e 5 Elite cada
 3) Mapas: rodar o script do site numa cópia do repo:
      cp -r /home/claude/bloonstd6 /tmp/teste && cd /tmp/teste && node scripts/montar-areas-mapas.mjs
    Todos os mapas têm que ser reconhecidos. Olhar as imagens __3-areas (a pista tem que bater com a foto).
@@ -215,3 +220,5 @@ Parte 4 (rodadas)
   rodadas.py ..... dados-rodadas.json
 Parte 5
   conhecimento.py  dados-conhecimento.json (Conhecimento Símio + poderes)
+Parte 6
+  chefoes.py ..... dados-chefoes.json (chefões: fichas por tier, caveiras, habilidades, Elite)
