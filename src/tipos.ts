@@ -240,8 +240,13 @@ export interface BuffForca {
   h?: 1; // vem de habilidade
   brew?: PocaoForca;
 }
-export interface EntradaForca { l: LinhaForca[]; b?: BuffForca[] }
-export interface ArquivoForca { versao_jogo: string; macacos: Record<string, Record<string, EntradaForca>>; herois: Record<string, Record<string, EntradaForca>> }
+export interface EntradaForca { l: LinhaForca[]; b?: BuffForca[]; alcance?: number }
+/** Regras de grau do Paragon (paragonDegreeData.json do jogo). */
+export interface GrausParagon {
+  powerDegreeRequirements: number[]; maxPowerFromMoneySpent: number; moneySpentOverX: number; maxPowerFromTier5Count: number; tier5TowersMultByX: number;
+  attackCooldownReductionX: number; piercePercentPerDegree: number; pierceIncreasePerDegree: number; damagePercentPerDegree: number; damageIncreaseForDegrees: number;
+}
+export interface ArquivoForca { versao_jogo: string; macacos: Record<string, Record<string, EntradaForca>>; herois: Record<string, Record<string, EntradaForca>>; paragon_graus?: GrausParagon }
 
 export type EfeitoMK =
   | { tipo: 'dinheiro_inicial'; valor: number }

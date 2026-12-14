@@ -357,7 +357,7 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
   const linha = e.rodadas.find((x) => x.rodada === rodada);
   const acoesAte = e.acoes.filter((a) => a.rodada <= rodada);
   // como cada macaco está NESTA rodada (upgrades comprados até aqui), pra aparência, alcance e buffs da Vila
-  const naRodada = e.torres.filter((t) => t.desde <= rodada).map((t) => ({ ...t, cp: ([...acoesAte].reverse().find((a) => a.torre === t.idx && a.cpDepois)?.cpDepois ?? [0, 0, 0]) as Crosspath }));
+  const naRodada = e.torres.filter((t) => t.desde <= rodada && (t.ate ?? Infinity) >= rodada).map((t) => (t.paragon ? t : { ...t, cp: ([...acoesAte].reverse().find((a) => a.torre === t.idx && a.cpDepois)?.cpDepois ?? [0, 0, 0]) as Crosspath }));
   const marcadores: Marcador[] = naRodada
     .filter((t) => t.celula)
     .map((t) => {
@@ -365,12 +365,12 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
       const nome = nomeTorre(t.tipo, t.id);
       return {
         celula: t.celula!, pct: t.pos ? paraPct(t.pos[0], t.pos[1]) : undefined, macacoId: t.id, tipo: t.tipo === 'heroi' ? 'heroes' : 'towers',
-        rotulo: t.tipo === 'heroi' ? `herói nv ${linha?.nivelHeroi ?? 1}` : `#${t.idx} ${t.cp.join('-')}`, destaque: e.acoes.some((a) => a.rodada === rodada && a.torre === t.idx),
-        cp: t.tipo === 'heroi' ? undefined : t.cp, alcance, nome: `#${t.idx} ${nome}`, chao: tamanhoNoChao(t),
+        rotulo: t.tipo === 'heroi' ? `herói nv ${linha?.nivelHeroi ?? 1}` : t.paragon ? `#${t.idx} Paragon g${t.paragon}` : `#${t.idx} ${t.cp.join('-')}`, destaque: e.acoes.some((a) => a.rodada === rodada && a.torre === t.idx),
+        cp: t.tipo === 'heroi' || t.paragon ? undefined : t.cp, alcance, nome: `#${t.idx} ${nome}`, chao: tamanhoNoChao(t),
         info: [...(buffs.length ? buffs.map((b) => '✨ ' + b) : ['Sem buff de Vila.']), ...(t.mira ? [`🎯 Mira: ${t.mira}`] : [])],
       };
     });
-  const semCelula = e.torres.filter((t) => t.desde <= rodada && !t.celula);
+  const semCelula = e.torres.filter((t) => t.desde <= rodada && (t.ate ?? Infinity) >= rodada && !t.celula);
   const acoesDaRodada = e.acoes.filter((a) => a.rodada === rodada);
   const porRodada = useMemo(() => {
     const m = new Map<number, typeof e.acoes>();
@@ -500,6 +500,7 @@ function CartaoRodada({ l, aoVazar }: { l: RodadaSim; aoVazar?: () => void }) {
 function LinhaAcao({ a, claro = false }: { a: Estrategia['acoes'][number]; claro?: boolean }) {
   const nome = nomeTorre(a.tipo === 'heroi' ? 'heroi' : 'macaco', a.id);
   const texto = a.tipo === 'remover' ? `Remover o obstáculo ${a.posicao}`
+    : a.tipo === 'paragon' ? `Comprar o Paragon ${a.nomeUpgrade} (grau ${a.tier}): vira o ${nome} #${a.torre}`
     : a.tipo === 'colocar' ? `Colocar ${nome} #${a.torre} em ${a.posicao}`
     : a.tipo === 'heroi' ? `Colocar o herói ${nome} em ${a.posicao}`
       : `Comprar ${a.nomeUpgrade} no ${nome} #${a.torre} → ${a.cpDepois!.join('-')}`;

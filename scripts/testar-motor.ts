@@ -215,3 +215,18 @@ function obstaculos(nome: string, d: Desafio) {
   const ch = gerarEstrategias({ ...desafioParaModo(desafioPadrao(), 'chimps'), mapa: 'logs' }, areas('logs'));
   ok(ch.estrategias.every((x) => !x.torres.some((t) => t.id === 'banana-farm')), 'CHIMPS: nenhuma fazenda');
 }
+
+// 13) Paragon: com dinheiro e tempo, a estratégia junta os três tier 5 e compra o Paragon (grau pelo dinheiro gasto)
+{
+  const d: Desafio = { ...desafioPadrao(), modo: 'hard-standard', dificuldade: 'hard', rodada_final: 140, vidas: 100, dinheiro_inicial: 650, modificadores: { ...desafioPadrao().modificadores, dinheiro_dobro: false } };
+  const r = gerarEstrategias(d, areas('monkey-meadow'));
+  const p = r.estrategias.flatMap((e) => e.acoes.filter((a) => a.tipo === 'paragon'));
+  console.log(`• Campo Difícil 1-140: Paragons ${p.map((a) => `r${a.rodada} ${a.nomeUpgrade} grau ${a.tier}`).join(', ') || 'nenhum'}`);
+  ok(p.length > 0 && p.every((a) => (a.tier ?? 0) >= 1 && (a.tier ?? 0) <= 100), 'compra Paragon com grau entre 1 e 100');
+  const e = r.estrategias.find((x) => x.acoes.some((a) => a.tipo === 'paragon'));
+  if (e) {
+    const a = e.acoes.find((x) => x.tipo === 'paragon')!;
+    const sac = e.torres.filter((t) => t.id === a.id && !t.paragon && t.desde <= a.rodada);
+    ok(sac.every((t) => t.ate === a.rodada - 1), `macacos sacrificados saem do mapa na rodada do Paragon (${sac.map((t) => `#${t.idx} até ${t.ate}`).join(', ')})`);
+  }
+}

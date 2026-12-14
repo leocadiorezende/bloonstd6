@@ -30,7 +30,10 @@ export function somarForca(a: Forca, b: Forca): Forca {
  */
 export interface Janela { len: number; n: number; c: number; m: number[] }
 /** Um balão inteiro (com os filhos): cada camada com o tipo, o grupo de MOABs, o tempo de pista dela e a vida. */
-export type Arvore = { cls: 'n' | 'c' | 'm'; k: number; T: number; hp: number }[];
+export type Arvore = { cls: 'n' | 'c' | 'm'; k: number; T: number; hp: number }[] & {
+  /** Regenerador: camadas que ele recupera por segundo (jogo: 1 a cada 3 s, × o modificador de regeneração). */
+  rg?: number;
+};
 /**
  * Um balão sozinho, estourado de cima pra baixo: enquanto a defesa tira a vida de uma camada, ela anda na velocidade dela.
  * Dá conta se a soma (vida ÷ força ÷ tempo de pista) de todas as camadas não passa de 1. Devolve quantas vezes sobra (λ).
@@ -43,6 +46,15 @@ export function folgaArvore(a: Arvore, f: Forca): number {
     if (x.hp <= 0) continue;
     if (cap <= 0) return 0;
     s += x.hp / (cap * x.T);
+  }
+  // Regenerador: enquanto a defesa estoura ele (tempo = Σ vida ÷ força), ele recupera rg camadas por segundo,
+  // e cada camada de volta custa mais 1 de dano no ritmo dos balões comuns
+  if (a.rg && s > 0) {
+    let tempo = 0;
+    for (const x of a) tempo += x.hp / Math.max(1e-9, x.cls === 'n' ? f.normal : x.cls === 'c' ? f.ceramica : mk[Math.min(LOTE_MAX, Math.max(1, x.k)) - 1]);
+    const Tn = a.find((x) => x.cls !== 'm')?.T ?? a[0].T;
+    if (f.normal <= 0) return 0;
+    s += (tempo * a.rg) / (f.normal * Tn);
   }
   return s > 0 ? 1 / s : Infinity;
 }
@@ -104,10 +116,34 @@ export function entradaMacaco(id: string, cp: readonly number[]): EntradaForca |
   let lista = porMacaco.get(id);
   if (!lista) {
     lista = new Array(216);
-    for (const [k, e] of Object.entries(FORCA.macacos[id] ?? {})) { const [a, b, c] = k.split('-').map(Number); lista[a * 36 + b * 6 + c] = e; }
+    for (const [k, e] of Object.entries(FORCA.macacos[id] ?? {})) { if (k === 'paragon') continue; const [a, b, c] = k.split('-').map(Number); lista[a * 36 + b * 6 + c] = e; }
     porMacaco.set(id, lista);
   }
   return lista[cp[0] * 36 + cp[1] * 6 + cp[2]];
+}
+/** Paragon do macaco no grau 1 (null = esse macaco não tem Paragon). */
+export const entradaParagon = (id: string): EntradaForca | undefined => FORCA.macacos[id]?.paragon;
+/**
+ * Linhas do Paragon num grau (regras do paragonDegreeData.json, como o Bloons Wiki explica): dano +1% por grau e +1 a cada
+ * 10 graus; perfuração +1% e +0,1 por grau; ataca mais rápido: recarga ÷ (1 + √(50 × (grau − 1)) %).
+ */
+export function linhasNoGrau(l: LinhaForca[], grau: number): LinhaForca[] {
+  const g = Math.max(0, grau - 1), R = FORCA.paragon_graus;
+  if (!g || !R) return l;
+  const dx = 1 + (R.damagePercentPerDegree / 100) * g, dmais = Math.floor(g / R.damageIncreaseForDegrees);
+  const px = 1 + (R.piercePercentPerDegree / 100) * g, pmais = R.pierceIncreasePerDegree * g;
+  const vel = 1 + Math.sqrt(R.attackCooldownReductionX * g) / 100;
+  return l.map((x) => ({ ...x, d: x.d > 0 ? x.d * dx + dmais : x.d, p: x.p >= 999 ? x.p : x.p * px + pmais, r: x.r / vel, ...(x.t ? { t: x.t * dx } : {}) }));
+}
+/** Grau do Paragon: poder do dinheiro gasto nos macacos sacrificados (1 a cada preço ÷ 20.000) + 6.000 por tier 5 além dos 3. */
+export function grauParagon(gastoSacrificados: number, precoParagon: number, tier5: number, limite: number | null = null): number {
+  const R = FORCA.paragon_graus;
+  if (!R) return 1;
+  const poder = Math.min(R.maxPowerFromMoneySpent, (gastoSacrificados * R.moneySpentOverX) / Math.max(1, precoParagon))
+    + Math.min(R.maxPowerFromTier5Count, R.tier5TowersMultByX * Math.max(0, tier5 - 3));
+  let g = 1;
+  for (let k = 0; k < R.powerDegreeRequirements.length; k++) if (R.powerDegreeRequirements[k] <= poder) g = k + 1;
+  return Math.max(1, Math.min(limite ?? 100, g, 100));
 }
 const porHeroi = new Map<string, (EntradaForca | undefined)[]>();
 export function entradaHeroi(id: string, nivel: number): EntradaForca | undefined {

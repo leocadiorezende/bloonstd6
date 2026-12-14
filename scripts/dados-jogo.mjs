@@ -660,6 +660,7 @@ export function montarChefoes() {
 // e os buffs que essa montagem dá pros outros. Os heróis vão por nível (1 a 20).
 const lerJogo = (arq) => (fs.existsSync(arq) ? JSON.parse(fs.readFileSync(arq, 'utf8')) : null);
 export const BUFFS_JOGO = lerJogo('BloonsTD6-mapas/dados-buffs.json');
+export const PARAGONS_JOGO = lerJogo('BloonsTD6-mapas/dados-paragons.json');
 export const HABILIDADES_JOGO = lerJogo('BloonsTD6-mapas/dados-habilidades.json');
 export const INVOCACOES_JOGO = lerJogo('BloonsTD6-mapas/dados-invocacoes.json');
 export const RESPOSTAS_JOGO = lerJogo('BloonsTD6-mapas/dados-respostas-chimps.json');
@@ -1028,6 +1029,15 @@ export function montarForca(torres, herois) {
       macacos[t.id][chave] = { l, ...(buffs.length ? { b: buffs } : {}) };
       resumo.montagens++; resumo.linhas += l.length; resumo.buffs += buffs.length; resumo.habilidades += habs.length;
     }
+    // Paragon no grau 1 (dados-paragons.json): mesmo formato de uma montagem; o grau é aplicado no site
+    const par = PARAGONS_JOGO?.paragons.find((x) => x.macaco === j.id);
+    if (par) {
+      const habs = habilidadesDe(j.id, 'Paragon');
+      const l = linhasDaMontagem(par.grau_1, habs);
+      const buffs = [...buffsDaMontagem(j.id, 'Paragon', par.grau_1.alcance, idSite, recargaDoBrew(par.grau_1)), ...turbosDe(habs)];
+      macacos[t.id].paragon = { l, ...(buffs.length ? { b: buffs } : {}), alcance: par.grau_1.alcance };
+      resumo.paragons = (resumo.paragons || 0) + 1;
+    }
   }
   const heroisOut = {};
   for (const h of herois.herois) {
@@ -1051,6 +1061,8 @@ export function montarForca(torres, herois) {
       versao_jogo: MACACOS_JOGO.versao_jogo,
       fonte: `${FONTE_MACACOS}; BloonsTD6-mapas/dados-buffs.json, dados-habilidades.json, dados-invocacoes.json, dados-respostas-chimps.json`,
       macacos, herois: heroisOut,
+      // regras de grau do Paragon (paragonDegreeData.json, sem interpretação)
+      ...(PARAGONS_JOGO ? { paragon_graus: PARAGONS_JOGO.regras_de_grau } : {}),
     },
     resumo,
   };
