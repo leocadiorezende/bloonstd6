@@ -232,6 +232,27 @@ if (roteiro.includes('remover')) {
   await sleep(600);
   await foto('15-remover.png');
 }
+if (roteiro.includes('vazou')) {
+  // "vazou nesta rodada no jogo": anota, aparece em "Suas partidas" e o ajuste entra na conta
+  await js(`localStorage.removeItem('btd6:vazamentos'); localStorage.removeItem('btd6:desafio')`);
+  await passo('recarregar', () => js(`location.reload(), true`));
+  await sleep(3000);
+  await passo('aba desafio', () => clicarTexto('nav button', 'Desafio do Dia'));
+  await passo('gerar', () => clicarTexto('button', 'Gerar estratégias'));
+  await sleep(5000);
+  await passo('ir pra rodada 30', () => js(`(() => { const b = [...document.querySelectorAll('main > div:not([hidden]) [aria-label="Rodadas"] button')].find(b => b.textContent === '30'); if (!b) return false; b.click(); return true; })()`));
+  await sleep(400);
+  await passo('tocar em "vazou"', () => clicarTexto('button', 'Vazou nesta rodada no jogo'));
+  await passo('anotado', () => js(`[...document.querySelectorAll('p')].map(p => p.textContent).find(t => t.startsWith('✅ Anotado'))`));
+  await passo('aparece em Suas partidas', () => js(`[...document.querySelectorAll('li span')].map(s => s.textContent).find(t => t.startsWith('Rodada 30 ·'))`));
+  await passo('ligar o ajuste', () => js(`(() => { const l = [...document.querySelectorAll('label')].find(l => l.textContent.startsWith('Usar minhas partidas')); if (!l) return 'sem opção (força < 1×)'; l.querySelector('input').click(); return l.textContent; })()`));
+  await sleep(500);
+  await passo('gerar de novo', () => clicarTexto('button', 'Gerar estratégias'));
+  await sleep(5000);
+  await passo('aviso do ajuste', () => js(`[...document.querySelectorAll('li, p')].map(p => p.textContent).find(t => t.includes('Ajuste das suas partidas ligado'))?.slice(0, 120)`));
+  await foto('16-vazou.png');
+  await js(`localStorage.removeItem('btd6:vazamentos'); localStorage.removeItem('btd6:desafio')`);
+}
 if (roteiro.includes('abr')) {
   // modo ABR (rodadas alternativas, arquivos do jogo) no Desafio e nas Perguntas
   await passo('aba desafio', () => clicarTexto('nav button', 'Desafio do Dia'));

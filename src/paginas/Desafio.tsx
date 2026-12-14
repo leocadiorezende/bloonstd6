@@ -11,6 +11,7 @@ import { carregarAreas } from '../logica/carregarAreas';
 import { carregarChefoes, useChefoes } from '../logica/carregarChefoes';
 import { GradeChefoes } from '../componentes/Chefoes';
 import { paraPct } from '../logica/areas';
+import { anotarVazamento, apagarVazamento, fatorCalibracao, useVazamentos } from '../logica/calibrar';
 import { fmtDinheiro, type Crosspath } from '../logica/torres';
 import {
   AVISOS_SIMULADOR, alcanceEBuffs, tamanhoNoChao, testarEstrategiaComunidade, type EstrategiaComunidade, desafioDeTeste, desafioPadrao, fimDoEventoChefe, fmtPontuacao, gerarEstrategias, modoPorId, pontosMKAtivos, valorPontuacao, NOME_PONTUACAO,
@@ -116,6 +117,7 @@ export default function Desafio() {
         </div>
 
         <div className="mt-3"><PartidaEmAndamento d={d} setD={setD} /></div>
+        <div className="mt-3"><MinhasPartidas d={d} setD={setD} /></div>
         {d.modificadores.monkey_knowledge !== 'nenhum' && <SecaoMK d={d} mudaMod={mudaMod} chimps={!!modo.chimps} />}
       </div>
 
@@ -401,7 +403,7 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
           <GraficoDinheiro rodadas={e.rodadas} atual={rodada} aoEscolher={setRodada} />
         </div>
         <div>
-          {linha && <CartaoRodada key={linha.rodada} l={linha} />}
+          {linha && <CartaoRodada key={linha.rodada} l={linha} aoVazar={() => anotarVazamento({ mapa: d.mapa, modo: d.modo, dificuldade: d.dificuldade, rodada: linha.rodada, forca: linha.forca, estrategia: e.nome })} />}
           <div className="painel-madeira mt-3 p-3">
             <div className="texto-jogo mb-1 text-lg">Nesta rodada</div>
             {acoesDaRodada.length ? acoesDaRodada.map((a, i) => <LinhaAcao key={i} a={a} />) : <p className="texto-jogo-fino text-sm">Nada pra comprar: guarde o dinheiro.</p>}
@@ -469,7 +471,8 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
 
 const fmtX = (x: number) => (Number.isFinite(x) ? x.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '×' : 'sem balões');
 
-function CartaoRodada({ l }: { l: RodadaSim }) {
+function CartaoRodada({ l, aoVazar }: { l: RodadaSim; aoVazar?: () => void }) {
+  const [anotado, setAnotado] = useState(false);
   return (
     <div className="anima-pop rounded-2xl border-4 border-black/60 p-3" style={{ background: COR_STATUS[l.status] + '55' }}>
       <div className="texto-jogo text-xl">{NOME_STATUS[l.status]}</div>
@@ -487,6 +490,9 @@ function CartaoRodada({ l }: { l: RodadaSim }) {
       </div>
       {l.ameacas.length > 0 && <p className="mt-1 text-xs font-bold">Ameaças: {l.ameacas.join(', ')}</p>}
       {l.motivos.map((m) => <p key={m} className="mt-1 text-sm font-extrabold">• {m}</p>)}
+      {aoVazar && (anotado
+        ? <p className="anima-pop mt-2 text-sm font-black">✅ Anotado: vazou na rodada {l.rodada} (a conta dava {fmtX(l.forca)}). Veja em "Suas partidas", lá em cima.</p>
+        : <button type="button" className="botao-jogo botao-cinza mt-2 !px-2 !py-1 text-xs" title="Jogou esse plano e balão passou nesta rodada? Anote: o site usa isso pra acertar a conta" onClick={() => { aoVazar(); setAnotado(true); }}>😬 Vazou nesta rodada no jogo</button>)}
     </div>
   );
 }
@@ -544,5 +550,37 @@ function GraficoDinheiro({ rodadas, atual, aoEscolher }: { rodadas: RodadaSim[];
       </svg>
       <p className="text-[11px] font-bold text-black/60">Faixa colorida embaixo: rodadas com pouca folga (amarelo) ou com o plano fraco, balão passa (vermelho). Clique no gráfico pra ir pra rodada.</p>
     </div>
+  );
+}
+
+/** Suas partidas: as rodadas em que vazou no jogo e o ajuste da conta que sai delas. */
+function MinhasPartidas({ d, setD }: { d: TDesafio; setD: (f: (x: TDesafio) => TDesafio) => void }) {
+  const lista = useVazamentos();
+  const fator = fatorCalibracao(lista);
+  const ligado = (d.calibracao ?? 1) > 1;
+  // a lista mudou: o ajuste ligado acompanha o fator novo
+  useEffect(() => {
+    if (ligado && d.calibracao !== fator) setD((x) => ({ ...x, calibracao: fator > 1 ? fator : null }));
+  }, [fator]); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <Caixa titulo="😬 Suas partidas (acertar a conta)">
+      <p className="text-sm font-bold">Jogou um plano do site e balão passou? Abra a estratégia, vá até a rodada e toque em <b>😬 Vazou nesta rodada no jogo</b>. A conta aprende com isso.</p>
+      {lista.length === 0 ? <p className="mt-1 text-sm font-semibold">Nenhuma anotada ainda.</p> : (
+        <ul className="mt-2 space-y-1 text-sm font-bold">
+          {lista.map((v, i) => (
+            <li key={v.quando + i} className="flex flex-wrap items-center gap-2 rounded-lg bg-black/20 px-2 py-1">
+              <span>Rodada {v.rodada} · {mapaPorId(v.mapa)?.nome.pt ?? v.mapa} · {modoPorId(v.modo).nome_pt ?? v.modo} · a conta dava {fmtX(v.forca)} · {v.estrategia}</span>
+              <button type="button" className="botao-passo menos ml-auto !w-auto !rounded-md px-1.5 !text-[10px]" onClick={() => apagarVazamento(i)} aria-label="Apagar">apagar</button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {fator > 1 ? (
+        <label className="mt-2 flex items-center gap-2 text-sm font-black">
+          <input type="checkbox" className="h-5 w-5" checked={ligado} onChange={(ev) => setD((x) => ({ ...x, calibracao: ev.target.checked ? fator : null }))} />
+          Usar minhas partidas: dividir a força por {fator.toLocaleString('pt-BR')}× (a conta dava isso, no meio das vezes, nas rodadas que vazaram)
+        </label>
+      ) : lista.length > 0 && <p className="mt-1 text-sm font-semibold">Nas rodadas anotadas a conta já dizia que não dava (força abaixo de 1×): nada pra ajustar.</p>}
+    </Caixa>
   );
 }

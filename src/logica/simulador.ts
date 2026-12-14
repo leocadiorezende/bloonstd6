@@ -31,6 +31,8 @@ export interface Desafio {
   em_andamento?: EmAndamento;
   /** Heróis que o dono gosta: entram sempre nas estratégias testadas (se estiverem liberados). */
   herois_favoritos?: string[];
+  /** Ajuste com as suas partidas (botão "vazou aqui"): a força de toda estratégia é dividida por isso. null/1 = sem ajuste. */
+  calibracao?: number | null;
   /** Montagens que o dono gosta (ex.: Macaco Dardo 4-0-2: estoura Chumbo e vê Camo). Uma estratégia tenta usar elas. */
   montagens_favoritas?: { id: string; cp: Crosspath }[];
   /** Máximo de macacos no mapa ao mesmo tempo, contando o herói (null = sem limite). */
@@ -213,6 +215,8 @@ interface Contexto {
   removiveis: Removivel[];
   /** Posicionador com esses obstáculos já removidos (guardado: cada combinação é montada uma vez só). */
   posCom: (nomes: string[]) => Posicionador | null;
+  /** Ajuste das suas partidas (≥ 1): a força é dividida por ele. */
+  calib: number;
   agua: boolean | null; // se dá pra usar macaco de água (as áreas do jogo mandam; senão o maps.json)
   moabRodada: Record<string, number>; // vida do MOAB em rodadas específicas (Fácil: rodada 40 × 0,6667)
   vel: number; // velocidade dos balões na dificuldade
@@ -776,7 +780,7 @@ function forcaDefesa(ctx: Contexto, torres: TorreSim[]): Forca {
     const ft = forcaTorre(ctx, t, torres);
     f = somarForca(f, k < 1 ? escalarForca(ft, k) : ft);
   }
-  return f;
+  return ctx.calib > 1 ? escalarForca(f, 1 / ctx.calib) : f;
 }
 const escalarForca = (f: Forca, k: number): Forca => ({
   normal: f.normal * k, ceramica: f.ceramica * k, moab: f.moab * k, mk: f.mk?.map((x) => x * k), smk: f.smk?.map((x) => x * k),
@@ -1005,7 +1009,7 @@ function contexto(d: Desafio, areas: AreasMapa | null, chefes: ArquivoChefes | n
   const base = comp > 0 ? comp / (VELOCIDADE_BALOES.Red || 25) / (doMapa?.velocidade_mapa ?? 1) : (tempoWiki(mapa) ?? TEMPO_PADRAO_S) * VEL_MEDIO;
   const tempo = (base / vel) * (100 / Math.max(10, d.modificadores.velocidade_baloes_pct));
   const objetivo: Pontuacao = d.pontuacao ?? 'nenhuma';
-  return { objetivo, d, dif: d.dificuldade, mapa, efeitos, tempo, multRenda: mult, semRenda: !!modo.sem_renda, categorias: modo.categorias || null, pos, agua, moabRodada: moab_rodada, vel, chefe, removiveis, posCom };
+  return { objetivo, d, dif: d.dificuldade, mapa, efeitos, tempo, multRenda: mult, semRenda: !!modo.sem_renda, categorias: modo.categorias || null, pos, agua, moabRodada: moab_rodada, vel, chefe, removiveis, posCom, calib: Math.max(1, d.calibracao ?? 1) };
 }
 
 /** Tempo de travessia do wiki ("comprimento_rbs"); abaixo de 5 s não é um valor de verdade (ex.: Equilíbrio = 1). */
@@ -1688,6 +1692,7 @@ export function gerarEstrategias(d0: Desafio, areas: AreasMapa | null = null, ch
   const avisos: string[] = [];
   if (modo.nota) avisos.push(modo.nota);
   if (ctx.pos) avisos.push(`Posições com as áreas e o tamanho de cada macaco tirados dos arquivos do jogo. Um vermelho leva ${fmtS(ctx.tempo)} pra atravessar a pista nessa dificuldade.`);
+  if (ctx.calib > 1) avisos.push(`Ajuste das suas partidas ligado: a força de toda estratégia foi dividida por ${fmtX2(ctx.calib)} (a conta dava esse tanto nas rodadas em que vazou no seu jogo).`);
   if (ctx.pos) avisos.push('O lugar conta na força: um macaco que pega menos pista no alcance do que pegaria no melhor lugar do mapa perde até metade da força (a outra metade fica, porque com fila de balões ele atira enquanto a fila passa). Macaco que alcança o mapa todo não perde nada.');
   else if (!ctx.mapa.caminho) avisos.push(`O mapa ${ctx.mapa.nome.pt} ainda não tem caminho traçado: as posições são só uma orientação (perto da pista).`);
   else avisos.push(`O mapa ${ctx.mapa.nome.pt} ainda não tem as áreas do jogo: as casas sugeridas só fogem da pista (não sabem de árvore, pedra ou água).`);
