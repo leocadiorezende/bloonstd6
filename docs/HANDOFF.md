@@ -35,7 +35,9 @@ Regra: este arquivo fica com no máximo ~80 linhas. Ao terminar uma tarefa, troq
 - Scripts soltos em `.wiki-cache/` somem entre sessões; rolldown precisa de `./.wiki-cache/x.ts` (com ./).
 
 ## Preferências do dono
+- **Sempre: diga o que vai fazer (e se dá pra dividir) e espere ele aprovar antes de começar.** Sugira melhorias e extras, mas só faça com OK.
+- Ele SEMPRE joga com herói, principalmente o Etienne. Sugestão já anotada (falta aprovar): toda estratégia com herói, Etienne primeiro.
 - Português simples, curto, passo a passo. Ele não é programador. Economizar tokens: não reler o repositório nem o historico.md inteiro.
-- Pode publicar sem pedir OK quando os testes passam. Perguntar antes de: dependência nova, mudar estrutura dos JSONs, apagar arquivo que não criei, comando fora da pasta.
-- Jeito de jogar: Dinheiro Dobrado (não no CHIMPS/Território), herói favorito Etienne, favorita Dardo 4-0-2, poucas torres bem upadas. Comunidade: `docs/comunidade.md`.
+- Com a tarefa aprovada, pode publicar sem pedir de novo quando os testes passam. Perguntar antes de: dependência nova, mudar estrutura dos JSONs, apagar arquivo que não criei, comando fora da pasta.
+- Jeito de jogar: Dinheiro Dobrado (não no CHIMPS/Território), sempre com herói (Etienne), favorita Dardo 4-0-2, poucas torres bem upadas. Comunidade: `docs/comunidade.md`.
 - Pedido pro outro assistente = texto pronto pra colar (ele não abre link); arquivos vêm pelo GitHub. Nunca subir os zips crus do jogo.
