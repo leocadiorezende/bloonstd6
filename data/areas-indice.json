@@ -1,0 +1,361 @@
+{
+  "_sobre": "Mapas que têm as áreas do jogo em data/areas/<id>.json (gerado por scripts/montar-areas-mapas.mjs).",
+  "mapas": {
+    "monkey-meadow": {
+      "nome_pt": "Campo dos Símios",
+      "numero_no_jogo": 1
+    },
+    "in-the-loop": {
+      "nome_pt": "No Loop",
+      "numero_no_jogo": 2
+    },
+    "skull-tweak": {
+      "nome_pt": "Ajuste da Caveira",
+      "numero_no_jogo": 3
+    },
+    "three-mines-round": {
+      "nome_pt": "Rodada de Três Minas",
+      "numero_no_jogo": 4
+    },
+    "spa-pits": {
+      "nome_pt": "Piscinas de Spa",
+      "numero_no_jogo": 5
+    },
+    "tinkerton": {
+      "nome_pt": "Engenhópolis",
+      "numero_no_jogo": 6
+    },
+    "tree-stump": {
+      "nome_pt": "Toco de Árvore",
+      "numero_no_jogo": 7
+    },
+    "town-center": {
+      "nome_pt": "Centro da Cidade",
+      "numero_no_jogo": 8
+    },
+    "middle-of-the-road": {
+      "nome_pt": "Meio da Estrada",
+      "numero_no_jogo": 9
+    },
+    "one-two-tree": {
+      "nome_pt": "Um Dois Três",
+      "numero_no_jogo": 10
+    },
+    "scrapyard": {
+      "nome_pt": "Ferro-Velho",
+      "numero_no_jogo": 11
+    },
+    "the-cabin": {
+      "nome_pt": "A Cabana",
+      "numero_no_jogo": 12
+    },
+    "resort": {
+      "nome_pt": "Resort",
+      "numero_no_jogo": 13
+    },
+    "skates": {
+      "nome_pt": "Patins",
+      "numero_no_jogo": 14
+    },
+    "lotus-island": {
+      "nome_pt": "Ilha de Lótus",
+      "numero_no_jogo": 15
+    },
+    "candy-falls": {
+      "nome_pt": "Cachoeira Doce",
+      "numero_no_jogo": 16
+    },
+    "winter-park": {
+      "nome_pt": "Parque do Inverno",
+      "numero_no_jogo": 17
+    },
+    "carved": {
+      "nome_pt": "Entalhado",
+      "numero_no_jogo": 18
+    },
+    "park-path": {
+      "nome_pt": "Caminho do Parque",
+      "numero_no_jogo": 19
+    },
+    "alpine-run": {
+      "nome_pt": "Corrida Alpina",
+      "numero_no_jogo": 20
+    },
+    "frozen-over": {
+      "nome_pt": "Congelado",
+      "numero_no_jogo": 21
+    },
+    "cubism": {
+      "nome_pt": "Cubismo",
+      "numero_no_jogo": 22
+    },
+    "four-circles": {
+      "nome_pt": "Quatro Círculos",
+      "numero_no_jogo": 23
+    },
+    "hedge": {
+      "nome_pt": "Cerca Viva",
+      "numero_no_jogo": 24
+    },
+    "logs": {
+      "nome_pt": "Troncos",
+      "numero_no_jogo": 25
+    },
+    "end-of-the-road": {
+      "nome_pt": "Fim da Estrada",
+      "numero_no_jogo": 26
+    },
+    "scrapyard-derby": {
+      "nome_pt": "Derby do Ferro-Velho",
+      "numero_no_jogo": 27
+    },
+    "lost-crevasse": {
+      "nome_pt": "Fenda Perdida",
+      "numero_no_jogo": 28
+    },
+    "luminous-cove": {
+      "nome_pt": "Enseada Luminosa",
+      "numero_no_jogo": 29
+    },
+    "ancient-portal": {
+      "nome_pt": "Portal Antigo",
+      "numero_no_jogo": 30
+    },
+    "sulfur-springs": {
+      "nome_pt": "Fontes Sulfúricas",
+      "numero_no_jogo": 31
+    },
+    "water-park": {
+      "nome_pt": "Parque Aquático",
+      "numero_no_jogo": 32
+    },
+    "polyphemus": {
+      "nome_pt": "Polifemo",
+      "numero_no_jogo": 33
+    },
+    "covered-garden": {
+      "nome_pt": "Jardim Coberto",
+      "numero_no_jogo": 34
+    },
+    "quarry": {
+      "nome_pt": "Pedreira",
+      "numero_no_jogo": 35
+    },
+    "quiet-street": {
+      "nome_pt": "Rua Quieta",
+      "numero_no_jogo": 36
+    },
+    "bloonarius-prime": {
+      "nome_pt": "Bloonarius Prime",
+      "numero_no_jogo": 37
+    },
+    "balance": {
+      "nome_pt": "Equilíbrio",
+      "numero_no_jogo": 38
+    },
+    "encrypted": {
+      "nome_pt": "Criptografado",
+      "numero_no_jogo": 39
+    },
+    "bazaar": {
+      "nome_pt": "Bazar",
+      "numero_no_jogo": 40
+    },
+    "adoras-temple": {
+      "nome_pt": "Templo de Adora",
+      "numero_no_jogo": 41
+    },
+    "spring-spring": {
+      "nome_pt": "Primavera Saltitante",
+      "numero_no_jogo": 42
+    },
+    "kartsndarts": {
+      "nome_pt": "Karts e Dardos",
+      "numero_no_jogo": 43
+    },
+    "moon-landing": {
+      "nome_pt": "Pouso Lunar",
+      "numero_no_jogo": 44
+    },
+    "haunted": {
+      "nome_pt": "Assombrado",
+      "numero_no_jogo": 45
+    },
+    "downstream": {
+      "nome_pt": "Correnteza Abaixo",
+      "numero_no_jogo": 46
+    },
+    "firing-range": {
+      "nome_pt": "Estande de Tiro",
+      "numero_no_jogo": 47
+    },
+    "cracked": {
+      "nome_pt": "Partido",
+      "numero_no_jogo": 48
+    },
+    "streambed": {
+      "nome_pt": "Leito do Rio",
+      "numero_no_jogo": 49
+    },
+    "chutes": {
+      "nome_pt": "Canaletas",
+      "numero_no_jogo": 50
+    },
+    "rake": {
+      "nome_pt": "Ancinho",
+      "numero_no_jogo": 51
+    },
+    "spice-islands": {
+      "nome_pt": "Ilhas das Especiarias",
+      "numero_no_jogo": 52
+    },
+    "ship-capture": {
+      "nome_pt": "Captura de Navio",
+      "numero_no_jogo": 53
+    },
+    "ascent": {
+      "nome_pt": "Ascensão",
+      "numero_no_jogo": 54
+    },
+    "mushroom-grotto": {
+      "nome_pt": "Gruta dos Cogumelos",
+      "numero_no_jogo": 55
+    },
+    "party-parade": {
+      "nome_pt": "Desfile da Festa",
+      "numero_no_jogo": 56
+    },
+    "sunset-gulch": {
+      "nome_pt": "Desfiladeiro do Pôr do Sol",
+      "numero_no_jogo": 57
+    },
+    "enchanted-glade": {
+      "nome_pt": "Clareira Encantada",
+      "numero_no_jogo": 58
+    },
+    "last-resort": {
+      "nome_pt": "Última Estância",
+      "numero_no_jogo": 59
+    },
+    "castle-revenge": {
+      "nome_pt": "Vingança do Castelo",
+      "numero_no_jogo": 60
+    },
+    "dark-path": {
+      "nome_pt": "Caminho Sombrio",
+      "numero_no_jogo": 61
+    },
+    "erosion": {
+      "nome_pt": "Erosão",
+      "numero_no_jogo": 62
+    },
+    "midnight-mansion": {
+      "nome_pt": "Mansão da Meia-Noite",
+      "numero_no_jogo": 63
+    },
+    "sunken-columns": {
+      "nome_pt": "Colunas Submersas",
+      "numero_no_jogo": 64
+    },
+    "x-factor": {
+      "nome_pt": "Fator X",
+      "numero_no_jogo": 65
+    },
+    "mesa": {
+      "nome_pt": "Mesa",
+      "numero_no_jogo": 66
+    },
+    "geared": {
+      "nome_pt": "Engrenado",
+      "numero_no_jogo": 67
+    },
+    "spillway": {
+      "nome_pt": "Vertedouro",
+      "numero_no_jogo": 68
+    },
+    "cargo": {
+      "nome_pt": "Carga",
+      "numero_no_jogo": 69
+    },
+    "pats-pond": {
+      "nome_pt": "Lago do Pat",
+      "numero_no_jogo": 70
+    },
+    "peninsula": {
+      "nome_pt": "Península",
+      "numero_no_jogo": 71
+    },
+    "high-finance": {
+      "nome_pt": "Altas Finanças",
+      "numero_no_jogo": 72
+    },
+    "another-brick": {
+      "nome_pt": "Outro Tijolo",
+      "numero_no_jogo": 73
+    },
+    "off-the-coast": {
+      "nome_pt": "Litoral",
+      "numero_no_jogo": 74
+    },
+    "cornfield": {
+      "nome_pt": "Milharal",
+      "numero_no_jogo": 75
+    },
+    "underground": {
+      "nome_pt": "Subterrâneo",
+      "numero_no_jogo": 76
+    },
+    "tricky-tracks": {
+      "nome_pt": "Pistas Complicadas",
+      "numero_no_jogo": 77
+    },
+    "glacial-trail": {
+      "nome_pt": "Trilha Glacial",
+      "numero_no_jogo": 78
+    },
+    "dark-dungeons": {
+      "nome_pt": "Masmorras Sombrias",
+      "numero_no_jogo": 79
+    },
+    "sanctuary": {
+      "nome_pt": "Santuário",
+      "numero_no_jogo": 80
+    },
+    "ravine": {
+      "nome_pt": "Ravina",
+      "numero_no_jogo": 81
+    },
+    "flooded-valley": {
+      "nome_pt": "Vale Inundado",
+      "numero_no_jogo": 82
+    },
+    "infernal": {
+      "nome_pt": "Infernal",
+      "numero_no_jogo": 83
+    },
+    "bloody-puddles": {
+      "nome_pt": "Lamaçal Terrível",
+      "numero_no_jogo": 84
+    },
+    "workshop": {
+      "nome_pt": "Oficina",
+      "numero_no_jogo": 85
+    },
+    "quad": {
+      "nome_pt": "Quadra",
+      "numero_no_jogo": 86
+    },
+    "dark-castle": {
+      "nome_pt": "Castelo Sombrio",
+      "numero_no_jogo": 87
+    },
+    "muddy-puddles": {
+      "nome_pt": "Lamaçal",
+      "numero_no_jogo": 88
+    },
+    "ouch": {
+      "nome_pt": "#Ai",
+      "numero_no_jogo": 89
+    }
+  }
+}

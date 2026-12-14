@@ -1,0 +1,39 @@
+// Publica o site no link do GitHub Pages: https://leocadiorezende.github.io/bloonstd6/
+// Uso: node scripts/publicar.mjs
+// O que faz: gera o site (npm run build), copia a pasta dist/ pro branch gh-pages e envia pro GitHub.
+// Nada de chave da IA vai junto: o build só tem o site e os dados.
+import { execSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const rodar = (cmd, cwd = '.') => execSync(cmd, { cwd, stdio: 'inherit' });
+const saida = (cmd, cwd = '.') => execSync(cmd, { cwd, encoding: 'utf8' }).trim();
+
+rodar('npm run build');
+fs.writeFileSync('dist/.nojekyll', ''); // o GitHub Pages entrega os arquivos como estão
+
+const pasta = path.resolve('.wiki-cache/gh-pages');
+if (!fs.existsSync(path.join(pasta, '.git'))) {
+  fs.rmSync(pasta, { recursive: true, force: true });
+  saida('git worktree prune');
+  const existe = saida('git ls-remote --heads origin gh-pages') !== '';
+  if (existe) {
+    rodar('git fetch origin gh-pages');
+    rodar(`git worktree add -B gh-pages "${pasta}" origin/gh-pages`);
+  } else {
+    rodar(`git worktree add --orphan -b gh-pages "${pasta}"`);
+  }
+}
+
+for (const f of fs.readdirSync(pasta)) if (f !== '.git') fs.rmSync(path.join(pasta, f), { recursive: true, force: true });
+fs.cpSync('dist', pasta, { recursive: true });
+
+rodar('git add -A', pasta);
+if (saida('git status --porcelain', pasta) === '') {
+  console.log('\nNada mudou desde a última publicação.');
+} else {
+  const origem = saida('git rev-parse --short HEAD');
+  rodar(`git commit -q -m "Publicar site (código ${origem})"`, pasta);
+  rodar('git push origin gh-pages', pasta);
+  console.log('\n✅ Publicado. Em 1 ou 2 minutos aparece em https://leocadiorezende.github.io/bloonstd6/');
+}

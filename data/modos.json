@@ -1,0 +1,307 @@
+{
+  "_sobre": "Regras de cada modo do jogo (dinheiro inicial, vidas, rodadas, multiplicadores de preço e de velocidade dos balões, venda e regras extras), tiradas dos arquivos do jogo. \"nota\" e \"indisponivel\" são textos do site. Gerado por scripts/aplicar-dados-gerais.mjs.",
+  "versao_jogo": "58.2.12456",
+  "fonte": "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
+  "velocidade_baloes": {
+    "Red": 25,
+    "Blue": 35,
+    "Green": 45,
+    "Yellow": 80,
+    "Pink": 87.5,
+    "Black": 45,
+    "White": 50,
+    "Purple": 75,
+    "Lead": 25,
+    "Zebra": 45,
+    "Rainbow": 55,
+    "Ceramic": 62.5,
+    "MOAB": 25,
+    "BFB": 6.25,
+    "ZOMG": 4.5,
+    "DDT": 66,
+    "BAD": 4.5,
+    "Golden": 30
+  },
+  "modos": [
+    {
+      "id": "easy-standard",
+      "nome": "Fácil · Padrão (Standard)",
+      "nome_pt": "Padrão",
+      "nome_en": "Standard",
+      "dif": "easy",
+      "ini": 1,
+      "fim": 40,
+      "vidas": 200,
+      "dinheiro": 650,
+      "mult_preco": 0.85,
+      "vel": 1,
+      "venda": 0.7,
+      "moab_rodada": {
+        "40": 0.6667
+      },
+      "regras_jogo": [
+        "Moab da rodada 40 com vida x0.6667"
+      ]
+    },
+    {
+      "id": "primary-only",
+      "nome": "Fácil · Só Primários (Primary Only)",
+      "nome_pt": "Só Primários",
+      "nome_en": "Primary Only",
+      "dif": "easy",
+      "ini": 1,
+      "fim": 40,
+      "vidas": 200,
+      "dinheiro": 650,
+      "mult_preco": 0.85,
+      "vel": 1,
+      "venda": 0.7,
+      "categorias": [
+        "Primary"
+      ],
+      "moab_rodada": {
+        "40": 0.6667
+      },
+      "regras_jogo": [
+        "Moab da rodada 40 com vida x0.6667",
+        "bloqueia categoria militar",
+        "bloqueia categoria magico",
+        "bloqueia categoria suporte"
+      ]
+    },
+    {
+      "id": "deflation",
+      "nome": "Fácil · Esvaziamento (Deflation)",
+      "nome_pt": "Esvaziamento",
+      "nome_en": "Deflation",
+      "dif": "easy",
+      "ini": 31,
+      "fim": 60,
+      "vidas": 200,
+      "dinheiro": 20000,
+      "mult_preco": 0.85,
+      "vel": 1,
+      "venda": 0.7,
+      "sem_renda": true,
+      "moab_rodada": {
+        "40": 0.6667
+      },
+      "nota": "Começa com $20.000 e não ganha mais dinheiro.",
+      "regras_jogo": [
+        "Moab da rodada 40 com vida x0.6667",
+        "bloqueia BananaFarm",
+        "modelo Deflação: não ganha dinheiro, só o inicial",
+        "todo dinheiro ganho x0.0",
+        "não pode continuar depois de perder"
+      ]
+    },
+    {
+      "id": "medium-standard",
+      "nome": "Médio · Padrão (Standard)",
+      "nome_pt": "Padrão",
+      "nome_en": "Standard",
+      "dif": "medium",
+      "ini": 1,
+      "fim": 60,
+      "vidas": 150,
+      "dinheiro": 650,
+      "mult_preco": 1,
+      "vel": 1.1,
+      "venda": 0.7,
+      "regras_jogo": []
+    },
+    {
+      "id": "military-only",
+      "nome": "Médio · Só Militares (Military Only)",
+      "nome_pt": "Só Militares",
+      "nome_en": "Military Only",
+      "dif": "medium",
+      "ini": 1,
+      "fim": 60,
+      "vidas": 150,
+      "dinheiro": 650,
+      "mult_preco": 1,
+      "vel": 1.1,
+      "venda": 0.7,
+      "categorias": [
+        "Military"
+      ],
+      "regras_jogo": [
+        "bloqueia categoria primario",
+        "bloqueia categoria magico",
+        "bloqueia categoria suporte"
+      ]
+    },
+    {
+      "id": "apopalypse",
+      "nome": "Médio · Estouralipse (Apopalypse)",
+      "nome_pt": "Estouralipse",
+      "nome_en": "Apopalypse",
+      "dif": "medium",
+      "ini": 1,
+      "fim": 60,
+      "vidas": 150,
+      "dinheiro": 650,
+      "mult_preco": 1,
+      "vel": 1.1,
+      "venda": 0.7,
+      "indisponivel": "No Apopalypse os balões são sorteados a cada partida e vêm sem pausa (Bloons Wiki): não dá pra planejar rodada a rodada. Escolha outro modo.",
+      "regras_jogo": [
+        "o arquivo do modo só muda a rodada final; as rodadas seguidas sem pausa são regra do código do jogo"
+      ]
+    },
+    {
+      "id": "reverse",
+      "nome": "Médio · Reverso (Reverse)",
+      "nome_pt": "Reverso",
+      "nome_en": "Reverse",
+      "dif": "medium",
+      "ini": 1,
+      "fim": 60,
+      "vidas": 150,
+      "dinheiro": 650,
+      "mult_preco": 1,
+      "vel": 1.1,
+      "venda": 0.7,
+      "nota": "Os balões vêm pelo caminho ao contrário: as posições sugeridas continuam valendo, mas a \"entrada\" vira a saída.",
+      "regras_jogo": [
+        "balões andam ao contrário"
+      ]
+    },
+    {
+      "id": "hard-standard",
+      "nome": "Difícil · Padrão (Standard)",
+      "nome_pt": "Padrão",
+      "nome_en": "Standard",
+      "dif": "hard",
+      "ini": 3,
+      "fim": 80,
+      "vidas": 100,
+      "dinheiro": 650,
+      "mult_preco": 1.08,
+      "vel": 1.25,
+      "venda": 0.7,
+      "regras_jogo": []
+    },
+    {
+      "id": "magic-only",
+      "nome": "Difícil · Apenas Macacos Mágicos (Magic Monkeys Only)",
+      "nome_pt": "Apenas Macacos Mágicos",
+      "nome_en": "Magic Monkeys Only",
+      "dif": "hard",
+      "ini": 3,
+      "fim": 80,
+      "vidas": 100,
+      "dinheiro": 650,
+      "mult_preco": 1.08,
+      "vel": 1.25,
+      "venda": 0.7,
+      "categorias": [
+        "Magic"
+      ],
+      "regras_jogo": [
+        "bloqueia categoria primario",
+        "bloqueia categoria militar",
+        "bloqueia categoria suporte"
+      ]
+    },
+    {
+      "id": "double-hp-moabs",
+      "nome": "Difícil · MOABs de Vida em Dobro (Double HP MOABs)",
+      "nome_pt": "MOABs de Vida em Dobro",
+      "nome_en": "Double HP MOABs",
+      "dif": "hard",
+      "ini": 3,
+      "fim": 80,
+      "vidas": 100,
+      "dinheiro": 650,
+      "mult_preco": 1.08,
+      "vel": 1.25,
+      "venda": 0.7,
+      "moab_pct": 200,
+      "regras_jogo": [
+        "vida do MOAB e maiores (tag Moabs) x2.0"
+      ]
+    },
+    {
+      "id": "half-cash",
+      "nome": "Difícil · Metade do Dinheiro (Half Cash)",
+      "nome_pt": "Metade do Dinheiro",
+      "nome_en": "Half Cash",
+      "dif": "hard",
+      "ini": 3,
+      "fim": 80,
+      "vidas": 100,
+      "dinheiro": 325,
+      "mult_preco": 1.08,
+      "vel": 1.25,
+      "venda": 0.7,
+      "metade": true,
+      "nota": "Metade do dinheiro inicial ($325), dos estouros e do bônus de fim de rodada.",
+      "regras_jogo": [
+        "todo dinheiro ganho x0.5"
+      ]
+    },
+    {
+      "id": "abr",
+      "nome": "Difícil · Rodadas Bloons Alternativas (Alternate Bloons Rounds)",
+      "nome_pt": "Rodadas Bloons Alternativas",
+      "nome_en": "Alternate Bloons Rounds",
+      "dif": "hard",
+      "ini": 3,
+      "fim": 80,
+      "vidas": 100,
+      "dinheiro": 650,
+      "mult_preco": 1.08,
+      "vel": 1.25,
+      "venda": 0.7,
+      "nota": "Rodadas Alternativas (ABR): outros balões em cada rodada (lista \"AlternateRoundSet\" dos arquivos do jogo, em data/rounds-abr.json). Camo, chumbo e MOAB aparecem mais cedo.",
+      "regras_jogo": [
+        "usa as rodadas AlternateRoundSet"
+      ]
+    },
+    {
+      "id": "impoppable",
+      "nome": "Inestourável (Impoppable)",
+      "nome_pt": "Inestourável",
+      "nome_en": "Impoppable",
+      "dif": "impoppable",
+      "ini": 6,
+      "fim": 100,
+      "vidas": 1,
+      "dinheiro": 650,
+      "mult_preco": 1.2096,
+      "vel": 1.25,
+      "venda": 0.7,
+      "regras_jogo": [
+        "vidas máximas fixas em 1",
+        "sem o escudo de vidas extras",
+        "modelo Impoppable (restrições extras no código do jogo)"
+      ]
+    },
+    {
+      "id": "chimps",
+      "nome": "CHIMPS",
+      "nome_pt": "CHIMPS",
+      "nome_en": "CHIMPS",
+      "dif": "hard",
+      "ini": 6,
+      "fim": 100,
+      "vidas": 1,
+      "dinheiro": 650,
+      "mult_preco": 1.08,
+      "vel": 1.25,
+      "venda": 0,
+      "chimps": true,
+      "nota": "Sem renda extra, sem Conhecimento Símio, sem poderes, sem vender, sem continuar. Preços do Difícil.",
+      "regras_jogo": [
+        "bloqueia BananaFarm",
+        "vidas máximas fixas em 1",
+        "modelo CHIMPS (as restrições extras do modo ficam no código do jogo, não neste arquivo)",
+        "não pode vender",
+        "não pode continuar depois de perder",
+        "Conhecimento Símio desligado"
+      ]
+    }
+  ]
+}

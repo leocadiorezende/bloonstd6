@@ -1,0 +1,353 @@
+{
+ "_sobre": "Gerado por scripts/aplicar-lentidao.mjs a partir de BloonsTD6-mapas/dados-sheriff.json (não editar à mão).",
+ "versao_jogo": "58.2.12456",
+ "id": "sheriff",
+ "nome": {
+  "pt": "Sheriff",
+  "en": "Sheriff"
+ },
+ "resumo": "Heroína do modo Fronteira (Frontier). Não tem níveis 2 a 20, nem XP, nem upgrades: ela melhora com equipamentos. Não aparece nas estratégias do Desafio.",
+ "alcance": 50,
+ "tamanho": {
+  "formato": "circulo",
+  "raio": 6
+ },
+ "pode_estourar": {
+  "camo": false,
+  "chumbo": true,
+  "preto": true,
+  "branco": true,
+  "roxo": true,
+  "congelado": true,
+  "moab": true
+ },
+ "ataques": [
+  {
+   "nome": "Basic Pistol",
+   "recarga_s": 2.5,
+   "projeteis": 1,
+   "dano": 2,
+   "perfuracao": 2,
+   "tipo_dano": "Normal",
+   "nao_estoura": [],
+   "extra": []
+  },
+  {
+   "nome": "Trusty Pickaxe",
+   "recarga_s": 1.8,
+   "projeteis": 1,
+   "dano": 5,
+   "perfuracao": 5,
+   "tipo_dano": "Normal",
+   "nao_estoura": [],
+   "extra": [
+    "+5 de dano em Cerâmica",
+    "+20 de dano em MOABs"
+   ]
+  },
+  {
+   "nome": "Bucky The Bloon Slayer",
+   "recarga_s": 3,
+   "projeteis": 9,
+   "dano": 4,
+   "perfuracao": 4,
+   "tipo_dano": "Shatter",
+   "nao_estoura": [
+    "chumbo"
+   ],
+   "extra": []
+  },
+  {
+   "nome": "Recreational Horse Toy",
+   "recarga_s": 2.8,
+   "projeteis": 1,
+   "dano": 75,
+   "perfuracao": 8,
+   "tipo_dano": "Normal",
+   "nao_estoura": [],
+   "extra": []
+  },
+  {
+   "nome": "Thwactus",
+   "recarga_s": 1.1,
+   "projeteis": 1,
+   "dano": 8,
+   "perfuracao": 1,
+   "tipo_dano": "Normal",
+   "nao_estoura": [],
+   "extra": []
+  },
+  {
+   "nome": "Dynamite Stick",
+   "recarga_s": 4.5,
+   "projeteis": 1,
+   "dano": 0,
+   "perfuracao": 1,
+   "nao_estoura": [],
+   "extra": []
+  },
+  {
+   "nome": "Magnum",
+   "recarga_s": 3.5,
+   "projeteis": 1,
+   "dano": 15,
+   "perfuracao": 3,
+   "tipo_dano": "Normal",
+   "nao_estoura": [],
+   "extra": [
+    "+15 de dano em Chefões"
+   ]
+  },
+  {
+   "nome": "Boomerang Pistol",
+   "recarga_s": 4,
+   "projeteis": 1,
+   "dano": 6,
+   "perfuracao": 30,
+   "tipo_dano": "Normal",
+   "nao_estoura": [],
+   "extra": []
+  },
+  {
+   "nome": "Zig Zag Pistol",
+   "recarga_s": 3,
+   "projeteis": 2,
+   "dano": 2,
+   "perfuracao": 5,
+   "tipo_dano": "Normal",
+   "nao_estoura": [],
+   "extra": []
+  },
+  {
+   "nome": "Wavey Water Pistol",
+   "recarga_s": 1.5,
+   "projeteis": 1,
+   "dano": 1,
+   "perfuracao": 8,
+   "tipo_dano": "Normal",
+   "nao_estoura": [],
+   "extra": []
+  },
+  {
+   "nome": "Marshmallow Stick",
+   "recarga_s": 3,
+   "projeteis": 1,
+   "dano": 0,
+   "perfuracao": 3,
+   "nao_estoura": [],
+   "extra": []
+  }
+ ],
+ "habilidade": "Zona de moral: liga e desliga (recarga de 3 s).",
+ "equipamentos": [
+  {
+   "id": "SheriffDamage1",
+   "grupo": "Dano",
+   "nivel": 1,
+   "nome": {
+    "pt": "Sheriff Dano 1",
+    "en": "Sheriff Damage 1"
+   },
+   "efeito": {
+    "pt": "Aumenta o dano do Xerife em 30%.",
+    "en": "Increase Sheriff damage by 30%"
+   }
+  },
+  {
+   "id": "SheriffDamage2",
+   "grupo": "Dano",
+   "nivel": 2,
+   "nome": {
+    "pt": "Sheriff Dano 2",
+    "en": "Sheriff Damage 2"
+   },
+   "efeito": {
+    "pt": "Aumente o dano do Sheriff em 50%",
+    "en": "Increase Sheriff damage by 50%"
+   }
+  },
+  {
+   "id": "SheriffDamage3",
+   "grupo": "Dano",
+   "nivel": 3,
+   "nome": {
+    "pt": "Dano do Xerife 3",
+    "en": "Sheriff Damage 3"
+   },
+   "efeito": {
+    "pt": "Aumente o dano do Xerife em 100%",
+    "en": "Increase Sheriff damage by 100%"
+   }
+  },
+  {
+   "id": "SheriffRange1",
+   "grupo": "Alcance",
+   "nivel": 1,
+   "nome": {
+    "pt": "Xerife Alcance 1",
+    "en": "Sheriff Range 1"
+   },
+   "efeito": {
+    "pt": "Aumenta o alcance do Xerife em 5%.",
+    "en": "Increase Sheriff range by 5%"
+   }
+  },
+  {
+   "id": "SheriffRange2",
+   "grupo": "Alcance",
+   "nivel": 2,
+   "nome": {
+    "pt": "Xerife Alcance 2",
+    "en": "Sheriff Range 2"
+   },
+   "efeito": {
+    "pt": "Aumenta o alcance do Xerife em 10%",
+    "en": "Increase Sheriff range by 10%"
+   }
+  },
+  {
+   "id": "SheriffRange3",
+   "grupo": "Alcance",
+   "nivel": 3,
+   "nome": {
+    "pt": "Alcance do Xerife 3",
+    "en": "Sheriff Range 3"
+   },
+   "efeito": {
+    "pt": "Aumentar o alcance do Xerife em 15%",
+    "en": "Increase Sheriff range by 15%"
+   }
+  },
+  {
+   "id": "SheriffMorale1",
+   "grupo": "Moral",
+   "nivel": 1,
+   "nome": {
+    "pt": "Xerife Moral 1",
+    "en": "Sheriff Morale 1"
+   },
+   "efeito": {
+    "pt": "Aumenta o moral máximo do Xerife em 10%",
+    "en": "Increase Sheriff max morale by 10%"
+   }
+  },
+  {
+   "id": "SheriffMorale2",
+   "grupo": "Moral",
+   "nivel": 2,
+   "nome": {
+    "pt": "Moral do Xerife 2",
+    "en": "Sheriff Morale 2"
+   },
+   "efeito": {
+    "pt": "Aumentar o moral máximo do Xerife em 20%",
+    "en": "Increase Sheriff max morale by 20%"
+   }
+  },
+  {
+   "id": "SheriffMorale3",
+   "grupo": "Moral",
+   "nivel": 3,
+   "nome": {
+    "pt": "Moral do Xerife 3",
+    "en": "Sheriff Morale 3"
+   },
+   "efeito": {
+    "pt": "Aumente o Moral Máximo do Xerife em 30%.",
+    "en": "Increase Sheriff max morale by 30%"
+   }
+  }
+ ],
+ "como_ganha": {
+  "pt": "Desbloqueie este item na Fronteira, por meio da campanha, na Loja Geral ou ao encontrar baús especiais.",
+  "en": "Unlock this item on the Frontier, through the campaign, in the General Store, or finding special chests"
+ },
+ "lentidao": [
+  {
+   "onde": "passivo",
+   "linhas": [
+    "Atordoa (o balão para) por 2 s (em MOAB dura 1 s; em BFB dura 1 s; em DDT dura 1 s; não pega em ZOMG; não pega em BAD)"
+   ],
+   "ef": [
+    {
+     "id": "Sheriff:Stun:Weak",
+     "k": "atordoa",
+     "n": 0.08,
+     "m": 0.04
+    }
+   ],
+   "montagens": [
+    "n1"
+   ]
+  },
+  {
+   "onde": "passivo",
+   "linhas": [
+    "Empurra pra trás"
+   ],
+   "ef": [
+    {
+     "id": "Knockback",
+     "k": "empurra",
+     "n": 0.04,
+     "m": 0.02
+    }
+   ],
+   "montagens": [
+    "n1"
+   ]
+  },
+  {
+   "onde": "passivo",
+   "linhas": [
+    "Atordoa (o balão para) por 1 s"
+   ],
+   "ef": [
+    {
+     "id": "Sheriff:Stun",
+     "k": "atordoa",
+     "n": 0.04,
+     "m": 0.04
+    }
+   ],
+   "montagens": [
+    "n1"
+   ]
+  },
+  {
+   "onde": "passivo",
+   "linhas": [
+    "Congela por 2 s (congela MOAB também) (em BAD, chefões: não congela)"
+   ],
+   "ef": [
+    {
+     "id": "Sheriff:Freeze",
+     "k": "congela",
+     "n": 0.07,
+     "m": 0.07
+    }
+   ],
+   "montagens": [
+    "n1"
+   ]
+  },
+  {
+   "onde": "passivo",
+   "linhas": [
+    "Deixa lento: o balão anda a 50% da velocidade por 12 s"
+   ],
+   "ef": [
+    {
+     "id": "Sheriff:Glue",
+     "k": "lento",
+     "n": 0.075,
+     "m": 0.075
+    }
+   ],
+   "montagens": [
+    "n1"
+   ]
+  }
+ ],
+ "fonte": "BloonsTD6-mapas/dados-sheriff.json (arquivos do jogo, versão 58.2.12456)"
+}

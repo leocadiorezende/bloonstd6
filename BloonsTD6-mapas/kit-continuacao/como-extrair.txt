@@ -1,0 +1,241 @@
+COMO EXTRAIR TUDO DE NOVO QUANDO O BLOONS TD 6 ATUALIZAR
+==========================================================
+Versão usada da última vez: 58.2.12456 (Steam, dezembro de 2026).
+Arquivos que saem no fim (pasta BloonsTD6-mapas do repositório, branch etapa-2-macacos-baloes):
+  dados-gerais.json, dados-mapas.json + anotacoes.txt + NN-slug__3-areas.jpg, dados-macacos.json,
+  dados-macacos-extra.json, dados-rodadas.json, dados-conhecimento.json, dados-chefoes.json.
+NUNCA subir no GitHub os zips com os dados crus do jogo (arquivo 1.zip e arquivo 2.zip) nem os .bundle do jogo.
+
+Este passo a passo foi pensado pra quem vai rodar os programas (o Leo com ajuda de um assistente, ou o próprio assistente).
+Os programas estão todos nesta pasta (kit-continuacao).
+
+
+----------------------------------------------------------
+PARTE A — O QUE TEM QUE ESTAR NO PC DO LEO
+----------------------------------------------------------
+1) O jogo instalado pela Steam. Pasta do jogo:
+     C:\Program Files (x86)\Steam\steamapps\common\BloonsTD6
+   Os arquivos de dados (bundles) ficam em:
+     C:\Program Files (x86)\Steam\steamapps\common\BloonsTD6\BloonsTD6_Data\StreamingAssets\aa\StandaloneWindows64\Full
+   Desses, usamos:
+     - map_<nome do mapa>_scenes_all_<código>.bundle   (um por mapa: áreas, pistas, removíveis, textura do chão)
+     - localization_assets_all_<código>.bundle          (textos PT e EN)
+     - game_data_assets_all_<código>.bundle             (lista e ordem dos mapas, dificuldade, água)
+     - <código>_monoscripts_<código>.bundle             (nomes das classes; precisa pra ler os outros)
+   ATENÇÃO: o <código> no nome muda quando o jogo atualiza. Ver a PARTE D, passo 2.
+
+2) A pasta de entregas do Leo: Imagens\BloonsTD6-mapas  (C:\Users\leocadio\Pictures\BloonsTD6-mapas)
+   É onde ficam os zips da exportação (arquivo 1.zip e arquivo 2.zip) e esta pasta kit-continuacao.
+
+
+----------------------------------------------------------
+PARTE B — EXPORTAR OS DADOS DO JOGO (MOD HELPER) — feito no PC do Leo
+----------------------------------------------------------
+Macacos, upgrades, balões, rodadas, poderes, conhecimento e modos NÃO dá pra ler direto dos bundles.
+Eles saem com o botão "Export Game Data" do BTD6 Mod Helper.
+
+1) Instalar o MelonLoader (o "carregador de mods") seguindo o guia oficial do Mod Helper:
+     https://gurrenm3.github.io/BTD-Mod-Helper/wiki/Install-Guide
+   (no instalador do MelonLoader, escolher o BloonsTD6.exe da pasta do jogo)
+2) Baixar o Btd6ModHelper.dll (link no mesmo guia) e colocar na pasta Mods que aparece dentro da pasta do jogo
+   depois de abrir o jogo uma vez com o MelonLoader.
+3) Abrir o jogo. No menu principal aparece o botão do Mod Helper (Mods). Entrar em Mod Settings / configurações
+   do Mod Helper e apertar "Export Game Data". Esperar terminar (pode levar alguns minutos).
+   O Mod Helper diz em qual pasta salvou (fica dentro da pasta do jogo). Anotar essa pasta.
+4) Montar os dois zips com as pastas que saíram:
+     arquivo 1.zip = Bloons, Powers, Rounds, Towers, Upgrades
+     arquivo 2.zip = Knowledge, Maps, Mods, IncomeSets, Bosses, textTable.json, paragonDegreeData.json
+   Guardar os dois em Imagens\BloonsTD6-mapas (no lugar dos antigos, ou numa subpasta com a versão nova).
+5) DESINSTALAR os mods depois (o jogo volta a ficar "limpo"), como o guia manda:
+     apagar (ou tirar da pasta do jogo) as pastas MelonLoader, Mods, Plugins, BTD6ModHelper e o arquivo version.dll.
+   Se a Steam reclamar, "Verificar integridade dos arquivos do jogo" nas propriedades do jogo.
+
+
+----------------------------------------------------------
+PARTE C — PREPARAR O AMBIENTE QUE RODA OS PROGRAMAS
+----------------------------------------------------------
+Da última vez rodou na máquina do assistente (Linux, Python 3.13). No Windows também funciona, mas aí
+é preciso trocar os caminhos que estão escritos no topo de cada programa (ver lista no fim desta parte).
+
+1) Instalar (uma vez):
+     Python 3.11 ou mais novo
+     pip install UnityPy numpy scipy opencv-python-headless pillow shapely
+       (versões usadas: UnityPy 1.25.4, numpy 2.5.3, scipy 1.18.1, opencv 5.0.0, pillow 13.0.0)
+     Node.js 22 (só pra conferir com o script do site: scripts/montar-areas-mapas.mjs)
+     git (pra subir no GitHub)
+
+2) Organizar as pastas como os programas esperam:
+     /mnt/user-data/uploads/Full/   -> os .bundle copiados da pasta Full do jogo (PARTE A)
+     /home/claude/z1/               -> conteúdo do arquivo 1.zip (Bloons, Powers, Rounds, Towers, Upgrades)
+     /home/claude/z2/               -> conteúdo do arquivo 2.zip (Knowledge, Maps, Mods, IncomeSets, ...)
+     /home/claude/exp/              -> textos English.txt e Portuguese.txt (sai do locx.py)
+     /home/claude/w/                -> programas dos mapas (cópia desta pasta) + subpastas out/ e jpg/
+     /home/claude/m/                -> macacos.py, extra.py, conhecimento.py (+ os de conferência)
+     /home/claude/r/                -> rodadas.py, rbe.py
+     /home/claude/bloonstd6/        -> o repositório (git clone, branch etapa-2-macacos-baloes)
+
+   Se usar outras pastas, trocar nestes lugares (topo dos arquivos):
+     extract.py, extract_y.py, tex.py, prep.py, reextract.py, dump.py, classes.py, survey.py, gd.py, locx.py: F ou D = pasta dos bundles
+     loc.py, gerais.py: /home/claude/exp
+     gen.py, run.py, prep.py, reextract.py, cmp_*.py: /home/claude/w
+     run.py, macacos.py, extra.py: /home/claude/bloonstd6/BloonsTD6-mapas (REPO / GERAIS)
+     macacos.py, conhecimento.py, rodadas.py, rbe.py: Z1 = /home/claude/z1, Z2 = /home/claude/z2
+
+3) Trocar a versão do jogo (V = '58.2.12456') em: gerais.py, run.py, macacos.py, extra.py, rodadas.py.
+   (conhecimento.py usa a do macacos.py; o texto "origem" dele também cita a versão.)
+
+
+----------------------------------------------------------
+PARTE D — RODAR, NESTA ORDEM
+----------------------------------------------------------
+1) Copiar os bundles da pasta Full do jogo pra pasta dos bundles (todos os map_*_scenes_all_*.bundle,
+   o localization_assets_all_*, o game_data_assets_all_* e o *_monoscripts_*).
+
+2) Atualizar os nomes dos bundles que têm código no nome (mudam a cada versão):
+     locx.py  -> nome do localization_assets_all_<código>.bundle
+     gd.py    -> nome do game_data_assets_all_<código>.bundle e do monoscripts
+     dump.py, classes.py, survey.py -> nome do monoscripts (variável MS)
+   Os bundles de mapa são achados sozinhos (map_<id>_*).
+
+3) Textos:            python3 locx.py              -> /home/claude/exp/English.txt e Portuguese.txt
+   Lista de mapas:     python3 gd.py  (dentro de /home/claude/w) -> mapset.json (ordem dos mapas, dificuldade, água)
+
+4) PARTE 1 — dados-gerais.json
+     Rodar DENTRO da pasta do zip 1 (/home/claude/z1), com a pasta do zip 2 acessível como z2/ dentro dela
+     (ex.: ln -s /home/claude/z2 /home/claude/z1/z2):
+       cd /home/claude/z1 && python3 /home/claude/w/gerais.py      -> /home/claude/out2/dados-gerais.json
+       python3 /home/claude/w/classe_tamanho.py /home/claude/out2/dados-gerais.json   (põe classe_tamanho)
+     Copiar pro repo: BloonsTD6-mapas/dados-gerais.json
+
+5) PARTE 2 — mapas (dentro de /home/claude/w). <ids> = nomes internos em minúsculo (ex.: tutorial, skates, -ouch)
+     a) python3 prep.py <ids>       lê cada bundle de mapa (áreas, pistas, removíveis), exporta a textura do chão
+                                     e grava out/<id>.json e out/<id>_info.json
+     b) python3 fitall.py <ids>     acha o encaixe da textura (testa vários e refina com refine.py)
+        -> Os encaixes usados da última vez estão em encaixes-mapas.json (9 mapas precisaram de "fit_manual").
+           Se o mapa não mudou, copiar o fit_manual de lá pro out/<id>_info.json.
+        -> Mapas sem textura útil do chão (fundo cinza): sulfursprings, quarry, adorastemple, springspring, ascent,
+           geared, peninsula, sanctuary, infernal. Nesses o "tex" do _info aponta pra uma imagem cinza.
+           moonlanding usa a textura repetida 3x3.
+     c) python3 rend.py x <ids>     desenha jpg/<id>.jpg (__3-areas). OLHAR TODAS AS IMAGENS: a pista desenhada tem que
+                                     cair em cima da pista da foto. Se não cair, ajustar fit_manual e desenhar de novo.
+     d) Se um mapa mudou de lógica (pistas novas, removíveis, eventos): python3 ev.py <id> mostra um resumo legível;
+        atualizar o texto do mapa em curated.py (CUR['<id>']).
+     e) python3 run.py 1 89         gera os 89 mapas, junta no dados-mapas.json do repo, reescreve anotacoes.txt
+                                     e copia as imagens. (textos-mapas.json = cópia do textos.json que o run.py usa;
+                                     renomear pra textos.json dentro de /home/claude/w.)
+        Mapa novo: aparece no mapset.json; precisa de prep/fitall/rend e de um texto no curated.py.
+     f) python3 checkpaths.py <ids> mostra quantos % dos pontos de cada caminho caem dentro da pista (tem que ser alto).
+
+6) PARTE 3 — dados-macacos.json (dentro de /home/claude/m)
+     python3 macacos.py dados-macacos.json
+     O macacos.py ATUAL já inclui tudo o que foi pro extra (ataques_especiais, sub_torres, dano_sem_arma, estilhaços,
+     regra de Camo corrigida). Então há duas opções:
+       Opção A (mais simples): subir só o dados-macacos.json novo e avisar o Kiro que o extra ficou dentro dele.
+       Opção B (manter os dois arquivos como hoje):
+         python3 macacos_v1.py dados-macacos.json   (versão antiga, sem as correções)  -> copiar pro repo
+         python3 extra.py                            (compara com o do repo e grava dados-macacos-extra.json no repo)
+     Conferir preços com o site: python3 cmp.py (compara com data/towers.json do repo).
+
+7) PARTE 4 — dados-rodadas.json (dentro de /home/claude/r)
+     python3 rodadas.py dados-rodadas.json   (usa rbe.py)  -> copiar pro repo
+     As regras da rodada 81+ (Supercerâmica, 1 filho, vida dos MOABs) estão escritas no rbe.py/rodadas.py porque
+     NÃO estão nos arquivos do jogo. Se a NK mudar essas regras, a conferência (passo E abaixo) vai acusar.
+     Os valores do wiki usados na conferência ficam no fim do rodadas.py (dicionário "wiki"): atualizar se o wiki mudar.
+
+8) PARTE 5 — dados-conhecimento.json (dentro de /home/claude/m)
+     python3 conhecimento.py dados-conhecimento.json  -> copiar pro repo
+
+9a) PEDIDO DO CHIMPS (13/12) — dentro de /home/claude/m (e /home/claude/r pro baloes.py)
+     python3 macacos_v1.py ../bloonstd6/BloonsTD6-mapas/dados-macacos.json   e depois   python3 extra.py
+     python3 buffs.py dados-buffs.json                      (buffs que um macaco dá pros outros)
+     MODO=renda python3 buffs.py dados-renda-e-zonas.json    (renda e zonas que agem nos balões)
+     python3 habilidades.py dados-habilidades.json          (todas as habilidades, todas as montagens e níveis)
+     python3 invocacoes.py dados-invocacoes.json            (Necromante, sentinelas, feras, Druida, Macaquático, Guardacéu, Usina)
+     python3 paragons.py dados-paragons.json                (14 Paragons + paragonDegreeData.json do zip 2)
+     python3 diffups.py dados-upgrades-diff.json            (o que cada upgrade muda; usa docs/lista-upgrades-sem-numero.txt)
+     python3 respostas.py dados-respostas-chimps.json       (mira, XP de herói, regras do CHIMPS, leitura de campos)
+     cd /home/claude/r && python3 baloes.py dados-baloes.json
+     python3 lentidao.py dados-lentidao.json             (zonas de lentidão, atordoar, congelar, empurrar)
+     python3 sheriff.py dados-sheriff.json               (Sheriff: modelo único + equipamentos)
+     python3 comportamentos.py dados-comportamentos.json (números dos outros_comportamentos: Druida, Glaives, Totem do Transe,
+                                                          Ataque Preventivo, Pistoleiro, Templo, Fênix, Guardacéu, Morteiro, aviões e armas do Bucaneiro;
+                                                          pra pedir outro comportamento, acrescentar uma linha na lista ITENS do comportamentos.py)
+     Todos copiados pra BloonsTD6-mapas/ do repo.
+
+9) PARTE 6 — dados-chefoes.json (dentro de /home/claude/b)
+     python3 chefoes.py dados-chefoes.json  -> copiar pro repo
+     Chefão novo aparece sozinho (vem da pasta Bosses do zip 2). Ação de tipo novo sai com o nome interno + valores:
+     escrever o texto dela na função acao_txt do chefoes.py.
+
+
+----------------------------------------------------------
+PARTE E — COMO CONFERIR SE DEU CERTO
+----------------------------------------------------------
+1) Todos os JSON abrem sem erro e têm "versao_jogo" com a versão nova e "como_ler".
+2) Contagens da versão 58.2 (se mudar, é porque o jogo mudou; ver o que entrou ou saiu):
+     dados-mapas.json: 89 mapas | dados-macacos.json: 27 macacos e 19 heróis | dados-rodadas.json: 140 normais e 140 ABR
+     dados-conhecimento.json: 145 conhecimentos e 28 poderes | dados-chefoes.json: 7 chefões, 5 tiers normal e 5 Elite cada
+3) Mapas: rodar o script do site numa cópia do repo:
+     cp -r /home/claude/bloonstd6 /tmp/teste && cd /tmp/teste && node scripts/montar-areas-mapas.mjs
+   Todos os mapas têm que ser reconhecidos. Olhar as imagens __3-areas (a pista tem que bater com a foto).
+4) Rodadas: no fim do dados-rodadas.json, "conferencia" tem que estar com "bate": true em todas as rodadas comparadas.
+5) Macacos: python3 cmp.py — preços diferentes do site costumam ser mudança de balanceamento do jogo (vale o jogo).
+6) Nomes: procurar campos "pt": null (texto que faltou). Poucos são normais (Sheriff, objetos de evento).
+7) Abrir no site e olhar alguns mapas, macacos e rodadas.
+
+
+----------------------------------------------------------
+PARTE F — SUBIR NO GITHUB
+----------------------------------------------------------
+     cd /home/claude/bloonstd6
+     git checkout etapa-2-macacos-baloes
+     git fetch origin && git rebase origin/etapa-2-macacos-baloes
+     git add BloonsTD6-mapas            (conferir com git status que NÃO tem .zip nem .bundle)
+     git commit -m "Dados do jogo atualizados pra versão X"
+     git push origin etapa-2-macacos-baloes
+   Outras pessoas (o Kiro) também mandam coisas pra essa branch: sempre fazer o fetch/rebase antes do push.
+
+
+----------------------------------------------------------
+LISTA DOS PROGRAMAS (o que cada um faz)
+----------------------------------------------------------
+Textos e lista de mapas
+  locx.py ........ tira os textos PT/EN do bundle de localização (-> English.txt, Portuguese.txt)
+  loc.py ......... pt(chave) / en(chave): busca um texto oficial do jogo
+  gd.py .......... lê o GameData (ordem dos mapas, dificuldade, água) -> mapset.json
+Parte 1
+  gerais.py ...... dados-gerais.json (tamanho e onde cada macaco pode ficar, preços, dificuldades e modos)
+  classe_tamanho.py  põe classe_tamanho (pequeno/medio/grande/extra_grande) no dados-gerais.json
+Parte 2 (mapas)
+  extract.py ..... lê um bundle de mapa: áreas, pistas (árvore de nós), removíveis
+  pathpts.py ..... calcula os pontos das pistas (retas, curvas Catmull-Rom, Bezier), de 2 em 2 unidades
+  prep.py ........ extract + textura do chão + encaixe pela malha
+  reextract.py ... refaz só o out/<id>.json
+  tex.py, tt.py .. acham e exportam a textura do chão
+  fit.py, fitall.py, refine.py  encaixe textura -> coordenadas do mapa
+  render.py, render2.py, rend.py  desenham as imagens (__3-areas); render2 usa a regra da altura
+  dump.py ........ carrega um mapa inteiro (objetos, scripts) pra inspeção
+  ev.py .......... resumo legível da lógica do mapa (pistas, divisores, eventos, removíveis)
+  model.py ....... eventos do mapa, textos de "quando", áreas criadas por evento
+  gen.py ......... monta o registro de cada mapa e o bloco do anotacoes.txt
+  curated.py ..... textos escritos à mão por mapa + como_ler do dados-mapas.json
+  run.py ......... gera os mapas A..B e junta no repo
+  checkpaths.py .. confere se os caminhos caem na pista
+  lado.py, notes.py  ajudantes (lado do removível; gerador antigo dos mapas 1-3)
+  classes.py, survey.py, extract_y.py, ys.py, cmp_rule.py, cmp_all.py  ferramentas de investigação usadas
+                   pra descobrir a regra da altura (não precisa rodar de novo)
+  encaixes-mapas.json  encaixes de textura usados (fit_final e fit_manual) de cada mapa
+  textos-mapas.json    cache dos textos dos mapas usado pelo run.py (copiar como textos.json)
+Parte 3 (macacos)
+  macacos.py ..... dados-macacos.json (versão atual, já com tudo do extra)
+  macacos_v1.py .. versão antiga (a que gerou o dados-macacos.json publicado), usada com o extra.py
+  extra.py ....... dados-macacos-extra.json (diferenças e acréscimos em relação ao dados-macacos.json do repo)
+  cmp.py ......... compara preços e números com data/towers.json do site
+  show.py, fields.py, find.py, census.py  ferramentas pra investigar a estrutura dos arquivos de torre
+Parte 4 (rodadas)
+  rbe.py ......... vida (RBE) e dinheiro de cada balão, regras 81+
+  rodadas.py ..... dados-rodadas.json
+Parte 5
+  conhecimento.py  dados-conhecimento.json (Conhecimento Símio + poderes)
+Parte 6
+  chefoes.py ..... dados-chefoes.json (chefões: fichas por tier, caveiras, habilidades, Elite)
