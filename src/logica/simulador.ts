@@ -1222,8 +1222,9 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
     if (t.tipo !== 'macaco' || t.paragon) return false;
     const novo = [...t.cp] as Crosspath; novo[i]++;
     if (!(novo[i] <= 5 && novo[i] <= tierMax(t.id)[i] && crosspathValido(novo))) return false;
-    // o jogo só deixa um tier 5 de cada caminho por macaco na partida
-    if (novo[i] === 5 && torres.some((o) => o !== t && o.tipo === 'macaco' && o.id === t.id && o.cp[i] === 5)) return false;
+    // no jogo, cada caminho só pode ter UM tier 5 por tipo de macaco (ex.: só um Cospe Tachinha 5-x-x).
+    // O Paragon (guardado como 5-5-5) não conta: ele já juntou os tier 5 dele.
+    if (novo[i] === 5 && torres.some((o) => o.idx !== t.idx && o.tipo === 'macaco' && o.id === t.id && !o.paragon && o.cp[i] === 5)) return false;
     // upgrade que deixa o macaco maior no chão (Templo do Sol...): só se não for encostar em outro
     if (t.pos) {
       const depois = tamanhoNoChao({ ...t, cp: novo });
@@ -1331,6 +1332,11 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
           let faltou = false;
           for (const i of [0, 1, 2].sort((a, b) => alvo[a] - alvo[b])) {
             while (t.cp[i] < alvo[i]) {
+              // o guia pede um tier 5 num caminho que outro macaco igual já tem: o jogo não deixa
+              if (t.cp[i] + 1 === 5 && torres.some((o) => o.idx !== t!.idx && o.tipo === 'macaco' && o.id === t!.id && !o.paragon && o.cp[i] === 5)) {
+                atrasos.push(`${m.nome.pt} ${alvo.join('-')}: o jogo só deixa um tier 5 por caminho de cada macaco, e outro ${m.nome.pt} já tem 5 nesse caminho (passo pulado)`);
+                break;
+              }
               if (precoSubir(t, i) > dinheiro) { faltou = true; break; }
               subir(r, t, i, `Passo do guia: ${t.cp.join('-')} → ${alvo.join('-')}.`, false);
             }
@@ -1515,13 +1521,15 @@ function planejarCobertura(
   let melhor: { torre: TorreSim | null; macaco: Macaco; alvo: Crosspath; custo: number; resolve: number; niveis: number } | null = null;
   for (const m of liberados) {
     const max = ctx.d.macacos[m.id].tier_max;
-    const existentes = torres.filter((t) => t.tipo === 'macaco' && t.id === m.id);
+    const existentes = torres.filter((t) => t.tipo === 'macaco' && t.id === m.id && !t.paragon);
     const opcoesBase: (TorreSim | null)[] = [...existentes, ...(qtd(m.id) < limite(m.id) ? [null] : [])];
     for (const base of opcoesBase) {
       const de = base ? base.cp : ([0, 0, 0] as Crosspath);
       for (let a = de[0]; a <= max[0]; a++) for (let b = de[1]; b <= max[1]; b++) for (let c = de[2]; c <= max[2]; c++) {
         const alvo: Crosspath = [a, b, c];
         if (!crosspathValido(alvo)) continue;
+        // só um tier 5 por caminho de cada macaco no mapa
+        if (alvo.some((t5, i) => t5 === 5 && existentes.some((o) => o !== base && o.cp[i] === 5))) continue;
         let custo = base ? 0 : m.preco[ctx.dif];
         for (let i = 0; i < 3; i++) for (let t = de[i]; t < alvo[i]; t++) custo += m.caminhos[i].upgrades[t].preco[ctx.dif];
         if (base && custo === 0) continue;
@@ -1795,7 +1803,12 @@ export function gerarEstrategias(d0: Desafio, areas: AreasMapa | null = null, ch
 
   const rodadas = infoRodadas(ctx);
   const modo = modoPorId(d.modo);
+  // partida em andamento com dois macacos iguais com tier 5 no mesmo caminho: o jogo não deixa, deve ser erro de digitação
+  const repetidos = a ? [...new Set(a.torres.filter((x) => x.tipo !== 'heroi').flatMap((x, k, l) => [0, 1, 2]
+    .filter((i) => x.cp[i] === 5 && l.some((y, j) => j !== k && y.id === x.id && y.tipo !== 'heroi' && y.cp[i] === 5))
+    .map(() => macacoPorId(x.id)?.nome.pt ?? x.id)))] : [];
   const avisos: string[] = [];
+  if (repetidos.length) avisos.push(`Partida em andamento: ${repetidos.join(', ')} aparece com tier 5 no mesmo caminho em dois macacos. O jogo só deixa um tier 5 por caminho de cada macaco: confira o crosspath que você digitou.`);
   if (modo.nota) avisos.push(modo.nota);
   if (ctx.pos) avisos.push(`Posições com as áreas e o tamanho de cada macaco tirados dos arquivos do jogo. Um vermelho leva ${fmtS(ctx.tempo)} pra atravessar a pista nessa dificuldade.`);
   if (ctx.calib > 1) avisos.push(`Ajuste das suas partidas ligado: a força de toda estratégia foi dividida por ${fmtX2(ctx.calib)} (a conta dava esse tanto nas rodadas em que vazou no seu jogo).`);

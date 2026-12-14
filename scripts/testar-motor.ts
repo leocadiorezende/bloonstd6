@@ -53,12 +53,25 @@ conferirVida('abr', RODADAS_ABR, 'ABR');
   console.log(`ℹ rodada 51: estouros ${r51.dinheiro_estouros}, total ${r51.dinheiro_total}`);
 }
 
+// regra do jogo: só um tier 5 por caminho de cada macaco no mapa ao mesmo tempo
+// (o sacrificado pro Paragon sai; o Paragon, guardado como 5-5-5, não conta)
+function tier5Unico(nome: string, ests: { nome: string; torres: { tipo: string; id: string; cp: number[]; desde: number; ate?: number; paragon?: number }[]; rodadas: { rodada: number }[] }[]) {
+  for (const est of ests) {
+    const rep = [...new Set(est.rodadas.flatMap((l) => {
+      const t5 = est.torres.filter((x) => x.tipo === 'macaco' && !x.paragon && x.desde <= l.rodada && (x.ate ?? Infinity) >= l.rodada)
+        .flatMap((x) => x.cp.map((t, i) => (t === 5 ? `${x.id} caminho ${i + 1}` : null)).filter(Boolean));
+      return t5.filter((x, i) => t5.indexOf(x) !== i);
+    }))];
+    ok(rep.length === 0, `${nome} · ${est.nome}: nenhum tier 5 repetido${rep.length ? ' (repetidos: ' + rep.join(', ') + ')' : ''}`);
+  }
+}
 // 5) os 4 desafios
 function rodar(nome: string, d: Desafio) {
   const t = Date.now();
   const r = gerarEstrategias(d, areas(d.mapa));
   if (r.erro) { console.log(`❌ ${nome}: ${r.erro}`); return; }
   const e = r.estrategias[0];
+  tier5Unico(nome, r.estrategias);
   const fora = e.torres.filter((x) => x.celula === null).length;
   console.log(`• ${nome}: ${e.vermelhas} vermelhas, ${e.amarelas} amarelas · ${e.nome} · ${e.torres.length} torres · XP ${r.xpConta} · ${Date.now() - t} ms${fora ? ` · ${fora} sem casa` : ''}`);
   return e;
@@ -77,6 +90,7 @@ function chefe(nome: string, id: string, elite: boolean, tiers: number, mapa = '
   const r = gerarEstrategias(d, areas(d.mapa), CHEFES);
   if (r.erro) { console.log(`❌ ${nome}: ${r.erro}`); return; }
   const e = r.estrategias[0];
+  tier5Unico(nome, r.estrategias);
   const comChefe = e.rodadas.filter((x) => x.rodada >= 40);
   console.log(`• ${nome}: rodadas ${d.rodada_inicial}-${d.rodada_final} · ${e.vermelhas} vermelhas, ${e.amarelas} amarelas · ${e.nome} · ${e.torres.length} torres · gasta $${e.gastoTotal} · ${Date.now() - t} ms`);
   console.log('   ' + r.avisos.filter((a) => /tier 1 na rodada/.test(a)).map((a) => a.slice(0, 260)).join(''));
@@ -161,6 +175,7 @@ import comunidade from '../data/estrategias-comunidade.json';
 import { testarEstrategiaComunidade, type EstrategiaComunidade } from '../src/logica/simulador';
 for (const est of (comunidade as unknown as { estrategias: EstrategiaComunidade[] }).estrategias) {
   const { r } = testarEstrategiaComunidade(est, areas(est.mapa));
+  tier5Unico(est.nome, r.estrategias);
   const e = r.estrategias[0];
   if (!e) { console.log(`❌ ${est.nome}: ${r.erro}`); continue; }
   console.log(`• ${est.nome}: ${e.vermelhas} vermelhas, ${e.amarelas} amarelas · ${e.torres.length} torres · gasta $${e.gastoTotal}`);
@@ -229,4 +244,14 @@ function obstaculos(nome: string, d: Desafio) {
     const sac = e.torres.filter((t) => t.id === a.id && !t.paragon && t.desde <= a.rodada);
     ok(sac.every((t) => t.ate === a.rodada - 1), `macacos sacrificados saem do mapa na rodada do Paragon (${sac.map((t) => `#${t.idx} até ${t.ate}`).join(', ')})`);
   }
+}
+
+// 14) Partida em andamento com dois tier 5 no mesmo caminho (erro de digitação): avisa
+{
+  const d: Desafio = { ...desafioPadrao(), rodada_final: 60, em_andamento: { ativo: true, rodada: 40, dinheiro: 5000, vidas: 100, torres: [
+    { tipo: 'macaco', id: 'tack-shooter', cp: [5, 2, 0], pos: null }, { tipo: 'macaco', id: 'tack-shooter', cp: [5, 0, 2], pos: null },
+  ] } } as unknown as Desafio;
+  const r = gerarEstrategias(d, areas('monkey-meadow'));
+  ok(r.avisos.some((a) => a.includes('tier 5 no mesmo caminho')), 'partida em andamento: avisa tier 5 repetido');
+  tier5Unico('Partida em andamento (plano a partir da 40)', r.estrategias.map((e) => ({ ...e, torres: e.torres.filter((t) => t.desde > 40) })));
 }
