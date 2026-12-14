@@ -10,7 +10,8 @@ Regra: este arquivo fica com no máximo ~80 linhas. Ao terminar uma tarefa, troq
 - Os "vazou" do dono ficam só no navegador dele. Ideia (falta OK): botão "📋 Copiar minhas partidas".
 
 ## Ideias pra depois (o dono escolhe)
-- Mais guias da comunidade (pedido acima).
+- PRÓXIMO (sugerido em 15/12, falta OK): 1) botão "📋 Copiar minhas partidas" (copia os "vazou" do localStorage pra ele colar no chat) e, com isso, acertar a rodada 95 (os 4 guias novos caem nela) e a trava de 6 balões por tiro; 2) no passo a passo, dizer o que cada torre nova faz ("Espírito da Floresta: cipós na pista toda, pegam MOAB e Camo").
+- Mais guias da comunidade (só GameSteed e Flea têm passo a passo; ver historico.md 15/12).
 - Arquivo da partida por mod (BTD6 Mod Helper, numa conta separada e offline): o dono quer fazer depois.
 - Bloonarius 5 tiers leva ~50 s pra calcular (o caso mais pesado): dá pra acelerar (Web Worker ou menos variantes).
 - Lentidão: os números do bônus são escolha do site; dá pra ajustar com o botão "vazou" (partidas reais).
