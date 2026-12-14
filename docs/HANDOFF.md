@@ -2,15 +2,17 @@
 Detalhe de cada decisão antiga: `docs/historico.md` (NÃO leia inteiro; procure com grep o assunto que precisar).
 Regra: este arquivo fica com no máximo ~80 linhas. Ao terminar uma tarefa, troque o "Estado agora" e mande o detalhe pro topo do historico.md.
 
-## Estado agora (15/12/2026, tarde)
+## Estado agora (14/12/2026)
 - Tudo publicado e no branch `etapa-2-macacos-baloes` (PR #1 aberto pra `main`).
-- Última entrega: `dados-comportamentos.json` aplicado (`linhasComportamento` em `scripts/dados-jogo.mjs`, roda no `aplicar-forca`): Espírito da Floresta (zona na pista, `g: 1` = até 20 balões por tique, `PERFURACAO_ZONA`), Ataque Preventivo (750 no MOAB a cada ~3 s), Bucaneiro com a arma do outro lado contando metade e sem a secundária órfã do 0-3-0; Totem do Transe virou lentidão (`aplicar-lentidao`). Glaives, Fênix e para-raios já estavam. Fora: Templo (depende do sacrifício), Pistoleiro (só depois de perder vida), +1 em BAD do Morteiro.
+- Última entrega: botão "📋 Copiar minhas partidas" em "Suas partidas" (o "vazou" agora guarda os macacos da rodada) e "O que faz:" em cada compra do passo a passo. Detalhe no topo do historico.md.
+- ESPERANDO: o dono jogar, anotar "vazou" e colar aqui o texto copiado. Com isso: acertar a rodada 95 e a trava de 6 balões por tiro.
+- Antes (15/12): `dados-comportamentos.json` aplicado (Espírito da Floresta, Ataque Preventivo, Bucaneiro, Totem do Transe). Fora: Templo, Pistoleiro, +1 em BAD do Morteiro.
 - Guias CHIMPS na conta: No Loop 20 → 11 vermelhas; Centro 2, Toco 1, Outro Tijolo 4 (iguais; todos caem na rodada 95). Site: Bucaneiro deixou de ser a melhor em 35 mapas (→ 0). Bloonarius 5 tiers piorou (30 → 49 amarelas, 0 vermelhas).
 - O que ainda deixa o No Loop vermelho antes da 74: a trava de 6 balões por tiro (Kylie tem 18). Não mexi pra não deixar o site mais otimista.
-- Os "vazou" do dono ficam só no navegador dele. Ideia (falta OK): botão "📋 Copiar minhas partidas".
+- Os "vazou" do dono ficam só no navegador dele; ele copia com o botão novo e cola no chat.
 
 ## Ideias pra depois (o dono escolhe)
-- PRÓXIMO (sugerido em 15/12, falta OK): 1) botão "📋 Copiar minhas partidas" (copia os "vazou" do localStorage pra ele colar no chat) e, com isso, acertar a rodada 95 (os 4 guias novos caem nela) e a trava de 6 balões por tiro; 2) no passo a passo, dizer o que cada torre nova faz ("Espírito da Floresta: cipós na pista toda, pegam MOAB e Camo").
+- PRÓXIMO: com as partidas coladas pelo dono, acertar a rodada 95 (os 4 guias novos caem nela) e a trava de 6 balões por tiro.
 - Mais guias da comunidade (só GameSteed e Flea têm passo a passo; ver historico.md 15/12).
 - Arquivo da partida por mod (BTD6 Mod Helper, numa conta separada e offline): o dono quer fazer depois.
 - Bloonarius 5 tiers leva ~50 s pra calcular (o caso mais pesado): dá pra acelerar (Web Worker ou menos variantes).
@@ -30,7 +32,7 @@ Regra: este arquivo fica com no máximo ~80 linhas. Ao terminar uma tarefa, troq
 
 ## Como testar (rodar sempre antes de publicar)
 - Tipos: `npx tsc -p tsconfig.json --noEmit` (se faltar node_modules: `npm ci`).
-- Motor: `npx rolldown scripts/testar-motor.ts --file .wiki-cache/testar-motor.mjs --format esm --platform node && node .wiki-cache/testar-motor.mjs` → nenhum ❌ (hoje 75 ✅).
+- Motor: `npx rolldown scripts/testar-motor.ts --file .wiki-cache/testar-motor.mjs --format esm --platform node && node .wiki-cache/testar-motor.mjs` → nenhum ❌ (hoje 79 ✅).
 - Se o Chrome "não abriu": apague `.wiki-cache/chrome-perfil`. Não use `pkill -f "node server..."` (mata o próprio comando).
 - Navegador (servidor e teste no MESMO comando): `(NAO_ABRIR=1 timeout 300 node server/index.js > .wiki-cache/dev.log 2>&1 &) ; sleep 6; CHROME=/inner_container/opt/playwright/chromium-1232/chrome-linux64/chrome ROTEIRO=comunidade,macacos,sheriff,mapas,colocar,estrategia,chefe,desafio,vazou,abr,perguntas timeout 280 node scripts/testar-navegador.mjs` → "ERROS/AVISOS NO CONSOLE: nenhum".
 - Celular: mesmo servidor + `CHROME=... node scripts/testar-celular.mjs` → "erros: nenhum".

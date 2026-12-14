@@ -271,6 +271,11 @@ if (roteiro.includes('vazou')) {
   await passo('tocar em "vazou"', () => clicarTexto('button', 'Vazou nesta rodada no jogo'));
   await passo('anotado', () => js(`[...document.querySelectorAll('p')].map(p => p.textContent).find(t => t.startsWith('✅ Anotado'))`));
   await passo('aparece em Suas partidas', () => js(`[...document.querySelectorAll('li span')].map(s => s.textContent).find(t => t.startsWith('Rodada 30 ·'))`));
+  await passo('macacos guardados no vazou', () => js(`JSON.parse(localStorage.getItem('btd6:vazamentos'))[0].torres?.slice(0, 80)`));
+  await passo('copiar minhas partidas', () => clicarTexto('button', 'Copiar minhas partidas'));
+  await sleep(400);
+  await passo('copiado (ou texto pra copiar à mão)', () => js(`[...document.querySelectorAll('span, textarea')].map(e => e.value || e.textContent).find(t => t.startsWith('✅ Copiado') || t.startsWith('Minhas partidas'))?.slice(0, 80)`));
+  await passo('passo a passo com "O que faz"', () => js(`[...document.querySelectorAll('main > div:not([hidden]) li p')].map(p => p.textContent).filter(t => t.startsWith('O que faz:')).slice(0, 3)`));
   await passo('ligar o ajuste', () => js(`(() => { const l = [...document.querySelectorAll('label')].find(l => l.textContent.startsWith('Usar minhas partidas')); if (!l) return 'sem opção (força < 1×)'; l.querySelector('input').click(); return l.textContent; })()`));
   await sleep(500);
   await passo('gerar de novo', () => clicarTexto('button', 'Gerar estratégias'));

@@ -1,7 +1,7 @@
 // Divide uma estratégia em fases (começo, chega o Camo, chega o MOAB...) e explica cada passo:
 // quando tem dinheiro, o que comprar primeiro, onde colocar e por quê.
 import { heroiPorId, macacoPorId } from '../dados';
-import { fmtDinheiro } from './torres';
+import { CAPS, capsDe, fmtDinheiro, type Crosspath } from './torres';
 import type { Acao, Desafio, Estrategia, RodadaSim } from './simulador';
 
 /** Ameaças que abrem uma fase nova (na ordem em que costumam chegar). */
@@ -19,6 +19,7 @@ export interface PassoFase {
   texto: string; // o que fazer
   onde: string | null; // por que nesse lugar (só ao colocar)
   porque: string;
+  faz: string | null; // o que o macaco ou o upgrade faz no jogo (e o que passa a pegar)
 }
 export interface Fase {
   n: number;
@@ -48,6 +49,34 @@ function ondeColocar(a: Acao): string | null {
   if (alc === 'infinito') return `Ele alcança o mapa todo: fica longe da pista, deixando os lugares bons pros outros macacos.`;
   const agua = t?.onde_coloca === 'agua' || /água/.test(a.posicao);
   return `${agua ? 'Na água, no' : 'No'} lugar livre onde o alcance dele${typeof alc === 'number' ? ` (${alc})` : ''} pega o maior pedaço da pista, sem encostar em outro macaco.`;
+}
+
+const NOME_CAP: Record<string, string> = { camo: 'Camo', lead: 'Chumbo', purple: 'Roxo', black: 'Preto', white: 'Branco', frozen: 'Congelado', moab: 'MOAB' };
+const listaCaps = (xs: string[]) => xs.map((k) => NOME_CAP[k]).join(', ');
+
+/** O que faz: texto do jogo (macaco novo) ou do upgrade comprado, e o que ele passa a pegar ou ainda não pega. */
+function oQueFaz(a: Acao): string | null {
+  if (a.tipo !== 'colocar' && a.tipo !== 'upgrade') return null;
+  const m = macacoPorId(a.id);
+  if (!m) return null;
+  if (a.tipo === 'colocar') {
+    const base = (m as typeof m & { descricao_jogo_pt?: string | null }).descricao_jogo_pt;
+    const tem = capsDe(m, [0, 0, 0]).proprias;
+    const falta = CAPS.filter((k) => !tem.has(k));
+    const txt = [base, falta.length ? `Sem upgrade, não pega: ${listaCaps(falta)}.` : 'Pega todo tipo de balão.'].filter(Boolean).join(' ');
+    return txt || null;
+  }
+  if (a.caminho == null || !a.tier || !a.cpDepois) return null;
+  const u = m.caminhos[a.caminho]?.upgrades[a.tier - 1];
+  if (!u) return null;
+  const antes = [...a.cpDepois] as Crosspath;
+  antes[a.caminho] = a.tier - 1;
+  const tinha = capsDe(m, antes).proprias;
+  const agora = capsDe(m, a.cpDepois).proprias;
+  const novas = CAPS.filter((k) => agora.has(k) && !tinha.has(k));
+  const efeito = u.efeito || u.descricao_jogo_pt || '';
+  const txt = [efeito, novas.length ? `Passa a pegar: ${listaCaps(novas)}.` : ''].filter(Boolean).join(' ');
+  return txt ? `${u.nome.pt}: ${txt}` : null;
 }
 
 function textoAcao(a: Acao): string {
@@ -97,7 +126,7 @@ export function dividirEmFases(e: Estrategia, d: Desafio): Fase[] {
       dinheiroInicio: linhas[0]?.dinheiroInicio ?? 0,
       ganha: linhas.reduce((s, r) => s + r.renda, 0),
       gasta: linhas.reduce((s, r) => s + r.gasto, 0),
-      passos: acoes.map((a) => ({ acao: a, texto: textoAcao(a), onde: ondeColocar(a), porque: a.motivo })),
+      passos: acoes.map((a) => ({ acao: a, texto: textoAcao(a), onde: ondeColocar(a), porque: a.motivo, faz: oQueFaz(a) })),
       vermelhas: linhas.filter((r) => r.status === 'vermelho'),
       amarelas: linhas.filter((r) => r.status === 'amarelo'),
       dica: null,

@@ -12,7 +12,7 @@ import { carregarAreas } from '../logica/carregarAreas';
 import { carregarChefoes, useChefoes } from '../logica/carregarChefoes';
 import { GradeChefoes } from '../componentes/Chefoes';
 import { paraPct } from '../logica/areas';
-import { anotarVazamento, apagarVazamento, fatorCalibracao, useVazamentos } from '../logica/calibrar';
+import { anotarVazamento, apagarVazamento, fatorCalibracao, textoParaCopiar, useVazamentos } from '../logica/calibrar';
 import { fmtDinheiro, type Crosspath } from '../logica/torres';
 import {
   AVISOS_SIMULADOR, alcanceEBuffs, tamanhoNoChao, testarEstrategiaComunidade, type EstrategiaComunidade, desafioDeTeste, desafioPadrao, desafioParaModo, fimDoEventoChefe, fmtPontuacao, gerarEstrategias, modoPorId, pontosMKAtivos, valorPontuacao, NOME_PONTUACAO,
@@ -483,7 +483,11 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
           <GraficoDinheiro rodadas={e.rodadas} atual={rodada} aoEscolher={setRodada} />
         </div>
         <div>
-          {linha && <CartaoRodada key={linha.rodada} l={linha} aoVazar={() => anotarVazamento({ mapa: d.mapa, modo: d.modo, dificuldade: d.dificuldade, rodada: linha.rodada, forca: linha.forca, estrategia: e.nome })} />}
+          {linha && <CartaoRodada key={linha.rodada} l={linha} aoVazar={() => anotarVazamento({
+            mapa: d.mapa, modo: d.modo, dificuldade: d.dificuldade, rodada: linha.rodada, forca: linha.forca, estrategia: e.nome,
+            torres: naRodada.map((t) => (t.tipo === 'heroi' ? `${nomeTorre(t.tipo, t.id)} nv ${linha.nivelHeroi ?? 1}` : `#${t.idx} ${nomeTorre(t.tipo, t.id)} ${t.paragon ? `Paragon g${t.paragon}` : t.cp.join('-')}`)).join('; '),
+            ameacas: linha.ameacas, motivos: linha.motivos,
+          })} />}
           <div className="painel-madeira mt-3 p-3">
             <div className="texto-jogo mb-1 text-lg">Nesta rodada</div>
             {acoesDaRodada.length ? acoesDaRodada.map((a, i) => <LinhaAcao key={i} a={a} />) : <p className="texto-jogo-fino text-sm">Nada pra comprar: guarde o dinheiro.</p>}
@@ -656,6 +660,7 @@ function MinhasPartidas({ d, setD }: { d: TDesafio; setD: (f: (x: TDesafio) => T
           ))}
         </ul>
       )}
+      {lista.length > 0 && <BotaoCopiarPartidas lista={lista} />}
       {fator > 1 ? (
         <label className="mt-2 flex items-center gap-2 text-sm font-black">
           <input type="checkbox" className="h-5 w-5" checked={ligado} onChange={(ev) => setD((x) => ({ ...x, calibracao: ev.target.checked ? fator : null }))} />
@@ -663,5 +668,27 @@ function MinhasPartidas({ d, setD }: { d: TDesafio; setD: (f: (x: TDesafio) => T
         </label>
       ) : lista.length > 0 && <p className="mt-1 text-sm font-semibold">Nas rodadas anotadas a conta já dizia que não dava (força abaixo de 1×): nada pra ajustar.</p>}
     </Caixa>
+  );
+}
+
+/** Copia as partidas anotadas pra colar no chat. Se o navegador não deixar copiar, mostra o texto pra copiar à mão. */
+function BotaoCopiarPartidas({ lista }: { lista: ReturnType<typeof useVazamentos> }) {
+  const [estado, setEstado] = useState<null | 'ok' | 'mao'>(null);
+  const texto = textoParaCopiar(lista, (id) => mapaPorId(id)?.nome.pt ?? id);
+  useEffect(() => { if (estado !== 'ok') return; const t = setTimeout(() => setEstado(null), 3000); return () => clearTimeout(t); }, [estado]);
+  const copiar = async () => {
+    try { await navigator.clipboard.writeText(texto); setEstado('ok'); } catch { setEstado('mao'); }
+  };
+  return (
+    <div className="mt-2">
+      <button type="button" className="botao-jogo botao-verde !px-3 !py-1 text-sm" onClick={copiar} title="Copia as partidas anotadas pra você colar no chat do assistente">📋 Copiar minhas partidas</button>
+      {estado === 'ok' && <span className="anima-pop ml-2 text-sm font-black">✅ Copiado! Cole no chat.</span>}
+      {estado === 'mao' && (
+        <div className="mt-2">
+          <p className="text-sm font-bold">O navegador não deixou copiar sozinho. Segure o dedo no texto, escolha "Selecionar tudo" e copie:</p>
+          <textarea readOnly value={texto} rows={6} className="mt-1 w-full rounded-lg border-2 border-black/40 bg-white p-1 font-mono text-xs text-black" onFocus={(ev) => ev.currentTarget.select()} />
+        </div>
+      )}
+    </div>
   );
 }

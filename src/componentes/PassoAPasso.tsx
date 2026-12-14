@@ -79,6 +79,7 @@ function CartaoFase({ f, irPara }: { f: Fase; irPara: (r: number) => void }) {
                   <span className="block font-extrabold leading-snug">{p.texto}</span>
                 </span>
               </button>
+              {p.faz && <p className="mt-1 pl-9 text-sm font-semibold leading-snug"><b>O que faz:</b> {p.faz}</p>}
               <p className="mt-1 pl-9 text-sm font-semibold leading-snug"><b>Por quê:</b> {p.porque}</p>
               {p.onde && <p className="mt-0.5 pl-9 text-sm font-semibold leading-snug"><b>Onde:</b> {p.onde}</p>}
               {p.acao.semFolga && <p className="mt-0.5 pl-9 text-xs font-black text-amber-800">⚠ Sobra pouco dinheiro depois dessa compra ({fmtDinheiro(p.acao.dinheiroDepois)}).</p>}

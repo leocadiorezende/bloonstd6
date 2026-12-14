@@ -11,6 +11,12 @@ export interface Vazamento {
   rodada: number;
   forca: number; // força que a conta do site dava nessa rodada (× vida)
   estrategia: string;
+  /** Macacos no mapa nessa rodada (ex.: "Etienne nv 12; #1 Macaco Dardo 4-0-2"). Só nas anotadas depois de 15/12/2026. */
+  torres?: string;
+  /** Balões da rodada (camo, lead, moab...). */
+  ameacas?: string[];
+  /** Por que a conta marcou a rodada (motivos do site). */
+  motivos?: string[];
 }
 const CHAVE = 'btd6:vazamentos';
 const EVENTO = 'btd6:vazamentos-mudou';
@@ -33,6 +39,22 @@ export function fatorCalibracao(l: Vazamento[]): number {
   if (!xs.length) return 1;
   const m = xs.length % 2 ? xs[(xs.length - 1) / 2] : (xs[xs.length / 2 - 1] + xs[xs.length / 2]) / 2;
   return Math.min(FATOR_MAX, Math.round(m * 100) / 100);
+}
+
+/** Texto pra colar no chat: uma linha por partida e, no fim, os dados completos (JSON) pra acertar a conta. */
+export function textoParaCopiar(l: Vazamento[], nomeMapa: (id: string) => string): string {
+  const linhas = l.map((v, i) => {
+    const partes = [`${i + 1}) Rodada ${v.rodada} · ${nomeMapa(v.mapa)} · ${v.modo} · ${v.dificuldade} · a conta dava ${v.forca.toFixed(2)}× · ${v.estrategia}`];
+    if (v.torres) partes.push(`   Macacos: ${v.torres}`);
+    return partes.join('\n');
+  });
+  return [
+    `Minhas partidas (vazou no jogo) · ${l.length} anotada(s) · fator ${fatorCalibracao(l).toFixed(2)}×`,
+    ...linhas,
+    '',
+    'Dados completos:',
+    JSON.stringify(l),
+  ].join('\n');
 }
 
 /** Lista de vazamentos que atualiza sozinha quando você anota ou apaga um (em qualquer tela). */

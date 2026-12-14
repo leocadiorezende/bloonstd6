@@ -1,6 +1,12 @@
 # Histórico (antigo handoff): NÃO leia inteiro
 O resumo atual está em `docs/HANDOFF.md`. Aqui fica o detalhe de cada sessão (mais nova em cima). Procure com grep o assunto que precisar.
 
+## (14/12/2026) Copiar minhas partidas + "O que faz" no passo a passo ✅ (publicado)
+- "Suas partidas" ganhou o botão "📋 Copiar minhas partidas" (`BotaoCopiarPartidas` em `Desafio.tsx`, texto de `textoParaCopiar` em `calibrar.ts`): uma linha por partida + JSON completo. Se o navegador não deixar copiar, aparece uma caixa com o texto pra copiar à mão.
+- O "vazou" agora guarda também `torres` (macacos no mapa e crosspath, herói com nível), `ameacas` e `motivos` (campos opcionais no localStorage; as anotações antigas não têm).
+- Passo a passo: cada compra mostra "O que faz:" (`oQueFaz` em `fases.ts`). Macaco novo = texto do jogo + "Sem upgrade, não pega: ...". Upgrade = nome + `efeito` + "Passa a pegar: ..." (diferença de `capsDe` antes/depois). Herói, Paragon e remover ficam sem.
+- Teste do navegador (`vazou`) confere os macacos guardados, o botão de copiar e o "O que faz". Motor: 79 ✅.
+
 ## (15/12, tarde) dados-comportamentos.json ✅ (publicado)
 - Faixas do Druida (escolha do site): perto 15%, meio 20%, longe 65% da pista → 1,65 de dano + 8,1 em Cerâmica/MOAB a cada 0,5 s. Ataque Preventivo: `INTERVALO_PREVENTIVO = 3`. Secundária do Bucaneiro: `PESO_SECUNDARIA = 0,5`; órfã = secundária sem arma principal com o mesmo projétil (dano, tipo, perfuração) → fora. Totem: ef `TranceBloon` atordoa n 0,08 / m 0,04.
 - chimps-mapas.json refeito: melhor do site = Macaquático 23, Equilibrada 19, Sauda 17, Etienne 15; 13 mapas com vermelha (antes 11).
