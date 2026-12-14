@@ -139,3 +139,19 @@ if (r765) ok(r765.avisos.some((a) => /Todos são camuflados/.test(a)) && r765.av
   ok(!!so && so.acoes.length === 0 && so.rodadas[0]?.rodada === 40, `partida em andamento: "só com o que tem" começa na 40 e não compra nada (${so?.vermelhas} vermelhas, 1ª na ${so?.rodadas.find((x) => x.status === 'vermelho')?.rodada})`);
   ok(andamento.estrategias[0].rodadas[0].rodada === 40 && andamento.estrategias[0].torres.length >= 3, `partida em andamento: plano a partir da 40 com os macacos que já tem (${andamento.estrategias[0].vermelhas} vermelhas)`);
 }
+
+// 9) Leitura do print (sem IA): o JSON que a IA devolveria pro print 1 do dono vira o desafio certo
+import { aplicarLeitura } from '../src/logica/lerPrint';
+{
+  const { d, mudou } = aplicarLeitura(desafioPadrao(), {
+    tipo: 'dia', max_macacos: 4, dinheiro_inicial: 765000, vidas: 1, rodada_inicial: 76, rodada_final: 76,
+    macacos: [{ id: 'dart-monkey', tier_max: [5, 5, 1], limite: 1 }, { id: 'boomerang-monkey', tier_max: [4, 5, 4], limite: 1 }, { id: 'inexistente', tier_max: [1, 1, 1] }],
+    herois: 'nenhum',
+    modificadores: { velocidade_baloes_pct: 76, velocidade_moab_pct: 500, regeneracao_pct: 1500, recarga_habilidade_pct: 50, vida_ceramica_pct: 25, vida_moab_pct: 2000, custo_remover_pct: 'desabilitado' },
+    regras: { conhecimento_simio: false, poderes: false, vender: false, continuar: false, nenhuma_vida_perdida: true, todos_camo: true, todos_regen: true, recompensa_100: false },
+  });
+  ok(d.max_macacos === 4 && d.dinheiro_inicial === 765000 && d.rodada_inicial === 76 && d.vidas === 1, 'print: números do quadro');
+  ok(Object.values(d.macacos).filter((c) => c.liberado).length === 2 && d.macacos['dart-monkey'].tier_max.join('-') === '5-5-1' && d.macacos['dart-monkey'].limite === 1, 'print: macacos e limites (id errado ignorado)');
+  ok(d.modificadores.monkey_knowledge === 'nenhum' && d.modificadores.todos_camo === true && d.modificadores.custo_remover_pct === null && d.modificadores.vida_moab_pct === 2000, 'print: regras e modificadores');
+  console.log('   o dono vê:', mudou.slice(0, 6).join(' · '));
+}

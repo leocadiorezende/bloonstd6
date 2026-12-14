@@ -896,6 +896,7 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
     const proximas = [info, ...[1, 2, 3].slice(0, rigoroso ? 3 : 1).map((k) => rodadas.get(r + k))].filter((x): x is InfoRodada => !!x);
     const gruposJanela = proximas.flatMap((x) => x.grupos);
     let gastouSemFolga = false;
+    let parouPor = '';
     let guard = 0;
 
     // 1) herói (se a variante usa um): coloca assim que der
@@ -958,11 +959,20 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
       const alvoAqui = Math.max(...proximas.map(alvoDe));
       const urgente = folgaForca(ctx, forcaDefesa(ctx, torres), info) < 1;
       // foco sem mais nada pra comprar (tudo no máximo): o resto vai pro melhor macaco pelo preço
-      const melhor = melhorCompraDeForca(ctx, v, liberados, torres, proximas, limite, qtd, podeSubir, precoSubir, precoColocar, lugarVila, alvoDe)
-        ?? (v.foco ? melhorCompraDeForca(ctx, { ...v, foco: null }, liberados, torres, proximas, limite, qtd, podeSubir, precoSubir, precoColocar, lugarVila, alvoDe) : null);
-      if (!melhor) break;
+      // orçamento pra pacote de upgrade: o dinheiro de agora + o que entra nas próximas 4 rodadas
+      const orcamento = dinheiro + [0, 1, 2, 3].reduce((soma, k) => soma + (rodadas.get(r + k)?.renda ?? 0), 0);
+      const buscar = (orc: number, max = Infinity) => melhorCompraDeForca(ctx, v, liberados, torres, proximas, limite, qtd, podeSubir, precoSubir, precoColocar, lugarVila, alvoDe, orc, max)
+        ?? (v.foco ? melhorCompraDeForca(ctx, { ...v, foco: null }, liberados, torres, proximas, limite, qtd, podeSubir, precoSubir, precoColocar, lugarVila, alvoDe, orc, max) : null);
+      let melhor = buscar(orcamento);
+      // a melhor compra é cara demais e a rodada já está em perigo: não dá pra esperar juntar, compra o melhor que cabe agora
+      if (melhor && melhor.preco > dinheiro && urgente) melhor = buscar(dinheiro, dinheiro) ?? melhor;
+      if (!melhor) { parouPor = 'nada mais aumenta a força (macacos no limite de upgrade ou de quantidade)'; break; }
       const cabeComFolga = cabe(melhor.preco);
-      if (!(cabeComFolga || (urgente && melhor.preco <= dinheiro))) break;
+      if (!(cabeComFolga || (urgente && melhor.preco <= dinheiro))) {
+        const nomeCompra = melhor.tipo === 'colocar' ? `colocar ${melhor.macaco!.nome.pt}` : `${macacoPorId(melhor.torre!.id)!.caminhos[melhor.caminho!].upgrades[melhor.torre!.cp[melhor.caminho!]].nome.pt} no ${macacoPorId(melhor.torre!.id)!.nome.pt} #${melhor.torre!.idx}`;
+        parouPor = `juntando dinheiro pra ${nomeCompra} (${fmtDinheiro(melhor.preco)})`;
+        break;
+      }
       if (!cabeComFolga) gastouSemFolga = true;
       const pior = proximas.reduce((a, b) => (folgaForca(ctx, forcaDefesa(ctx, torres), b) < folgaForca(ctx, forcaDefesa(ctx, torres), a) ? b : a));
       const contra = pior.vidaMoab > 0 ? 'os MOABs e os balões' : 'os balões';
@@ -982,6 +992,7 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
       const fc = (forcaDefesa(ctx, torres).moab * info.chefe.tempo) / (info.chefe.vida + info.chefe.lacaiosMoab);
       if (fc < FOLGA_FORCA) motivos.push(`${info.chefe.nome}: a defesa tira ${fmtX2(fc)} da vida dele em ${fmtS(info.chefe.tempo)} (precisa de 1× pra derrubar até a rodada ${info.chefe.ate}; o ideal é ${fmtX2(FOLGA_FORCA)})`);
     }
+    if (folga < 1 && parouPor) motivos.push(`o plano está ${parouPor}`);
     if (folga < 1) motivos.push(`a defesa deste plano só dá conta de ${Math.round(folga * 100)}% da vida dos balões antes de eles chegarem no fim: com este plano, balões passam${d.vidas <= 1 ? ' (com 1 vida, perde)' : ''}`);
     let status: Status = faltas.length || folga < 1 ? 'vermelho' : 'verde';
     if (status === 'verde' && folga < alvoDe(info)) { status = 'amarelo'; motivos.push(`Pouca folga de força (${fmtX(folga)}, o ideal é ${fmtX2(alvoDe(info))}${alvoDe(info) > alvoForca ? ': rodada perigosa' : ''})`); }
@@ -1064,7 +1075,7 @@ function melhorCompraDeForca(
   ctx: Contexto, v: Variante, liberados: Macaco[], torres: TorreSim[], proximas: InfoRodada[],
   limite: (id: string) => number, qtd: (id: string) => number,
   podeSubir: (t: TorreSim, i: number) => boolean, precoSubir: (t: TorreSim, i: number) => number, precoColocar: (m: Macaco) => number,
-  lugarVila: () => [number, number] | null, alvoDe: (x: InfoRodada) => number,
+  lugarVila: () => [number, number] | null, alvoDe: (x: InfoRodada) => number, orcamento = Infinity, maxPreco = Infinity,
 ): { tipo: 'colocar' | 'upgrade'; macaco?: Macaco; torre?: TorreSim; caminho?: number; preco: number } | null {
   const atual = forcaDefesa(ctx, torres);
   const precisaN = Math.max(...proximas.map((x) => (x.vidaNormal / x.tempo) * alvoDe(x)));
@@ -1088,7 +1099,7 @@ function melhorCompraDeForca(
       do { custo += precoSubir(teste, i); teste.cp[i]++; } while (i === 0 && teste.cp[0] < 2 && podeSubir(teste, 0));
       const ganho = nota(delta(torres.map((x) => (x === t ? teste : x))));
       const valor = ganho / custoPontos(ctx, 'upgrade', custo);
-      if (ganho > 0 && (!melhor || valor > melhor.valor)) melhor = { tipo: 'upgrade', torre: t, caminho: i, preco: precoSubir(t, i), valor };
+      if (ganho > 0 && precoSubir(t, i) <= maxPreco && (!melhor || valor > melhor.valor)) melhor = { tipo: 'upgrade', torre: t, caminho: i, preco: precoSubir(t, i), valor };
     }
   }
   if (vilaLiberada && !v.foco && qtd(VILA) < limite(VILA) && torres.filter((t) => t.tipo === 'macaco' && t.id !== VILA).length >= 3) {
@@ -1097,7 +1108,7 @@ function melhorCompraDeForca(
     while (teste.cp[0] < 2 && podeSubir(teste, 0)) { custo += precoSubir(teste, 0); teste.cp[0]++; }
     const ganho = nota(delta([...torres, teste]));
     const valor = (ganho / custoPontos(ctx, 'colocar', custo)) * 0.85;
-    if (ganho > 0 && (!melhor || valor > melhor.valor)) melhor = { tipo: 'colocar', macaco: vilaLiberada, preco: precoColocar(vilaLiberada), valor };
+    if (ganho > 0 && precoColocar(vilaLiberada) <= maxPreco && (!melhor || valor > melhor.valor)) melhor = { tipo: 'colocar', macaco: vilaLiberada, preco: precoColocar(vilaLiberada), valor };
   }
   for (const t of torres) {
     if (t.tipo !== 'macaco' || !pode(t.id) || t.id === VILA) continue;
@@ -1106,21 +1117,32 @@ function melhorCompraDeForca(
     const antes = forcaMacaco(ctx, m, t.cp, buff);
     for (let i = 0; i < 3; i++) {
       if (!podeSubir(t, i)) continue;
-      const novo = [...t.cp] as Crosspath; novo[i]++;
-      const depois = forcaMacaco(ctx, m, novo, buff);
-      const ganho = nota({ normal: depois.normal - antes.normal, moab: depois.moab - antes.moab });
+      // pacote: subir 1, 2, 3... tiers no mesmo caminho e ver quanto rende no fim (o tier 4/5 costuma ser o pulo grande).
+      // Vale o melhor pacote pelo preço; compra o 1º passo agora e o plano continua juntando dinheiro pros próximos.
+      const teste: TorreSim = { ...t, cp: [...t.cp] as Crosspath };
+      let custo = 0;
       const preco = precoSubir(t, i);
-      const valor = ganho / custoPontos(ctx, 'upgrade', preco);
-      if (ganho > 0 && (!melhor || valor > melhor.valor)) melhor = { tipo: 'upgrade', torre: t, caminho: i, preco, valor };
+      while (podeSubir(teste, i)) {
+        custo += precoSubir(teste, i);
+        teste.cp[i]++;
+        const depois = forcaMacaco(ctx, m, teste.cp, buff);
+        const ganho = nota({ normal: depois.normal - antes.normal, moab: depois.moab - antes.moab });
+        // pacote de mais de um tier: só conta se cabe no dinheiro que vem nas próximas rodadas
+        if (teste.cp[i] - t.cp[i] > 1 && custo > orcamento) break;
+        const valor = ganho / custoPontos(ctx, 'upgrade', custo);
+        if (ganho > 0 && preco <= maxPreco && (!melhor || valor > melhor.valor)) melhor = { tipo: 'upgrade', torre: t, caminho: i, preco, valor };
+      }
     }
   }
+  // muitas torres fracas perdem pra poucas bem upadas: cada macaco a mais (passando de 6) vale 8% menos
+  const penalTorres = ctx.objetivo === 'menos_niveis' ? 1 : Math.pow(0.92, Math.max(0, torres.filter((t) => t.tipo === 'macaco').length - 6));
   for (const m of liberados) {
     if (!pode(m.id) || qtd(m.id) >= limite(m.id)) continue;
     const ganho = nota(forcaMacaco(ctx, m, [0, 0, 0]));
     const preco = precoColocar(m);
     // macaco novo vale um pouco menos que upgrade (estratégia mais simples), a não ser que a pontuação seja "menos níveis"
-    const valor = (ganho / custoPontos(ctx, 'colocar', preco)) * (ctx.objetivo === 'menos_niveis' ? 1 : 0.85);
-    if (ganho > 0 && (!melhor || valor > melhor.valor)) melhor = { tipo: 'colocar', macaco: m, preco, valor };
+    const valor = (ganho / custoPontos(ctx, 'colocar', preco)) * (ctx.objetivo === 'menos_niveis' ? 1 : 0.85) * penalTorres;
+    if (ganho > 0 && preco <= maxPreco && (!melhor || valor > melhor.valor)) melhor = { tipo: 'colocar', macaco: m, preco, valor };
   }
   return melhor;
 }

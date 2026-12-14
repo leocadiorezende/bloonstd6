@@ -184,7 +184,7 @@ if (roteiro.includes('chefe')) {
   await passo('estratégias', () => js(`[...document.querySelectorAll('button .texto-jogo')].map(e=>e.textContent).filter(t=>/^\\dº/.test(t))`));
   await passo('avisos do chefão', () => js(`[...document.querySelectorAll('p')].map(p => p.textContent).filter(t => /Dreadbloon/.test(t)).map(t => t.slice(0, 220))`));
   await passo('fases', () => js(`[...document.querySelectorAll('[role="tablist"][aria-label="Fases"] button')].map(b => b.textContent).join(' | ')`));
-  await passo('rodada 40 na tabela', () => js(`[...document.querySelectorAll('tbody tr')].find(tr => tr.firstElementChild.textContent === '40')?.lastElementChild.textContent.slice(0, 240)`));
+  await passo('rodada 40 na tabela', () => js(`[...document.querySelectorAll('tbody tr')].find(tr => tr.firstElementChild.textContent.split(' ')[0] === '40')?.lastElementChild.textContent.slice(0, 240)`));
   await foto('18-desafio-chefe.png');
 }
 if (roteiro.includes('areas')) {
@@ -208,7 +208,7 @@ if (roteiro.includes('desafio')) {
   await passo('XP de conta', () => js(`[...document.querySelectorAll('.texto-jogo')].map(e=>e.textContent).find(t=>t.includes('XP de conta'))`));
   await passo('estratégias mostradas', () => js(`[...document.querySelectorAll('button .texto-jogo')].map(e=>e.textContent).filter(t=>/^\\dº/.test(t))`));
   await passo('linhas da cobertura (uma por rodada)', () => js(`document.querySelectorAll('tbody tr').length`));
-  await passo('rodadas por cor', () => js(`(() => { const c = {}; document.querySelectorAll('tbody tr').forEach(tr => { const s = tr.lastElementChild.textContent.split(':')[0]; c[s] = (c[s]||0)+1; }); return c; })()`));
+  await passo('rodadas por cor', () => js(`(() => { const c = {}; document.querySelectorAll('tbody tr').forEach(tr => { const s = tr.lastElementChild.querySelector('span').textContent; c[s] = (c[s]||0)+1; }); return c; })()`));
   await passo('rodadas na linha do tempo', () => js(`[...document.querySelectorAll('button')].filter(b=>/^Rodada \\d+ · /.test(b.textContent)).length`));
   await passo('ir pra rodada 40', () => js(`(() => { const b = [...document.querySelectorAll('[aria-label="Rodadas"] button')].find(b => b.textContent === '40'); if (!b) return false; b.click(); return true; })()`));
   await passo('macacos no mapa na rodada 40', () => js(`document.querySelectorAll('.anima-pop.absolute').length`));

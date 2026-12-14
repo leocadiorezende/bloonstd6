@@ -4,6 +4,7 @@ import { MK, MK_ULTIMO, MK_VERSAO, heroiPorId, macacoPorId, mapaPorId } from '..
 import { Botao, IconeTorre, Titulo, useDificuldade } from '../componentes/ui';
 import MapaVisual, { type Marcador } from '../componentes/MapaVisual';
 import PassoAPasso from '../componentes/PassoAPasso';
+import LerPrint from '../componentes/LerPrint';
 import { Caixa, EscolherTipo, MacacosDisponiveis, Modificadores, PartidaEmAndamento, PontuacaoDesafio, QuadrosPartida, Regras, tipoDo } from '../componentes/RegrasDesafio';
 import { carregarAreas } from '../logica/carregarAreas';
 import { carregarChefoes, useChefoes } from '../logica/carregarChefoes';
@@ -94,6 +95,7 @@ export default function Desafio() {
         {modo.nota && <p className="mt-2 text-xs font-bold text-amber-800">ℹ {modo.nota}</p>}
         {modo.indisponivel && <p className="mt-2 text-sm font-extrabold text-red-700">⛔ {modo.indisponivel}</p>}
 
+        <div className="mt-3"><LerPrint d={d} setD={setD} /></div>
         <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <MacacosDisponiveis d={d} setD={setD} />
           <Caixa titulo="🎯 Partida"><QuadrosPartida d={d} setD={setD} /></Caixa>
@@ -381,21 +383,21 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
       </div>
 
       <h4 className="texto-jogo mt-5 mb-2 text-2xl">🛡 Cobertura rodada a rodada</h4>
-      <div className="rolagem max-h-[420px] overflow-auto rounded-xl border-2 border-black/30">
-        <table className="w-full min-w-[620px] text-left text-xs">
-          <thead className="sticky top-0 bg-[var(--color-madeira)] text-white">
+      <div className="rolagem max-h-[420px] overflow-auto rounded-xl border-2 border-black/40 bg-white">
+        <table className="w-full min-w-[620px] text-left text-xs text-[#1d2433]">
+          <thead className="sticky top-0 z-[1] bg-[#1f3f73] text-white">
             <tr><th className="p-1">Rodada</th><th className="p-1">Dinheiro</th><th className="p-1">Gasto</th><th className="p-1">Ganha</th><th className="p-1">Força</th><th className="p-1">Ameaças</th><th className="p-1">Situação</th></tr>
           </thead>
           <tbody>
             {e.rodadas.map((x) => (
-              <tr key={x.rodada} onClick={() => setRodada(x.rodada)} className="cursor-pointer border-b border-black/10 font-bold hover:brightness-95" style={{ background: x.status === 'verde' ? '#eaf8e4' : x.status === 'amarelo' ? '#fff5c7' : '#ffd9d4' }}>
-                <td className="p-1">{x.rodada}</td>
+              <tr key={x.rodada} onClick={() => setRodada(x.rodada)} className="cursor-pointer border-b border-black/10 font-bold hover:brightness-95" style={{ background: x.status === 'verde' ? '#f3fbef' : x.status === 'amarelo' ? '#fff8d6' : '#ffe3df', color: '#1d2433', boxShadow: `inset 6px 0 0 ${COR_STATUS[x.status]}` }}>
+                <td className="p-1 pl-3 font-black">{x.rodada}{x.perigosa ? ' ⚠' : ''}</td>
                 <td className="p-1">{fmtDinheiro(x.dinheiroInicio)}</td>
                 <td className="p-1">{x.gasto ? fmtDinheiro(x.gasto) : '—'}</td>
                 <td className="p-1">+{fmtDinheiro(x.renda)}</td>
                 <td className="p-1">{fmtX(x.forca)}</td>
                 <td className="p-1">{x.ameacas.join(', ') || '—'}</td>
-                <td className="p-1">{NOME_STATUS[x.status]}{x.motivos.length ? ': ' + x.motivos.join('; ') : ''}</td>
+                <td className="p-1"><span className="mr-1 inline-block rounded-full border border-black/50 px-1.5 py-px text-[10px] font-black text-black" style={{ background: COR_STATUS[x.status] }}>{NOME_STATUS[x.status]}</span><span className="font-semibold">{x.motivos.join('; ')}</span></td>
               </tr>
             ))}
           </tbody>
