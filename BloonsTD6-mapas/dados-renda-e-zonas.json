@@ -1,0 +1,6318 @@
+{
+ "versao_jogo": "58.2.12456",
+ "como_ler": {
+  "o_que_e": "Mesmo formato do dados-buffs.json, mas com RENDA (bananas, banco, dinheiro por rodada, dinheiro por estouro, mercados, comércio do Bucaneiro, Benjamin...) e ZONAS QUE AGEM NOS BALÕES (lentidão em área, dano contínuo em área, empurrar MOAB, bloqueio de Regrow, tirar propriedades). Grupos com os mesmos valores, com a lista de montagens/níveis.",
+  "fazenda": "Fazenda de Bananas: Cash (projétil) minimum/maximum = valor de cada banana; salvage = parte do valor que ainda vale se a banana for coletada atrasada/automática (0,5 / 0,85 / 1 conforme o caminho de baixo); bonusMultiplier = bônus de valor; EmissionsPerRoundFilter count = bananas (ou caixotes) por rodada; Bank capacity = limite do banco e interest = juros por rodada (0,15 = 15%); BananaCentralBuff multiplier = fazendas valem x1,25; CentralMarketBuff = +10% por Mercado até 10; CollectCashZone = coleta automática (raio). Quanto tempo a banana fica no chão: ver dura_s/dura_rodadas do projétil no dados-macacos.json (AgeModel).",
+  "chimps": "Nos arquivos do CHIMPS (Mods/Clicks.json) só aparece: Fazenda de Bananas TRAVADA (LockTowerModModel), sem vender, sem Conhecimento Símio. Quais outras rendas o CHIMPS desliga (Benjamin, Vila, Bucaneiro, habilidades de dinheiro...) fica no código (ChimpsModModel): não está nos arquivos.",
+  "valores": "Números como estão no jogo; isGlobal/useTowerRange = vale no mapa todo / no alcance do macaco.",
+  "alcance_do_macaco_por_montagem": "Raio do macaco em cada montagem/nível."
+ },
+ "macacos": [
+  {
+   "alcance_do_macaco_por_montagem": {
+    "0-0-0": 45,
+    "0-0-1": 45,
+    "0-0-2": 45,
+    "0-0-3": 45,
+    "0-0-4": 45,
+    "0-0-5": 45,
+    "0-1-0": 45,
+    "0-1-1": 45,
+    "0-1-2": 45,
+    "0-1-3": 45,
+    "0-1-4": 45,
+    "0-1-5": 45,
+    "0-2-0": 45,
+    "0-2-1": 45,
+    "0-2-2": 45,
+    "0-2-3": 45,
+    "0-2-4": 45,
+    "0-2-5": 45,
+    "0-3-0": 45,
+    "0-3-1": 45,
+    "0-3-2": 45,
+    "0-4-0": 45,
+    "0-4-1": 45,
+    "0-4-2": 45,
+    "0-5-0": 45,
+    "0-5-1": 45,
+    "0-5-2": 45,
+    "1-0-0": 45,
+    "1-0-1": 45,
+    "1-0-2": 45,
+    "1-0-3": 45,
+    "1-0-4": 45,
+    "1-0-5": 45,
+    "1-1-0": 45,
+    "1-2-0": 45,
+    "1-3-0": 45,
+    "1-4-0": 45,
+    "1-5-0": 45,
+    "2-0-0": 45,
+    "2-0-1": 45,
+    "2-0-2": 45,
+    "2-0-3": 45,
+    "2-0-4": 45,
+    "2-0-5": 45,
+    "2-1-0": 45,
+    "2-2-0": 45,
+    "2-3-0": 45,
+    "2-4-0": 45,
+    "2-5-0": 45,
+    "3-0-0": 45,
+    "3-0-1": 45,
+    "3-0-2": 45,
+    "3-1-0": 45,
+    "3-2-0": 45,
+    "4-0-0": 45,
+    "4-0-1": 45,
+    "4-0-2": 45,
+    "4-1-0": 45,
+    "4-2-0": 45,
+    "5-0-0": 45,
+    "5-0-1": 45,
+    "5-0-2": 45,
+    "5-1-0": 45,
+    "5-2-0": 45,
+    "TransformedBaseMonkey": 72,
+    "TransformedMonkey": 72,
+    "TransformedMonkeyV2": 72
+   },
+   "id": "Alchemist",
+   "nome": {
+    "pt": "Alquimista",
+    "en": "Alchemist"
+   },
+   "categoria": "magico",
+   "buffs": [
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "GiveCashOnPop",
+     "texto": "valores: flatCashAmount=50, cashMultiplier=0, allowDoubleCash=True",
+     "em_quem": null,
+     "valores": {
+      "flatCashAmount": 50,
+      "cashMultiplier": 0,
+      "lifespan": 1,
+      "allowDoubleCash": true
+     },
+     "montagens": [
+      "0-0-3",
+      "0-0-4",
+      "0-0-5",
+      "0-1-3",
+      "0-1-4",
+      "0-1-5",
+      "0-2-3",
+      "0-2-4",
+      "0-2-5",
+      "1-0-3",
+      "1-0-4",
+      "1-0-5",
+      "2-0-3",
+      "2-0-4",
+      "2-0-5"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "GiveCashOnPop",
+     "texto": "valores: flatCashAmount=0, cashMultiplier=1, allowDoubleCash=True",
+     "em_quem": null,
+     "valores": {
+      "flatCashAmount": 0,
+      "cashMultiplier": 1,
+      "lifespan": 0,
+      "allowDoubleCash": true
+     },
+     "montagens": [
+      "0-0-4",
+      "0-0-5",
+      "0-1-4",
+      "0-1-5",
+      "0-2-4",
+      "0-2-5",
+      "1-0-4",
+      "1-0-5",
+      "2-0-4",
+      "2-0-5"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "0-0-0": 40,
+    "0-0-1": 40,
+    "0-0-2": 40,
+    "0-0-3": 40,
+    "0-0-4": 40,
+    "0-0-5": 75,
+    "0-1-0": 40,
+    "0-1-1": 40,
+    "0-1-2": 40,
+    "0-1-3": 40,
+    "0-1-4": 40,
+    "0-1-5": 75,
+    "0-2-0": 40,
+    "0-2-1": 40,
+    "0-2-2": 40,
+    "0-2-3": 40,
+    "0-2-4": 40,
+    "0-2-5": 75,
+    "0-3-0": 40,
+    "0-3-1": 40,
+    "0-3-2": 40,
+    "0-4-0": 40,
+    "0-4-1": 40,
+    "0-4-2": 40,
+    "0-5-0": 40,
+    "0-5-1": 40,
+    "0-5-2": 40,
+    "1-0-0": 40,
+    "1-0-1": 40,
+    "1-0-2": 40,
+    "1-0-3": 40,
+    "1-0-4": 40,
+    "1-0-5": 75,
+    "1-1-0": 40,
+    "1-2-0": 40,
+    "1-3-0": 40,
+    "1-4-0": 40,
+    "1-5-0": 40,
+    "2-0-0": 40,
+    "2-0-1": 40,
+    "2-0-2": 40,
+    "2-0-3": 40,
+    "2-0-4": 40,
+    "2-0-5": 75,
+    "2-1-0": 40,
+    "2-2-0": 40,
+    "2-3-0": 40,
+    "2-4-0": 40,
+    "2-5-0": 40,
+    "3-0-0": 40,
+    "3-0-1": 40,
+    "3-0-2": 40,
+    "3-1-0": 40,
+    "3-2-0": 40,
+    "4-0-0": 40,
+    "4-0-1": 40,
+    "4-0-2": 40,
+    "4-1-0": 40,
+    "4-2-0": 40,
+    "5-0-0": 40,
+    "5-0-1": 40,
+    "5-0-2": 40,
+    "5-1-0": 40,
+    "5-2-0": 40
+   },
+   "id": "BananaFarm",
+   "nome": {
+    "pt": "Fazenda",
+    "en": "Banana Farm"
+   },
+   "categoria": "suporte",
+   "buffs": [
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "BananaCentralBuff",
+     "texto": "valores: multiplier=1.25, isGlobalRange=True",
+     "em_quem": null,
+     "valores": {
+      "multiplier": 1.25,
+      "mutatorId": "BananaCentralBuff",
+      "buffLocsName": "BananaCentralBuff",
+      "maxStackSize": 0,
+      "isGlobalRange": true
+     },
+     "montagens": [
+      "5-0-0",
+      "5-0-1",
+      "5-0-2",
+      "5-1-0",
+      "5-2-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "Bank",
+     "texto": "valores: capacity=7000, interest=0.15, collectAnimation=1",
+     "em_quem": null,
+     "valores": {
+      "capacity": 7000,
+      "interest": 0.15,
+      "lifespan": 1,
+      "collectAnimation": 1
+     },
+     "montagens": [
+      "0-3-0",
+      "0-3-1",
+      "1-3-0",
+      "2-3-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "Bank",
+     "texto": "valores: capacity=7000, interest=0.15, autoCollect=True, collectAnimation=1",
+     "em_quem": null,
+     "valores": {
+      "capacity": 7000,
+      "interest": 0.15,
+      "lifespan": 1,
+      "autoCollect": true,
+      "collectAnimation": 1
+     },
+     "montagens": [
+      "0-3-2"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "Bank",
+     "texto": "valores: capacity=10000, interest=0.15, collectAnimation=1",
+     "em_quem": null,
+     "valores": {
+      "capacity": 10000,
+      "interest": 0.15,
+      "lifespan": 1,
+      "collectAnimation": 1
+     },
+     "montagens": [
+      "0-4-0",
+      "0-4-1",
+      "0-5-0",
+      "0-5-1",
+      "1-4-0",
+      "1-5-0",
+      "2-4-0",
+      "2-5-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "Bank",
+     "texto": "valores: capacity=10000, interest=0.15, autoCollect=True, collectAnimation=1",
+     "em_quem": null,
+     "valores": {
+      "capacity": 10000,
+      "interest": 0.15,
+      "lifespan": 1,
+      "autoCollect": true,
+      "collectAnimation": 1
+     },
+     "montagens": [
+      "0-4-2",
+      "0-5-2"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=20, maximum=20, bonusMultiplier=0, salvage=0, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 20,
+      "maximum": 20,
+      "bonusMultiplier": 0,
+      "salvage": 0,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-0-0",
+      "0-1-0",
+      "1-0-0",
+      "1-1-0",
+      "2-0-0",
+      "2-1-0",
+      "3-0-0",
+      "3-1-0"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=20, maximum=20, bonusMultiplier=0, salvage=0.5, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 20,
+      "maximum": 20,
+      "bonusMultiplier": 0,
+      "salvage": 0.5,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-0-1",
+      "0-1-1",
+      "1-0-1",
+      "2-0-1",
+      "3-0-1"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=20, maximum=20, bonusMultiplier=0, salvage=0.85, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 20,
+      "maximum": 20,
+      "bonusMultiplier": 0,
+      "salvage": 0.85,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-0-2",
+      "0-1-2",
+      "1-0-2",
+      "2-0-2",
+      "3-0-2"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=20, maximum=20, bonusMultiplier=0, salvage=1, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 20,
+      "maximum": 20,
+      "bonusMultiplier": 0,
+      "salvage": 1,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-0-3",
+      "0-1-3",
+      "1-0-3",
+      "2-0-3"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=70, maximum=70, bonusMultiplier=0, salvage=1, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 70,
+      "maximum": 70,
+      "bonusMultiplier": 0,
+      "salvage": 1,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-0-4",
+      "0-0-5",
+      "0-1-4",
+      "0-1-5",
+      "1-0-4",
+      "1-0-5",
+      "2-0-4",
+      "2-0-5"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=20, maximum=20, bonusMultiplier=0.25, salvage=0, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 20,
+      "maximum": 20,
+      "bonusMultiplier": 0.25,
+      "salvage": 0,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-2-0",
+      "1-2-0",
+      "2-2-0",
+      "3-2-0"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=20, maximum=20, bonusMultiplier=0.25, salvage=0.5, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 20,
+      "maximum": 20,
+      "bonusMultiplier": 0.25,
+      "salvage": 0.5,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-2-1"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=20, maximum=20, bonusMultiplier=0.25, salvage=0.85, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 20,
+      "maximum": 20,
+      "bonusMultiplier": 0.25,
+      "salvage": 0.85,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-2-2"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=20, maximum=20, bonusMultiplier=0.25, salvage=1, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 20,
+      "maximum": 20,
+      "bonusMultiplier": 0.25,
+      "salvage": 1,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-2-3"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=70, maximum=70, bonusMultiplier=0.25, salvage=1, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 70,
+      "maximum": 70,
+      "bonusMultiplier": 0.25,
+      "salvage": 1,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-2-4",
+      "0-2-5"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=45, maximum=45, bonusMultiplier=0.25, salvage=0, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 45,
+      "maximum": 45,
+      "bonusMultiplier": 0.25,
+      "salvage": 0,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-3-0",
+      "0-4-0",
+      "0-5-0"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=45, maximum=45, bonusMultiplier=0.25, salvage=0.5, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 45,
+      "maximum": 45,
+      "bonusMultiplier": 0.25,
+      "salvage": 0.5,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-3-1",
+      "0-4-1",
+      "0-5-1"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=45, maximum=45, bonusMultiplier=0.25, salvage=0.85, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 45,
+      "maximum": 45,
+      "bonusMultiplier": 0.25,
+      "salvage": 0.85,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-3-2",
+      "0-4-2",
+      "0-5-2"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=36.6667, maximum=36.6667, bonusMultiplier=0.25, salvage=0, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 36.6667,
+      "maximum": 36.6667,
+      "bonusMultiplier": 0.25,
+      "salvage": 0,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "1-3-0",
+      "1-4-0",
+      "1-5-0"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=32.5, maximum=32.5, bonusMultiplier=0.25, salvage=0, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 32.5,
+      "maximum": 32.5,
+      "bonusMultiplier": 0.25,
+      "salvage": 0,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "2-3-0",
+      "2-4-0",
+      "2-5-0"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=300, maximum=300, bonusMultiplier=0, salvage=0, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 300,
+      "maximum": 300,
+      "bonusMultiplier": 0,
+      "salvage": 0,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "4-0-0",
+      "4-1-0"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=300, maximum=300, bonusMultiplier=0, salvage=0.5, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 300,
+      "maximum": 300,
+      "bonusMultiplier": 0,
+      "salvage": 0.5,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "4-0-1"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=300, maximum=300, bonusMultiplier=0, salvage=0.85, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 300,
+      "maximum": 300,
+      "bonusMultiplier": 0,
+      "salvage": 0.85,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "4-0-2"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=300, maximum=300, bonusMultiplier=0.25, salvage=0, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 300,
+      "maximum": 300,
+      "bonusMultiplier": 0.25,
+      "salvage": 0,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "4-2-0"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=1200, maximum=1200, bonusMultiplier=0, salvage=0, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 1200,
+      "maximum": 1200,
+      "bonusMultiplier": 0,
+      "salvage": 0,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "5-0-0",
+      "5-1-0"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=1200, maximum=1200, bonusMultiplier=0, salvage=0.5, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 1200,
+      "maximum": 1200,
+      "bonusMultiplier": 0,
+      "salvage": 0.5,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "5-0-1"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=1200, maximum=1200, bonusMultiplier=0, salvage=0.85, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 1200,
+      "maximum": 1200,
+      "bonusMultiplier": 0,
+      "salvage": 0.85,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "5-0-2"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=1200, maximum=1200, bonusMultiplier=0.25, salvage=0, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 1200,
+      "maximum": 1200,
+      "bonusMultiplier": 0.25,
+      "salvage": 0,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "5-2-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "CentralMarketBuff",
+     "texto": "valores: multiplier=1.1, maxStackCount=10, isGlobalRange=True",
+     "em_quem": null,
+     "valores": {
+      "multiplier": 1.1,
+      "mutatorId": "CentralMarketBuff",
+      "maxStackCount": 10,
+      "buffLocsName": "CentralMarketBuff",
+      "maxStackSize": 10,
+      "isGlobalRange": true
+     },
+     "montagens": [
+      "0-0-4",
+      "0-0-5",
+      "0-1-4",
+      "0-1-5",
+      "0-2-4",
+      "0-2-5",
+      "1-0-4",
+      "1-0-5",
+      "2-0-4",
+      "2-0-5"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "CollectCashZone",
+     "texto": "valores: attractRange=75, collectRange=10, lerpMultiplier=0.25, useTowerRange=True, minEmitWaitTime=0",
+     "em_quem": null,
+     "valores": {
+      "attractRange": 75,
+      "collectRange": 10,
+      "lerpMultiplier": 0.25,
+      "useTowerRange": true,
+      "minEmitWaitTime": 0
+     },
+     "montagens": [
+      "0-0-5",
+      "0-1-5",
+      "0-2-5",
+      "1-0-5",
+      "2-0-5"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "EmissionsPerRoundFilter",
+     "texto": "valores: count=4",
+     "em_quem": null,
+     "valores": {
+      "count": 4
+     },
+     "montagens": [
+      "0-0-0",
+      "0-0-1",
+      "0-0-2",
+      "0-1-0",
+      "0-1-1",
+      "0-1-2",
+      "0-2-0",
+      "0-2-1",
+      "0-2-2",
+      "0-3-0",
+      "0-3-1",
+      "0-3-2",
+      "0-4-0",
+      "0-4-1",
+      "0-4-2",
+      "0-5-0",
+      "0-5-1",
+      "0-5-2"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "EmissionsPerRoundFilter",
+     "texto": "valores: count=16",
+     "em_quem": null,
+     "valores": {
+      "count": 16
+     },
+     "montagens": [
+      "0-0-3",
+      "0-0-4",
+      "0-0-5",
+      "0-1-3",
+      "0-1-4",
+      "0-1-5",
+      "0-2-3",
+      "0-2-4",
+      "0-2-5",
+      "3-0-0",
+      "3-0-1",
+      "3-0-2",
+      "3-1-0",
+      "3-2-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "EmissionsPerRoundFilter",
+     "texto": "valores: count=6",
+     "em_quem": null,
+     "valores": {
+      "count": 6
+     },
+     "montagens": [
+      "1-0-0",
+      "1-0-1",
+      "1-0-2",
+      "1-1-0",
+      "1-2-0",
+      "1-3-0",
+      "1-4-0",
+      "1-5-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "EmissionsPerRoundFilter",
+     "texto": "valores: count=18",
+     "em_quem": null,
+     "valores": {
+      "count": 18
+     },
+     "montagens": [
+      "1-0-3",
+      "1-0-4",
+      "1-0-5"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "EmissionsPerRoundFilter",
+     "texto": "valores: count=8",
+     "em_quem": null,
+     "valores": {
+      "count": 8
+     },
+     "montagens": [
+      "2-0-0",
+      "2-0-1",
+      "2-0-2",
+      "2-1-0",
+      "2-2-0",
+      "2-3-0",
+      "2-4-0",
+      "2-5-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "EmissionsPerRoundFilter",
+     "texto": "valores: count=20",
+     "em_quem": null,
+     "valores": {
+      "count": 20
+     },
+     "montagens": [
+      "2-0-3",
+      "2-0-4",
+      "2-0-5"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "EmissionsPerRoundFilter",
+     "texto": "valores: count=5",
+     "em_quem": null,
+     "valores": {
+      "count": 5
+     },
+     "montagens": [
+      "4-0-0",
+      "4-0-1",
+      "4-0-2",
+      "4-1-0",
+      "4-2-0",
+      "5-0-0",
+      "5-0-1",
+      "5-0-2",
+      "5-1-0",
+      "5-2-0"
+     ]
+    },
+    {
+     "onde": "habilidade: IMF loan",
+     "tipo": "ImfLoan",
+     "texto": "valores: amount=9000, incomeRecoveryRate=0.5",
+     "em_quem": null,
+     "valores": {
+      "amount": 9000,
+      "incomeRecoveryRate": 0.5,
+      "lifespan": 1,
+      "imfLoanCollection": {
+       "tipo": "ImfLoanCollection",
+       "collectionRate": 0.5,
+       "amount": 9000
+      }
+     },
+     "montagens": [
+      "0-4-0",
+      "0-4-1",
+      "0-4-2",
+      "1-4-0",
+      "2-4-0"
+     ]
+    },
+    {
+     "onde": "habilidade: Monkey-Nomics",
+     "tipo": "ImfLoan",
+     "texto": "valores: amount=9000, incomeRecoveryRate=0",
+     "em_quem": null,
+     "valores": {
+      "amount": 9000,
+      "incomeRecoveryRate": 0,
+      "lifespan": 1,
+      "imfLoanCollection": {
+       "tipo": "ImfLoanCollection",
+       "collectionRate": 0,
+       "amount": 9000
+      }
+     },
+     "montagens": [
+      "0-5-0",
+      "0-5-1",
+      "0-5-2",
+      "1-5-0",
+      "2-5-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "PerRoundCashBonusTower",
+     "texto": "valores: cashPerRound=0, cashRoundBonusMultiplier=0",
+     "em_quem": null,
+     "valores": {
+      "cashPerRound": 0,
+      "cashRoundBonusMultiplier": 0,
+      "lifespan": 1
+     },
+     "montagens": [
+      "0-0-4",
+      "0-1-4",
+      "0-2-4",
+      "1-0-4",
+      "2-0-4"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "PerRoundCashBonusTower",
+     "texto": "valores: cashPerRound=4000, cashRoundBonusMultiplier=0",
+     "em_quem": null,
+     "valores": {
+      "cashPerRound": 4000,
+      "cashRoundBonusMultiplier": 0,
+      "lifespan": 1
+     },
+     "montagens": [
+      "0-0-5",
+      "0-1-5",
+      "0-2-5",
+      "1-0-5",
+      "2-0-5"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SendToBank",
+     "texto": null,
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "0-3-0",
+      "0-3-1",
+      "0-3-2",
+      "0-4-0",
+      "0-4-1",
+      "0-4-2",
+      "0-5-0",
+      "0-5-1",
+      "0-5-2",
+      "1-3-0",
+      "1-4-0",
+      "1-5-0",
+      "2-3-0",
+      "2-4-0",
+      "2-5-0"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "nivel 1": 20,
+    "nivel 2": 20,
+    "nivel 3": 20,
+    "nivel 4": 20,
+    "nivel 5": 20,
+    "nivel 6": 20,
+    "nivel 7": 20,
+    "nivel 8": 20,
+    "nivel 9": 20,
+    "nivel 10": 20,
+    "nivel 11": 20,
+    "nivel 12": 20,
+    "nivel 13": 20,
+    "nivel 14": 20,
+    "nivel 15": 20,
+    "nivel 16": 20,
+    "nivel 17": 20,
+    "nivel 18": 20,
+    "nivel 19": 20,
+    "nivel 20": 20
+   },
+   "id": "Benjamin",
+   "nome": {
+    "pt": "Benjamin",
+    "en": "Benjamin"
+   },
+   "categoria": "heroi",
+   "buffs": [
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "BananaCashIncreaseSupport",
+     "texto": "valores: multiplier=0.05, useTiers=True, firstPathTier=-1, secondPathTier=3, thirdPathTier=-1",
+     "em_quem": [
+      "só BananaFarm"
+     ],
+     "valores": {
+      "multiplier": 0.05,
+      "mutatorId": "BankHack:Regular",
+      "isUnique": true,
+      "useTiers": true,
+      "firstPathTier": -1,
+      "secondPathTier": 3,
+      "thirdPathTier": -1,
+      "filters": [
+       {
+        "tipo": "FilterInBaseTowerId",
+        "baseIds": [
+         "BananaFarm"
+        ]
+       }
+      ],
+      "isGlobal": true,
+      "customRadius": 0,
+      "buffLocsName": "BuffIconBenjamin",
+      "maxStackSize": 0,
+      "onlyShowBuffIfMutated": true
+     },
+     "montagens": [
+      "nivel 5",
+      "nivel 6",
+      "nivel 7",
+      "nivel 8"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "BananaCashIncreaseSupport",
+     "texto": "valores: multiplier=0.12, useTiers=True, firstPathTier=-1, secondPathTier=3, thirdPathTier=-1",
+     "em_quem": [
+      "só BananaFarm"
+     ],
+     "valores": {
+      "multiplier": 0.12,
+      "mutatorId": "BankHack:Regular",
+      "isUnique": true,
+      "useTiers": true,
+      "firstPathTier": -1,
+      "secondPathTier": 3,
+      "thirdPathTier": -1,
+      "filters": [
+       {
+        "tipo": "FilterInBaseTowerId",
+        "baseIds": [
+         "BananaFarm"
+        ]
+       }
+      ],
+      "isGlobal": true,
+      "customRadius": 0,
+      "buffLocsName": "BuffIconBenjamin",
+      "maxStackSize": 0,
+      "onlyShowBuffIfMutated": true
+     },
+     "montagens": [
+      "nivel 9",
+      "nivel 10",
+      "nivel 11",
+      "nivel 12",
+      "nivel 13",
+      "nivel 14",
+      "nivel 15",
+      "nivel 16",
+      "nivel 17",
+      "nivel 18",
+      "nivel 19",
+      "nivel 20"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "PerRoundCashBonusTower",
+     "texto": "valores: cashPerRound=90, cashRoundBonusMultiplier=0",
+     "em_quem": null,
+     "valores": {
+      "cashPerRound": 90,
+      "cashRoundBonusMultiplier": 0,
+      "lifespan": 1
+     },
+     "montagens": [
+      "nivel 1"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "PerRoundCashBonusTower",
+     "texto": "valores: cashPerRound=140, cashRoundBonusMultiplier=0",
+     "em_quem": null,
+     "valores": {
+      "cashPerRound": 140,
+      "cashRoundBonusMultiplier": 0,
+      "lifespan": 1
+     },
+     "montagens": [
+      "nivel 2",
+      "nivel 3",
+      "nivel 4",
+      "nivel 5",
+      "nivel 6",
+      "nivel 7"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "PerRoundCashBonusTower",
+     "texto": "valores: cashPerRound=250, cashRoundBonusMultiplier=0",
+     "em_quem": null,
+     "valores": {
+      "cashPerRound": 250,
+      "cashRoundBonusMultiplier": 0,
+      "lifespan": 1
+     },
+     "montagens": [
+      "nivel 8",
+      "nivel 9",
+      "nivel 10"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "PerRoundCashBonusTower",
+     "texto": "valores: cashPerRound=1000, cashRoundBonusMultiplier=0",
+     "em_quem": null,
+     "valores": {
+      "cashPerRound": 1000,
+      "cashRoundBonusMultiplier": 0,
+      "lifespan": 1
+     },
+     "montagens": [
+      "nivel 11",
+      "nivel 12",
+      "nivel 13",
+      "nivel 14"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "PerRoundCashBonusTower",
+     "texto": "valores: cashPerRound=2500, cashRoundBonusMultiplier=0",
+     "em_quem": null,
+     "valores": {
+      "cashPerRound": 2500,
+      "cashRoundBonusMultiplier": 0,
+      "lifespan": 1
+     },
+     "montagens": [
+      "nivel 15",
+      "nivel 16"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "PerRoundCashBonusTower",
+     "texto": "valores: cashPerRound=5000, cashRoundBonusMultiplier=0",
+     "em_quem": null,
+     "valores": {
+      "cashPerRound": 5000,
+      "cashRoundBonusMultiplier": 0,
+      "lifespan": 1
+     },
+     "montagens": [
+      "nivel 17",
+      "nivel 18",
+      "nivel 19",
+      "nivel 20"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "0-0-0": 36,
+    "0-0-1": 45,
+    "0-0-2": 45,
+    "0-0-3": 60,
+    "0-0-4": 60,
+    "0-0-5": 60,
+    "0-1-0": 36,
+    "0-1-1": 45,
+    "0-1-2": 45,
+    "0-1-3": 60,
+    "0-1-4": 60,
+    "0-1-5": 60,
+    "0-2-0": 36,
+    "0-2-1": 45,
+    "0-2-2": 45,
+    "0-2-3": 60,
+    "0-2-4": 60,
+    "0-2-5": 60,
+    "0-3-0": 36,
+    "0-3-1": 45,
+    "0-3-2": 45,
+    "0-4-0": 36,
+    "0-4-1": 45,
+    "0-4-2": 45,
+    "0-5-0": 36,
+    "0-5-1": 45,
+    "0-5-2": 45,
+    "1-0-0": 36,
+    "1-0-1": 45,
+    "1-0-2": 45,
+    "1-0-3": 60,
+    "1-0-4": 60,
+    "1-0-5": 60,
+    "1-1-0": 36,
+    "1-2-0": 36,
+    "1-3-0": 36,
+    "1-4-0": 36,
+    "1-5-0": 36,
+    "2-0-0": 36,
+    "2-0-1": 45,
+    "2-0-2": 45,
+    "2-0-3": 60,
+    "2-0-4": 60,
+    "2-0-5": 60,
+    "2-1-0": 36,
+    "2-2-0": 36,
+    "2-3-0": 36,
+    "2-4-0": 36,
+    "2-5-0": 36,
+    "3-0-0": 36,
+    "3-0-1": 45,
+    "3-0-2": 45,
+    "3-1-0": 36,
+    "3-2-0": 36,
+    "4-0-0": 36,
+    "4-0-1": 45,
+    "4-0-2": 45,
+    "4-1-0": 36,
+    "4-2-0": 36,
+    "5-0-0": 36,
+    "5-0-1": 45,
+    "5-0-2": 45,
+    "5-1-0": 36,
+    "5-2-0": 36
+   },
+   "id": "Bloonscrapper",
+   "nome": {
+    "pt": "Sucateiro de balões",
+    "en": "Bloonscrapper"
+   },
+   "categoria": "suporte",
+   "buffs": [
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "RemoveMutatorsFromBloon",
+     "texto": null,
+     "em_quem": null,
+     "valores": {
+      "key": "Glue",
+      "keys": [
+       "Glue"
+      ],
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-0-0",
+      "0-0-1",
+      "0-0-2",
+      "0-0-3",
+      "0-0-4",
+      "0-0-5",
+      "0-1-0",
+      "0-1-1",
+      "0-1-2",
+      "0-1-3",
+      "0-1-4",
+      "0-1-5",
+      "0-2-0",
+      "0-2-1",
+      "0-2-2",
+      "0-2-3",
+      "0-2-4",
+      "0-2-5",
+      "0-3-0",
+      "0-3-1",
+      "0-3-2",
+      "0-4-0",
+      "0-4-1",
+      "0-4-2",
+      "0-5-0",
+      "0-5-1",
+      "0-5-2",
+      "1-0-0",
+      "1-0-1",
+      "1-0-2",
+      "1-0-3",
+      "1-0-4",
+      "1-0-5",
+      "1-1-0",
+      "1-2-0",
+      "1-3-0",
+      "1-4-0",
+      "1-5-0",
+      "2-0-0",
+      "2-0-1",
+      "2-0-2",
+      "2-0-3",
+      "2-0-4",
+      "2-0-5",
+      "2-1-0",
+      "2-2-0",
+      "2-3-0",
+      "2-4-0",
+      "2-5-0",
+      "3-0-0",
+      "3-0-1",
+      "3-0-2",
+      "3-1-0",
+      "3-2-0",
+      "4-0-0",
+      "4-0-1",
+      "4-0-2",
+      "4-1-0",
+      "4-2-0",
+      "5-0-0",
+      "5-0-1",
+      "5-0-2",
+      "5-1-0",
+      "5-2-0"
+     ]
+    },
+    {
+     "onde": "habilidade: ScrapCash",
+     "tipo": "ScrapToCash",
+     "texto": null,
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "0-4-0",
+      "0-4-1",
+      "0-4-2",
+      "1-4-0",
+      "2-4-0"
+     ]
+    },
+    {
+     "onde": "habilidade: ScrapT5Cash",
+     "tipo": "ScrapToCash",
+     "texto": null,
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "0-5-0",
+      "0-5-1",
+      "0-5-2",
+      "1-5-0",
+      "2-5-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=25, speedScale=0.75, speedChange=0, radiusOffset=0, restrictToConeAngle=0, followAirUnit=True",
+     "em_quem": [
+      "FilterInvisible {\"isActive\": true}",
+      "FilterWithTags {\"tags\": [\"Moabs\"], \"inclusive\": true}"
+     ],
+     "valores": {
+      "zoneRadius": 25,
+      "mutationId": "Bloonscrapper:Slow",
+      "isUnique": true,
+      "filters": [
+       {
+        "tipo": "FilterInvisible",
+        "isActive": true
+       },
+       {
+        "tipo": "FilterWithTags",
+        "tags": [
+         "Moabs"
+        ],
+        "inclusive": true
+       }
+      ],
+      "speedScale": 0.75,
+      "speedChange": 0,
+      "radiusOffset": 0,
+      "restrictToConeAngle": 0,
+      "followAirUnit": true
+     },
+     "montagens": [
+      "0-0-3",
+      "1-0-3",
+      "2-0-3"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=25, speedScale=0.75, speedChange=0, radiusOffset=0, restrictToConeAngle=0, followAirUnit=True",
+     "em_quem": [
+      "FilterInvisible {\"isActive\": true}"
+     ],
+     "valores": {
+      "zoneRadius": 25,
+      "mutationId": "Bloonscrapper:Slow",
+      "isUnique": true,
+      "filters": [
+       {
+        "tipo": "FilterInvisible",
+        "isActive": true
+       }
+      ],
+      "speedScale": 0.75,
+      "speedChange": 0,
+      "radiusOffset": 0,
+      "restrictToConeAngle": 0,
+      "followAirUnit": true
+     },
+     "montagens": [
+      "0-0-4",
+      "1-0-4",
+      "2-0-4"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=40, speedScale=0.75, speedChange=0, radiusOffset=0, restrictToConeAngle=0, followAirUnit=True",
+     "em_quem": [
+      "FilterInvisible {\"isActive\": true}"
+     ],
+     "valores": {
+      "zoneRadius": 40,
+      "mutationId": "Bloonscrapper:Slow",
+      "isUnique": true,
+      "filters": [
+       {
+        "tipo": "FilterInvisible",
+        "isActive": true
+       }
+      ],
+      "speedScale": 0.75,
+      "speedChange": 0,
+      "radiusOffset": 0,
+      "restrictToConeAngle": 0,
+      "followAirUnit": true
+     },
+     "montagens": [
+      "0-0-5",
+      "1-0-5",
+      "2-0-5"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=25, speedScale=0.65, speedChange=0, radiusOffset=0, restrictToConeAngle=0, followAirUnit=True",
+     "em_quem": [
+      "FilterInvisible {\"isActive\": true}",
+      "FilterWithTags {\"tags\": [\"Moabs\"], \"inclusive\": true}"
+     ],
+     "valores": {
+      "zoneRadius": 25,
+      "mutationId": "Bloonscrapper:Slow",
+      "isUnique": true,
+      "filters": [
+       {
+        "tipo": "FilterInvisible",
+        "isActive": true
+       },
+       {
+        "tipo": "FilterWithTags",
+        "tags": [
+         "Moabs"
+        ],
+        "inclusive": true
+       }
+      ],
+      "speedScale": 0.65,
+      "speedChange": 0,
+      "radiusOffset": 0,
+      "restrictToConeAngle": 0,
+      "followAirUnit": true
+     },
+     "montagens": [
+      "0-1-3",
+      "0-2-3"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=25, speedScale=0.65, speedChange=0, radiusOffset=0, restrictToConeAngle=0, followAirUnit=True",
+     "em_quem": [
+      "FilterInvisible {\"isActive\": true}"
+     ],
+     "valores": {
+      "zoneRadius": 25,
+      "mutationId": "Bloonscrapper:Slow",
+      "isUnique": true,
+      "filters": [
+       {
+        "tipo": "FilterInvisible",
+        "isActive": true
+       }
+      ],
+      "speedScale": 0.65,
+      "speedChange": 0,
+      "radiusOffset": 0,
+      "restrictToConeAngle": 0,
+      "followAirUnit": true
+     },
+     "montagens": [
+      "0-1-4",
+      "0-2-4"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=40, speedScale=0.65, speedChange=0, radiusOffset=0, restrictToConeAngle=0, followAirUnit=True",
+     "em_quem": [
+      "FilterInvisible {\"isActive\": true}"
+     ],
+     "valores": {
+      "zoneRadius": 40,
+      "mutationId": "Bloonscrapper:Slow",
+      "isUnique": true,
+      "filters": [
+       {
+        "tipo": "FilterInvisible",
+        "isActive": true
+       }
+      ],
+      "speedScale": 0.65,
+      "speedChange": 0,
+      "radiusOffset": 0,
+      "restrictToConeAngle": 0,
+      "followAirUnit": true
+     },
+     "montagens": [
+      "0-1-5",
+      "0-2-5"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "nivel 1": 50,
+    "nivel 2": 50,
+    "nivel 3": 50,
+    "nivel 4": 50,
+    "nivel 5": 50,
+    "nivel 6": 50,
+    "nivel 7": 50,
+    "nivel 8": 50,
+    "nivel 9": 50,
+    "nivel 10": 50,
+    "nivel 11": 50,
+    "nivel 12": 50,
+    "nivel 13": 50,
+    "nivel 14": 50,
+    "nivel 15": 50,
+    "nivel 16": 58,
+    "nivel 17": 58,
+    "nivel 18": 58,
+    "nivel 19": 58,
+    "nivel 20": 58
+   },
+   "id": "Corvus",
+   "nome": {
+    "pt": "Corvus",
+    "en": "Corvus"
+   },
+   "categoria": "heroi",
+   "buffs": [
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "GrowBlock",
+     "texto": "impede balões de regenerar (Regrow) enquanto estão no alcance",
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "nivel 5",
+      "nivel 6",
+      "nivel 7",
+      "nivel 8",
+      "nivel 9",
+      "nivel 10",
+      "nivel 11",
+      "nivel 12",
+      "nivel 13",
+      "nivel 14",
+      "nivel 15",
+      "nivel 16",
+      "nivel 17",
+      "nivel 18",
+      "nivel 19",
+      "nivel 20"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "0-0-0": 60,
+    "0-0-1": 60,
+    "0-0-2": 60,
+    "0-0-3": 60,
+    "0-0-4": 60,
+    "0-0-5": 60,
+    "0-1-0": 60,
+    "0-1-1": 60,
+    "0-1-2": 60,
+    "0-1-3": 60,
+    "0-1-4": 60,
+    "0-1-5": 60,
+    "0-2-0": 60,
+    "0-2-1": 60,
+    "0-2-2": 60,
+    "0-2-3": 60,
+    "0-2-4": 60,
+    "0-2-5": 60,
+    "0-3-0": 80,
+    "0-3-1": 80,
+    "0-3-2": 80,
+    "0-4-0": 80,
+    "0-4-1": 80,
+    "0-4-2": 80,
+    "0-5-0": 80,
+    "0-5-1": 80,
+    "0-5-2": 80,
+    "1-0-0": 60,
+    "1-0-1": 60,
+    "1-0-2": 60,
+    "1-0-3": 60,
+    "1-0-4": 60,
+    "1-0-5": 60,
+    "1-1-0": 60,
+    "1-2-0": 60,
+    "1-3-0": 80,
+    "1-4-0": 80,
+    "1-5-0": 80,
+    "2-0-0": 60,
+    "2-0-1": 60,
+    "2-0-2": 60,
+    "2-0-3": 60,
+    "2-0-4": 60,
+    "2-0-5": 60,
+    "2-1-0": 60,
+    "2-2-0": 60,
+    "2-3-0": 80,
+    "2-4-0": 80,
+    "2-5-0": 80,
+    "3-0-0": 60,
+    "3-0-1": 60,
+    "3-0-2": 60,
+    "3-1-0": 60,
+    "3-2-0": 60,
+    "4-0-0": 60,
+    "4-0-1": 60,
+    "4-0-2": 60,
+    "4-1-0": 60,
+    "4-2-0": 60,
+    "5-0-0": 60,
+    "5-0-1": 60,
+    "5-0-2": 60,
+    "5-1-0": 60,
+    "5-2-0": 60
+   },
+   "id": "Desperado",
+   "nome": {
+    "pt": "Pistoleiro",
+    "en": "Desperado"
+   },
+   "categoria": "primario",
+   "buffs": [
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "BountyHunterZone",
+     "texto": null,
+     "em_quem": null,
+     "valores": {
+      "isGlobal": true,
+      "customRadius": 0,
+      "maxStackSize": 0
+     },
+     "montagens": [
+      "0-4-0",
+      "0-4-1",
+      "0-4-2",
+      "1-4-0",
+      "2-4-0"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "GiveCashOnPop",
+     "texto": "valores: flatCashAmount=0, cashMultiplier=1, allowDoubleCash=True",
+     "em_quem": null,
+     "valores": {
+      "flatCashAmount": 0,
+      "cashMultiplier": 1,
+      "lifespan": 0,
+      "allowDoubleCash": true
+     },
+     "montagens": [
+      "0-4-0",
+      "0-4-1",
+      "0-4-2",
+      "0-5-0",
+      "0-5-1",
+      "0-5-2",
+      "1-4-0",
+      "1-5-0",
+      "2-4-0",
+      "2-5-0"
+     ]
+    },
+    {
+     "onde": "habilidade: Marked To Pop",
+     "tipo": "GiveCashOnPop",
+     "texto": "valores: flatCashAmount=0, cashMultiplier=1, allowDoubleCash=True",
+     "em_quem": null,
+     "valores": {
+      "flatCashAmount": 0,
+      "cashMultiplier": 1,
+      "lifespan": 0,
+      "allowDoubleCash": true
+     },
+     "montagens": [
+      "0-4-0",
+      "0-4-1",
+      "0-4-2",
+      "1-4-0",
+      "2-4-0"
+     ]
+    },
+    {
+     "onde": "habilidade: Marked To Pop2",
+     "tipo": "GiveCashOnPop",
+     "texto": "valores: flatCashAmount=0, cashMultiplier=1, allowDoubleCash=True",
+     "em_quem": null,
+     "valores": {
+      "flatCashAmount": 0,
+      "cashMultiplier": 1,
+      "lifespan": 0,
+      "allowDoubleCash": true
+     },
+     "montagens": [
+      "0-5-0",
+      "0-5-1",
+      "0-5-2",
+      "1-5-0",
+      "2-5-0"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "0-0-0": 35,
+    "0-0-1": 45,
+    "0-0-2": 45,
+    "0-0-3": 45,
+    "0-0-4": 45,
+    "0-0-5": 50,
+    "0-1-0": 35,
+    "0-1-1": 45,
+    "0-1-2": 45,
+    "0-1-3": 45,
+    "0-1-4": 45,
+    "0-1-5": 50,
+    "0-2-0": 35,
+    "0-2-1": 45,
+    "0-2-2": 45,
+    "0-2-3": 45,
+    "0-2-4": 45,
+    "0-2-5": 50,
+    "0-3-0": 35,
+    "0-3-1": 45,
+    "0-3-2": 45,
+    "0-4-0": 45,
+    "0-4-1": 55,
+    "0-4-2": 55,
+    "0-5-0": 45,
+    "0-5-1": 55,
+    "0-5-2": 55,
+    "1-0-0": 35,
+    "1-0-1": 45,
+    "1-0-2": 45,
+    "1-0-3": 45,
+    "1-0-4": 45,
+    "1-0-5": 50,
+    "1-1-0": 35,
+    "1-2-0": 35,
+    "1-3-0": 35,
+    "1-4-0": 45,
+    "1-5-0": 45,
+    "2-0-0": 35,
+    "2-0-1": 45,
+    "2-0-2": 45,
+    "2-0-3": 45,
+    "2-0-4": 45,
+    "2-0-5": 50,
+    "2-1-0": 35,
+    "2-2-0": 35,
+    "2-3-0": 35,
+    "2-4-0": 45,
+    "2-5-0": 45,
+    "3-0-0": 35,
+    "3-0-1": 45,
+    "3-0-2": 45,
+    "3-1-0": 35,
+    "3-2-0": 35,
+    "4-0-0": 35,
+    "4-0-1": 45,
+    "4-0-2": 45,
+    "4-1-0": 35,
+    "4-2-0": 35,
+    "5-0-0": 35,
+    "5-0-1": 45,
+    "5-0-2": 45,
+    "5-1-0": 35,
+    "5-2-0": 35,
+    "Paragon": 50
+   },
+   "id": "Druid",
+   "nome": {
+    "pt": "Druida",
+    "en": "Druid"
+   },
+   "categoria": "magico",
+   "buffs": [
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "AddBehaviorToBloonInZone",
+     "texto": "valores: zoneRadius=9999999, radiusOffset=0",
+     "em_quem": [
+      "FilterWithTag {\"growTag\": true, \"tag\": \"Grow\"}"
+     ],
+     "valores": {
+      "zoneRadius": 9999999,
+      "mutationId": "GrowBlock",
+      "isUnique": true,
+      "behaviors": [
+       {
+        "tipo": "GrowBlock"
+       }
+      ],
+      "filters": [
+       {
+        "tipo": "FilterWithTag",
+        "growTag": true,
+        "tag": "Grow"
+       }
+      ],
+      "radiusOffset": 0,
+      "overlayType": "GrowBlock"
+     },
+     "montagens": [
+      "Paragon"
+     ]
+    },
+    {
+     "onde": "habilidade: Jungle's Bounty",
+     "tipo": "CashPerTowerInRange",
+     "texto": "valores: baseCash=120, rangeIncrease=0, maxCashGeneration=10000, textLifespan=1, badPopMultiplier=0, bossSkullMultiplier=0",
+     "em_quem": null,
+     "valores": {
+      "towerIds": [
+       "BananaFarm",
+       "DruidParagonTree"
+      ],
+      "baseCash": 120,
+      "extraCashPerTier": [
+       10.0,
+       20.0,
+       40.0,
+       60.0,
+       120.0,
+       120.0
+      ],
+      "rangeIncrease": 0,
+      "maxCashGeneration": 10000,
+      "textLifespan": 1,
+      "badPopMultiplier": 0,
+      "bossSkullMultiplier": 0
+     },
+     "montagens": [
+      "0-4-0",
+      "0-4-1",
+      "0-4-2",
+      "0-5-0",
+      "0-5-1",
+      "0-5-2",
+      "1-4-0",
+      "1-5-0",
+      "2-4-0",
+      "2-5-0"
+     ]
+    },
+    {
+     "onde": "habilidade: Jungle's Bounty",
+     "tipo": "CashPerTowerInRange",
+     "texto": "valores: baseCash=240, rangeIncrease=9999999, maxCashGeneration=10000, textLifespan=1, badPopMultiplier=0.5, bossSkullMultiplier=2.5",
+     "em_quem": null,
+     "valores": {
+      "towerIds": [
+       "BananaFarm",
+       "DruidParagonTree"
+      ],
+      "baseCash": 240,
+      "extraCashPerTier": [
+       20.0,
+       40.0,
+       60.0,
+       80.0,
+       240.0,
+       480.0
+      ],
+      "rangeIncrease": 9999999,
+      "maxCashGeneration": 10000,
+      "textLifespan": 1,
+      "badPopMultiplier": 0.5,
+      "bossSkullMultiplier": 2.5
+     },
+     "montagens": [
+      "Paragon"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "DamageModifierForCashAmount",
+     "texto": "valores: damageMultiplier=1.25, damageAdditive=0, cashThreshold=1000000",
+     "em_quem": null,
+     "valores": {
+      "damageMultiplier": 1.25,
+      "damageAdditive": 0,
+      "cashThreshold": 1000000,
+      "stackId": "druid_paragon",
+      "collisionPass": 0
+     },
+     "montagens": [
+      "Paragon"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "DamageModifierForCashAmount",
+     "texto": "valores: damageMultiplier=1.5, damageAdditive=0, cashThreshold=2500000",
+     "em_quem": null,
+     "valores": {
+      "damageMultiplier": 1.5,
+      "damageAdditive": 0,
+      "cashThreshold": 2500000,
+      "stackId": "druid_paragon",
+      "collisionPass": 0
+     },
+     "montagens": [
+      "Paragon"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "DamageModifierForCashAmount",
+     "texto": "valores: damageMultiplier=2, damageAdditive=0, cashThreshold=5000000",
+     "em_quem": null,
+     "valores": {
+      "damageMultiplier": 2,
+      "damageAdditive": 0,
+      "cashThreshold": 5000000,
+      "stackId": "druid_paragon",
+      "collisionPass": 0
+     },
+     "montagens": [
+      "Paragon"
+     ]
+    },
+    {
+     "onde": "habilidade: Primordial Wrath",
+     "tipo": "DamageModifierForCashAmount",
+     "texto": "valores: damageMultiplier=1.25, damageAdditive=0, cashThreshold=1000000",
+     "em_quem": null,
+     "valores": {
+      "damageMultiplier": 1.25,
+      "damageAdditive": 0,
+      "cashThreshold": 1000000,
+      "stackId": "druid_paragon",
+      "collisionPass": 0
+     },
+     "montagens": [
+      "Paragon"
+     ]
+    },
+    {
+     "onde": "habilidade: Primordial Wrath",
+     "tipo": "DamageModifierForCashAmount",
+     "texto": "valores: damageMultiplier=1.5, damageAdditive=0, cashThreshold=2500000",
+     "em_quem": null,
+     "valores": {
+      "damageMultiplier": 1.5,
+      "damageAdditive": 0,
+      "cashThreshold": 2500000,
+      "stackId": "druid_paragon",
+      "collisionPass": 0
+     },
+     "montagens": [
+      "Paragon"
+     ]
+    },
+    {
+     "onde": "habilidade: Primordial Wrath",
+     "tipo": "DamageModifierForCashAmount",
+     "texto": "valores: damageMultiplier=2, damageAdditive=0, cashThreshold=5000000",
+     "em_quem": null,
+     "valores": {
+      "damageMultiplier": 2,
+      "damageAdditive": 0,
+      "cashThreshold": 5000000,
+      "stackId": "druid_paragon",
+      "collisionPass": 0
+     },
+     "montagens": [
+      "Paragon"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "DamageOverTimeZone",
+     "texto": "valores: range=0, onlyAffectOnscreen=True, restrictToConeAngle=0",
+     "em_quem": null,
+     "valores": {
+      "behaviorModel": {
+       "tipo": "DamageOverTimeCustom",
+       "bloonTagsList": [
+        "Ceramic",
+        "Moabs"
+       ],
+       "multiplier": 1,
+       "additive": 8,
+       "damage": 2,
+       "payloadCount": 0,
+       "immuneBloonProperties": 17,
+       "immuneBloonPropertiesOriginal": 17,
+       "interval": 0.5,
+       "displayLifetime": 0,
+       "triggerImmediate": true,
+       "initialDelay": 0,
+       "distributeToChildren": true
+      },
+      "range": 0,
+      "onlyAffectOnscreen": true,
+      "mutatorId": "SpiritOfTheForestFar",
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "0-5-0",
+      "0-5-1",
+      "0-5-2"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "DamageOverTimeZone",
+     "texto": "valores: range=0, onlyAffectOnscreen=True, restrictToConeAngle=0",
+     "em_quem": null,
+     "valores": {
+      "behaviorModel": {
+       "tipo": "DamageOverTimeCustom",
+       "bloonTagsList": [
+        "Ceramic",
+        "Moabs"
+       ],
+       "multiplier": 1,
+       "additive": 4,
+       "damage": 1,
+       "payloadCount": 0,
+       "immuneBloonProperties": 17,
+       "immuneBloonPropertiesOriginal": 17,
+       "interval": 0.5,
+       "displayLifetime": 0,
+       "triggerImmediate": true,
+       "initialDelay": 0,
+       "distributeToChildren": true
+      },
+      "range": 0,
+      "onlyAffectOnscreen": true,
+      "mutatorId": "SpiritOfTheForestMedium",
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "0-5-0",
+      "0-5-1"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "DamageOverTimeZone",
+     "texto": "valores: range=0, onlyAffectOnscreen=True, restrictToConeAngle=0",
+     "em_quem": null,
+     "valores": {
+      "behaviorModel": {
+       "tipo": "DamageOverTimeCustom",
+       "bloonTagsList": [
+        "Ceramic",
+        "Moabs"
+       ],
+       "multiplier": 1,
+       "additive": 14,
+       "damage": 1,
+       "payloadCount": 0,
+       "immuneBloonProperties": 17,
+       "immuneBloonPropertiesOriginal": 17,
+       "interval": 0.5,
+       "displayLifetime": 0,
+       "triggerImmediate": true,
+       "initialDelay": 0,
+       "distributeToChildren": true
+      },
+      "range": 0,
+      "onlyAffectOnscreen": true,
+      "mutatorId": "SpiritOfTheForestClose",
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "0-5-0",
+      "0-5-1",
+      "0-5-2"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "DamageOverTimeZone",
+     "texto": "valores: range=0, restrictToConeAngle=0",
+     "em_quem": null,
+     "valores": {
+      "behaviorModel": {
+       "tipo": "DamageOverTimeCustom",
+       "bloonTagsList": [
+        "Ceramic",
+        "Moabs"
+       ],
+       "multiplier": 1,
+       "additive": 4,
+       "damage": 1,
+       "payloadCount": 0,
+       "immuneBloonProperties": 17,
+       "immuneBloonPropertiesOriginal": 17,
+       "interval": 0.5,
+       "displayLifetime": 0,
+       "triggerImmediate": true,
+       "initialDelay": 0,
+       "distributeToChildren": true
+      },
+      "range": 0,
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "0-5-2"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "DamageOverTimeZone",
+     "texto": "valores: range=0, onlyAffectOnscreen=True, restrictToConeAngle=0",
+     "em_quem": null,
+     "valores": {
+      "behaviorModel": {
+       "tipo": "DamageOverTimeCustom",
+       "bloonTagsList": [
+        "Ceramic",
+        "Moabs"
+       ],
+       "multiplier": 1,
+       "additive": 8,
+       "damage": 2,
+       "payloadCount": 0,
+       "immuneBloonProperties": 0,
+       "immuneBloonPropertiesOriginal": 0,
+       "interval": 0.5,
+       "displayLifetime": 0,
+       "triggerImmediate": true,
+       "initialDelay": 0,
+       "distributeToChildren": true
+      },
+      "range": 0,
+      "onlyAffectOnscreen": true,
+      "mutatorId": "SpiritOfTheForestFar",
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "1-5-0",
+      "2-5-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "DamageOverTimeZone",
+     "texto": "valores: range=0, restrictToConeAngle=0",
+     "em_quem": null,
+     "valores": {
+      "behaviorModel": {
+       "tipo": "DamageOverTimeCustom",
+       "bloonTagsList": [
+        "Ceramic",
+        "Moabs"
+       ],
+       "multiplier": 1,
+       "additive": 4,
+       "damage": 1,
+       "payloadCount": 0,
+       "immuneBloonProperties": 0,
+       "immuneBloonPropertiesOriginal": 0,
+       "interval": 0.5,
+       "displayLifetime": 0,
+       "triggerImmediate": true,
+       "initialDelay": 0,
+       "distributeToChildren": true
+      },
+      "range": 0,
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "1-5-0",
+      "2-5-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "DamageOverTimeZone",
+     "texto": "valores: range=0, onlyAffectOnscreen=True, restrictToConeAngle=0",
+     "em_quem": null,
+     "valores": {
+      "behaviorModel": {
+       "tipo": "DamageOverTimeCustom",
+       "bloonTagsList": [
+        "Ceramic",
+        "Moabs"
+       ],
+       "multiplier": 1,
+       "additive": 14,
+       "damage": 1,
+       "payloadCount": 0,
+       "immuneBloonProperties": 0,
+       "immuneBloonPropertiesOriginal": 0,
+       "interval": 0.5,
+       "displayLifetime": 0,
+       "triggerImmediate": true,
+       "initialDelay": 0,
+       "distributeToChildren": true
+      },
+      "range": 0,
+      "onlyAffectOnscreen": true,
+      "mutatorId": "SpiritOfTheForestClose",
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "1-5-0",
+      "2-5-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "DamageOverTimeZone",
+     "texto": "valores: range=0, onlyAffectOnscreen=True, restrictToConeAngle=0",
+     "em_quem": null,
+     "valores": {
+      "behaviorModel": {
+       "tipo": "DamageOverTimeCustom",
+       "bloonTagsList": [
+        "Ceramic",
+        "Moabs"
+       ],
+       "multiplier": 1,
+       "additive": 100,
+       "damage": 10,
+       "payloadCount": 0,
+       "immuneBloonProperties": 0,
+       "immuneBloonPropertiesOriginal": 0,
+       "interval": 0.5,
+       "displayLifetime": 0,
+       "triggerImmediate": true,
+       "initialDelay": 0,
+       "distributeToChildren": true,
+       "damageModifierModels": [
+        {
+         "tipo": "DamageModifierForCashAmount",
+         "damageMultiplier": 1.25,
+         "damageAdditive": 0,
+         "cashThreshold": 1000000,
+         "stackId": "druid_paragon",
+         "collisionPass": 0
+        },
+        {
+         "tipo": "DamageModifierForCashAmount",
+         "damageMultiplier": 1.5,
+         "damageAdditive": 0,
+         "cashThreshold": 2500000,
+         "stackId": "druid_paragon",
+         "collisionPass": 0
+        },
+        {
+         "tipo": "DamageModifierForCashAmount",
+         "damageMultiplier": 2,
+         "damageAdditive": 0,
+         "cashThreshold": 5000000,
+         "stackId": "druid_paragon",
+         "collisionPass": 0
+        }
+       ]
+      },
+      "range": 0,
+      "onlyAffectOnscreen": true,
+      "mutatorId": "SpiritOfTheForestFar",
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "Paragon"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "DamageOverTimeZone",
+     "texto": "valores: range=0, onlyAffectOnscreen=True, restrictToConeAngle=0",
+     "em_quem": null,
+     "valores": {
+      "behaviorModel": {
+       "tipo": "DamageOverTimeCustom",
+       "bloonTagsList": [
+        "Ceramic",
+        "Moabs"
+       ],
+       "multiplier": 1,
+       "additive": 150,
+       "damage": 15,
+       "payloadCount": 0,
+       "immuneBloonProperties": 0,
+       "immuneBloonPropertiesOriginal": 0,
+       "interval": 0.5,
+       "displayLifetime": 0,
+       "triggerImmediate": true,
+       "initialDelay": 0,
+       "distributeToChildren": true,
+       "damageModifierModels": [
+        {
+         "tipo": "DamageModifierForCashAmount",
+         "damageMultiplier": 1.25,
+         "damageAdditive": 0,
+         "cashThreshold": 1000000,
+         "stackId": "druid_paragon",
+         "collisionPass": 0
+        },
+        {
+         "tipo": "DamageModifierForCashAmount",
+         "damageMultiplier": 1.5,
+         "damageAdditive": 0,
+         "cashThreshold": 2500000,
+         "stackId": "druid_paragon",
+         "collisionPass": 0
+        },
+        {
+         "tipo": "DamageModifierForCashAmount",
+         "damageMultiplier": 2,
+         "damageAdditive": 0,
+         "cashThreshold": 5000000,
+         "stackId": "druid_paragon",
+         "collisionPass": 0
+        }
+       ]
+      },
+      "range": 0,
+      "onlyAffectOnscreen": true,
+      "mutatorId": "SpiritOfTheForestMedium",
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "Paragon"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "DamageOverTimeZone",
+     "texto": "valores: range=0, onlyAffectOnscreen=True, restrictToConeAngle=0",
+     "em_quem": null,
+     "valores": {
+      "behaviorModel": {
+       "tipo": "DamageOverTimeCustom",
+       "bloonTagsList": [
+        "Ceramic",
+        "Moabs"
+       ],
+       "multiplier": 1,
+       "additive": 300,
+       "damage": 30,
+       "payloadCount": 0,
+       "immuneBloonProperties": 0,
+       "immuneBloonPropertiesOriginal": 0,
+       "interval": 0.5,
+       "displayLifetime": 0,
+       "triggerImmediate": true,
+       "initialDelay": 0,
+       "distributeToChildren": true,
+       "damageModifierModels": [
+        {
+         "tipo": "DamageModifierForCashAmount",
+         "damageMultiplier": 1.25,
+         "damageAdditive": 0,
+         "cashThreshold": 1000000,
+         "stackId": "druid_paragon",
+         "collisionPass": 0
+        },
+        {
+         "tipo": "DamageModifierForCashAmount",
+         "damageMultiplier": 1.5,
+         "damageAdditive": 0,
+         "cashThreshold": 2500000,
+         "stackId": "druid_paragon",
+         "collisionPass": 0
+        },
+        {
+         "tipo": "DamageModifierForCashAmount",
+         "damageMultiplier": 2,
+         "damageAdditive": 0,
+         "cashThreshold": 5000000,
+         "stackId": "druid_paragon",
+         "collisionPass": 0
+        }
+       ]
+      },
+      "range": 0,
+      "onlyAffectOnscreen": true,
+      "mutatorId": "SpiritOfTheForestClose",
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "Paragon"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "GrowBlock",
+     "texto": "impede balões de regenerar (Regrow) enquanto estão no alcance",
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "4-0-0",
+      "4-0-1",
+      "4-0-2",
+      "4-1-0",
+      "4-2-0",
+      "5-0-0",
+      "5-0-1",
+      "5-0-2",
+      "5-1-0",
+      "5-2-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "PerRoundCashBonusTower",
+     "texto": "valores: cashPerRound=1000, cashRoundBonusMultiplier=0",
+     "em_quem": null,
+     "valores": {
+      "cashPerRound": 1000,
+      "cashRoundBonusMultiplier": 0,
+      "lifespan": 1
+     },
+     "montagens": [
+      "0-5-0",
+      "0-5-1",
+      "0-5-2",
+      "1-5-0",
+      "2-5-0"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "RemoveMutatorsFromBloon",
+     "texto": null,
+     "em_quem": null,
+     "valores": {
+      "key": "Glue, SolverDot, LiquifierDot, DissolverDot, CorrosiveDot",
+      "keys": [
+       "Glue",
+       "SolverDot",
+       "LiquifierDot",
+       "DissolverDot",
+       "CorrosiveDot"
+      ],
+      "collisionPass": 0
+     },
+     "montagens": [
+      "3-0-0",
+      "3-0-1",
+      "3-0-2",
+      "3-1-0",
+      "3-2-0",
+      "4-0-0",
+      "4-0-1",
+      "4-0-2",
+      "4-1-0",
+      "4-2-0",
+      "5-0-0",
+      "5-0-1",
+      "5-0-2",
+      "5-1-0",
+      "5-2-0"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "RemoveMutatorsFromBloon",
+     "texto": null,
+     "em_quem": null,
+     "valores": {
+      "key": "Ice",
+      "keys": [
+       "Ice"
+      ],
+      "collisionPass": 0
+     },
+     "montagens": [
+      "3-0-0",
+      "3-0-1",
+      "3-0-2",
+      "3-1-0",
+      "3-2-0",
+      "4-0-0",
+      "4-0-1",
+      "4-0-2",
+      "4-1-0",
+      "4-2-0",
+      "5-0-0",
+      "5-0-1",
+      "5-0-2",
+      "5-1-0",
+      "5-2-0"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "0-0-0": 40,
+    "0-0-1": 40,
+    "0-0-2": 40,
+    "0-0-3": 40,
+    "0-0-4": 40,
+    "0-0-5": 40,
+    "0-1-0": 60,
+    "0-1-1": 60,
+    "0-1-2": 60,
+    "0-1-3": 60,
+    "0-1-4": 60,
+    "0-1-5": 60,
+    "0-2-0": 60,
+    "0-2-1": 60,
+    "0-2-2": 60,
+    "0-2-3": 60,
+    "0-2-4": 60,
+    "0-2-5": 60,
+    "0-3-0": 60,
+    "0-3-1": 60,
+    "0-3-2": 60,
+    "0-4-0": 60,
+    "0-4-1": 60,
+    "0-4-2": 60,
+    "0-5-0": 60,
+    "0-5-1": 60,
+    "0-5-2": 60,
+    "1-0-0": 40,
+    "1-0-1": 40,
+    "1-0-2": 40,
+    "1-0-3": 40,
+    "1-0-4": 40,
+    "1-0-5": 40,
+    "1-1-0": 60,
+    "1-2-0": 60,
+    "1-3-0": 60,
+    "1-4-0": 60,
+    "1-5-0": 60,
+    "2-0-0": 40,
+    "2-0-1": 40,
+    "2-0-2": 40,
+    "2-0-3": 40,
+    "2-0-4": 40,
+    "2-0-5": 40,
+    "2-1-0": 60,
+    "2-2-0": 60,
+    "2-3-0": 60,
+    "2-4-0": 60,
+    "2-5-0": 60,
+    "3-0-0": 40,
+    "3-0-1": 40,
+    "3-0-2": 40,
+    "3-1-0": 60,
+    "3-2-0": 60,
+    "4-0-0": 40,
+    "4-0-1": 40,
+    "4-0-2": 40,
+    "4-1-0": 60,
+    "4-2-0": 60,
+    "5-0-0": 40,
+    "5-0-1": 40,
+    "5-0-2": 40,
+    "5-1-0": 60,
+    "5-2-0": 60,
+    "Paragon": 60
+   },
+   "id": "EngineerMonkey",
+   "nome": {
+    "pt": "Macaco Engenheiro",
+    "en": "Engineer Monkey"
+   },
+   "categoria": "suporte",
+   "buffs": [
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=1000, maximum=1000, bonusMultiplier=0, salvage=1, forceCreateProjectile=True, isDoubleable=True, distributeBonusIncome=True, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 1000,
+      "maximum": 1000,
+      "bonusMultiplier": 0,
+      "salvage": 1,
+      "forceCreateProjectile": true,
+      "isDoubleable": true,
+      "distributeBonusIncome": true,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-0-4",
+      "0-1-4",
+      "0-2-4",
+      "1-0-4",
+      "2-0-4"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=20000, maximum=20000, bonusMultiplier=0, salvage=1, forceCreateProjectile=True, isDoubleable=True, distributeBonusIncome=True, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 20000,
+      "maximum": 20000,
+      "bonusMultiplier": 0,
+      "salvage": 1,
+      "forceCreateProjectile": true,
+      "isDoubleable": true,
+      "distributeBonusIncome": true,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-0-5",
+      "0-1-5",
+      "0-2-5",
+      "1-0-5",
+      "2-0-5"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "GrowBlock",
+     "texto": "impede balões de regenerar (Regrow) enquanto estão no alcance",
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "4-0-0",
+      "4-0-1",
+      "4-0-2",
+      "4-1-0",
+      "4-2-0"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "nivel 1": 40,
+    "nivel 2": 43,
+    "nivel 3": 43,
+    "nivel 4": 43,
+    "nivel 5": 43,
+    "nivel 6": 43,
+    "nivel 7": 43,
+    "nivel 8": 43,
+    "nivel 9": 43,
+    "nivel 10": 43,
+    "nivel 11": 47,
+    "nivel 12": 47,
+    "nivel 13": 47,
+    "nivel 14": 47,
+    "nivel 15": 47,
+    "nivel 16": 47,
+    "nivel 17": 47,
+    "nivel 18": 47,
+    "nivel 19": 47,
+    "nivel 20": 47
+   },
+   "id": "Ezili",
+   "nome": {
+    "pt": "Ezili",
+    "en": "Ezili"
+   },
+   "categoria": "heroi",
+   "buffs": [
+    {
+     "onde": "habilidade: Heartstopper",
+     "tipo": "GrowBlock",
+     "texto": "impede balões de regenerar (Regrow) enquanto estão no alcance",
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "nivel 3",
+      "nivel 4",
+      "nivel 5",
+      "nivel 6",
+      "nivel 7",
+      "nivel 8",
+      "nivel 9",
+      "nivel 10",
+      "nivel 11",
+      "nivel 12",
+      "nivel 13",
+      "nivel 14",
+      "nivel 15",
+      "nivel 16",
+      "nivel 17",
+      "nivel 18",
+      "nivel 19",
+      "nivel 20"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "0-0-0": 46,
+    "0-0-1": 46,
+    "0-0-2": 46,
+    "0-0-3": 46,
+    "0-0-4": 46,
+    "0-0-5": 46,
+    "0-1-0": 46,
+    "0-1-1": 46,
+    "0-1-2": 46,
+    "0-1-3": 46,
+    "0-1-4": 46,
+    "0-1-5": 46,
+    "0-2-0": 46,
+    "0-2-1": 46,
+    "0-2-2": 46,
+    "0-2-3": 46,
+    "0-2-4": 46,
+    "0-2-5": 46,
+    "0-3-0": 58,
+    "0-3-1": 58,
+    "0-3-2": 58,
+    "0-4-0": 58,
+    "0-4-1": 58,
+    "0-4-2": 58,
+    "0-5-0": 58,
+    "0-5-1": 58,
+    "0-5-2": 58,
+    "1-0-0": 46,
+    "1-0-1": 46,
+    "1-0-2": 46,
+    "1-0-3": 46,
+    "1-0-4": 46,
+    "1-0-5": 46,
+    "1-1-0": 46,
+    "1-2-0": 46,
+    "1-3-0": 58,
+    "1-4-0": 58,
+    "1-5-0": 58,
+    "2-0-0": 46,
+    "2-0-1": 46,
+    "2-0-2": 46,
+    "2-0-3": 46,
+    "2-0-4": 46,
+    "2-0-5": 46,
+    "2-1-0": 46,
+    "2-2-0": 46,
+    "2-3-0": 58,
+    "2-4-0": 58,
+    "2-5-0": 58,
+    "3-0-0": 46,
+    "3-0-1": 46,
+    "3-0-2": 46,
+    "3-1-0": 46,
+    "3-2-0": 46,
+    "4-0-0": 46,
+    "4-0-1": 46,
+    "4-0-2": 46,
+    "4-1-0": 46,
+    "4-2-0": 46,
+    "5-0-0": 46,
+    "5-0-1": 46,
+    "5-0-2": 46,
+    "5-1-0": 46,
+    "5-2-0": 46
+   },
+   "id": "GlueGunner",
+   "nome": {
+    "pt": "Cospe Cola",
+    "en": "Glue Gunner"
+   },
+   "categoria": "primario",
+   "buffs": [
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "RemoveMutatorsFromBloon",
+     "texto": null,
+     "em_quem": null,
+     "valores": {
+      "mutatorIds": "SolverDot,LiquifierDot,DissolverDot",
+      "mutatorIdList": [
+       "SolverDot",
+       "LiquifierDot",
+       "DissolverDot"
+      ],
+      "collisionPass": -1
+     },
+     "montagens": [
+      "0-0-5",
+      "0-1-5",
+      "0-2-5",
+      "1-0-5",
+      "2-0-5"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "RemoveMutatorsFromBloon",
+     "texto": null,
+     "em_quem": null,
+     "valores": {
+      "mutatorIds": "SuperGlue,LiquifierDot,DissolverDot,CorrosiveDot",
+      "mutatorIdList": [
+       "SuperGlue",
+       "LiquifierDot",
+       "DissolverDot",
+       "CorrosiveDot"
+      ],
+      "collisionPass": -1
+     },
+     "montagens": [
+      "5-0-0",
+      "5-0-1",
+      "5-0-2",
+      "5-1-0",
+      "5-2-0"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "0-0-0": 22,
+    "0-0-1": 22,
+    "0-0-2": 22,
+    "0-0-3": 22,
+    "0-0-4": 22,
+    "0-0-5": 22,
+    "0-1-0": 22,
+    "0-1-1": 22,
+    "0-1-2": 22,
+    "0-1-3": 22,
+    "0-1-4": 22,
+    "0-1-5": 22,
+    "0-2-0": 22,
+    "0-2-1": 22,
+    "0-2-2": 22,
+    "0-2-3": 22,
+    "0-2-4": 22,
+    "0-2-5": 22,
+    "0-3-0": 22,
+    "0-3-1": 22,
+    "0-3-2": 22,
+    "0-4-0": 22,
+    "0-4-1": 22,
+    "0-4-2": 22,
+    "0-5-0": 22,
+    "0-5-1": 22,
+    "0-5-2": 22,
+    "1-0-0": 22,
+    "1-0-1": 22,
+    "1-0-2": 22,
+    "1-0-3": 22,
+    "1-0-4": 22,
+    "1-0-5": 22,
+    "1-1-0": 22,
+    "1-2-0": 22,
+    "1-3-0": 22,
+    "1-4-0": 22,
+    "1-5-0": 22,
+    "2-0-0": 22,
+    "2-0-1": 22,
+    "2-0-2": 22,
+    "2-0-3": 22,
+    "2-0-4": 22,
+    "2-0-5": 22,
+    "2-1-0": 22,
+    "2-2-0": 22,
+    "2-3-0": 22,
+    "2-4-0": 22,
+    "2-5-0": 22,
+    "3-0-0": 22,
+    "3-0-1": 22,
+    "3-0-2": 22,
+    "3-1-0": 22,
+    "3-2-0": 22,
+    "4-0-0": 22,
+    "4-0-1": 22,
+    "4-0-2": 22,
+    "4-1-0": 22,
+    "4-2-0": 22,
+    "5-0-0": 22,
+    "5-0-1": 22,
+    "5-0-2": 22,
+    "5-1-0": 22,
+    "5-2-0": 22,
+    "ComancheDefenceHeli": 54.6
+   },
+   "id": "HeliPilot",
+   "nome": {
+    "pt": "Helicóptero",
+    "en": "Heli Pilot"
+   },
+   "categoria": "militar",
+   "buffs": [
+    {
+     "onde": "habilidade: Support Drop",
+     "tipo": "Cash",
+     "texto": "valores: minimum=1550, maximum=1550, bonusMultiplier=0, salvage=0, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 1550,
+      "maximum": 1550,
+      "bonusMultiplier": 0,
+      "salvage": 0,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-4-0",
+      "0-4-1",
+      "0-4-2",
+      "1-4-0",
+      "2-4-0"
+     ]
+    },
+    {
+     "onde": "habilidade: Support Drop",
+     "tipo": "Cash",
+     "texto": "valores: minimum=4500, maximum=4500, bonusMultiplier=0, salvage=0, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 4500,
+      "maximum": 4500,
+      "bonusMultiplier": 0,
+      "salvage": 0,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-5-0",
+      "0-5-1",
+      "0-5-2",
+      "1-5-0",
+      "2-5-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "MoabShoveZone",
+     "texto": "valores: range=42, moabPushSpeedScaleCap=-0.3, bfbPushSpeedScaleCap=0.16, zomgPushSpeedScaleCap=0.75",
+     "em_quem": [
+      "FilterInvisible {\"isActive\": true}",
+      "FilterOutTag {\"tag\": \"Zomg\"}"
+     ],
+     "valores": {
+      "range": 42,
+      "moabPushSpeedScaleCap": -0.3,
+      "bfbPushSpeedScaleCap": 0.16,
+      "zomgPushSpeedScaleCap": 0.75,
+      "filters": [
+       {
+        "tipo": "FilterInvisible",
+        "isActive": true
+       },
+       {
+        "tipo": "FilterOutTag",
+        "tag": "Zomg"
+       }
+      ]
+     },
+     "montagens": [
+      "0-0-3",
+      "1-0-3",
+      "2-0-3"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "MoabShoveZone",
+     "texto": "valores: range=42, moabPushSpeedScaleCap=-0.4, bfbPushSpeedScaleCap=0, zomgPushSpeedScaleCap=0.2",
+     "em_quem": [
+      "FilterInvisible {\"isActive\": true}"
+     ],
+     "valores": {
+      "range": 42,
+      "moabPushSpeedScaleCap": -0.4,
+      "bfbPushSpeedScaleCap": 0,
+      "zomgPushSpeedScaleCap": 0.2,
+      "filters": [
+       {
+        "tipo": "FilterInvisible",
+        "isActive": true
+       }
+      ]
+     },
+     "montagens": [
+      "0-0-4",
+      "0-0-5",
+      "1-0-4",
+      "1-0-5",
+      "2-0-4",
+      "2-0-5"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "MoabShoveZone",
+     "texto": "valores: range=42, moabPushSpeedScaleCap=-0.41, bfbPushSpeedScaleCap=0.05, zomgPushSpeedScaleCap=0.64",
+     "em_quem": [
+      "FilterInvisible {\"isActive\": true}",
+      "FilterOutTag {\"tag\": \"Zomg\"}"
+     ],
+     "valores": {
+      "range": 42,
+      "moabPushSpeedScaleCap": -0.41,
+      "bfbPushSpeedScaleCap": 0.05,
+      "zomgPushSpeedScaleCap": 0.64,
+      "filters": [
+       {
+        "tipo": "FilterInvisible",
+        "isActive": true
+       },
+       {
+        "tipo": "FilterOutTag",
+        "tag": "Zomg"
+       }
+      ]
+     },
+     "montagens": [
+      "0-1-3"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "MoabShoveZone",
+     "texto": "valores: range=42, moabPushSpeedScaleCap=-0.51, bfbPushSpeedScaleCap=-0.11, zomgPushSpeedScaleCap=0.09",
+     "em_quem": [
+      "FilterInvisible {\"isActive\": true}"
+     ],
+     "valores": {
+      "range": 42,
+      "moabPushSpeedScaleCap": -0.51,
+      "bfbPushSpeedScaleCap": -0.11,
+      "zomgPushSpeedScaleCap": 0.09,
+      "filters": [
+       {
+        "tipo": "FilterInvisible",
+        "isActive": true
+       }
+      ]
+     },
+     "montagens": [
+      "0-1-4",
+      "0-1-5"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "MoabShoveZone",
+     "texto": "valores: range=42, moabPushSpeedScaleCap=-0.41, bfbPushSpeedScaleCap=0.05, zomgPushSpeedScaleCap=0.64",
+     "em_quem": [
+      "FilterInvisible {}",
+      "FilterOutTag {\"tag\": \"Zomg\"}"
+     ],
+     "valores": {
+      "range": 42,
+      "moabPushSpeedScaleCap": -0.41,
+      "bfbPushSpeedScaleCap": 0.05,
+      "zomgPushSpeedScaleCap": 0.64,
+      "filters": [
+       {
+        "tipo": "FilterInvisible"
+       },
+       {
+        "tipo": "FilterOutTag",
+        "tag": "Zomg"
+       }
+      ]
+     },
+     "montagens": [
+      "0-2-3"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "MoabShoveZone",
+     "texto": "valores: range=42, moabPushSpeedScaleCap=-0.51, bfbPushSpeedScaleCap=-0.11, zomgPushSpeedScaleCap=0.09",
+     "em_quem": [
+      "FilterInvisible {}"
+     ],
+     "valores": {
+      "range": 42,
+      "moabPushSpeedScaleCap": -0.51,
+      "bfbPushSpeedScaleCap": -0.11,
+      "zomgPushSpeedScaleCap": 0.09,
+      "filters": [
+       {
+        "tipo": "FilterInvisible"
+       }
+      ]
+     },
+     "montagens": [
+      "0-2-4",
+      "0-2-5"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "RemoveMutatorsFromBloon",
+     "texto": null,
+     "em_quem": null,
+     "valores": {
+      "key": "Glue, SolverDot, LiquifierDot, DissolverDot, CorrosiveDot",
+      "keys": [
+       "Glue",
+       "SolverDot",
+       "LiquifierDot",
+       "DissolverDot",
+       "CorrosiveDot"
+      ],
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-3-0",
+      "0-3-1",
+      "0-3-2",
+      "0-4-0",
+      "0-4-1",
+      "0-4-2",
+      "0-5-0",
+      "0-5-1",
+      "0-5-2",
+      "1-3-0",
+      "1-4-0",
+      "1-5-0",
+      "2-3-0",
+      "2-4-0",
+      "2-5-0"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "RemoveMutatorsFromBloon",
+     "texto": null,
+     "em_quem": null,
+     "valores": {
+      "key": "Ice",
+      "keys": [
+       "Ice"
+      ],
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-3-0",
+      "0-3-1",
+      "0-3-2",
+      "0-4-0",
+      "0-4-1",
+      "0-4-2",
+      "0-5-0",
+      "0-5-1",
+      "0-5-2",
+      "1-3-0",
+      "1-4-0",
+      "1-5-0",
+      "2-3-0",
+      "2-4-0",
+      "2-5-0"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "0-0-0": 20,
+    "0-0-1": 27,
+    "0-0-2": 27,
+    "0-0-3": 46,
+    "0-0-4": 46,
+    "0-0-5": 46,
+    "0-1-0": 20,
+    "0-1-1": 27,
+    "0-1-2": 27,
+    "0-1-3": 46,
+    "0-1-4": 46,
+    "0-1-5": 46,
+    "0-2-0": 20,
+    "0-2-1": 27,
+    "0-2-2": 27,
+    "0-2-3": 46,
+    "0-2-4": 46,
+    "0-2-5": 46,
+    "0-3-0": 20,
+    "0-3-1": 27,
+    "0-3-2": 27,
+    "0-4-0": 30,
+    "0-4-1": 37,
+    "0-4-2": 37,
+    "0-5-0": 40,
+    "0-5-1": 47,
+    "0-5-2": 47,
+    "1-0-0": 20,
+    "1-0-1": 27,
+    "1-0-2": 27,
+    "1-0-3": 46,
+    "1-0-4": 46,
+    "1-0-5": 46,
+    "1-1-0": 20,
+    "1-2-0": 20,
+    "1-3-0": 20,
+    "1-4-0": 30,
+    "1-5-0": 40,
+    "2-0-0": 20,
+    "2-0-1": 27,
+    "2-0-2": 27,
+    "2-0-3": 46,
+    "2-0-4": 46,
+    "2-0-5": 46,
+    "2-1-0": 20,
+    "2-2-0": 20,
+    "2-3-0": 20,
+    "2-4-0": 30,
+    "2-5-0": 40,
+    "3-0-0": 25,
+    "3-0-1": 32,
+    "3-0-2": 32,
+    "3-1-0": 25,
+    "3-2-0": 25,
+    "4-0-0": 25,
+    "4-0-1": 32,
+    "4-0-2": 32,
+    "4-1-0": 25,
+    "4-2-0": 25,
+    "5-0-0": 25,
+    "5-0-1": 32,
+    "5-0-2": 32,
+    "5-1-0": 25,
+    "5-2-0": 25,
+    "Paragon": 46
+   },
+   "id": "IceMonkey",
+   "nome": {
+    "pt": "Macaco de Gelo",
+    "en": "Ice Monkey"
+   },
+   "categoria": "primario",
+   "buffs": [
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "GrowBlock",
+     "texto": "impede balões de regenerar (Regrow) enquanto estão no alcance",
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "0-0-0",
+      "0-0-1",
+      "0-0-2",
+      "0-0-3",
+      "0-0-4",
+      "0-0-5",
+      "0-1-0",
+      "0-1-1",
+      "0-1-2",
+      "0-1-3",
+      "0-1-4",
+      "0-1-5",
+      "0-2-0",
+      "0-2-1",
+      "0-2-2",
+      "0-2-3",
+      "0-2-4",
+      "0-2-5",
+      "0-3-0",
+      "0-3-1",
+      "0-3-2",
+      "0-4-0",
+      "0-4-1",
+      "0-4-2",
+      "0-5-0",
+      "0-5-1",
+      "0-5-2",
+      "1-0-0",
+      "1-0-1",
+      "1-0-2",
+      "1-0-3",
+      "1-0-4",
+      "1-0-5",
+      "1-1-0",
+      "1-2-0",
+      "1-3-0",
+      "1-4-0",
+      "1-5-0",
+      "2-0-0",
+      "2-0-1",
+      "2-0-2",
+      "2-0-3",
+      "2-0-4",
+      "2-0-5",
+      "2-1-0",
+      "2-2-0",
+      "2-3-0",
+      "2-4-0",
+      "2-5-0",
+      "3-0-0",
+      "3-0-1",
+      "3-0-2",
+      "3-1-0",
+      "3-2-0",
+      "4-0-0",
+      "4-0-1",
+      "4-0-2",
+      "4-1-0",
+      "4-2-0",
+      "5-0-0",
+      "5-0-1",
+      "5-0-2",
+      "5-1-0",
+      "5-2-0",
+      "Paragon"
+     ]
+    },
+    {
+     "onde": "habilidade: Snowstorm",
+     "tipo": "GrowBlock",
+     "texto": "impede balões de regenerar (Regrow) enquanto estão no alcance",
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "0-4-0",
+      "0-4-1",
+      "0-4-2",
+      "1-4-0",
+      "2-4-0"
+     ]
+    },
+    {
+     "onde": "habilidade: Absolute Zero",
+     "tipo": "GrowBlock",
+     "texto": "impede balões de regenerar (Regrow) enquanto estão no alcance",
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "0-5-0",
+      "0-5-1",
+      "0-5-2",
+      "1-5-0",
+      "2-5-0"
+     ]
+    },
+    {
+     "onde": "habilidade: Eclipse of Fimbulwinter",
+     "tipo": "GrowBlock",
+     "texto": "impede balões de regenerar (Regrow) enquanto estão no alcance",
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "Paragon"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "RemoveMutatorsFromBloon",
+     "texto": null,
+     "em_quem": null,
+     "valores": {
+      "mutatorIds": "Ice:Icicles",
+      "mutatorIdList": [
+       "Ice:Icicles"
+      ],
+      "collisionPass": -50
+     },
+     "montagens": [
+      "0-0-4",
+      "0-0-5",
+      "0-1-4",
+      "0-1-5",
+      "0-2-4",
+      "0-2-5",
+      "1-0-4",
+      "1-0-5",
+      "2-0-4",
+      "2-0-5"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "RemoveMutatorsFromBloon",
+     "texto": null,
+     "em_quem": null,
+     "valores": {
+      "mutatorIds": "Ice:Debuff:Embrilttlement",
+      "mutatorIdList": [
+       "Ice:Debuff:Embrilttlement"
+      ],
+      "collisionPass": 0
+     },
+     "montagens": [
+      "5-0-0",
+      "5-0-1",
+      "5-0-2",
+      "5-1-0",
+      "5-2-0",
+      "Paragon"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "RemoveMutatorsFromBloon",
+     "texto": null,
+     "em_quem": null,
+     "valores": {
+      "mutatorIds": "Ice:Debuff:Embrilttlement,Ice:Debuff:SuperBrittle",
+      "mutatorIdList": [
+       "Ice:Debuff:Embrilttlement",
+       "Ice:Debuff:SuperBrittle"
+      ],
+      "collisionPass": 0
+     },
+     "montagens": [
+      "Paragon"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=25, speedScale=0.6, speedChange=0, bindRadiusToTowerRange=True, radiusOffset=5, restrictToConeAngle=0",
+     "em_quem": [
+      "FilterInvisible {\"isActive\": true}",
+      "FilterOutTag {\"tag\": \"Ice\", \"disableWhenSupportMutatorIDs\": [\"false\"]}",
+      "FilterOutTag {\"tag\": \"Lead\", \"disableWhenSupportMutatorIDs\": [\"false\"]}",
+      "FilterMoab {\"flip\": true}"
+     ],
+     "valores": {
+      "zoneRadius": 25,
+      "mutationId": "Ice:Regular:ArcticWind",
+      "isUnique": true,
+      "filters": [
+       {
+        "tipo": "FilterInvisible",
+        "isActive": true
+       },
+       {
+        "tipo": "FilterOutTag",
+        "tag": "Ice",
+        "disableWhenSupportMutatorIDs": [
+         "false"
+        ]
+       },
+       {
+        "tipo": "FilterOutTag",
+        "tag": "Lead",
+        "disableWhenSupportMutatorIDs": [
+         "false"
+        ]
+       },
+       {
+        "tipo": "FilterMoab",
+        "flip": true
+       }
+      ],
+      "speedScale": 0.6,
+      "speedChange": 0,
+      "bindRadiusToTowerRange": true,
+      "radiusOffset": 5,
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "0-3-0",
+      "1-3-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=32, speedScale=0.6, speedChange=0, bindRadiusToTowerRange=True, radiusOffset=5, restrictToConeAngle=0",
+     "em_quem": [
+      "FilterInvisible {\"isActive\": true}",
+      "FilterOutTag {\"tag\": \"Ice\", \"disableWhenSupportMutatorIDs\": [\"false\"]}",
+      "FilterOutTag {\"tag\": \"Lead\", \"disableWhenSupportMutatorIDs\": [\"false\"]}",
+      "FilterMoab {\"flip\": true}"
+     ],
+     "valores": {
+      "zoneRadius": 32,
+      "mutationId": "Ice:Regular:ArcticWind",
+      "isUnique": true,
+      "filters": [
+       {
+        "tipo": "FilterInvisible",
+        "isActive": true
+       },
+       {
+        "tipo": "FilterOutTag",
+        "tag": "Ice",
+        "disableWhenSupportMutatorIDs": [
+         "false"
+        ]
+       },
+       {
+        "tipo": "FilterOutTag",
+        "tag": "Lead",
+        "disableWhenSupportMutatorIDs": [
+         "false"
+        ]
+       },
+       {
+        "tipo": "FilterMoab",
+        "flip": true
+       }
+      ],
+      "speedScale": 0.6,
+      "speedChange": 0,
+      "bindRadiusToTowerRange": true,
+      "radiusOffset": 5,
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "0-3-1",
+      "0-3-2"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=35, speedScale=0.6, speedChange=0, bindRadiusToTowerRange=True, radiusOffset=5, restrictToConeAngle=0",
+     "em_quem": [
+      "FilterInvisible {\"isActive\": true}",
+      "FilterOutTag {\"tag\": \"Ice\", \"disableWhenSupportMutatorIDs\": [\"false\"]}",
+      "FilterOutTag {\"tag\": \"Lead\", \"disableWhenSupportMutatorIDs\": [\"false\"]}",
+      "FilterMoab {\"flip\": true}"
+     ],
+     "valores": {
+      "zoneRadius": 35,
+      "mutationId": "Ice:Regular:ArcticWind",
+      "isUnique": true,
+      "filters": [
+       {
+        "tipo": "FilterInvisible",
+        "isActive": true
+       },
+       {
+        "tipo": "FilterOutTag",
+        "tag": "Ice",
+        "disableWhenSupportMutatorIDs": [
+         "false"
+        ]
+       },
+       {
+        "tipo": "FilterOutTag",
+        "tag": "Lead",
+        "disableWhenSupportMutatorIDs": [
+         "false"
+        ]
+       },
+       {
+        "tipo": "FilterMoab",
+        "flip": true
+       }
+      ],
+      "speedScale": 0.6,
+      "speedChange": 0,
+      "bindRadiusToTowerRange": true,
+      "radiusOffset": 5,
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "0-4-0",
+      "1-4-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=42, speedScale=0.6, speedChange=0, bindRadiusToTowerRange=True, radiusOffset=5, restrictToConeAngle=0",
+     "em_quem": [
+      "FilterInvisible {\"isActive\": true}",
+      "FilterOutTag {\"tag\": \"Ice\", \"disableWhenSupportMutatorIDs\": [\"false\"]}",
+      "FilterOutTag {\"tag\": \"Lead\", \"disableWhenSupportMutatorIDs\": [\"false\"]}",
+      "FilterMoab {\"flip\": true}"
+     ],
+     "valores": {
+      "zoneRadius": 42,
+      "mutationId": "Ice:Regular:ArcticWind",
+      "isUnique": true,
+      "filters": [
+       {
+        "tipo": "FilterInvisible",
+        "isActive": true
+       },
+       {
+        "tipo": "FilterOutTag",
+        "tag": "Ice",
+        "disableWhenSupportMutatorIDs": [
+         "false"
+        ]
+       },
+       {
+        "tipo": "FilterOutTag",
+        "tag": "Lead",
+        "disableWhenSupportMutatorIDs": [
+         "false"
+        ]
+       },
+       {
+        "tipo": "FilterMoab",
+        "flip": true
+       }
+      ],
+      "speedScale": 0.6,
+      "speedChange": 0,
+      "bindRadiusToTowerRange": true,
+      "radiusOffset": 5,
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "0-4-1",
+      "0-4-2"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=35, speedScale=0.4, speedChange=0, bindRadiusToTowerRange=True, radiusOffset=5, restrictToConeAngle=0",
+     "em_quem": null,
+     "valores": {
+      "zoneRadius": 35,
+      "mutationId": "Ice:Regular:ArcticWind",
+      "isUnique": true,
+      "speedScale": 0.4,
+      "speedChange": 0,
+      "bindRadiusToTowerRange": true,
+      "radiusOffset": 5,
+      "bloonTag": "Moabs",
+      "bloonTags": [
+       "Moabs"
+      ],
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "0-5-0",
+      "0-5-1",
+      "0-5-2",
+      "1-5-0",
+      "2-5-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=35, speedScale=0.7, speedChange=0, bindRadiusToTowerRange=True, radiusOffset=5, inclusive=True, restrictToConeAngle=0",
+     "em_quem": null,
+     "valores": {
+      "zoneRadius": 35,
+      "mutationId": "Ice:Regular:Arctic",
+      "isUnique": true,
+      "speedScale": 0.7,
+      "speedChange": 0,
+      "bindRadiusToTowerRange": true,
+      "radiusOffset": 5,
+      "bloonTag": "Moabs",
+      "bloonTags": [
+       "Moabs"
+      ],
+      "inclusive": true,
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "0-5-0",
+      "0-5-1",
+      "0-5-2",
+      "1-5-0",
+      "2-5-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=25, speedScale=0.6, speedChange=0, bindRadiusToTowerRange=True, radiusOffset=5, restrictToConeAngle=0",
+     "em_quem": [
+      "FilterInvisible {}",
+      "FilterOutTag {\"tag\": \"Ice\", \"disableWhenSupportMutatorIDs\": [\"false\"]}",
+      "FilterMoab {\"flip\": true}"
+     ],
+     "valores": {
+      "zoneRadius": 25,
+      "mutationId": "Ice:Regular:ArcticWind",
+      "isUnique": true,
+      "filters": [
+       {
+        "tipo": "FilterInvisible"
+       },
+       {
+        "tipo": "FilterOutTag",
+        "tag": "Ice",
+        "disableWhenSupportMutatorIDs": [
+         "false"
+        ]
+       },
+       {
+        "tipo": "FilterMoab",
+        "flip": true
+       }
+      ],
+      "speedScale": 0.6,
+      "speedChange": 0,
+      "bindRadiusToTowerRange": true,
+      "radiusOffset": 5,
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "2-3-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=35, speedScale=0.6, speedChange=0, bindRadiusToTowerRange=True, radiusOffset=5, restrictToConeAngle=0",
+     "em_quem": [
+      "FilterInvisible {}",
+      "FilterOutTag {\"tag\": \"Ice\", \"disableWhenSupportMutatorIDs\": [\"false\"]}",
+      "FilterMoab {\"flip\": true}"
+     ],
+     "valores": {
+      "zoneRadius": 35,
+      "mutationId": "Ice:Regular:ArcticWind",
+      "isUnique": true,
+      "filters": [
+       {
+        "tipo": "FilterInvisible"
+       },
+       {
+        "tipo": "FilterOutTag",
+        "tag": "Ice",
+        "disableWhenSupportMutatorIDs": [
+         "false"
+        ]
+       },
+       {
+        "tipo": "FilterMoab",
+        "flip": true
+       }
+      ],
+      "speedScale": 0.6,
+      "speedChange": 0,
+      "bindRadiusToTowerRange": true,
+      "radiusOffset": 5,
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "2-4-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=46, speedScale=0.1, speedChange=0, radiusOffset=0, restrictToConeAngle=0",
+     "em_quem": null,
+     "valores": {
+      "zoneRadius": 46,
+      "mutationId": "IceParagon:Arctic",
+      "isUnique": true,
+      "speedScale": 0.1,
+      "speedChange": 0,
+      "radiusOffset": 0,
+      "bloonTag": "Moabs",
+      "bloonTags": [
+       "Moabs"
+      ],
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "Paragon"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=46, speedScale=0.55, speedChange=0, radiusOffset=0, inclusive=True, restrictToConeAngle=0",
+     "em_quem": null,
+     "valores": {
+      "zoneRadius": 46,
+      "mutationId": "IceParagon:Arctic",
+      "isUnique": true,
+      "speedScale": 0.55,
+      "speedChange": 0,
+      "radiusOffset": 0,
+      "bloonTag": "Moabs",
+      "bloonTags": [
+       "Moabs"
+      ],
+      "inclusive": true,
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "Paragon"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "0-0-0": 28,
+    "0-0-1": 28,
+    "0-0-2": 28,
+    "0-0-3": 28,
+    "0-0-4": 32,
+    "0-0-5": 38,
+    "0-1-0": 28,
+    "0-1-1": 28,
+    "0-1-2": 28,
+    "0-1-3": 28,
+    "0-1-4": 32,
+    "0-1-5": 38,
+    "0-2-0": 28,
+    "0-2-1": 28,
+    "0-2-2": 28,
+    "0-2-3": 28,
+    "0-2-4": 32,
+    "0-2-5": 38,
+    "0-3-0": 32,
+    "0-3-1": 32,
+    "0-3-2": 32,
+    "0-4-0": 32,
+    "0-4-1": 32,
+    "0-4-2": 32,
+    "0-5-0": 40,
+    "0-5-1": 40,
+    "0-5-2": 40,
+    "1-0-0": 28,
+    "1-0-1": 28,
+    "1-0-2": 28,
+    "1-0-3": 28,
+    "1-0-4": 32,
+    "1-0-5": 38,
+    "1-1-0": 28,
+    "1-2-0": 28,
+    "1-3-0": 32,
+    "1-4-0": 32,
+    "1-5-0": 40,
+    "2-0-0": 28,
+    "2-0-1": 28,
+    "2-0-2": 28,
+    "2-0-3": 28,
+    "2-0-4": 32,
+    "2-0-5": 38,
+    "2-1-0": 28,
+    "2-2-0": 28,
+    "2-3-0": 32,
+    "2-4-0": 32,
+    "2-5-0": 40,
+    "3-0-0": 28,
+    "3-0-1": 28,
+    "3-0-2": 28,
+    "3-1-0": 28,
+    "3-2-0": 28,
+    "4-0-0": 28,
+    "4-0-1": 28,
+    "4-0-2": 28,
+    "4-1-0": 28,
+    "4-2-0": 28,
+    "5-0-0": 32,
+    "5-0-1": 32,
+    "5-0-2": 32,
+    "5-1-0": 32,
+    "5-2-0": 32
+   },
+   "id": "Mermonkey",
+   "nome": {
+    "pt": "Macaquático",
+    "en": "Mermonkey"
+   },
+   "categoria": "magico",
+   "buffs": [
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "GrowBlock",
+     "texto": "impede balões de regenerar (Regrow) enquanto estão no alcance",
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "0-2-0",
+      "0-2-1",
+      "0-2-2",
+      "0-2-3",
+      "0-2-4",
+      "0-2-5",
+      "0-3-0",
+      "0-3-1",
+      "0-3-2",
+      "0-4-0",
+      "0-4-1",
+      "0-4-2",
+      "0-5-0",
+      "0-5-1",
+      "0-5-2",
+      "1-2-0",
+      "1-3-0",
+      "1-4-0",
+      "1-5-0",
+      "2-2-0",
+      "2-3-0",
+      "2-4-0",
+      "2-5-0",
+      "3-2-0",
+      "4-2-0",
+      "5-2-0"
+     ]
+    },
+    {
+     "onde": "habilidade: MermonkyAbility",
+     "tipo": "GrowBlock",
+     "texto": "impede balões de regenerar (Regrow) enquanto estão no alcance",
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "0-4-0",
+      "0-4-1",
+      "0-4-2",
+      "1-4-0",
+      "2-4-0"
+     ]
+    },
+    {
+     "onde": "habilidade: MermonkyAbilityBig",
+     "tipo": "GrowBlock",
+     "texto": "impede balões de regenerar (Regrow) enquanto estão no alcance",
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "0-5-0",
+      "0-5-1",
+      "0-5-2",
+      "1-5-0",
+      "2-5-0"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "0-0-0": 60,
+    "0-0-1": 71,
+    "0-0-2": 71,
+    "0-0-3": 71,
+    "0-0-4": 71,
+    "0-0-5": 71,
+    "0-1-0": 60,
+    "0-1-1": 71,
+    "0-1-2": 71,
+    "0-1-3": 71,
+    "0-1-4": 71,
+    "0-1-5": 71,
+    "0-2-0": 60,
+    "0-2-1": 71,
+    "0-2-2": 71,
+    "0-2-3": 71,
+    "0-2-4": 71,
+    "0-2-5": 71,
+    "0-3-0": 60,
+    "0-3-1": 71,
+    "0-3-2": 71,
+    "0-4-0": 60,
+    "0-4-1": 71,
+    "0-4-2": 71,
+    "0-5-0": 60,
+    "0-5-1": 71,
+    "0-5-2": 71,
+    "1-0-0": 60,
+    "1-0-1": 71,
+    "1-0-2": 71,
+    "1-0-3": 71,
+    "1-0-4": 71,
+    "1-0-5": 71,
+    "1-1-0": 60,
+    "1-2-0": 60,
+    "1-3-0": 60,
+    "1-4-0": 60,
+    "1-5-0": 60,
+    "2-0-0": 60,
+    "2-0-1": 71,
+    "2-0-2": 71,
+    "2-0-3": 71,
+    "2-0-4": 71,
+    "2-0-5": 71,
+    "2-1-0": 60,
+    "2-2-0": 60,
+    "2-3-0": 60,
+    "2-4-0": 60,
+    "2-5-0": 60,
+    "3-0-0": 60,
+    "3-0-1": 71,
+    "3-0-2": 71,
+    "3-1-0": 60,
+    "3-2-0": 60,
+    "4-0-0": 60,
+    "4-0-1": 71,
+    "4-0-2": 71,
+    "4-1-0": 60,
+    "4-2-0": 60,
+    "5-0-0": 60,
+    "5-0-1": 71,
+    "5-0-2": 71,
+    "5-1-0": 60,
+    "5-2-0": 60,
+    "Paragon": 60
+   },
+   "id": "MonkeyBuccaneer",
+   "nome": {
+    "pt": "Macaco Bucaneiro",
+    "en": "Monkey Buccaneer"
+   },
+   "categoria": "militar",
+   "buffs": [
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "CashbackZone",
+     "texto": "valores: cashbackZoneMultiplier=0.04, cashbackMaxPercent=0.95, maxStacks=3",
+     "em_quem": null,
+     "valores": {
+      "cashbackZoneMultiplier": 0.04,
+      "cashbackMaxPercent": 0.95,
+      "groupName": "Buccaneer",
+      "maxStacks": 3,
+      "buffLocsName": "BuffIconBuccaneerxx4",
+      "maxStackSize": 3
+     },
+     "montagens": [
+      "0-0-4",
+      "0-0-5",
+      "0-1-4",
+      "0-1-5",
+      "0-2-4",
+      "0-2-5",
+      "1-0-4",
+      "1-0-5",
+      "2-0-4",
+      "2-0-5"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "CashbackZone",
+     "texto": "valores: cashbackZoneMultiplier=0.12, cashbackMaxPercent=0.95, maxStacks=1",
+     "em_quem": null,
+     "valores": {
+      "cashbackZoneMultiplier": 0.12,
+      "cashbackMaxPercent": 0.95,
+      "groupName": "Buccaneer",
+      "maxStacks": 1,
+      "buffLocsName": "BuffIconBuccaneerxx4",
+      "maxStackSize": 1
+     },
+     "montagens": [
+      "Paragon"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "DamageModifierForCashAmount",
+     "texto": "valores: damageMultiplier=2, damageAdditive=0, cashThreshold=10000",
+     "em_quem": null,
+     "valores": {
+      "damageMultiplier": 2,
+      "damageAdditive": 0,
+      "cashThreshold": 10000,
+      "stackId": "merchant_cash_scale",
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-0-3",
+      "0-0-4",
+      "0-0-5",
+      "0-1-3",
+      "0-1-4",
+      "0-1-5",
+      "0-2-3",
+      "0-2-4",
+      "0-2-5",
+      "1-0-3",
+      "1-0-4",
+      "1-0-5",
+      "2-0-3",
+      "2-0-4",
+      "2-0-5"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "DamageModifierForCashAmount",
+     "texto": "valores: damageMultiplier=3, damageAdditive=0, cashThreshold=50000",
+     "em_quem": null,
+     "valores": {
+      "damageMultiplier": 3,
+      "damageAdditive": 0,
+      "cashThreshold": 50000,
+      "stackId": "merchant_cash_scale",
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-0-4",
+      "0-0-5",
+      "0-1-4",
+      "0-1-5",
+      "0-2-4",
+      "0-2-5",
+      "1-0-4",
+      "1-0-5",
+      "2-0-4",
+      "2-0-5"
+     ]
+    },
+    {
+     "onde": "habilidade: ZOMG Takedown",
+     "tipo": "GiveCashOnPop",
+     "texto": "valores: flatCashAmount=0, cashMultiplier=1, allowDoubleCash=True",
+     "em_quem": null,
+     "valores": {
+      "flatCashAmount": 0,
+      "cashMultiplier": 1,
+      "lifespan": 1,
+      "allowDoubleCash": true
+     },
+     "montagens": [
+      "0-5-0",
+      "0-5-1",
+      "0-5-2",
+      "1-5-0",
+      "2-5-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "MerchantShip",
+     "texto": null,
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "0-0-3",
+      "0-0-4",
+      "0-1-3",
+      "0-1-4",
+      "0-2-3",
+      "0-2-4",
+      "1-0-3",
+      "1-0-4",
+      "2-0-3",
+      "2-0-4"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "PerRoundCashBonusTower",
+     "texto": "valores: cashPerRound=200, cashRoundBonusMultiplier=0",
+     "em_quem": null,
+     "valores": {
+      "cashPerRound": 200,
+      "cashRoundBonusMultiplier": 0,
+      "lifespan": 1
+     },
+     "montagens": [
+      "0-0-3",
+      "0-1-3",
+      "0-2-3",
+      "1-0-3",
+      "2-0-3"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "PerRoundCashBonusTower",
+     "texto": "valores: cashPerRound=500, cashRoundBonusMultiplier=0",
+     "em_quem": null,
+     "valores": {
+      "cashPerRound": 500,
+      "cashRoundBonusMultiplier": 0,
+      "lifespan": 1
+     },
+     "montagens": [
+      "0-0-4",
+      "0-1-4",
+      "0-2-4",
+      "1-0-4",
+      "2-0-4"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "PerRoundCashBonusTower",
+     "texto": "valores: cashPerRound=800, cashRoundBonusMultiplier=0",
+     "em_quem": null,
+     "valores": {
+      "cashPerRound": 800,
+      "cashRoundBonusMultiplier": 0,
+      "lifespan": 1
+     },
+     "montagens": [
+      "0-0-5",
+      "0-1-5",
+      "0-2-5",
+      "1-0-5",
+      "2-0-5"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "PerRoundCashBonusTower",
+     "texto": "valores: cashPerRound=3200, cashRoundBonusMultiplier=0",
+     "em_quem": null,
+     "valores": {
+      "cashPerRound": 3200,
+      "cashRoundBonusMultiplier": 0,
+      "lifespan": 1
+     },
+     "montagens": [
+      "Paragon"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "TradeEmpireBuff",
+     "texto": "valores: cashPerRoundPerMechantship=10, cashPerRoundPerFavouredTrades=20, maxMerchantmanCapBonus=20, damageBuff=1, ceramicDamageBuff=1, moabDamageBuff=1, isGlobalRange=True",
+     "em_quem": null,
+     "valores": {
+      "cashPerRoundPerMechantship": 10,
+      "cashPerRoundPerFavouredTrades": 20,
+      "maxMerchantmanCapBonus": 20,
+      "damageBuff": 1,
+      "ceramicDamageBuff": 1,
+      "moabDamageBuff": 1,
+      "mutatorId": "TradeEmpire",
+      "buffLocsName": "TradeEmpireBuff",
+      "maxStackSize": 20,
+      "isGlobalRange": true
+     },
+     "montagens": [
+      "0-0-5",
+      "0-1-5",
+      "0-2-5",
+      "1-0-5",
+      "2-0-5"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "TradeEmpireBuff",
+     "texto": "valores: cashPerRoundPerMechantship=10, cashPerRoundPerFavouredTrades=20, maxMerchantmanCapBonus=40, damageBuff=10, ceramicDamageBuff=10, moabDamageBuff=10, isGlobalRange=True",
+     "em_quem": null,
+     "valores": {
+      "cashPerRoundPerMechantship": 10,
+      "cashPerRoundPerFavouredTrades": 20,
+      "maxMerchantmanCapBonus": 40,
+      "damageBuff": 10,
+      "ceramicDamageBuff": 10,
+      "moabDamageBuff": 10,
+      "mutatorId": "TradeEmpireParagon",
+      "buffLocsName": "TradeEmpireParagonBuff",
+      "maxStackSize": 40,
+      "isGlobalRange": true
+     },
+     "montagens": [
+      "Paragon"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "0-0-0": 40,
+    "0-0-1": 40,
+    "0-0-2": 40,
+    "0-0-3": 40,
+    "0-0-4": 50,
+    "0-0-5": 50,
+    "0-1-0": 40,
+    "0-1-1": 40,
+    "0-1-2": 40,
+    "0-1-3": 40,
+    "0-1-4": 50,
+    "0-1-5": 50,
+    "0-2-0": 40,
+    "0-2-1": 40,
+    "0-2-2": 40,
+    "0-2-3": 40,
+    "0-2-4": 50,
+    "0-2-5": 50,
+    "0-3-0": 40,
+    "0-3-1": 40,
+    "0-3-2": 40,
+    "0-4-0": 40,
+    "0-4-1": 40,
+    "0-4-2": 40,
+    "0-5-0": 40,
+    "0-5-1": 40,
+    "0-5-2": 40,
+    "1-0-0": 48,
+    "1-0-1": 48,
+    "1-0-2": 48,
+    "1-0-3": 48,
+    "1-0-4": 58,
+    "1-0-5": 58,
+    "1-1-0": 48,
+    "1-2-0": 48,
+    "1-3-0": 48,
+    "1-4-0": 48,
+    "1-5-0": 48,
+    "2-0-0": 48,
+    "2-0-1": 48,
+    "2-0-2": 48,
+    "2-0-3": 48,
+    "2-0-4": 58,
+    "2-0-5": 58,
+    "2-1-0": 48,
+    "2-2-0": 48,
+    "2-3-0": 48,
+    "2-4-0": 48,
+    "2-5-0": 48,
+    "3-0-0": 48,
+    "3-0-1": 48,
+    "3-0-2": 48,
+    "3-1-0": 48,
+    "3-2-0": 48,
+    "4-0-0": 55,
+    "4-0-1": 55,
+    "4-0-2": 55,
+    "4-1-0": 55,
+    "4-2-0": 55,
+    "5-0-0": 55,
+    "5-0-1": 55,
+    "5-0-2": 55,
+    "5-1-0": 55,
+    "5-2-0": 55
+   },
+   "id": "MonkeyVillage",
+   "nome": {
+    "pt": "Vila Macaco",
+    "en": "Monkey Village"
+   },
+   "categoria": "suporte",
+   "buffs": [
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "AddBehaviorToBloonInZone",
+     "texto": "valores: zoneRadius=40, bindRadiusToTowerRange=True, radiusOffset=0",
+     "em_quem": [
+      "FilterWithTag {\"growTag\": true, \"tag\": \"Grow\"}"
+     ],
+     "valores": {
+      "zoneRadius": 40,
+      "mutationId": "GrowBlock",
+      "isUnique": true,
+      "behaviors": [
+       {
+        "tipo": "GrowBlock"
+       }
+      ],
+      "filters": [
+       {
+        "tipo": "FilterWithTag",
+        "growTag": true,
+        "tag": "Grow"
+       }
+      ],
+      "bindRadiusToTowerRange": true,
+      "radiusOffset": 0,
+      "overlayType": "GrowBlock"
+     },
+     "montagens": [
+      "0-1-0",
+      "0-1-1",
+      "0-1-2",
+      "0-1-3",
+      "0-2-0",
+      "0-2-1",
+      "0-2-2",
+      "0-2-3",
+      "0-3-0",
+      "0-3-1",
+      "0-3-2",
+      "0-4-0",
+      "0-4-1",
+      "0-4-2",
+      "0-5-0",
+      "0-5-1",
+      "0-5-2"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "AddBehaviorToBloonInZone",
+     "texto": "valores: zoneRadius=50, bindRadiusToTowerRange=True, radiusOffset=0",
+     "em_quem": [
+      "FilterWithTag {\"growTag\": true, \"tag\": \"Grow\"}"
+     ],
+     "valores": {
+      "zoneRadius": 50,
+      "mutationId": "GrowBlock",
+      "isUnique": true,
+      "behaviors": [
+       {
+        "tipo": "GrowBlock"
+       }
+      ],
+      "filters": [
+       {
+        "tipo": "FilterWithTag",
+        "growTag": true,
+        "tag": "Grow"
+       }
+      ],
+      "bindRadiusToTowerRange": true,
+      "radiusOffset": 0,
+      "overlayType": "GrowBlock"
+     },
+     "montagens": [
+      "0-1-4",
+      "0-1-5",
+      "0-2-4",
+      "0-2-5"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "AddBehaviorToBloonInZone",
+     "texto": "valores: zoneRadius=48, bindRadiusToTowerRange=True, radiusOffset=0",
+     "em_quem": [
+      "FilterWithTag {\"growTag\": true, \"tag\": \"Grow\"}"
+     ],
+     "valores": {
+      "zoneRadius": 48,
+      "mutationId": "GrowBlock",
+      "isUnique": true,
+      "behaviors": [
+       {
+        "tipo": "GrowBlock"
+       }
+      ],
+      "filters": [
+       {
+        "tipo": "FilterWithTag",
+        "growTag": true,
+        "tag": "Grow"
+       }
+      ],
+      "bindRadiusToTowerRange": true,
+      "radiusOffset": 0,
+      "overlayType": "GrowBlock"
+     },
+     "montagens": [
+      "1-1-0",
+      "1-2-0",
+      "1-3-0",
+      "1-4-0",
+      "1-5-0",
+      "2-1-0",
+      "2-2-0",
+      "2-3-0",
+      "2-4-0",
+      "2-5-0",
+      "3-1-0",
+      "3-2-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "AddBehaviorToBloonInZone",
+     "texto": "valores: zoneRadius=55, bindRadiusToTowerRange=True, radiusOffset=0",
+     "em_quem": [
+      "FilterWithTag {\"growTag\": true, \"tag\": \"Grow\"}"
+     ],
+     "valores": {
+      "zoneRadius": 55,
+      "mutationId": "GrowBlock",
+      "isUnique": true,
+      "behaviors": [
+       {
+        "tipo": "GrowBlock"
+       }
+      ],
+      "filters": [
+       {
+        "tipo": "FilterWithTag",
+        "growTag": true,
+        "tag": "Grow"
+       }
+      ],
+      "bindRadiusToTowerRange": true,
+      "radiusOffset": 0,
+      "overlayType": "GrowBlock"
+     },
+     "montagens": [
+      "4-1-0",
+      "4-2-0",
+      "5-1-0",
+      "5-2-0"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=0, maximum=0, bonusMultiplier=0, salvage=0, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 0,
+      "maximum": 0,
+      "bonusMultiplier": 0,
+      "salvage": 0,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-0-5",
+      "0-1-5",
+      "0-2-5",
+      "1-0-5",
+      "2-0-5"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "CashIncrease",
+     "texto": "dinheiro por estouro +0 / x0.5",
+     "em_quem": null,
+     "valores": {
+      "increase": 0,
+      "multiplier": 0.5,
+      "allowDoubleCash": true
+     },
+     "montagens": [
+      "0-0-3",
+      "0-0-4",
+      "0-0-5",
+      "0-1-3",
+      "0-1-4",
+      "0-1-5",
+      "0-2-3",
+      "0-2-4",
+      "0-2-5",
+      "1-0-3",
+      "1-0-4",
+      "1-0-5",
+      "2-0-3",
+      "2-0-4",
+      "2-0-5"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "EmissionsPerRoundFilter",
+     "texto": "valores: count=0",
+     "em_quem": null,
+     "valores": {
+      "count": 0
+     },
+     "montagens": [
+      "0-0-5",
+      "0-1-5",
+      "0-2-5",
+      "1-0-5",
+      "2-0-5"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "MonkeyCityIncomeSupport",
+     "texto": "valores: incomeModifier=1.2",
+     "em_quem": null,
+     "valores": {
+      "uniqueMutatorId": "MonkeyCityIncomeSupportMutator",
+      "incomeModifier": 1.2,
+      "customRadius": 0,
+      "buffLocsName": "MonkeyCityBuff",
+      "maxStackSize": 0,
+      "onlyShowBuffIfMutated": true
+     },
+     "montagens": [
+      "0-0-4",
+      "0-0-5",
+      "0-1-4",
+      "0-1-5",
+      "0-2-4",
+      "0-2-5",
+      "1-0-4",
+      "1-0-5",
+      "2-0-4",
+      "2-0-5"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "nivel 1": 43,
+    "nivel 2": 43,
+    "nivel 3": 43,
+    "nivel 4": 43,
+    "nivel 5": 43,
+    "nivel 6": 43,
+    "nivel 7": 43,
+    "nivel 8": 43,
+    "nivel 9": 43,
+    "nivel 10": 43,
+    "nivel 11": 43,
+    "nivel 12": 43,
+    "nivel 13": 43,
+    "nivel 14": 43,
+    "nivel 15": 43,
+    "nivel 16": 43,
+    "nivel 17": 43,
+    "nivel 18": 43,
+    "nivel 19": 43,
+    "nivel 20": 43
+   },
+   "id": "ObynGreenfoot",
+   "nome": {
+    "pt": "Obyn Greenfoot",
+    "en": "Obyn Greenfoot"
+   },
+   "categoria": "heroi",
+   "buffs": [
+    {
+     "onde": "habilidade: Wall of Trees",
+     "tipo": "Cash",
+     "texto": "valores: minimum=300, maximum=300, bonusMultiplier=0, salvage=0, isDoubleable=True, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 300,
+      "maximum": 300,
+      "bonusMultiplier": 0,
+      "salvage": 0,
+      "isDoubleable": true,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "nivel 10",
+      "nivel 11",
+      "nivel 12",
+      "nivel 13",
+      "nivel 14",
+      "nivel 15",
+      "nivel 16",
+      "nivel 17",
+      "nivel 18",
+      "nivel 19",
+      "nivel 20"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "MonkeyCityIncomeSupport",
+     "texto": "valores: incomeModifier=1.5",
+     "em_quem": [
+      "só Druid, Skywarden"
+     ],
+     "valores": {
+      "uniqueMutatorId": "ObynIncomeSupportMutator",
+      "incomeModifier": 1.5,
+      "filters": [
+       {
+        "tipo": "FilterInBaseTowerId",
+        "baseIds": [
+         "Druid",
+         "Skywarden"
+        ]
+       }
+      ],
+      "customRadius": 0,
+      "buffLocsName": "NaturesWrathBuff",
+      "maxStackSize": 0,
+      "onlyShowBuffIfMutated": true
+     },
+     "montagens": [
+      "nivel 5",
+      "nivel 6",
+      "nivel 7",
+      "nivel 8",
+      "nivel 9",
+      "nivel 10",
+      "nivel 11",
+      "nivel 12",
+      "nivel 13",
+      "nivel 14",
+      "nivel 15",
+      "nivel 16",
+      "nivel 17",
+      "nivel 18",
+      "nivel 19",
+      "nivel 20"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=32, speedScale=0.7, speedChange=0, radiusOffset=0, restrictToConeAngle=0",
+     "em_quem": null,
+     "valores": {
+      "zoneRadius": 32,
+      "mutationId": "ObynGreenfoot-Totem-Slow",
+      "isUnique": true,
+      "speedScale": 0.7,
+      "speedChange": 0,
+      "radiusOffset": 0,
+      "bloonTag": "Moabs",
+      "bloonTags": [
+       "Moabs"
+      ],
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "nivel 4",
+      "nivel 5",
+      "nivel 6",
+      "nivel 7"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=32, speedScale=0.85, speedChange=0, radiusOffset=0, inclusive=True, restrictToConeAngle=0",
+     "em_quem": null,
+     "valores": {
+      "zoneRadius": 32,
+      "mutationId": "ObynGreenfoot-Totem-Slow",
+      "isUnique": true,
+      "speedScale": 0.85,
+      "speedChange": 0,
+      "radiusOffset": 0,
+      "bloonTag": "Moabs",
+      "bloonTags": [
+       "Moabs"
+      ],
+      "inclusive": true,
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "nivel 4",
+      "nivel 5",
+      "nivel 6",
+      "nivel 7"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=32, speedScale=0.6, speedChange=0, radiusOffset=0, restrictToConeAngle=0",
+     "em_quem": null,
+     "valores": {
+      "zoneRadius": 32,
+      "mutationId": "ObynGreenfoot-Totem-Slow",
+      "isUnique": true,
+      "speedScale": 0.6,
+      "speedChange": 0,
+      "radiusOffset": 0,
+      "bloonTag": "Moabs",
+      "bloonTags": [
+       "Moabs"
+      ],
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "nivel 8",
+      "nivel 9",
+      "nivel 10",
+      "nivel 11",
+      "nivel 12",
+      "nivel 13",
+      "nivel 14"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=32, speedScale=0.8, speedChange=0, radiusOffset=0, inclusive=True, restrictToConeAngle=0",
+     "em_quem": null,
+     "valores": {
+      "zoneRadius": 32,
+      "mutationId": "ObynGreenfoot-Totem-Slow",
+      "isUnique": true,
+      "speedScale": 0.8,
+      "speedChange": 0,
+      "radiusOffset": 0,
+      "bloonTag": "Moabs",
+      "bloonTags": [
+       "Moabs"
+      ],
+      "inclusive": true,
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "nivel 8",
+      "nivel 9",
+      "nivel 10",
+      "nivel 11",
+      "nivel 12",
+      "nivel 13",
+      "nivel 14"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=32, speedScale=0.4, speedChange=0, radiusOffset=0, restrictToConeAngle=0",
+     "em_quem": null,
+     "valores": {
+      "zoneRadius": 32,
+      "mutationId": "ObynGreenfoot-Totem-Slow",
+      "isUnique": true,
+      "speedScale": 0.4,
+      "speedChange": 0,
+      "radiusOffset": 0,
+      "bloonTag": "Moabs",
+      "bloonTags": [
+       "Moabs"
+      ],
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "nivel 15",
+      "nivel 16",
+      "nivel 17",
+      "nivel 18",
+      "nivel 19",
+      "nivel 20"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=32, speedScale=0.7, speedChange=0, radiusOffset=0, inclusive=True, restrictToConeAngle=0",
+     "em_quem": null,
+     "valores": {
+      "zoneRadius": 32,
+      "mutationId": "ObynGreenfoot-Totem-Slow",
+      "isUnique": true,
+      "speedScale": 0.7,
+      "speedChange": 0,
+      "radiusOffset": 0,
+      "bloonTag": "Moabs",
+      "bloonTags": [
+       "Moabs"
+      ],
+      "inclusive": true,
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "nivel 15",
+      "nivel 16",
+      "nivel 17",
+      "nivel 18",
+      "nivel 19",
+      "nivel 20"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "nivel 1": 50,
+    "nivel 2": 50,
+    "nivel 3": 50,
+    "nivel 4": 50,
+    "nivel 5": 50,
+    "nivel 6": 50,
+    "nivel 7": 50,
+    "nivel 8": 50,
+    "nivel 9": 50,
+    "nivel 10": 50,
+    "nivel 11": 50,
+    "nivel 12": 50,
+    "nivel 13": 50,
+    "nivel 14": 50,
+    "nivel 15": 50,
+    "nivel 16": 50,
+    "nivel 17": 50,
+    "nivel 18": 50,
+    "nivel 19": 50,
+    "nivel 20": 50
+   },
+   "id": "Rosalia",
+   "nome": {
+    "pt": "Rosalia",
+    "en": "Rosalia"
+   },
+   "categoria": "heroi",
+   "buffs": [
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "BuffTowerSellValueInRadius",
+     "texto": "valores: threshold=5000, maxStacks=10, attackSpeedBoostMult=0.05, moveSpeedBoostMult=0.025, t5DiscountPerStack=0",
+     "em_quem": [
+      "só TackShooter, MonkeySub, MonkeyAce, HeliPilot, SpikeFactory, Bloonscrapper"
+     ],
+     "valores": {
+      "threshold": 5000,
+      "maxStacks": 10,
+      "attackSpeedBoostMult": 0.05,
+      "moveSpeedBoostMult": 0.025,
+      "t5DiscountPerStack": 0,
+      "towerIds": "TackShooter,MonkeySub,MonkeyAce,HeliPilot,SpikeFactory,Bloonscrapper",
+      "towerIdsArray": [
+       "TackShooter",
+       "MonkeySub",
+       "MonkeyAce",
+       "HeliPilot",
+       "SpikeFactory",
+       "Bloonscrapper"
+      ],
+      "buffLocsName": "BuffIconRosalia",
+      "filters": [
+       {
+        "tipo": "FilterInBaseTowerId",
+        "baseIds": [
+         "TackShooter",
+         "MonkeySub",
+         "MonkeyAce",
+         "HeliPilot",
+         "SpikeFactory",
+         "Bloonscrapper"
+        ]
+       }
+      ]
+     },
+     "montagens": [
+      "nivel 11",
+      "nivel 12",
+      "nivel 13",
+      "nivel 14",
+      "nivel 15",
+      "nivel 16"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "BuffTowerSellValueInRadius",
+     "texto": "valores: threshold=5000, maxStacks=20, attackSpeedBoostMult=0.05, moveSpeedBoostMult=0.025, t5DiscountPerStack=0",
+     "em_quem": [
+      "só TackShooter, MonkeySub, MonkeyAce, HeliPilot, SpikeFactory, Bloonscrapper, DartlingGunner, SuperMonkey",
+      "filtro de tier {\"path1MinTier\": 0, \"path1MaxTier\": 5, \"path2MinTier\": 4, \"path2MaxTier\": 5, \"path3MinTier\": 0, \"path3MaxTier\": 5, \"forTowerIds\": \"SuperMonkey\"}",
+      "filtro de tier {\"minTier\": 4, \"maxTier\": 5, \"forTowerIds\": \"DartlingGunner\"}"
+     ],
+     "valores": {
+      "threshold": 5000,
+      "maxStacks": 20,
+      "attackSpeedBoostMult": 0.05,
+      "moveSpeedBoostMult": 0.025,
+      "t5DiscountPerStack": 0,
+      "towerIds": "TackShooter,MonkeySub,MonkeyAce,HeliPilot,SpikeFactory,Bloonscrapper,DartlingGunner,SuperMonkey",
+      "towerIdsArray": [
+       "TackShooter",
+       "MonkeySub",
+       "MonkeyAce",
+       "HeliPilot",
+       "SpikeFactory",
+       "Bloonscrapper",
+       "DartlingGunner",
+       "SuperMonkey"
+      ],
+      "buffLocsName": "BuffIconRosalia",
+      "filters": [
+       {
+        "tipo": "FilterInBaseTowerId",
+        "baseIds": [
+         "TackShooter",
+         "MonkeySub",
+         "MonkeyAce",
+         "HeliPilot",
+         "SpikeFactory",
+         "Bloonscrapper",
+         "DartlingGunner",
+         "SuperMonkey"
+        ]
+       },
+       {
+        "tipo": "FilterInTowerTiers",
+        "path1MinTier": 0,
+        "path1MaxTier": 5,
+        "path2MinTier": 4,
+        "path2MaxTier": 5,
+        "path3MinTier": 0,
+        "path3MaxTier": 5,
+        "forTowerIds": "SuperMonkey"
+       },
+       {
+        "tipo": "FilterHighestTowerTier",
+        "minTier": 4,
+        "maxTier": 5,
+        "forTowerIds": "DartlingGunner"
+       }
+      ]
+     },
+     "montagens": [
+      "nivel 17",
+      "nivel 18",
+      "nivel 19"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "BuffTowerSellValueInRadius",
+     "texto": "valores: threshold=5000, maxStacks=20, attackSpeedBoostMult=0.05, moveSpeedBoostMult=0.025, t5DiscountPerStack=0.01",
+     "em_quem": [
+      "só TackShooter, MonkeySub, MonkeyAce, HeliPilot, SpikeFactory, Bloonscrapper, DartlingGunner, SuperMonkey",
+      "filtro de tier {\"path1MinTier\": 0, \"path1MaxTier\": 5, \"path2MinTier\": 4, \"path2MaxTier\": 5, \"path3MinTier\": 0, \"path3MaxTier\": 5, \"forTowerIds\": \"SuperMonkey\"}",
+      "filtro de tier {\"minTier\": 4, \"maxTier\": 5, \"forTowerIds\": \"DartlingGunner\"}"
+     ],
+     "valores": {
+      "threshold": 5000,
+      "maxStacks": 20,
+      "attackSpeedBoostMult": 0.05,
+      "moveSpeedBoostMult": 0.025,
+      "t5DiscountPerStack": 0.01,
+      "towerIds": "TackShooter,MonkeySub,MonkeyAce,HeliPilot,SpikeFactory,Bloonscrapper,DartlingGunner,SuperMonkey",
+      "towerIdsArray": [
+       "TackShooter",
+       "MonkeySub",
+       "MonkeyAce",
+       "HeliPilot",
+       "SpikeFactory",
+       "Bloonscrapper",
+       "DartlingGunner",
+       "SuperMonkey"
+      ],
+      "buffLocsName": "BuffIconRosalia",
+      "filters": [
+       {
+        "tipo": "FilterInBaseTowerId",
+        "baseIds": [
+         "TackShooter",
+         "MonkeySub",
+         "MonkeyAce",
+         "HeliPilot",
+         "SpikeFactory",
+         "Bloonscrapper",
+         "DartlingGunner",
+         "SuperMonkey"
+        ]
+       },
+       {
+        "tipo": "FilterInTowerTiers",
+        "path1MinTier": 0,
+        "path1MaxTier": 5,
+        "path2MinTier": 4,
+        "path2MaxTier": 5,
+        "path3MinTier": 0,
+        "path3MaxTier": 5,
+        "forTowerIds": "SuperMonkey"
+       },
+       {
+        "tipo": "FilterHighestTowerTier",
+        "minTier": 4,
+        "maxTier": 5,
+        "forTowerIds": "DartlingGunner"
+       }
+      ]
+     },
+     "montagens": [
+      "nivel 20"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "nivel 1": 50
+   },
+   "id": "Sheriff",
+   "nome": {
+    "pt": "Sheriff",
+    "en": "Sheriff"
+   },
+   "categoria": "heroi",
+   "buffs": [
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "GrowBlock",
+     "texto": "impede balões de regenerar (Regrow) enquanto estão no alcance",
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "nivel 1"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "nivel 1": 55,
+    "nivel 2": 55,
+    "nivel 3": 55,
+    "nivel 4": 55,
+    "nivel 5": 55,
+    "nivel 6": 55,
+    "nivel 7": 55,
+    "nivel 8": 55,
+    "nivel 9": 55,
+    "nivel 10": 55,
+    "nivel 11": 55,
+    "nivel 12": 55,
+    "nivel 13": 55,
+    "nivel 14": 55,
+    "nivel 15": 55,
+    "nivel 16": 55,
+    "nivel 17": 55,
+    "nivel 18": 55,
+    "nivel 19": 55,
+    "nivel 20": 55
+   },
+   "id": "Silas",
+   "nome": {
+    "pt": "Silas",
+    "en": "Silas"
+   },
+   "categoria": "heroi",
+   "buffs": [
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "AddBehaviorToBloonInZone",
+     "texto": "valores: zoneRadius=9999999, radiusOffset=0",
+     "em_quem": null,
+     "valores": {
+      "zoneRadius": 9999999,
+      "mutationId": "WhiteResist",
+      "isUnique": true,
+      "behaviors": [
+       {
+        "tipo": "IgnoreDmgImmunity",
+        "removeBloonProperties": 4,
+        "chance": 0.5
+       }
+      ],
+      "radiusOffset": 0
+     },
+     "montagens": [
+      "nivel 5",
+      "nivel 6",
+      "nivel 7",
+      "nivel 8",
+      "nivel 9",
+      "nivel 10",
+      "nivel 11",
+      "nivel 12"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "AddBehaviorToBloonInZone",
+     "texto": "valores: zoneRadius=9999999, radiusOffset=0",
+     "em_quem": null,
+     "valores": {
+      "zoneRadius": 9999999,
+      "mutationId": "WhiteResist",
+      "isUnique": true,
+      "behaviors": [
+       {
+        "tipo": "IgnoreDmgImmunity",
+        "removeBloonProperties": 4,
+        "chance": 1
+       }
+      ],
+      "radiusOffset": 0
+     },
+     "montagens": [
+      "nivel 13",
+      "nivel 14",
+      "nivel 15",
+      "nivel 16",
+      "nivel 17",
+      "nivel 18",
+      "nivel 19",
+      "nivel 20"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "GrowBlock",
+     "texto": "impede balões de regenerar (Regrow) enquanto estão no alcance",
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "nivel 1",
+      "nivel 2",
+      "nivel 3",
+      "nivel 4",
+      "nivel 5",
+      "nivel 6",
+      "nivel 7",
+      "nivel 8",
+      "nivel 9",
+      "nivel 10",
+      "nivel 11",
+      "nivel 12",
+      "nivel 13",
+      "nivel 14",
+      "nivel 15",
+      "nivel 16",
+      "nivel 17",
+      "nivel 18",
+      "nivel 19",
+      "nivel 20"
+     ]
+    },
+    {
+     "onde": "habilidade: Frostbite",
+     "tipo": "GrowBlock",
+     "texto": "impede balões de regenerar (Regrow) enquanto estão no alcance",
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "nivel 3",
+      "nivel 4",
+      "nivel 5",
+      "nivel 6",
+      "nivel 7",
+      "nivel 8",
+      "nivel 9",
+      "nivel 10",
+      "nivel 11",
+      "nivel 12",
+      "nivel 13",
+      "nivel 14",
+      "nivel 15",
+      "nivel 16",
+      "nivel 17",
+      "nivel 18",
+      "nivel 19",
+      "nivel 20"
+     ]
+    },
+    {
+     "onde": "habilidade: Frozen Cascade",
+     "tipo": "GrowBlock",
+     "texto": "impede balões de regenerar (Regrow) enquanto estão no alcance",
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "nivel 7",
+      "nivel 8",
+      "nivel 9",
+      "nivel 10",
+      "nivel 11",
+      "nivel 12",
+      "nivel 13",
+      "nivel 14",
+      "nivel 15",
+      "nivel 16",
+      "nivel 17",
+      "nivel 18",
+      "nivel 19",
+      "nivel 20"
+     ]
+    },
+    {
+     "onde": "habilidade: Frozen Burial",
+     "tipo": "GrowBlock",
+     "texto": "impede balões de regenerar (Regrow) enquanto estão no alcance",
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "nivel 10",
+      "nivel 11",
+      "nivel 12",
+      "nivel 13",
+      "nivel 14",
+      "nivel 15",
+      "nivel 16",
+      "nivel 17",
+      "nivel 18",
+      "nivel 19",
+      "nivel 20"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=30, speedScale=0.85, speedChange=0, radiusOffset=0, restrictToConeAngle=0",
+     "em_quem": [
+      "FilterInvisible {}",
+      "FilterWithTags {\"tags\": [\"White\", \"Moabs\", \"Zebra\"], \"inclusive\": true}"
+     ],
+     "valores": {
+      "zoneRadius": 30,
+      "mutationId": "Silas:Regular:SlowAura",
+      "isUnique": true,
+      "filters": [
+       {
+        "tipo": "FilterInvisible"
+       },
+       {
+        "tipo": "FilterWithTags",
+        "tags": [
+         "White",
+         "Moabs",
+         "Zebra"
+        ],
+        "inclusive": true
+       }
+      ],
+      "speedScale": 0.85,
+      "speedChange": 0,
+      "radiusOffset": 0,
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "nivel 1",
+      "nivel 2",
+      "nivel 3",
+      "nivel 4",
+      "nivel 5",
+      "nivel 6",
+      "nivel 7",
+      "nivel 8",
+      "nivel 9",
+      "nivel 10"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=30, speedScale=0.8, speedChange=0, radiusOffset=0, restrictToConeAngle=0",
+     "em_quem": [
+      "FilterInvisible {}",
+      "FilterWithTags {\"tags\": [\"White\", \"Zebra\"], \"inclusive\": true}"
+     ],
+     "valores": {
+      "zoneRadius": 30,
+      "mutationId": "Silas:Regular:SlowAura",
+      "isUnique": true,
+      "filters": [
+       {
+        "tipo": "FilterInvisible"
+       },
+       {
+        "tipo": "FilterWithTags",
+        "tags": [
+         "White",
+         "Zebra"
+        ],
+        "inclusive": true
+       }
+      ],
+      "speedScale": 0.8,
+      "speedChange": 0,
+      "radiusOffset": 0,
+      "bloonTag": "Moabs",
+      "bloonTags": [
+       "Moabs"
+      ],
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "nivel 11",
+      "nivel 12",
+      "nivel 13",
+      "nivel 14",
+      "nivel 15",
+      "nivel 16",
+      "nivel 17"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=30, speedScale=0.9, speedChange=0, radiusOffset=0, inclusive=True, restrictToConeAngle=0",
+     "em_quem": [
+      "FilterInvisible {}"
+     ],
+     "valores": {
+      "zoneRadius": 30,
+      "mutationId": "Silas:Moab:SlowAura",
+      "isUnique": true,
+      "filters": [
+       {
+        "tipo": "FilterInvisible"
+       }
+      ],
+      "speedScale": 0.9,
+      "speedChange": 0,
+      "radiusOffset": 0,
+      "bloonTag": "Moabs",
+      "bloonTags": [
+       "Moabs"
+      ],
+      "inclusive": true,
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "nivel 11",
+      "nivel 12",
+      "nivel 13",
+      "nivel 14",
+      "nivel 15",
+      "nivel 16",
+      "nivel 17"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=30, speedScale=0.7, speedChange=0, radiusOffset=0, restrictToConeAngle=0",
+     "em_quem": [
+      "FilterInvisible {}",
+      "FilterWithTags {\"tags\": [\"White\", \"Zebra\"], \"inclusive\": true}"
+     ],
+     "valores": {
+      "zoneRadius": 30,
+      "mutationId": "Silas:Regular:SlowAura",
+      "isUnique": true,
+      "filters": [
+       {
+        "tipo": "FilterInvisible"
+       },
+       {
+        "tipo": "FilterWithTags",
+        "tags": [
+         "White",
+         "Zebra"
+        ],
+        "inclusive": true
+       }
+      ],
+      "speedScale": 0.7,
+      "speedChange": 0,
+      "radiusOffset": 0,
+      "bloonTag": "Moabs",
+      "bloonTags": [
+       "Moabs"
+      ],
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "nivel 18",
+      "nivel 19",
+      "nivel 20"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SlowBloonsZone",
+     "texto": "valores: zoneRadius=30, speedScale=0.85, speedChange=0, radiusOffset=0, inclusive=True, restrictToConeAngle=0",
+     "em_quem": [
+      "FilterInvisible {}"
+     ],
+     "valores": {
+      "zoneRadius": 30,
+      "mutationId": "Silas:Moab:SlowAura",
+      "isUnique": true,
+      "filters": [
+       {
+        "tipo": "FilterInvisible"
+       }
+      ],
+      "speedScale": 0.85,
+      "speedChange": 0,
+      "radiusOffset": 0,
+      "bloonTag": "Moabs",
+      "bloonTags": [
+       "Moabs"
+      ],
+      "inclusive": true,
+      "restrictToConeAngle": 0
+     },
+     "montagens": [
+      "nivel 18",
+      "nivel 19",
+      "nivel 20"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "0-0-0": 48,
+    "0-0-1": 48,
+    "0-0-2": 48,
+    "0-0-3": 48,
+    "0-0-4": 48,
+    "0-0-5": 48,
+    "0-1-0": 48,
+    "0-1-1": 48,
+    "0-1-2": 48,
+    "0-1-3": 48,
+    "0-1-4": 48,
+    "0-1-5": 48,
+    "0-2-0": 48,
+    "0-2-1": 48,
+    "0-2-2": 48,
+    "0-2-3": 48,
+    "0-2-4": 48,
+    "0-2-5": 48,
+    "0-3-0": 48,
+    "0-3-1": 48,
+    "0-3-2": 48,
+    "0-4-0": 48,
+    "0-4-1": 48,
+    "0-4-2": 48,
+    "0-5-0": 48,
+    "0-5-1": 48,
+    "0-5-2": 48,
+    "1-0-0": 58,
+    "1-0-1": 58,
+    "1-0-2": 58,
+    "1-0-3": 58,
+    "1-0-4": 58,
+    "1-0-5": 58,
+    "1-1-0": 58,
+    "1-2-0": 58,
+    "1-3-0": 58,
+    "1-4-0": 58,
+    "1-5-0": 58,
+    "2-0-0": 58,
+    "2-0-1": 58,
+    "2-0-2": 58,
+    "2-0-3": 58,
+    "2-0-4": 58,
+    "2-0-5": 58,
+    "2-1-0": 58,
+    "2-2-0": 58,
+    "2-3-0": 58,
+    "2-4-0": 58,
+    "2-5-0": 58,
+    "3-0-0": 58,
+    "3-0-1": 58,
+    "3-0-2": 58,
+    "3-1-0": 58,
+    "3-2-0": 58,
+    "4-0-0": 58,
+    "4-0-1": 58,
+    "4-0-2": 58,
+    "4-1-0": 58,
+    "4-2-0": 58,
+    "5-0-0": 58,
+    "5-0-1": 58,
+    "5-0-2": 58,
+    "5-1-0": 58,
+    "5-2-0": 58
+   },
+   "id": "Skywarden",
+   "nome": {
+    "pt": "Guardacéu",
+    "en": "Skywarden"
+   },
+   "categoria": "magico",
+   "buffs": [
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "CamoBlockZone",
+     "texto": null,
+     "em_quem": null,
+     "valores": {
+      "mutationId": "CamoBlock",
+      "isUnique": true,
+      "overlayType": "CamoBlock"
+     },
+     "montagens": [
+      "4-0-0",
+      "4-0-1",
+      "4-0-2",
+      "4-1-0",
+      "4-2-0",
+      "5-0-0",
+      "5-0-1",
+      "5-0-2",
+      "5-1-0",
+      "5-2-0"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "GrowBlock",
+     "texto": "impede balões de regenerar (Regrow) enquanto estão no alcance",
+     "em_quem": null,
+     "valores": {},
+     "montagens": [
+      "0-0-3",
+      "0-0-4",
+      "0-0-5",
+      "0-1-3",
+      "0-1-4",
+      "0-1-5",
+      "0-2-3",
+      "0-2-4",
+      "0-2-5",
+      "1-0-3",
+      "1-0-4",
+      "1-0-5",
+      "2-0-3",
+      "2-0-4",
+      "2-0-5"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "0-0-0": 20,
+    "0-0-1": 20,
+    "0-0-2": 20,
+    "0-0-3": 20,
+    "0-0-4": 20,
+    "0-0-5": 20,
+    "0-1-0": 20,
+    "0-1-1": 20,
+    "0-1-2": 20,
+    "0-1-3": 20,
+    "0-1-4": 20,
+    "0-1-5": 20,
+    "0-2-0": 20,
+    "0-2-1": 20,
+    "0-2-2": 20,
+    "0-2-3": 20,
+    "0-2-4": 20,
+    "0-2-5": 20,
+    "0-3-0": 20,
+    "0-3-1": 20,
+    "0-3-2": 20,
+    "0-4-0": 20,
+    "0-4-1": 20,
+    "0-4-2": 20,
+    "0-5-0": 20,
+    "0-5-1": 20,
+    "0-5-2": 20,
+    "1-0-0": 20,
+    "1-0-1": 20,
+    "1-0-2": 20,
+    "1-0-3": 20,
+    "1-0-4": 20,
+    "1-0-5": 20,
+    "1-1-0": 20,
+    "1-2-0": 20,
+    "1-3-0": 20,
+    "1-4-0": 20,
+    "1-5-0": 20,
+    "2-0-0": 20,
+    "2-0-1": 20,
+    "2-0-2": 20,
+    "2-0-3": 20,
+    "2-0-4": 20,
+    "2-0-5": 20,
+    "2-1-0": 20,
+    "2-2-0": 20,
+    "2-3-0": 20,
+    "2-4-0": 20,
+    "2-5-0": 20,
+    "3-0-0": 20,
+    "3-0-1": 20,
+    "3-0-2": 20,
+    "3-1-0": 20,
+    "3-2-0": 20,
+    "4-0-0": 20,
+    "4-0-1": 20,
+    "4-0-2": 20,
+    "4-1-0": 20,
+    "4-2-0": 20,
+    "5-0-0": 20,
+    "5-0-1": 20,
+    "5-0-2": 20,
+    "5-1-0": 20,
+    "5-2-0": 20,
+    "Paragon": 20
+   },
+   "id": "SniperMonkey",
+   "nome": {
+    "pt": "Macaco Atirador",
+    "en": "Sniper Monkey"
+   },
+   "categoria": "militar",
+   "buffs": [
+    {
+     "onde": "habilidade: Supply Drop",
+     "tipo": "Cash",
+     "texto": "valores: minimum=1100, maximum=1100, bonusMultiplier=0, salvage=0, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 1100,
+      "maximum": 1100,
+      "bonusMultiplier": 0,
+      "salvage": 0,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-4-0",
+      "0-4-1",
+      "0-4-2",
+      "1-4-0",
+      "2-4-0"
+     ]
+    },
+    {
+     "onde": "habilidade: Supply Drop 5",
+     "tipo": "Cash",
+     "texto": "valores: minimum=3000, maximum=3000, bonusMultiplier=0, salvage=0, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 3000,
+      "maximum": 3000,
+      "bonusMultiplier": 0,
+      "salvage": 0,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "0-5-0",
+      "0-5-1",
+      "0-5-2",
+      "1-5-0",
+      "2-5-0"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "Cash",
+     "texto": "valores: minimum=200, maximum=200, bonusMultiplier=0, salvage=1, emittedByCashEarnedMultiplier=1",
+     "em_quem": null,
+     "valores": {
+      "minimum": 200,
+      "maximum": 200,
+      "bonusMultiplier": 0,
+      "salvage": 1,
+      "emittedByCashEarnedMultiplier": 1,
+      "collisionPass": 0
+     },
+     "montagens": [
+      "Paragon"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "EmissionsPerRoundFilter",
+     "texto": "valores: count=1",
+     "em_quem": null,
+     "valores": {
+      "count": 1
+     },
+     "montagens": [
+      "Paragon"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "0-0-0": 34,
+    "0-0-1": 42,
+    "0-0-2": 42,
+    "0-0-3": 42,
+    "0-0-4": 42,
+    "0-0-5": 42,
+    "0-1-0": 34,
+    "0-1-1": 42,
+    "0-1-2": 42,
+    "0-1-3": 42,
+    "0-1-4": 42,
+    "0-1-5": 42,
+    "0-2-0": 34,
+    "0-2-1": 42,
+    "0-2-2": 42,
+    "0-2-3": 42,
+    "0-2-4": 42,
+    "0-2-5": 42,
+    "0-3-0": 34,
+    "0-3-1": 42,
+    "0-3-2": 42,
+    "0-4-0": 34,
+    "0-4-1": 42,
+    "0-4-2": 42,
+    "0-5-0": 50,
+    "0-5-1": 58,
+    "0-5-2": 58,
+    "1-0-0": 34,
+    "1-0-1": 42,
+    "1-0-2": 42,
+    "1-0-3": 42,
+    "1-0-4": 42,
+    "1-0-5": 42,
+    "1-1-0": 34,
+    "1-2-0": 34,
+    "1-3-0": 34,
+    "1-4-0": 34,
+    "1-5-0": 50,
+    "2-0-0": 34,
+    "2-0-1": 42,
+    "2-0-2": 42,
+    "2-0-3": 42,
+    "2-0-4": 42,
+    "2-0-5": 42,
+    "2-1-0": 34,
+    "2-2-0": 34,
+    "2-3-0": 34,
+    "2-4-0": 34,
+    "2-5-0": 50,
+    "3-0-0": 34,
+    "3-0-1": 42,
+    "3-0-2": 42,
+    "3-1-0": 34,
+    "3-2-0": 34,
+    "4-0-0": 34,
+    "4-0-1": 42,
+    "4-0-2": 42,
+    "4-1-0": 34,
+    "4-2-0": 34,
+    "5-0-0": 34,
+    "5-0-1": 42,
+    "5-0-2": 42,
+    "5-1-0": 34,
+    "5-2-0": 34,
+    "Paragon": 42
+   },
+   "id": "SpikeFactory",
+   "nome": {
+    "pt": "Usina de Espinhos",
+    "en": "Spike Factory"
+   },
+   "categoria": "suporte",
+   "buffs": [
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "SpikeParagonDamageZone",
+     "texto": "valores: spacingMin=12, spacingMax=15, scaleMin=0.8, scaleMax=1.2, rotationMin=0, rotationMax=0, offsetMin=0, offsetMax=1, circleRadius=2000, generateRadius=5, time=120, amountPerFrame=0.2778, minScale=0, maxScale=1, scaleTime=0.5, minProjSpeed=9, maxProjSpeed=15",
+     "em_quem": null,
+     "valores": {
+      "damageOverTimeZoneModel": {
+       "tipo": "DamageOverTimeZone",
+       "behaviorModel": {
+        "tipo": "DamageOverTimeCustom",
+        "bloonTagsList": [
+         "Boss",
+         "Moabs"
+        ],
+        "multiplier": 1,
+        "additive": 0,
+        "damage": 30,
+        "payloadCount": 0,
+        "immuneBloonProperties": 0,
+        "immuneBloonPropertiesOriginal": 0,
+        "interval": 0.5,
+        "displayLifetime": 0,
+        "triggerImmediate": true,
+        "initialDelay": 0,
+        "distributeToChildren": true,
+        "damageModifierModels": [
+         {
+          "tipo": "DamageModifierForTag",
+          "tag": "Boss",
+          "tags": [
+           "Boss"
+          ],
+          "damageMultiplier": 1,
+          "damageAddative": 800,
+          "applyOverMaxDamage": true,
+          "collisionPass": 0
+         },
+         {
+          "tipo": "DamageModifierForTag",
+          "tag": "Moabs",
+          "tags": [
+           "Moabs"
+          ],
+          "damageMultiplier": 1,
+          "damageAddative": 300,
+          "applyOverMaxDamage": true,
+          "collisionPass": 0
+         }
+        ]
+       },
+       "range": 0,
+       "isGlobal": true,
+       "onlyAffectOnscreen": true,
+       "mutatorId": "CarpetSpikes",
+       "restrictToConeAngle": 0
+      },
+      "spacingMin": 12,
+      "spacingMax": 15,
+      "scaleMin": 0.8,
+      "scaleMax": 1.2,
+      "rotationMin": 0,
+      "rotationMax": 0,
+      "offsetMin": 0,
+      "offsetMax": 1,
+      "circleRadius": 2000,
+      "generateRadius": 5,
+      "time": 120,
+      "amountPerFrame": 0.2778,
+      "minScale": 0,
+      "maxScale": 1,
+      "scaleTime": 0.5,
+      "minScaleVector": {
+       "tipo": "Vector3",
+       "x": 0,
+       "y": 0,
+       "z": 0
+      },
+      "maxScaleVector": {
+       "tipo": "Vector3",
+       "x": 1,
+       "y": 1,
+       "z": 1
+      },
+      "minProjSpeed": 9,
+      "maxProjSpeed": 15
+     },
+     "montagens": [
+      "Paragon"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "nivel 1": 55,
+    "nivel 2": 55,
+    "nivel 3": 55,
+    "nivel 4": 55,
+    "nivel 5": 55,
+    "nivel 6": 55,
+    "nivel 7": 55,
+    "nivel 8": 55,
+    "nivel 9": 55,
+    "nivel 10": 55,
+    "nivel 11": 55,
+    "nivel 12": 58,
+    "nivel 13": 58,
+    "nivel 14": 58,
+    "nivel 15": 58,
+    "nivel 16": 58,
+    "nivel 17": 60,
+    "nivel 18": 60,
+    "nivel 19": 60,
+    "nivel 20": 60
+   },
+   "id": "StrikerJones",
+   "nome": {
+    "pt": "Striker Jones",
+    "en": "Striker Jones"
+   },
+   "categoria": "heroi",
+   "buffs": [
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "AddBehaviorToBloonInZone",
+     "texto": "valores: zoneRadius=9999999, radiusOffset=0",
+     "em_quem": null,
+     "valores": {
+      "zoneRadius": 9999999,
+      "mutationId": "BlackResist",
+      "isUnique": true,
+      "behaviors": [
+       {
+        "tipo": "IgnoreDmgImmunity",
+        "removeBloonProperties": 2,
+        "chance": 0.5
+       }
+      ],
+      "radiusOffset": 0
+     },
+     "montagens": [
+      "nivel 5",
+      "nivel 6",
+      "nivel 7",
+      "nivel 8",
+      "nivel 9",
+      "nivel 10",
+      "nivel 11",
+      "nivel 12",
+      "nivel 13",
+      "nivel 14",
+      "nivel 15",
+      "nivel 16",
+      "nivel 17",
+      "nivel 18"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "AddBehaviorToBloonInZone",
+     "texto": "valores: zoneRadius=9999999, radiusOffset=0",
+     "em_quem": null,
+     "valores": {
+      "zoneRadius": 9999999,
+      "mutationId": "BlackResist",
+      "isUnique": true,
+      "behaviors": [
+       {
+        "tipo": "IgnoreDmgImmunity",
+        "removeBloonProperties": 2,
+        "chance": 1
+       }
+      ],
+      "radiusOffset": 0
+     },
+     "montagens": [
+      "nivel 19",
+      "nivel 20"
+     ]
+    }
+   ]
+  },
+  {
+   "alcance_do_macaco_por_montagem": {
+    "0-0-0": 50,
+    "0-0-1": 50,
+    "0-0-2": 53,
+    "0-0-3": 53,
+    "0-0-4": 57,
+    "0-0-5": 57,
+    "0-1-0": 60,
+    "0-1-1": 60,
+    "0-1-2": 63,
+    "0-1-3": 63,
+    "0-1-4": 67,
+    "0-1-5": 67,
+    "0-2-0": 72,
+    "0-2-1": 72,
+    "0-2-2": 75,
+    "0-2-3": 75,
+    "0-2-4": 79,
+    "0-2-5": 79,
+    "0-3-0": 72,
+    "0-3-1": 72,
+    "0-3-2": 75,
+    "0-4-0": 72,
+    "0-4-1": 72,
+    "0-4-2": 75,
+    "0-5-0": 82,
+    "0-5-1": 82,
+    "0-5-2": 85,
+    "1-0-0": 50,
+    "1-0-1": 50,
+    "1-0-2": 53,
+    "1-0-3": 53,
+    "1-0-4": 57,
+    "1-0-5": 57,
+    "1-1-0": 60,
+    "1-2-0": 72,
+    "1-3-0": 72,
+    "1-4-0": 72,
+    "1-5-0": 82,
+    "2-0-0": 50,
+    "2-0-1": 50,
+    "2-0-2": 53,
+    "2-0-3": 53,
+    "2-0-4": 57,
+    "2-0-5": 57,
+    "2-1-0": 60,
+    "2-2-0": 72,
+    "2-3-0": 72,
+    "2-4-0": 72,
+    "2-5-0": 82,
+    "3-0-0": 50,
+    "3-0-1": 50,
+    "3-0-2": 53,
+    "3-1-0": 60,
+    "3-2-0": 72,
+    "4-0-0": 65,
+    "4-0-1": 65,
+    "4-0-2": 68,
+    "4-1-0": 75,
+    "4-2-0": 87,
+    "5-0-0": 65,
+    "5-0-1": 65,
+    "5-0-2": 68,
+    "5-1-0": 75,
+    "5-2-0": 87
+   },
+   "id": "SuperMonkey",
+   "nome": {
+    "pt": "Super Macaco",
+    "en": "Super Monkey"
+   },
+   "categoria": "magico",
+   "buffs": [
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "CashIncrease",
+     "texto": "dinheiro por estouro +0 / x0.5",
+     "em_quem": null,
+     "valores": {
+      "increase": 0,
+      "multiplier": 0.5,
+      "allowDoubleCash": true
+     },
+     "montagens": [
+      "4-0-0",
+      "4-0-1",
+      "4-0-2",
+      "4-1-0",
+      "4-2-0",
+      "5-0-0",
+      "5-0-1",
+      "5-0-2",
+      "5-1-0",
+      "5-2-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "PerRoundCashBonusTower",
+     "texto": "valores: cashPerRound=500, cashRoundBonusMultiplier=0",
+     "em_quem": null,
+     "valores": {
+      "cashPerRound": 500,
+      "cashRoundBonusMultiplier": 0,
+      "lifespan": 1
+     },
+     "montagens": [
+      "4-0-0",
+      "4-0-1",
+      "4-0-2",
+      "4-1-0",
+      "4-2-0",
+      "5-0-0",
+      "5-0-1",
+      "5-0-2",
+      "5-1-0",
+      "5-2-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "PerRoundCashBonusTower",
+     "texto": "valores: cashPerRound=2000, cashRoundBonusMultiplier=0",
+     "em_quem": null,
+     "valores": {
+      "cashPerRound": 2000,
+      "cashRoundBonusMultiplier": 0,
+      "lifespan": 1
+     },
+     "montagens": [
+      "4-0-0",
+      "4-0-1",
+      "4-0-2",
+      "4-1-0",
+      "4-2-0",
+      "5-0-0",
+      "5-0-1",
+      "5-0-2",
+      "5-1-0",
+      "5-2-0"
+     ]
+    },
+    {
+     "onde": "passivo (o tempo todo)",
+     "tipo": "PerRoundCashBonusTower",
+     "texto": "valores: cashPerRound=5000, cashRoundBonusMultiplier=0",
+     "em_quem": null,
+     "valores": {
+      "cashPerRound": 5000,
+      "cashRoundBonusMultiplier": 0,
+      "lifespan": 1
+     },
+     "montagens": [
+      "4-0-0",
+      "4-0-1",
+      "4-0-2",
+      "4-1-0",
+      "4-2-0",
+      "5-0-0",
+      "5-0-1",
+      "5-0-2",
+      "5-1-0",
+      "5-2-0"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "RemoveMutatorsFromBloon",
+     "texto": null,
+     "em_quem": null,
+     "valores": {
+      "key": "Glue",
+      "keys": [
+       "Glue"
+      ],
+      "collisionPass": 0
+     },
+     "montagens": [
+      "4-0-0",
+      "4-0-1",
+      "4-0-2",
+      "4-1-0",
+      "4-2-0",
+      "5-0-0",
+      "5-0-1",
+      "5-0-2",
+      "5-1-0",
+      "5-2-0"
+     ]
+    },
+    {
+     "onde": "aplicado por um projétil (no alvo)",
+     "tipo": "RemoveMutatorsFromBloon",
+     "texto": null,
+     "em_quem": null,
+     "valores": {
+      "key": "Ice",
+      "keys": [
+       "Ice"
+      ],
+      "collisionPass": 0
+     },
+     "montagens": [
+      "4-0-0",
+      "4-0-1",
+      "4-0-2",
+      "4-1-0",
+      "4-2-0",
+      "5-0-0",
+      "5-0-1",
+      "5-0-2",
+      "5-1-0",
+      "5-2-0"
+     ]
+    }
+   ]
+  }
+ ]
+}

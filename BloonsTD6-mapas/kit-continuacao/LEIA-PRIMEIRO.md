@@ -75,3 +75,8 @@ Versão do jogo: 58.2.12456 (Steam). Tudo sai dos arquivos do jogo, sem abrir o 
 ## Parte 6 — chefões (dados-chefoes.json)
 - chefoes.py (cópia no kit, pasta de trabalho /home/claude/b): lista dos chefões em Bosses/ (zip 2; LocsKey = chave dos textos: <id>, <id>TagLine, <id>TagLine2, <id>InfoPanelDescription), fichas em Bloons/<Chefe>/<Chefe>N.json e <Chefe>EliteN.json (zip 1). Gatilhos (HealthPercentTrigger = caveiras, TimeTrigger, DamageTakenTrigger, LychBossSuperScript, DiamondbackBehavior...) apontam pra ações pelo actionId; o programa resolve isso e escreve cada ação em português com os números.
 - Não estão nos arquivos: rodadas de cada tier, dinheiro inicial, vidas e recompensas do evento (vêm do servidor). O texto oficial BossInfoPanelDescription dá as regras gerais (5 tiers, 20 rodadas por tier).
+
+## Pedido do CHIMPS (13/12)
+- Correção importante: filtros de MOAB/tags estavam invertidos (FilterMoabModel flip=false = só MOAB; FilterWithTag(s) inclusive=true = NÃO acerta). dados-macacos.json e extra gerados de novo.
+- Novos: dados-buffs.json, dados-renda-e-zonas.json, dados-habilidades.json, dados-invocacoes.json, dados-paragons.json, dados-upgrades-diff.json, dados-respostas-chimps.json, dados-baloes.json (programas no kit; ordem no como-extrair.txt, passo 9a).
+- dados-macacos.json ganhou: emissao (ex.: Necromante), dura_s/dura_rodadas/velocidade do projétil, anda_pela_pista, nome e preço dos Paragons.
