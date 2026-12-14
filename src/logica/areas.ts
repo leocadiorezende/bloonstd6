@@ -80,6 +80,10 @@ export interface Posicionador {
   /** Lugar livre que deixa o maior número de alvos (outros macacos) dentro do raio. Usado pra Vila. */
   escolherPerto(onde: Onde, tamanho: Tamanho, raio: number, alvos: [number, number][], ocupados: Ocupado[], quem?: Quem): [number, number] | null;
   terreno(x: number, z: number): Terreno;
+  /** Quantos pontos da pista (de 2 em 2 unidades) ficam a até R de (x, z). */
+  pistaNoAlcance(x: number, z: number, R: number): number;
+  /** Total de pontos da pista (a pista toda que aparece na tela). */
+  pontosPista: number;
   /** Se um macaco desse tamanho cabe nesse ponto (sem contar os outros macacos). */
   cabe(onde: Onde, tamanho: Tamanho, x: number, z: number, quem?: Quem): boolean;
   temAgua: boolean;
@@ -219,6 +223,13 @@ export function criarPosicionador(a: AreasMapa, removidos: string[] = []): Posic
     terreno: (x, z) => NOME[codEm(x, z)],
     cabe,
     melhorLugar,
+    pistaNoAlcance(x, z, R) {
+      const R2 = R * R;
+      let n = 0;
+      for (let j = 0; j < sx.length; j++) if ((sx[j] - x) ** 2 + (sz[j] - z) ** 2 <= R2) n++;
+      return n;
+    },
+    pontosPista: sx.length,
     escolher: (onde, tamanho, alcance, ocupados, quem) => melhorLugar(onde, tamanho, alcance, ocupados, quem)?.pos ?? null,
     escolherPerto(onde, tamanho, raio, alvos, ocupados, quem) {
       // lugar livre que deixa mais alvos (outros macacos) dentro do raio; empate = mais perto do grupo

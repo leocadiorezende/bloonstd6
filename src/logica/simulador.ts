@@ -683,7 +683,11 @@ function buffsPara(ctx: Contexto, torres: TorreSim[], t: TorreSim): Recebido {
  * Alcance do macaco no mapa (com os upgrades e a Vila) e a lista de buffs que ele está recebendo, pra mostrar ao tocar nele.
  * alcance null = mapa todo. Vila: +10% de alcance pra quem está no raio (Bloons Wiki, Monkey Village).
  */
-export function alcanceEBuffs(t: TorreSim, torres: TorreSim[], nivel = 1): { alcance: number | null; base: number | null; buffs: string[] } {
+const memoAlcance = new Map<string, number | null>();
+/** Alcance do macaco com os upgrades (herói: com o nível), sem a Vila. null = mapa todo. */
+function alcanceBase(t: TorreSim, nivel: number): number | null {
+  const k = `${t.tipo}:${t.id}:${t.cp.join('')}:${t.tipo === 'heroi' ? nivel : 0}`;
+  if (memoAlcance.has(k)) return memoAlcance.get(k)!;
   let alc: number | null = null;
   if (t.tipo === 'heroi') {
     const h = heroiPorId(t.id);
@@ -691,14 +695,19 @@ export function alcanceEBuffs(t: TorreSim, torres: TorreSim[], nivel = 1): { alc
     for (const nv of h?.niveis ?? []) if (nv.nivel <= nivel) { const a = (nv.muda as Record<string, unknown> | undefined)?.alcance; if (a === 'infinito') alc = null; else if (num(a) !== null) alc = num(a); }
   } else {
     const m = macacoPorId(t.id);
-    if (!m) return { alcance: null, base: null, buffs: [] };
-    alc = m.stats.alcance === 'infinito' ? null : num(m.stats.alcance);
+    alc = !m || m.stats.alcance === 'infinito' ? null : num(m.stats.alcance);
     // mesma ordem da força: caminhos menores primeiro, o principal por último
-    for (const i of [0, 1, 2].sort((a, b) => t.cp[a] - t.cp[b])) for (let k = 0; k < t.cp[i]; k++) {
+    if (m) for (const i of [0, 1, 2].sort((a, b) => t.cp[a] - t.cp[b])) for (let k = 0; k < t.cp[i]; k++) {
       const a = m.caminhos[i].upgrades[k].muda.alcance;
       if (a === 'infinito') alc = null; else if (num(a) !== null) alc = num(a);
     }
   }
+  memoAlcance.set(k, alc);
+  return alc;
+}
+export function alcanceEBuffs(t: TorreSim, torres: TorreSim[], nivel = 1): { alcance: number | null; base: number | null; buffs: string[] } {
+  if (t.tipo === 'macaco' && !macacoPorId(t.id)) return { alcance: null, base: null, buffs: [] };
+  let alc = alcanceBase(t, nivel);
   const base = alc;
   const buffs: string[] = [];
   const vilas = torres.filter((v) => v !== t && v.tipo === 'macaco' && v.id === VILA && noRaio(v, t));
@@ -762,7 +771,62 @@ function faltasCobertura(ctx: Contexto, torres: TorreSim[], grupos: Grupo[]): { 
 
 function forcaDefesa(ctx: Contexto, torres: TorreSim[]): Forca {
   let f = FORCA_ZERO;
-  for (const t of torres) f = somarForca(f, forcaTorre(ctx, t, torres));
+  for (const t of torres) {
+    const k = fatorPosicao(ctx, t, torres);
+    const ft = forcaTorre(ctx, t, torres);
+    f = somarForca(f, k < 1 ? escalarForca(ft, k) : ft);
+  }
+  return f;
+}
+const escalarForca = (f: Forca, k: number): Forca => ({
+  normal: f.normal * k, ceramica: f.ceramica * k, moab: f.moab * k, mk: f.mk?.map((x) => x * k), smk: f.smk?.map((x) => x * k),
+  semMoabN: (f.semMoabN ?? 0) * k, semMoabC: (f.semMoabC ?? 0) * k,
+});
+
+/* ======================= Posição contando na força ======================= */
+/**
+ * Quanto da força o macaco usa no lugar onde está: pista que o alcance dele pega ÷ a que ele pegaria no melhor lugar do mapa
+ * (a conta de força supõe o melhor lugar). Alcance do mapa todo, sem posição ou mapa sem as áreas do jogo = 1.
+ * O alcance conta os upgrades, o nível do herói e os +10% da Vila.
+ */
+const PESO_FIXO_POSICAO = 0.5;
+const memoFator = new WeakMap<Contexto, Map<string, number>>();
+function fatorPosicao(ctx: Contexto, t: TorreSim, torres: TorreSim[]): number {
+  if (!ctx.pos || !t.pos || !ctx.pos.pontosPista) return 1;
+  const nivel = t.tipo === 'heroi' ? nivelDaTorre(ctx, t) : 0;
+  const vilaPerto = torres.some((v) => v !== t && v.tipo === 'macaco' && v.id === VILA && noRaio(v, t));
+  // a conta pergunta isso muitas vezes pra mesma torre: guarda até mudar o crosspath, o nível ou a Vila
+  const sig = t.cp[0] * 1e6 + t.cp[1] * 1e4 + t.cp[2] * 100 + nivel + (vilaPerto ? 1e8 : 0);
+  const c = memoTorre.get(t);
+  if (c && c.sig === sig) return c.f;
+  const f = fatorPosicao_(ctx as Contexto & { pos: Posicionador }, t as TorreSim & { pos: [number, number] }, nivel, vilaPerto);
+  memoTorre.set(t, { sig, f });
+  return f;
+}
+const memoTorre = new WeakMap<TorreSim, { sig: number; f: number }>();
+function fatorPosicao_(ctx: Contexto & { pos: Posicionador }, t: TorreSim & { pos: [number, number] }, nivel: number, vila: boolean): number {
+  const base = alcanceBase(t, nivel);
+  if (base === null || base <= 0) return 1;
+  const R = Math.round(base * (vila ? 1.1 : 1));
+  let memo = memoFator.get(ctx);
+  if (!memo) { memo = new Map(); memoFator.set(ctx, memo); }
+  const k = `${t.tipo}:${t.id}:${R}:${t.pos[0]},${t.pos[1]}`;
+  const ja = memo.get(k);
+  if (ja !== undefined) return ja;
+  const m = t.tipo === 'heroi' ? heroiPorId(t.id) : macacoPorId(t.id);
+  const onde = (m?.onde_coloca || 'terra') as Onde;
+  const quem = { id: t.id, categoria: (m as Macaco | undefined)?.categoria, classe_tamanho: m?.classe_tamanho ?? null };
+  const kMelhor = `melhor:${t.id}:${R}`;
+  let melhor = memo.get(kMelhor);
+  if (melhor === undefined) {
+    // o melhor lugar do mapa do começo, sem outros macacos (num lugar liberado por remoção pode passar disso: vale 1)
+    melhor = ctx.pos.melhorLugar(onde, m?.tamanho ?? TAMANHO_PADRAO, R, [], quem)?.nota ?? 0;
+    memo.set(kMelhor, melhor);
+  }
+  // metade da força não depende do lugar: com fila de balões o macaco atira o tempo todo enquanto a fila passa;
+  // a outra metade (balão sozinho, o fim da fila, MOAB) depende de quanto tempo cada balão fica no alcance
+  const f = melhor > 0 ? PESO_FIXO_POSICAO + (1 - PESO_FIXO_POSICAO) * Math.min(1, ctx.pos.pistaNoAlcance(t.pos[0], t.pos[1], R) / melhor) : 1;
+  memo.set(k, f);
   return f;
 }
 /** Quantas vezes a força dá conta da rodada: o pedaço mais apertado dela (ver janelasDe). */
@@ -1563,6 +1627,7 @@ export function gerarEstrategias(d0: Desafio, areas: AreasMapa | null = null, ch
   const avisos: string[] = [];
   if (modo.nota) avisos.push(modo.nota);
   if (ctx.pos) avisos.push(`Posições com as áreas e o tamanho de cada macaco tirados dos arquivos do jogo. Um vermelho leva ${fmtS(ctx.tempo)} pra atravessar a pista nessa dificuldade.`);
+  if (ctx.pos) avisos.push('O lugar conta na força: um macaco que pega menos pista no alcance do que pegaria no melhor lugar do mapa perde até metade da força (a outra metade fica, porque com fila de balões ele atira enquanto a fila passa). Macaco que alcança o mapa todo não perde nada.');
   else if (!ctx.mapa.caminho) avisos.push(`O mapa ${ctx.mapa.nome.pt} ainda não tem caminho traçado: as posições são só uma orientação (perto da pista).`);
   else avisos.push(`O mapa ${ctx.mapa.nome.pt} ainda não tem as áreas do jogo: as casas sugeridas só fogem da pista (não sabem de árvore, pedra ou água).`);
   const semMedida = !(ctx.pos && areas?.caminho_confiavel !== false) && !tempoWiki(ctx.mapa);
