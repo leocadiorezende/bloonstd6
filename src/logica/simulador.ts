@@ -4,7 +4,7 @@
 import type { AreasMapa, ArquivoChefes, Balao, Cap, Categoria, Chefe, Dificuldade, EfeitoMK, Heroi, Macaco, Mapa, Rodada, Tamanho, TierChefe } from '../tipos';
 import { HEROIS, MACACOS, MK, MK_ULTIMO, MODOS_JOGO, REGRAS_XP, RODADAS, RODADAS_ABR, VELOCIDADE_BALOES, balaoPorId, heroiPorId, macacoPorId, mapaPorId } from '../dados';
 import { CAPS, capsDe, crosspathValido, exigenciasCompletas, type Crosspath, fmtDinheiro } from './torres';
-import { TAMANHO_PADRAO, X_MAX, X_MIN, Z_MAX, Z_MIN, caminhosAtivos, celulaDe, criarPosicionador, textoTamanho, type Ocupado, type Onde, type Posicionador } from './areas';
+import { TAMANHO_PADRAO, X_MAX, X_MIN, Z_MAX, Z_MIN, caminhosAtivos, celulaDe, criarPosicionador, encostam, textoTamanho, type Ocupado, type Onde, type Posicionador } from './areas';
 
 /* ======================= Formulário ======================= */
 export type OpcaoMK = 'todos' | 'sem_ultimo_update' | 'nenhum' | 'personalizado';
@@ -30,6 +30,8 @@ export interface Desafio {
   em_andamento?: EmAndamento;
   /** Heróis que o dono gosta: entram sempre nas estratégias testadas (se estiverem liberados). */
   herois_favoritos?: string[];
+  /** Montagens que o dono gosta (ex.: Macaco Dardo 4-0-2: estoura Chumbo e vê Camo). Uma estratégia tenta usar elas. */
+  montagens_favoritas?: { id: string; cp: Crosspath }[];
   /** Máximo de macacos no mapa ao mesmo tempo, contando o herói (null = sem limite). */
   max_macacos?: number | null;
   /** Território Contestado: o dono cola as regras do hexágono e o site busca a melhor pontuação. */
@@ -97,10 +99,10 @@ export function desafioPadrao(): Desafio {
   const macacos: Record<string, ConfigMacaco> = {};
   for (const m of MACACOS) macacos[m.id] = { liberado: true, tier_max: [5, 5, 5], limite: null };
   return {
-    mapa: 'monkey-meadow', dificuldade: 'medium', modo: 'medium-standard', rodada_inicial: 1, rodada_final: 60, dinheiro_inicial: 650, vidas: 150,
-    macacos, herois: HEROIS.map((h) => h.id), herois_favoritos: ['etienne'], max_macacos: null, territorio: false, pontuacao: 'nenhuma', recorde: null, reliquias: '',
+    mapa: 'monkey-meadow', dificuldade: 'medium', modo: 'medium-standard', rodada_inicial: 1, rodada_final: 60, dinheiro_inicial: 1300, vidas: 150, // o dono tem Dinheiro Dobrado: começa com 650 × 2
+    macacos, herois: HEROIS.map((h) => h.id), herois_favoritos: ['etienne'], montagens_favoritas: [{ id: 'dart-monkey', cp: [4, 0, 2] }], max_macacos: null, territorio: false, pontuacao: 'nenhuma', recorde: null, reliquias: '',
     modificadores: {
-      dinheiro_dobro: false, monkey_knowledge: 'todos', monkey_knowledge_pontos: [], poderes: true, vender: true, renda_extra: true,
+      dinheiro_dobro: true, monkey_knowledge: 'todos', monkey_knowledge_pontos: [], poderes: true, vender: true, renda_extra: true,
       velocidade_baloes_pct: 100, vida_baloes_pct: 100, vida_ceramica_pct: 100, vida_moab_pct: 100,
       velocidade_moab_pct: 100, regeneracao_pct: 100, recarga_habilidade_pct: 100, custo_remover_pct: 100,
       todos_camo: false, todos_regen: false, nenhuma_vida_perdida: false, sem_continuar: false, sem_recompensa_100: false, via_rapida: true, limite_excelencia: null,
@@ -115,7 +117,7 @@ export function desafioParaModo(x: Desafio, id: string): Desafio {
   return {
     ...x, modo: id, chefe, dificuldade: m.dif, rodada_inicial: m.ini, rodada_final: id === 'chefe' ? fimDoEventoChefe(chefe!.tiers) : m.fim, vidas: m.vidas,
     dinheiro_inicial: m.dinheiro * (x.modificadores.dinheiro_dobro && !m.sem_renda ? 2 : 1),
-    modificadores: { ...x.modificadores, vida_moab_pct: 100, ...(m.chimps ? { monkey_knowledge: 'nenhum' as OpcaoMK, poderes: false, vender: false, renda_extra: false } : {}) },
+    modificadores: { ...x.modificadores, vida_moab_pct: 100, ...(m.chimps ? { monkey_knowledge: 'nenhum' as OpcaoMK, poderes: false, vender: false, renda_extra: false, dinheiro_dobro: false } : {}) },
   };
 }
 
@@ -465,6 +467,7 @@ export interface TorreSim {
   posicao: string; // texto pra mostrar
   desde: number; // rodada em que foi colocado
   xp?: number; // herói: XP juntado até agora (ele sobe de nível sozinho)
+  favorita?: boolean; // é a montagem favorita do dono
   mira?: string; // sugestão de mira (Primeiro, Forte, Perto...) com o porquê
 }
 
@@ -537,6 +540,15 @@ export function alcanceEBuffs(t: TorreSim, torres: TorreSim[], nivel = 1): { alc
   if (vilas.some((v) => v.cp[1] >= 2)) buffs.push('Vila (Scanner Radar): vê Camo');
   if (vilas.some((v) => v.cp[1] >= 3)) buffs.push('Vila (Agência de Inteligência): estoura todo tipo de balão');
   return { alcance: alc, base, buffs };
+}
+
+/** Espaço que o macaco ocupa no chão com os upgrades que ele tem (ex.: Super Macaco 4-x-x = Templo do Sol, bem maior). */
+export function tamanhoNoChao(t: TorreSim): Tamanho {
+  if (t.tipo === 'heroi') return heroiPorId(t.id)?.tamanho ?? TAMANHO_PADRAO;
+  const m = macacoPorId(t.id);
+  if (!m) return TAMANHO_PADRAO;
+  const versao = `${m.id.split('-').map((p) => p[0].toUpperCase() + p.slice(1)).join('')}-${t.cp.join('')}`;
+  return m.tamanho_upgrades?.find((u) => u.versao === versao)?.tamanho ?? m.tamanho ?? TAMANHO_PADRAO;
 }
 
 /** Desconto da Vila no upgrade (Negócios Símios 10%, Comércio Símio +5%), só até o tier 3 e no raio. */
@@ -708,7 +720,7 @@ export interface Resultado {
 /** Um passo de estratégia da comunidade: antes da rodada X, coloque/suba o macaco até "ate". */
 export interface PassoGuia { antes_da_rodada: number; tipo: 'macaco' | 'heroi'; id: string; n?: number; ate?: number[]; mira?: string; onde?: string }
 export interface EstrategiaComunidade { id: string; nome: string; mapa: string; modo: string; fonte: string; autor: string; versao_jogo: string; resultado_no_jogo: string; passos: PassoGuia[] }
-interface Variante { id: string; nome: string; descricao: string; foco: string | null; heroi: string | null; semComprar?: boolean; passos?: PassoGuia[] }
+interface Variante { id: string; nome: string; descricao: string; foco: string | null; heroi: string | null; semComprar?: boolean; passos?: PassoGuia[]; favoritas?: { id: string; cp: Crosspath }[] }
 
 /** Monta o contexto (preços, MK, modo) a partir do formulário. */
 function contexto(d: Desafio, areas: AreasMapa | null, chefes: ArquivoChefes | null): Contexto | string {
@@ -726,7 +738,7 @@ function contexto(d: Desafio, areas: AreasMapa | null, chefes: ArquivoChefes | n
   if (d.rodada_final < d.rodada_inicial) return 'A rodada final tem que ser maior ou igual à inicial.';
   if (d.rodada_inicial < 1 || d.rodada_final > 140) return 'As rodadas vão de 1 a 140 (depois disso o jogo sorteia as rodadas).';
   let mult = 1;
-  if (d.modificadores.dinheiro_dobro) mult *= 2;
+  if (d.modificadores.dinheiro_dobro && !modo.chimps) mult *= 2; // CHIMPS não deixa usar Dinheiro Dobrado
   if (modo.metade) mult *= 0.5;
   const efeitos = efeitosMK(pontosMKAtivos(d));
   const doMapa = areas && areas.id === mapa.id ? areas : null;
@@ -848,7 +860,14 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
   const podeSubir = (t: TorreSim, i: number) => {
     if (t.tipo !== 'macaco') return false;
     const novo = [...t.cp] as Crosspath; novo[i]++;
-    return novo[i] <= 5 && novo[i] <= tierMax(t.id)[i] && crosspathValido(novo);
+    if (!(novo[i] <= 5 && novo[i] <= tierMax(t.id)[i] && crosspathValido(novo))) return false;
+    // upgrade que deixa o macaco maior no chão (Templo do Sol...): só se não for encostar em outro
+    if (t.pos) {
+      const depois = tamanhoNoChao({ ...t, cp: novo });
+      if (JSON.stringify(depois) !== JSON.stringify(tamanhoNoChao(t))
+        && torres.some((o) => o !== t && o.pos && encostam({ x: t.pos![0], z: t.pos![1], tamanho: depois }, { x: o.pos[0], z: o.pos[1], tamanho: tamanhoNoChao(o) }))) return false;
+    }
+    return true;
   };
   const subir = (rodada: number, t: TorreSim, i: number, motivo: string, semFolga: boolean) => {
     const m = macacoPorId(t.id)!;
@@ -957,6 +976,20 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
         }
         if (r > p.antes_da_rodada) atrasos.push(`${p.tipo === 'heroi' ? heroiPorId(p.id)?.nome.pt : `${macacoPorId(p.id)?.nome.pt} ${(p.ate ?? []).join('-')}`}: o guia compra antes da rodada ${p.antes_da_rodada}; pela conta do site o dinheiro só deu na ${r}`);
         proximoGuia++;
+      }
+    }
+    // montagens favoritas do dono: coloca e sobe até a montagem dele assim que o dinheiro deixa (com a reserva de sempre)
+    for (const f of v.favoritas ?? []) {
+      const m = macacoPorId(f.id);
+      if (!m || !liberados.some((x) => x.id === f.id)) continue;
+      let t = torres.find((x) => x.tipo === 'macaco' && x.id === f.id && x.favorita);
+      if (!t) {
+        if (qtd(f.id) >= limite(f.id) || !cabe(precoColocar(m))) continue;
+        t = colocar(r, m, `Sua montagem favorita: ${m.nome.pt} ${f.cp.join('-')}. Entra logo e vai subindo até ela.`, false);
+        t.favorita = true;
+      }
+      for (const i of [0, 1, 2].sort((a, b) => f.cp[b] - f.cp[a])) {
+        while (t.cp[i] < f.cp[i] && podeSubir(t, i) && cabe(precoSubir(t, i))) subir(r, t, i, `Rumo à sua favorita ${m.nome.pt} ${f.cp.join('-')}.`, false);
       }
     }
     if (v.semComprar) guard = 999; // "só com o que já tenho": não compra nada
@@ -1320,6 +1353,10 @@ export function gerarEstrategias(d0: Desafio, areas: AreasMapa | null = null, ch
     .filter((x) => x.valor > 0)
     .sort((a, b) => b.valor - a.valor);
   const variantes: Variante[] = [{ id: 'equilibrada', nome: 'Equilibrada', descricao: 'Usa o macaco que der mais força pelo preço em cada momento.', foco: null, heroi: null }];
+  // as favoritas do dono (montagens + herói favorito)
+  const favs = (d.montagens_favoritas ?? []).filter((f) => liberados.some((m) => m.id === f.id) && f.cp.every((t, i) => t <= (d.macacos[f.id]?.tier_max[i] ?? 5)));
+  const heroiFav = (d.herois_favoritos ?? []).find((id) => herois.some((h) => h.id === id)) ?? null;
+  if (favs.length) variantes.push({ id: 'favoritas', nome: `Suas favoritas (${favs.map((f) => `${macacoPorId(f.id)!.nome.pt} ${f.cp.join('-')}`).join(', ')}${heroiFav ? ` + ${heroiPorId(heroiFav)!.nome.pt}` : ''})`, descricao: 'Começa com as montagens que você mais usa e completa com o melhor pelo preço.', foco: null, heroi: heroiFav, favoritas: favs });
   // duplas dos 3 melhores atacantes (é assim que muita estratégia de CHIMPS funciona: dois macacos fazem a força)
   const top = atacantes.slice(0, 3).map((x) => x.m);
   for (let i = 0; i < top.length; i++) for (let j = i + 1; j < top.length; j++) variantes.push({ id: `dupla-${top[i].id}-${top[j].id}`, nome: `Foco em ${top[i].nome.pt} + ${top[j].nome.pt}`, descricao: `A força vem do ${top[i].nome.pt} e do ${top[j].nome.pt}; os outros entram pra detectar/estourar o que falta.`, foco: `${top[i].id}+${top[j].id}`, heroi: null });

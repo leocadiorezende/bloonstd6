@@ -42,7 +42,8 @@ export function EscolherTipo({ d, setD }: { d: Desafio; setD: SetD }) {
     if (t === 'chefe') return { ...desafioParaModo(x, 'chefe'), territorio: false };
     if (t === 'modo') return { ...desafioParaModo(x, x.modo === 'desafio' || x.modo === 'chefe' ? 'medium-standard' : x.modo), territorio: false, pontuacao: 'nenhuma' };
     const base = x.modo === 'desafio' ? x : desafioParaModo(x, 'desafio');
-    if (t === 'territorio') return { ...base, territorio: true, pontuacao: x.pontuacao && x.pontuacao !== 'nenhuma' ? x.pontuacao : 'menos_dinheiro' };
+    // no Território Contestado o Dinheiro Dobrado não vale (aparece "Dinheiro dobrado desabilitado" nas regras)
+    if (t === 'territorio') return { ...base, territorio: true, dinheiro_inicial: base.modificadores.dinheiro_dobro ? Math.round(base.dinheiro_inicial / 2) : base.dinheiro_inicial, modificadores: { ...base.modificadores, dinheiro_dobro: false }, pontuacao: x.pontuacao && x.pontuacao !== 'nenhuma' ? x.pontuacao : 'menos_dinheiro' };
     return { ...base, territorio: false };
   });
   return (
@@ -193,6 +194,28 @@ export function MacacosDisponiveis({ d, setD }: { d: Desafio; setD: SetD }) {
           <button type="button" className="botao-jogo botao-cinza !px-2 !py-0.5 text-xs" onClick={() => setD((x) => ({ ...x, herois: x.herois.length ? [] : HEROIS.map((h) => h.id) }))}>{d.herois.length ? 'Nenhum' : 'Todos'}</button>
         </span>
       </div>
+
+      {/* montagem favorita do dono: uma estratégia sempre tenta usar ela */}
+      {(() => {
+        const fav = d.montagens_favoritas?.[0];
+        const muda = (f: { id: string; cp: Crosspath } | null) => setD((x) => ({ ...x, montagens_favoritas: f ? [f] : [] }));
+        return (
+          <div className="mt-2 flex flex-wrap items-center gap-1.5 rounded-xl bg-black/15 p-1.5 text-xs font-extrabold">
+            <span className="texto-jogo-fino text-sm">❤ Montagem favorita:</span>
+            <select value={fav?.id ?? ''} onChange={(e) => muda(e.target.value ? { id: e.target.value, cp: fav?.cp ?? [0, 0, 0] } : null)} className="rounded-md border-2 px-1 py-0.5 font-bold" aria-label="Macaco favorito">
+              <option value="">nenhuma</option>
+              {MACACOS.map((m) => <option key={m.id} value={m.id}>{m.nome.pt}</option>)}
+            </select>
+            {fav && [0, 1, 2].map((i) => (
+              <select key={i} value={fav.cp[i]} aria-label={`Favorita caminho ${NOME_CAMINHO[i]}`} className="rounded-md border-2 px-0.5 py-0.5 font-bold"
+                onChange={(e) => { const cp = [...fav.cp] as Crosspath; cp[i] = Number(e.target.value); if (crosspathValido(cp)) muda({ ...fav, cp }); }}>
+                {[0, 1, 2, 3, 4, 5].map((t) => <option key={t} value={t}>{t}</option>)}
+              </select>
+            ))}
+            {fav && <span className="text-[11px] font-bold text-black/60">Uma das estratégias começa com ela.</span>}
+          </div>
+        );
+      })()}
 
       {escolhendo && <EscolherMacacos d={d} setD={setD} aba={escolhendo} aoFechar={() => setEscolhendo(null)} />}
       {editando && <EditorMacaco id={editando} d={d} setD={setD} aoFechar={() => setEditando(null)} />}

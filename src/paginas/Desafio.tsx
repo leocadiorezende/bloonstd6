@@ -13,7 +13,7 @@ import { GradeChefoes } from '../componentes/Chefoes';
 import { paraPct } from '../logica/areas';
 import { fmtDinheiro, type Crosspath } from '../logica/torres';
 import {
-  AVISOS_SIMULADOR, alcanceEBuffs, testarEstrategiaComunidade, type EstrategiaComunidade, desafioDeTeste, desafioPadrao, fimDoEventoChefe, fmtPontuacao, gerarEstrategias, modoPorId, pontosMKAtivos, valorPontuacao, NOME_PONTUACAO,
+  AVISOS_SIMULADOR, alcanceEBuffs, tamanhoNoChao, testarEstrategiaComunidade, type EstrategiaComunidade, desafioDeTeste, desafioPadrao, fimDoEventoChefe, fmtPontuacao, gerarEstrategias, modoPorId, pontosMKAtivos, valorPontuacao, NOME_PONTUACAO,
   type Desafio as TDesafio, type Estrategia, type OpcaoMK, type Resultado, type RodadaSim, type Status,
 } from '../logica/simulador';
 
@@ -364,7 +364,7 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
       return {
         celula: t.celula!, pct: t.pos ? paraPct(t.pos[0], t.pos[1]) : undefined, macacoId: t.id, tipo: t.tipo === 'heroi' ? 'heroes' : 'towers',
         rotulo: t.tipo === 'heroi' ? `herói nv ${linha?.nivelHeroi ?? 1}` : `#${t.idx} ${t.cp.join('-')}`, destaque: e.acoes.some((a) => a.rodada === rodada && a.torre === t.idx),
-        cp: t.tipo === 'heroi' ? undefined : t.cp, alcance, nome: `#${t.idx} ${nome}`,
+        cp: t.tipo === 'heroi' ? undefined : t.cp, alcance, nome: `#${t.idx} ${nome}`, chao: tamanhoNoChao(t),
         info: [...(buffs.length ? buffs.map((b) => '✨ ' + b) : ['Sem buff de Vila.']), ...(t.mira ? [`🎯 Mira: ${t.mira}`] : [])],
       };
     });

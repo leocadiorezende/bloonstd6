@@ -21,6 +21,7 @@ export interface Marcador {
   alcance?: number | null; // alcance em unidades do mapa (null = mapa todo); tocando no macaco aparece o círculo
   nome?: string;
   info?: string[]; // linhas pra mostrar quando tocar (buffs, mira...)
+  chao?: Tamanho; // espaço que ele ocupa no chão (o jogo não deixa outro macaco encostar nisso)
 }
 
 /** Espaço que um macaco ocupa no chão (coordenadas do jogo), desenhado em cima do mapa. */
@@ -96,6 +97,7 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, aoClicarPo
 }) {
   const temAreas = !miniatura && MAPAS_COM_AREAS.has(mapa.id);
   const [gradeLigada, setGradeLigada] = useState(true);
+  const [verChao, setVerChao] = useState(true);
   const [zoom, setZoom] = useState(1);
   const [sel, setSel] = useState<number | null>(null);
   const mostrarGrade = gradePadrao && (!controles || gradeLigada);
@@ -159,6 +161,7 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, aoClicarPo
     {controles && (
       <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
         <button type="button" onClick={() => setGradeLigada((v) => !v)} aria-pressed={!gradeLigada} className="botao-jogo botao-cinza !px-2 !py-0.5 text-xs">{gradeLigada ? '▦ Tirar a grade' : '▦ Pôr a grade'}</button>
+        {marcadores.some((m) => m.chao) && <button type="button" onClick={() => setVerChao((v) => !v)} aria-pressed={verChao} className="botao-jogo botao-cinza !px-2 !py-0.5 text-xs" title="O círculo/quadrado é o espaço que o macaco ocupa no chão. A imagem é maior que ele, por isso parece que encostam.">{verChao ? '⭕ Esconder espaço no chão' : '⭕ Ver espaço no chão'}</button>}
         <span className="ml-auto flex items-center gap-1" role="group" aria-label="Zoom do mapa">
           <button type="button" className="botao-passo menos" aria-label="Diminuir zoom" disabled={zoom <= 1} onClick={() => setZoom((z) => Math.max(1, z - 0.5))}>−</button>
           <span key={zoom} className="texto-jogo-fino anima-numero w-12 text-center text-sm">🔍 {Math.round(zoom * 100)}%</span>
@@ -169,7 +172,7 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, aoClicarPo
     <div className={controles ? 'rolagem overflow-auto rounded-2xl' : ''} style={controles ? { maxHeight: zoom > 1 ? '75vh' : undefined } : undefined}>
     <div className="relative overflow-hidden rounded-2xl border-4 border-[var(--color-madeira-escura)] shadow-[0_6px_0_rgba(60,30,5,0.5)] transition-[width] duration-300" style={{ width: `${zoom * 100}%`, ...(temImagem ? {} : { aspectRatio: '1024 / 716' }) }}>
       {temImagem ? (
-        <img src={arquivo(`img/maps/${mapa.id}.png`)} alt={mapa.nome.pt} className="block h-auto w-full" />
+        <img src={arquivo(`img/maps/${mapa.id}.png`)} alt={mapa.nome.pt} loading={miniatura ? 'lazy' : 'eager'} decoding="async" className="block h-auto w-full" />
       ) : (
         <div className="absolute inset-0" style={{ background: 'radial-gradient(circle at 30% 30%, #8fe05a, #5fb534 70%, #4b9a2a)' }} />
       )}
@@ -219,6 +222,21 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, aoClicarPo
             return p.tamanho.formato === 'circulo'
               ? <circle key={i} cx={p.x} cy={-p.z} r={p.tamanho.raio} {...comum} />
               : <rect key={i} x={p.x - p.tamanho.largura_x / 2} y={-p.z - p.tamanho.largura_z / 2} width={p.tamanho.largura_x} height={p.tamanho.largura_z} rx={2} {...comum} />;
+          })}
+        </svg>
+      )}
+
+      {/* espaço que cada macaco ocupa no chão (o que vale pra encostar ou não) */}
+      {controles && verChao && marcadores.some((m) => m.chao) && (
+        <svg viewBox="-155 -115 310 230" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 z-[1] h-full w-full" aria-label="Espaço no chão">
+          {marcadores.map((mk, i) => {
+            const l = lugarDe(mk);
+            if (!l || !mk.chao) return null;
+            const cx = (l[0] / 100) * 310 - 155, cy = (l[1] / 100) * 230 - 115;
+            const est = { fill: '#22c55e', fillOpacity: 0.3, stroke: '#14532d', strokeWidth: 1.5, vectorEffect: 'non-scaling-stroke' as const };
+            return mk.chao.formato === 'circulo'
+              ? <circle key={i} cx={cx} cy={cy} r={mk.chao.raio} {...est} />
+              : <rect key={i} x={cx - mk.chao.largura_x / 2} y={cy - mk.chao.largura_z / 2} width={mk.chao.largura_x} height={mk.chao.largura_z} rx={2} {...est} />;
           })}
         </svg>
       )}

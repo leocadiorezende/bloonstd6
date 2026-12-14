@@ -51,7 +51,7 @@ export function IconeTorre({ id, categoria, tamanho = 64, tipo = 'towers' }: { i
   const imgs = useContext(ImagensCtx);
   const temImagem = imgs[tipo]?.includes(id);
   if (temImagem) {
-    return <img src={arquivo(`img/${tipo}/${id}.png`)} alt="" width={tamanho} height={tamanho} className="object-contain drop-shadow-[0_3px_0_rgba(0,0,0,0.4)]" />;
+    return <img src={arquivo(`img/${tipo}/${id}.png`)} alt="" width={tamanho} height={tamanho} loading="lazy" decoding="async" className="object-contain drop-shadow-[0_3px_0_rgba(0,0,0,0.4)]" />;
   }
   const cor = categoria ? COR_CATEGORIA[categoria] : '#f4b400';
   return (

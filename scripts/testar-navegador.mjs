@@ -36,7 +36,7 @@ const foto = async (nome) => {
   const r = await cdp('Page.captureScreenshot', { format: 'png' });
   fs.writeFileSync(path.join(PASTA, nome), Buffer.from(r.result.data, 'base64'));
 };
-const clicarTexto = (seletor, texto) => js(`(() => { const el = [...document.querySelectorAll(${JSON.stringify(seletor)})].find(e => e.textContent.includes(${JSON.stringify(texto)})); if (!el) return false; el.click(); return true; })()`);
+const clicarTexto = (seletor, texto) => js(`(() => { const el = [...document.querySelectorAll(${JSON.stringify(seletor)})].find(e => !e.closest('[hidden]') && e.textContent.includes(${JSON.stringify(texto)})); if (!el) return false; el.click(); return true; })()`);
 
 await cdp('Runtime.enable'); await cdp('Log.enable'); await cdp('Page.enable');
 await cdp('Emulation.setDeviceMetricsOverride', { width: 1366, height: 1000, deviceScaleFactor: 1, mobile: false });
@@ -152,7 +152,7 @@ if (roteiro.includes('estrategia')) {
     const pode = await js(`!document.querySelector('.fundo-modal button.botao-verde.w-full')?.disabled`);
     if (!pode) { passos.push(`  (${modo} indisponível, como esperado)`); continue; }
     await passo('montar', () => clicarTexto('.fundo-modal button', 'Montar o plano'));
-    await sleep(modo === 'CHIMPS' ? 6000 : 4000);
+    await sleep(modo === 'CHIMPS' ? 15000 : 5000);
     await passo('estratégias', () => js(`[...document.querySelectorAll('.fundo-modal button .texto-jogo')].map(e=>e.textContent).filter(t=>/^\\dº/.test(t))`));
     await passo('fases', () => js(`[...document.querySelectorAll('.fundo-modal [role="tablist"][aria-label="Fases"] button')].map(b => b.textContent).join(' | ')`));
     await passo('macacos usados (categorias)', () => js(`[...new Set([...document.querySelectorAll('.fundo-modal .painel-madeira ol li')].map(li => li.querySelector('.font-extrabold')?.textContent.replace(/^(Coloque|Compre)\\s+/, '').split(/ #| em | no /)[0]))].slice(0, 8)`));
@@ -181,10 +181,10 @@ if (roteiro.includes('chefe')) {
   await passo('rodada final', () => js(`document.querySelector('input[aria-label="Rodada final"]')?.value`));
   await passo('gerar', () => clicarTexto('button', 'Gerar estratégias'));
   await sleep(6000);
-  await passo('estratégias', () => js(`[...document.querySelectorAll('button .texto-jogo')].map(e=>e.textContent).filter(t=>/^\\dº/.test(t))`));
+  await passo('estratégias', () => js(`[...document.querySelectorAll('main > div:not([hidden]) button .texto-jogo, .fundo-modal button .texto-jogo')].map(e=>e.textContent).filter(t=>/^\\dº/.test(t))`));
   await passo('avisos do chefão', () => js(`[...document.querySelectorAll('p')].map(p => p.textContent).filter(t => /Dreadbloon/.test(t)).map(t => t.slice(0, 220))`));
   await passo('fases', () => js(`[...document.querySelectorAll('[role="tablist"][aria-label="Fases"] button')].map(b => b.textContent).join(' | ')`));
-  await passo('rodada 40 na tabela', () => js(`[...document.querySelectorAll('tbody tr')].find(tr => tr.firstElementChild.textContent.split(' ')[0] === '40')?.lastElementChild.textContent.slice(0, 240)`));
+  await passo('rodada 40 na tabela', () => js(`[...document.querySelectorAll('main > div:not([hidden]) tbody tr')].find(tr => tr.firstElementChild.textContent.split(' ')[0] === '40')?.lastElementChild.textContent.slice(0, 240)`));
   await foto('18-desafio-chefe.png');
 }
 if (roteiro.includes('areas')) {
@@ -206,9 +206,9 @@ if (roteiro.includes('desafio')) {
   await passo('gerar', () => clicarTexto('button', 'Gerar estratégias'));
   await sleep(2500);
   await passo('XP de conta', () => js(`[...document.querySelectorAll('.texto-jogo')].map(e=>e.textContent).find(t=>t.includes('XP de conta'))`));
-  await passo('estratégias mostradas', () => js(`[...document.querySelectorAll('button .texto-jogo')].map(e=>e.textContent).filter(t=>/^\\dº/.test(t))`));
-  await passo('linhas da cobertura (uma por rodada)', () => js(`document.querySelectorAll('tbody tr').length`));
-  await passo('rodadas por cor', () => js(`(() => { const c = {}; document.querySelectorAll('tbody tr').forEach(tr => { const s = tr.lastElementChild.querySelector('span').textContent; c[s] = (c[s]||0)+1; }); return c; })()`));
+  await passo('estratégias mostradas', () => js(`[...document.querySelectorAll('main > div:not([hidden]) button .texto-jogo, .fundo-modal button .texto-jogo')].map(e=>e.textContent).filter(t=>/^\\dº/.test(t))`));
+  await passo('linhas da cobertura (uma por rodada)', () => js(`document.querySelectorAll('main > div:not([hidden]) tbody tr').length`));
+  await passo('rodadas por cor', () => js(`(() => { const c = {}; document.querySelectorAll('main > div:not([hidden]) tbody tr').forEach(tr => { const s = tr.lastElementChild.querySelector('span').textContent; c[s] = (c[s]||0)+1; }); return c; })()`));
   await passo('rodadas na linha do tempo', () => js(`[...document.querySelectorAll('button')].filter(b=>/^Rodada \\d+ · /.test(b.textContent)).length`));
   await passo('ir pra rodada 40', () => js(`(() => { const b = [...document.querySelectorAll('[aria-label="Rodadas"] button')].find(b => b.textContent === '40'); if (!b) return false; b.click(); return true; })()`));
   await passo('macacos no mapa na rodada 40', () => js(`document.querySelectorAll('.anima-pop.absolute').length`));
@@ -224,8 +224,8 @@ if (roteiro.includes('abr')) {
   await passo('nota do ABR', () => js(`[...document.querySelectorAll('p')].map(p => p.textContent).find(t => t.startsWith('ℹ Rodadas Alternativas'))?.slice(0, 60)`));
   await passo('gerar', () => clicarTexto('button', 'Gerar estratégias'));
   await sleep(4000);
-  await passo('estratégias ABR', () => js(`[...document.querySelectorAll('button .texto-jogo')].map(e=>e.textContent).filter(t=>/^\\dº/.test(t))`));
-  await passo('linhas da cobertura (3 a 80 = 78)', () => js(`document.querySelectorAll('tbody tr').length`));
+  await passo('estratégias ABR', () => js(`[...document.querySelectorAll('main > div:not([hidden]) button .texto-jogo, .fundo-modal button .texto-jogo')].map(e=>e.textContent).filter(t=>/^\\dº/.test(t))`));
+  await passo('linhas da cobertura (3 a 80 = 78)', () => js(`document.querySelectorAll('main > div:not([hidden]) tbody tr').length`));
   await foto('14-abr.png');
   await passo('aba perguntas', () => clicarTexto('nav button', 'Perguntas'));
   await passo('perguntar rodada 30 abr', () => js(`(() => { const i = document.querySelector('input[aria-label="Sua pergunta"]'); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(i, 'rodada 30 abr'); i.dispatchEvent(new Event('input', { bubbles: true })); i.form.requestSubmit(); return true; })()`));
@@ -243,8 +243,8 @@ if (roteiro.includes('perguntas')) {
   await passo('perguntar (exemplo camuflado)', () => clicarTexto('button', 'qual macaco detecta camuflado e a partir de qual tier?'));
   await passo('veio da busca local (sem IA)', () => js(`[...document.querySelectorAll('div')].some(d=>d.textContent.startsWith('📚 Resposta dos dados do site (sem IA)'))`));
   await passo('título da resposta', () => js(`[...document.querySelectorAll('.text-lg.font-black')].map(e=>e.textContent)[0]`));
-  await passo('linhas da tabela', () => js(`document.querySelectorAll('main table tbody tr').length`));
-  await passo('primeiras linhas', () => js(`[...document.querySelectorAll('main table tbody tr')].slice(0,3).map(tr=>[...tr.children].map(td=>td.textContent).join(' | '))`));
+  await passo('linhas da tabela', () => js(`document.querySelectorAll('main > div:not([hidden]) table tbody tr').length`));
+  await passo('primeiras linhas', () => js(`[...document.querySelectorAll('main > div:not([hidden]) table tbody tr')].slice(0,3).map(tr=>[...tr.children].map(td=>td.textContent).join(' | '))`));
   await passo('chamou a IA?', () => js(`[...document.querySelectorAll('div,p')].some(d=>d.textContent.startsWith('🤖 Resposta da IA') || d.textContent.includes('Perguntando pra IA'))`));
   await foto('10-perguntas.png');
   if (process.env.CHAVE_FALSA) {

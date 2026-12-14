@@ -23,6 +23,8 @@ const posicao = (a: Aba) => ABAS.findIndex((x) => x.id === a);
 
 export default function App() {
   const [aba, setAba] = useState<Aba>('macacos');
+  // abas já abertas ficam guardadas (escondidas): voltar nelas é na hora, sem montar tudo de novo
+  const [abertas, setAbertas] = useState<Set<Aba>>(() => new Set(['macacos']));
   const [lado, setLado] = useState<'direita' | 'esquerda'>('direita');
   const [dif, setDif] = useState<Dificuldade>('medium');
   const imagens = useImagens();
@@ -32,6 +34,7 @@ export default function App() {
     if (a === aba) return;
     setLado(posicao(a) > posicao(aba) ? 'direita' : 'esquerda');
     setAba(a);
+    setAbertas((x) => (x.has(a) ? x : new Set([...x, a])));
     window.scrollTo(0, 0);
   };
 
@@ -66,12 +69,17 @@ export default function App() {
             </div>
           </header>
 
-          <main key={aba} className={`mt-4 sm:mt-5 ${lado === 'direita' ? 'anima-direita' : 'anima-esquerda'}`}>
-            {aba === 'macacos' && <Macacos />}
-            {aba === 'baloes' && <Baloes />}
-            {aba === 'mapas' && <Mapas />}
-            {aba === 'desafio' && <Desafio />}
-            {aba === 'perguntas' && <Perguntas />}
+          <main className="mt-4 sm:mt-5">
+            {/* a tela escondida (display: none) volta com a animação de deslizar, porque o navegador reinicia a animação */}
+            {ABAS.filter((a) => abertas.has(a.id)).map((a) => (
+              <div key={a.id} hidden={aba !== a.id} className={aba === a.id ? (lado === 'direita' ? 'anima-direita' : 'anima-esquerda') : undefined}>
+                {a.id === 'macacos' && <Macacos />}
+                {a.id === 'baloes' && <Baloes />}
+                {a.id === 'mapas' && <Mapas />}
+                {a.id === 'desafio' && <Desafio />}
+                {a.id === 'perguntas' && <Perguntas />}
+              </div>
+            ))}
           </main>
 
           <footer className="texto-jogo-fino mt-10 text-center text-sm">

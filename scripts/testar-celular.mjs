@@ -44,7 +44,7 @@ const foto = async (nome, inteira = false) => {
   await cdp('Emulation.setDeviceMetricsOverride', { width: L, height: A, deviceScaleFactor: 1, mobile: true });
   await sleep(300);
 };
-const clicarTexto = (seletor, texto) => js(`(() => { const el = [...document.querySelectorAll(${JSON.stringify(seletor)})].find(e => e.textContent.includes(${JSON.stringify(texto)})); if (!el) return false; el.click(); return true; })()`);
+const clicarTexto = (seletor, texto) => js(`(() => { const el = [...document.querySelectorAll(${JSON.stringify(seletor)})].find(e => !e.closest('[hidden]') && e.textContent.includes(${JSON.stringify(texto)})); if (!el) return false; el.click(); return true; })()`);
 // elementos que passam da borda direita da tela (e não estão dentro de algo com rolagem horizontal)
 const vazando = (onde) => js(`(() => {
   const W = document.documentElement.clientWidth; const out = [];
