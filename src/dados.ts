@@ -9,7 +9,11 @@ import knowledgeJson from '../data/knowledge.json';
 import areasIndiceJson from '../data/areas-indice.json';
 import modosJson from '../data/modos.json';
 import paragonsJson from '../data/paragons.json';
-import type { Balao, Heroi, Macaco, Mapa, PontoMK, Propriedade, Rodada } from './tipos';
+import forcaJson from '../data/forca.json';
+import type { ArquivoForca, Balao, Heroi, Macaco, Mapa, PontoMK, Propriedade, Rodada } from './tipos';
+
+/** Linhas de ataque e buffs de cada montagem e de cada nível de herói (arquivos do jogo, scripts/aplicar-forca.mjs). */
+export const FORCA = forcaJson as unknown as ArquivoForca;
 
 /** Paragon de cada macaco (pelo id do macaco): nome, preço por dificuldade e frase do jogo. */
 export interface Paragon { nome: { en: string; pt: string | null }; preco: Record<'easy' | 'medium' | 'hard' | 'impoppable', number>; descricao_jogo: string | null }

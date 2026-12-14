@@ -164,6 +164,7 @@ for (const est of (comunidade as unknown as { estrategias: EstrategiaComunidade[
   const e = r.estrategias[0];
   if (!e) { console.log(`❌ ${est.nome}: ${r.erro}`); continue; }
   console.log(`• ${est.nome}: ${e.vermelhas} vermelhas, ${e.amarelas} amarelas · ${e.torres.length} torres · gasta $${e.gastoTotal}`);
+  ok(e.vermelhas === 0, `${est.nome}: venceu no jogo, então a conta não pode dar rodada vermelha (${e.vermelhas}; folga mais baixa ${Math.min(...e.rodadas.map((x) => x.forca)).toFixed(2)}× na rodada ${e.rodadas.reduce((a, x) => (x.forca < a.forca ? x : a)).rodada})`);
   for (const l of e.rodadas.filter((x) => x.status === 'vermelho')) console.log(`   ${l.rodada}: força ${l.forca.toFixed(2)} · ${l.motivos[0]?.slice(0, 110)}`);
   for (const a of (e.atrasos ?? []).slice(0, 8)) console.log('   💰 ' + a);
 }

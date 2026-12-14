@@ -201,8 +201,47 @@ export interface Rodada extends ComVerificar {
   dinheiro_total: number | null;
   ameacas: string[];
   duracao_s?: number; // segundo em que sai o último balão (velocidade 1x)
+  /** Fila de cada grupo: [balão, propriedades separadas por vírgula, quantos, segundo do 1º, segundo do último] (arquivos do jogo). */
+  grupos_tempo?: [string, string, number, number, number][];
   nota?: string;
 }
+
+/* ---------- Força do jogo (data/forca.json, scripts/aplicar-forca.mjs) ---------- */
+/** Uma linha de ataque: um projétil que causa dano, com quantos saem por tiro e o peso. */
+export interface LinhaForca {
+  o: string; // de onde vem (nome do ataque, sub-torre ou habilidade)
+  r: number; // segundos entre tiros
+  n: number; // projéteis por tiro
+  d: number; // dano por acerto
+  p: number; // perfuração (999 = sem limite)
+  m?: [number, number]; // bônus contra MOAB [soma, multiplica]
+  c?: [number, number]; // bônus contra Cerâmica [soma, multiplica]
+  e?: number; // bônus contra balão atordoado/grudado (já com o peso)
+  a?: 1 | 2; // 1 = só MOAB; 2 = não acerta MOAB
+  t?: number; // dano contínuo por aplicação
+  tps?: number; // dano contínuo máximo por segundo num balão (efeito de vários tiques: pegar de novo renova)
+  z?: 1; // anda pela pista (zumbis do Necromante)
+  ne?: string[]; // o que esse dano não estoura
+  f?: number; // peso (arma alternada, limitada, habilidade = duração ÷ recarga)
+  h?: 1; // vem de habilidade
+  mata?: 1; // destrói o balão de uma vez (dano 9999999 no jogo)
+}
+export interface PocaoForca { d: number; p: number; vel: number; dura: number; cap: number; bloq: number; r: number; ign: string[] }
+/** Buff que uma montagem dá pros outros macacos (ou pra ela mesma). */
+export interface BuffForca {
+  k: 'vel' | 'perf' | 'perfx' | 'dano' | 'danox' | 'brew' | 'zumbi';
+  v: number;
+  up: number; // parte do tempo em que vale (habilidade = duração ÷ recarga)
+  raio: number; // 0 = mapa todo
+  uniq: string; // buffs com o mesmo nome não somam (vale o maior)
+  cat?: Categoria[]; nao_cat?: Categoria[]; ids?: string[];
+  si?: 1; // vale também pro próprio macaco
+  so_eu?: 1; // só pro próprio macaco (Tiro Rápido do Quincy)
+  h?: 1; // vem de habilidade
+  brew?: PocaoForca;
+}
+export interface EntradaForca { l: LinhaForca[]; b?: BuffForca[] }
+export interface ArquivoForca { versao_jogo: string; macacos: Record<string, Record<string, EntradaForca>>; herois: Record<string, Record<string, EntradaForca>> }
 
 export type EfeitoMK =
   | { tipo: 'dinheiro_inicial'; valor: number }

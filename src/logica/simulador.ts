@@ -3,6 +3,7 @@
 // Tudo que é estimativa está explicado em AVISOS_SIMULADOR (aparece na tela).
 import type { AreasMapa, ArquivoChefes, Balao, Cap, Categoria, Chefe, Dificuldade, EfeitoMK, Heroi, Macaco, Mapa, Rodada, Tamanho, TierChefe } from '../tipos';
 import { HEROIS, MACACOS, MK, MK_ULTIMO, MODOS_JOGO, REGRAS_XP, RODADAS, RODADAS_ABR, VELOCIDADE_BALOES, balaoPorId, heroiPorId, macacoPorId, mapaPorId } from '../dados';
+import { FORCA_ZERO, LOTE_MAX, PERFURACAO_MAX, PERFURACAO_MAX_MOAB_PISTA, SEM_RECEBER, entradaHeroi, entradaMacaco, folgaArvore, folgaJanela, juntarBuffs, somarForca, somarLinhas, textoBuff, uptimePocao, type Arvore, type BuffRecebido, type Forca, type Janela, type Recebido } from './forca';
 import { CAPS, capsDe, crosspathValido, exigenciasCompletas, type Crosspath, fmtDinheiro } from './torres';
 import { TAMANHO_PADRAO, X_MAX, X_MIN, Z_MAX, Z_MIN, caminhosAtivos, celulaDe, criarPosicionador, encostam, textoTamanho, type Ocupado, type Onde, type Posicionador } from './areas';
 
@@ -140,7 +141,6 @@ export const FOLGA_DINHEIRO = 0.15; // nunca gastar abaixo de 15% do dinheiro qu
 export const FOLGA_FORCA = 1.5; // força ≥ 1,5× a vida da rodada
 export const FOLGA_PERIGOSA = 2; // CHIMPS / 1 vida / nenhuma vida perdida: rodada perigosa pede 2× a vida dela
 export const FOLGA_PONTUACAO = 1.2; // com pontuação (menos dinheiro / menos níveis): folga menor pra gastar menos
-export const PERFURACAO_MAX = 6; // um tiro raramente pega mais que isso de uma vez
 const TEMPO_PADRAO_S = 30; // mapa sem "comprimento_rbs"
 export const PESO_SEM_NUMERO = 0.5; // upgrade sem número no towers.json
 export const MAX_COPIAS_PADRAO = 4; // quando o desafio não limita, no máximo 4 do mesmo macaco
@@ -150,11 +150,13 @@ const UPGRADES_SEM_NUMERO = TODOS_UPGRADES.filter((u) => !(['dano', 'perfuracao'
 
 export const AVISOS_SIMULADOR = [
   'Tudo aqui é ESTIMATIVA, não garantia: o simulador não joga a partida, ele faz contas rodada a rodada.',
-  `Força = estouros por segundo da defesa × tempo que um balão vermelho leva pra atravessar o mapa. Cada tiro conta no máximo ${PERFURACAO_MAX} balões. Contra MOABs conta só o dano por tiro (perfuração não ajuda).`,
-  'O alcance e a posição dos macacos não entram na força. Habilidades, buffs de outros macacos e ataques extras de alguns upgrades também não.',
-  `Os números de cada upgrade vêm do campo "muda" do towers.json (ataque principal, arquivos do jogo 58.2). Upgrade que não muda dano, perfuração, projéteis nem recarga do ataque principal (${UPGRADES_SEM_NUMERO} de ${TOTAL_UPGRADES}: alcance, Camo, habilidade, ataque extra, buff) conta como ${PESO_SEM_NUMERO * 100}% do que o macaco já rendia por dólar gasto.`,
+  `Força de cada macaco = todos os ataques da montagem (arquivos do jogo 58.2, data/forca.json): ataque principal, ataques extras, explosões, dano contínuo (Bomba Grudenta, ácido, fogo), bônus contra MOAB e Cerâmica, invocações (zumbis do Necromante, sentinelas, feras) e habilidades pela parte do tempo em que ficam ligadas. Crosspath = montagem do caminho principal + a diferença do caminho secundário.`,
+  `Cada tiro conta no máximo ${PERFURACAO_MAX} balões comuns. Contra MOAB, o tiro pega até ${LOTE_MAX} quando eles andam juntos (os 4 filhos de um BFB, ou BFBs que saem colados); zumbis pegam até ${PERFURACAO_MAX_MOAB_PISTA}. Ataque de arma alternada (que sai 1 a cada alguns tiros) conta 1 a cada 4.`,
+  'Buffs que entram na força (dados-buffs.json do jogo): Vila (velocidade, perfuração dos Primários, Chamado às Armas), poção do Alquimista (pela parte do tempo em que o macaco está com ela: dura alguns segundos ou alguns tiros e ele reveza entre os macacos no alcance), heróis e habilidades de zona. Buff igual não soma.',
+  'Tempo: cada balão tem do segundo em que sai (arquivos do jogo) até chegar no fim da pista na velocidade dele (BFB 0,25× do vermelho, Cerâmica 2,5×). A defesa tem que dar conta de todo pedaço da rodada, e cada balão sozinho tem que ser estourado de cima pra baixo antes de os filhos (mais rápidos) fugirem. Atordoar e deixar lento ainda não contam (a conta fica um pouco pessimista com Ninja, Gelo e Cola).',
+  `Montagem que não está no data/forca.json usa a conta antiga: ataque principal do "muda" e ${PESO_SEM_NUMERO * 100}% do que o macaco rendia por dólar nos upgrades sem número (${UPGRADES_SEM_NUMERO} de ${TOTAL_UPGRADES}). Paragons ainda não entram.`,
   `Quando o desafio não limita, a estratégia usa no máximo ${MAX_COPIAS_PADRAO} do mesmo macaco (pra caber no mapa e ficar simples).`,
-  'Herói entra no nível 1 (ou 3 com o Conhecimento "Empowered Heroes"): no jogo ele sobe de nível e fica mais forte.',
+  'Herói começa no nível 1 (ou 3 com o Conhecimento "Empowered Heroes") e sobe com o XP de cada rodada (+10/20/30% em mapa Intermediário/Avançado/Expert); os ataques, habilidades e buffs de cada nível vêm dos arquivos do jogo.',
   'Da rodada 81 em diante valem as regras de Freeplay (Bloons Wiki, conferidas com o RBE dos arquivos do jogo): Cerâmica vira Supercerâmica, balão comum solta só o 1º filho (a Zebra solta só o Preto), MOABs ganham vida (+2% por rodada até a 100, +5% da 101 à 124, +15% depois) e todos os balões ficam mais rápidos (+2% por rodada; na 101 pula pra 1,6×).',
   'Dinheiro: estouros + bônus de fim de rodada (100 + rodada), arquivos do jogo (rounds.json; no ABR, rounds-abr.json). Da rodada 51 em diante só os estouros pagam menos (×0,5 até a 60, ×0,2 até a 85, ×0,1 até a 100, ×0,05 até a 120, ×0,04 até a 140); o bônus continua cheio. Banana Farm e outras rendas não são usadas nas estratégias.',
   `Reserva: em cada rodada o plano guarda ${FOLGA_DINHEIRO * 100}% do dinheiro que tinha no começo dela, a não ser que falte algo JÁ naquela rodada.`,
@@ -235,28 +237,42 @@ const num = (v: unknown): number | null => {
   if (typeof v === 'string') { const m = v.replace(',', '.').match(/\d+(\.\d+)?/); return m ? Number(m[0]) : null; }
   return null;
 };
-export interface Forca { normal: number; moab: number } // estouros por segundo / dano por segundo em MOAB
+export type { Forca } from './forca';
+export { PERFURACAO_MAX } from './forca';
 
-/** Buff que um macaco recebe dos outros (hoje: Vila). vel = multiplicador da velocidade de ataque; perf = perfuração a mais. */
-interface Buff { vel: number; perf: number }
-const SEM_BUFF: Buff = { vel: 1, perf: 0 };
-
-function forcaMacaco(ctx: Contexto, m: Macaco, cp: Crosspath, buff: Buff = SEM_BUFF): Forca {
-  const s = { dano: num(m.stats.dano), perf: num(m.stats.perfuracao), proj: num(m.stats.projeteis) ?? 1, rec: num(m.stats.recarga_s) };
-  let perfExtra = buff.perf, vel = buff.vel;
+/** Conhecimento Símio que mexe na força desse macaco (velocidade %, perfuração +) e a regra "Recarga de habilidade %". */
+function modsDe(ctx: Contexto, m: Macaco | null, cp: Crosspath) {
+  let vel = 1, perf = 0;
   const maiorTier = Math.max(...cp);
   for (const e of ctx.efeitos) {
-    if (e.tipo === 'perfuracao' && e.torres.includes(m.id) && maiorTier >= (e.tier_min ?? 0)) perfExtra += e.valor;
-    if (e.tipo === 'velocidade' && (e.todas || e.torres?.includes(m.id))) vel *= 1 + e.pct / 100;
+    if (m && e.tipo === 'perfuracao' && e.torres.includes(m.id) && maiorTier >= (e.tier_min ?? 0)) perf += e.valor;
+    if (e.tipo === 'velocidade' && (e.todas || (m ? e.torres?.includes(m.id) : e.herois))) vel *= 1 + e.pct / 100;
   }
+  const hab = 100 / Math.max(10, ctx.d.modificadores.recarga_habilidade_pct ?? 100);
+  return { vel, perf, hab };
+}
+
+/** Força com os dados do jogo (data/forca.json); se a montagem não estiver lá, usa a conta antiga (ataque principal + "muda"). */
+function forcaMacaco(ctx: Contexto, m: Macaco, cp: Crosspath, rec: Recebido = SEM_RECEBER): Forca {
+  const e = entradaMacaco(m.id, cp);
+  if (e) return somarLinhas(e.l, rec, modsDe(ctx, m, cp));
+  return forcaMacacoAntiga(ctx, m, cp, rec);
+}
+
+function forcaMacacoAntiga(ctx: Contexto, m: Macaco, cp: Crosspath, buff: Recebido = SEM_RECEBER): Forca {
+  const s = { dano: num(m.stats.dano), perf: num(m.stats.perfuracao), proj: num(m.stats.projeteis) ?? 1, rec: num(m.stats.recarga_s) };
+  let perfExtra = buff.perf, vel = buff.vel;
+  const mods = modsDe(ctx, m, cp);
+  perfExtra += mods.perf; vel *= mods.vel;
   const calc = (): Forca => {
-    if (!s.dano || !s.rec) return { normal: 0, moab: 0 };
+    if (!s.dano || !s.rec) return { normal: 0, ceramica: 0, moab: 0 };
     const tiros = vel / s.rec;
-    return { normal: s.dano * Math.min((s.perf ?? 1) + perfExtra, PERFURACAO_MAX) * s.proj * tiros, moab: s.dano * s.proj * tiros };
+    const normal = s.dano * Math.min((s.perf ?? 1) + perfExtra, PERFURACAO_MAX) * s.proj * tiros;
+    return { normal, ceramica: normal, moab: s.dano * s.proj * tiros };
   };
   // aplica os tiers comprados: caminhos secundários primeiro, o principal por último (ele manda nos números)
   let investido = m.preco[ctx.dif];
-  const extra = { normal: 0, moab: 0 };
+  const extra = { normal: 0, ceramica: 0, moab: 0 };
   const ordem = [0, 1, 2].sort((a, b) => cp[a] - cp[b]);
   for (const i of ordem) {
     for (let t = 0; t < cp[i]; t++) {
@@ -271,15 +287,13 @@ function forcaMacaco(ctx: Contexto, m: Macaco, cp: Crosspath, buff: Buff = SEM_B
       if (d === null && p === null && pr === null && r === null) {
         // upgrade sem número: conta metade do que o macaco já rende por dólar (ver AVISOS_SIMULADOR)
         const f = calc();
-        const porDolarN = (f.normal + extra.normal) / investido, porDolarM = (f.moab + extra.moab) / investido;
-        extra.normal += porDolarN * preco * PESO_SEM_NUMERO;
-        extra.moab += porDolarM * preco * PESO_SEM_NUMERO;
+        for (const k of ['normal', 'ceramica', 'moab'] as const) extra[k] += ((f[k] + extra[k]) / investido) * preco * PESO_SEM_NUMERO;
       }
       investido += preco;
     }
   }
   const f = calc();
-  return { normal: f.normal + extra.normal, moab: f.moab + extra.moab };
+  return { normal: f.normal + extra.normal, ceramica: f.ceramica + extra.ceramica, moab: f.moab + extra.moab };
 }
 
 /** XP que o herói ganha no fim de cada rodada (Bloons Wiki, "Hero"): +20 por rodada até a 20, +40 até a 50, +90 depois. */
@@ -296,7 +310,12 @@ export function nivelPorXp(h: Heroi, xp: number): number {
 }
 const xpDoNivel = (h: Heroi, n: number) => h.niveis.find((x) => x.nivel === n)?.xp_total ?? 0;
 
-function forcaHeroi(ctx: Contexto, h: Heroi, nivel = 1, buff: Buff = SEM_BUFF): Forca {
+function forcaHeroi(ctx: Contexto, h: Heroi, nivel = 1, rec: Recebido = SEM_RECEBER): Forca {
+  const e = entradaHeroi(h.id, nivel);
+  if (e) return somarLinhas(e.l, rec, modsDe(ctx, null, [0, 0, 0]));
+  return forcaHeroiAntiga(ctx, h, nivel, rec);
+}
+function forcaHeroiAntiga(ctx: Contexto, h: Heroi, nivel = 1, buff: Recebido = SEM_RECEBER): Forca {
   let dano = num(h.stats.dano), perf = num(h.stats.perfuracao) ?? 1, proj = num(h.stats.projeteis) ?? 1, rec = num(h.stats.recarga_s);
   // os níveis mudam os números do ataque (nível 9 do Etienne: dano 2; nível 12: perfuração 6...)
   for (const nv of h.niveis) {
@@ -308,11 +327,12 @@ function forcaHeroi(ctx: Contexto, h: Heroi, nivel = 1, buff: Buff = SEM_BUFF): 
     if (pr !== null) proj = pr;
     if (r !== null && r > 0) rec = r;
   }
-  if (!dano || !rec) return { normal: 0, moab: 0 };
+  if (!dano || !rec) return { normal: 0, ceramica: 0, moab: 0 };
   let vel = buff.vel;
   perf += buff.perf;
   for (const e of ctx.efeitos) if (e.tipo === 'velocidade' && (e.todas || e.herois)) vel *= 1 + e.pct / 100;
-  return { normal: dano * Math.min(perf, PERFURACAO_MAX) * proj * vel / rec, moab: dano * proj * vel / rec };
+  const normal = dano * Math.min(perf, PERFURACAO_MAX) * proj * vel / rec;
+  return { normal, ceramica: normal, moab: dano * proj * vel / rec };
 }
 
 function capsMacaco(ctx: Contexto, m: Macaco, cp: Crosspath) {
@@ -337,15 +357,31 @@ function capsHeroi(ctx: Contexto, h: Heroi, nivel = nivelHeroi(ctx)) {
 interface Grupo { balao: Balao; qtd: number; props: string[]; req: Set<Cap> }
 interface InfoRodada {
   rodada: number; grupos: Grupo[]; vidaNormal: number; vidaMoab: number; renda: number; ameacas: string[];
-  tempo: number; // segundos que um balão leva pra atravessar o mapa nesta rodada (com a velocidade de Freeplay)
+  tempo: number; // segundos que um balão vermelho leva pra atravessar o mapa nesta rodada (com a velocidade de Freeplay)
   tempoMoab: number; // o mesmo pros MOABs (muda com "Velocidade dos MOAB")
   perigosa: boolean; // ameaça nova ou vida bem maior que as rodadas anteriores
   chefe?: InfoChefe; // Evento de Chefão: o tier que está na pista nesta rodada
+  /** Pedaços da rodada que mais apertam: a vida que precisa sair entre a chegada dos balões e o fim da pista deles. */
+  janelas: Janela[];
+  /** Cada tipo de balão da rodada sozinho, com os filhos (pra conta de estourar um balão inteiro antes de os filhos fugirem). */
+  arvores: Arvore[];
+  /** Força que a rodada pede (o pedaço mais apertado de cada tipo), por segundo. */
+  precisa: { normal: number; ceramica: number; moab: number };
 }
+/** Camada de vida de um balão: tipo (comum, Cerâmica, MOAB), quantos MOABs andam juntos (k) e a velocidade dela (× vermelho). */
+type Camadas = Map<string, { cls: 'n' | 'c' | 'm'; k: number; v: number; hp: number }>;
+/** Fila de balões iguais: saem de s0 a s1 (q balões) e cada um tem T segundos até o fim da pista. */
+interface Fila { s0: number; s1: number; q: number; T: number; n: number; c: number; m: number[] }
+/** Raio de cada MOAB no jogo (dados-baloes.json): MOABs que saem mais perto que o tamanho deles andam encostados. */
+const RAIO_MOAB: Record<string, number> = { moab: 21, bfb: 30, zomg: 40, ddt: 30, bad: 40 };
 /** Um tier do chefão: a vida que precisa tirar e em quanto tempo (o menor entre atravessar a pista e as 20 rodadas). */
 export interface InfoChefe { tier: number; nome: string; vida: number; tempo: number; tempoPista: number; tempoRodadas: number; de: number; ate: number; lacaiosNormal: number; lacaiosMoab: number }
 
-function vidaBalao(ctx: Contexto, b0: Balao, props: string[], rodada: number): { normal: number; moab: number } {
+/**
+ * Vida do balão com os filhos (normal = camadas de balão comum, moab = camadas de MOAB). Se "camadas" vier, também separa a
+ * vida por tipo, pela velocidade de cada camada e por quantos MOABs andam juntos (os filhos de um MOAB saem no mesmo ponto).
+ */
+function vidaBalao(ctx: Contexto, b0: Balao, props: string[], rodada: number, camadas?: Camadas, juntos = 1, mult = 1): { normal: number; moab: number } {
   const md = ctx.d.modificadores;
   const modo = modoPorId(ctx.d.modo);
   const freeplay = rodada >= FREEPLAY_DESDE;
@@ -357,6 +393,14 @@ function vidaBalao(ctx: Contexto, b0: Balao, props: string[], rodada: number): {
   if (b.classe === 'moab') v *= (md.vida_moab_pct / 100) * ((modo.moab_pct ?? 100) / 100) * rampaVidaMoab(rodada);
   if (b.id === 'moab' && ctx.moabRodada[rodada]) v *= ctx.moabRodada[rodada]; // Fácil: MOAB da rodada 40 com 2/3 da vida
   const out = b.classe === 'moab' ? { normal: 0, moab: v } : { normal: v, moab: 0 };
+  if (camadas) {
+    const cls = b.classe === 'moab' ? 'm' : b.id === 'ceramic' || b.id === 'super-ceramic' ? 'c' : 'n';
+    const k = cls === 'm' ? Math.max(1, Math.min(4, juntos)) : 1;
+    const vel = b.velocidade || 1;
+    const chave = `${cls}|${k}|${vel}`;
+    const x = camadas.get(chave);
+    if (x) x.hp += v * mult; else camadas.set(chave, { cls, k, v: vel, hp: v * mult });
+  }
   // filhos herdam camo, regrow e fortified (o RBE fortificado do wiki conta os filhos fortificados: MOAB 856 = 400 + 4 × 114)
   let filhos = b.filhos;
   // Freeplay: balão comum solta só o 1º filho da lista (a Zebra solta só o Preto: arquivos do jogo e bloonswiki)
@@ -364,7 +408,7 @@ function vidaBalao(ctx: Contexto, b0: Balao, props: string[], rodada: number): {
   for (const f of filhos) {
     const fb = balaoPorId(f.id);
     if (!fb) continue;
-    const sub = vidaBalao(ctx, fb, [...props, ...(f.props || [])], rodada);
+    const sub = vidaBalao(ctx, fb, [...props, ...(f.props || [])], rodada, camadas, f.qtd, mult * f.qtd);
     out.normal += sub.normal * f.qtd;
     out.moab += sub.moab * f.qtd;
   }
@@ -417,15 +461,100 @@ function infoRodadas(ctx: Contexto): Map<number, InfoRodada> {
       }
     }
     const tempoMoab = tempo * (100 / Math.max(10, md.velocidade_moab_pct ?? 100));
+    // filas de balões com o segundo em que cada uma sai (arquivos do jogo) e o tempo de pista de cada camada
+    // Cada balão tem do momento em que sai até o corpo dele chegar no fim da pista (na velocidade dele): os filhos entram
+    // na mesma conta (filas/janelas). E cada balão sozinho, estourado de cima pra baixo, não pode deixar os filhos (mais
+    // rápidos) fugirem (arvores).
+    const filas: Fila[] = [];
+    const arvores: Arvore[] = [];
+    const tempos = r.grupos_tempo ?? r.baloes.map((b) => [b.id, b.props.join(','), b.qtd, 0, r.duracao_s ?? 0] as [string, string, number, number, number]);
+    const velUnid = (VELOCIDADE_BALOES.Red || 25) * ctx.vel * rampaVelocidade(r.rodada) * (Math.max(10, md.velocidade_baloes_pct) / 100);
+    for (const [id, props0, q, s0, s1] of tempos) {
+      const b = balaoPorId(id);
+      if (!b || q <= 0) continue;
+      const props = [...(props0 ? props0.split(',') : []), ...(md.todos_camo && !props0.includes('camo') ? ['camo'] : [])];
+      // MOABs da mesma fila que saem mais perto um do outro que o tamanho deles andam encostados (BFBs da rodada 98)
+      let juntos = 1;
+      if (b.classe === 'moab' && q > 1 && s1 > s0) {
+        const espaco = ((s1 - s0) / (q - 1)) * velUnid * (b.velocidade || 1) * ((md.velocidade_moab_pct ?? 100) / 100);
+        juntos = Math.max(1, Math.min(4, Math.floor((2 * (RAIO_MOAB[b.id] ?? 21)) / Math.max(1, espaco))));
+      } else if (b.classe === 'moab' && q > 1) juntos = Math.min(4, q);
+      const camadas: Camadas = new Map();
+      vidaBalao(ctx, b, props, r.rodada, camadas, juntos);
+      const tMoab = (v: number) => tempoMoab / Math.max(0.05, v);
+      const tNormal = (v: number) => tempo / Math.max(0.05, v);
+      const T = b.classe === 'moab' ? tMoab(b.velocidade || 1) : tNormal(b.velocidade || 1);
+      const f: Fila = { s0, s1: Math.max(s0, s1), q, T, n: 0, c: 0, m: [0, 0, 0, 0] };
+      const arv: Arvore = [];
+      for (const c of camadas.values()) {
+        if (c.cls === 'n') f.n += c.hp; else if (c.cls === 'c') f.c += c.hp; else f.m[c.k - 1] += c.hp;
+        arv.push({ cls: c.cls, k: c.k, T: c.cls === 'm' ? tMoab(c.v) : tNormal(c.v), hp: c.hp });
+      }
+      filas.push(f);
+      arvores.push(arv);
+    }
+    if (chefe) {
+      // a parte da vida do chefe (e dos lacaios) que cabe nesta rodada, com o tempo de um vermelho atravessar a pista
+      const parte = tempo / chefe.tempo;
+      filas.push({ s0: 0, s1: 0, q: 1, T: tempo, n: chefe.lacaiosNormal * parte, c: 0, m: [(chefe.vida + chefe.lacaiosMoab) * parte, 0, 0, 0] });
+    }
+    const janelas = janelasDe(filas);
+    const precisa = { normal: 0, ceramica: 0, moab: 0 };
+    for (const w of janelas) {
+      precisa.normal = Math.max(precisa.normal, w.n / w.len);
+      precisa.ceramica = Math.max(precisa.ceramica, w.c / w.len);
+      precisa.moab = Math.max(precisa.moab, w.m.reduce((s, x) => s + x, 0) / w.len);
+    }
+    for (const a of arvores) {
+      const soma = { n: 0, c: 0, m: 0 };
+      for (const x of a) soma[x.cls] += x.hp / x.T;
+      precisa.normal = Math.max(precisa.normal, soma.n);
+      precisa.ceramica = Math.max(precisa.ceramica, soma.c);
+      precisa.moab = Math.max(precisa.moab, soma.m);
+    }
     if (md.todos_camo && !ameacas.includes('camo')) ameacas.push('camo');
     const nova = ameacas.some((a) => !vistas.has(a)) && r.rodada > ctx.d.rodada_inicial;
     ameacas.forEach((a) => vistas.add(a));
     const total = vn + vm;
     const pico = ultimas.length > 0 && total > 1.4 * Math.max(...ultimas);
     ultimas.push(total); if (ultimas.length > 3) ultimas.shift();
-    out.set(r.rodada, { rodada: r.rodada, grupos, vidaNormal: vn, vidaMoab: vm, renda, ameacas, tempo, tempoMoab, perigosa: nova || pico, chefe });
+    out.set(r.rodada, { rodada: r.rodada, grupos, vidaNormal: vn, vidaMoab: vm, renda, ameacas, tempo, tempoMoab, perigosa: nova || pico, chefe, janelas, arvores, precisa });
   }
   return out;
+}
+
+/**
+ * Pedaços da rodada que a defesa tem que vencer: entre o segundo "a" e o segundo "b", a vida de todo balão que sai depois de
+ * "a" e chega no fim da pista antes de "b". A defesa dá conta da rodada se dá conta de todos os pedaços (é a conta de
+ * "prazo": cada balão tem do momento em que sai até o fim da pista dele). Só ficam os pedaços que mais apertam.
+ */
+function janelasDe(filas: Fila[]): Janela[] {
+  if (!filas.length) return [];
+  const inicios = [...new Set(filas.map((f) => f.s0))].sort((x, y) => x - y);
+  const fins = [...new Set(filas.flatMap((f) => [f.s0 + f.T, f.s1 + f.T]))].sort((x, y) => x - y);
+  const ficam: Janela[] = [];
+  const domina = (o: Janela, w: Janela) => o.n / o.len >= w.n / w.len - 1e-12 && o.c / o.len >= w.c / w.len - 1e-12 && o.m.every((x, k) => x / o.len >= w.m[k] / w.len - 1e-12);
+  for (const a of inicios) for (const b of fins) {
+    if (b <= a + 1e-9) continue;
+    const w: Janela = { len: b - a, n: 0, c: 0, m: [0, 0, 0, 0] };
+    for (const f of filas) {
+      const lo = Math.max(a, f.s0), hi = Math.min(f.s1, b - f.T);
+      if (hi < lo - 1e-9) continue;
+      let k: number;
+      if (f.q <= 1 || f.s1 - f.s0 < 1e-9) k = f.q;
+      else {
+        const esp = (f.s1 - f.s0) / (f.q - 1);
+        k = Math.max(0, Math.min(f.q - 1, Math.floor((hi - f.s0) / esp + 1e-9)) - Math.max(0, Math.ceil((lo - f.s0) / esp - 1e-9)) + 1);
+      }
+      w.n += f.n * k; w.c += f.c * k;
+      for (let j = 0; j < 4; j++) w.m[j] += f.m[j] * k;
+    }
+    if (w.n + w.c + w.m.reduce((s, x) => s + x, 0) <= 0) continue;
+    if (ficam.some((o) => domina(o, w))) continue;
+    for (let i = ficam.length - 1; i >= 0; i--) if (domina(w, ficam[i])) ficam.splice(i, 1);
+    ficam.push(w);
+  }
+  return ficam;
 }
 
 /** Vida do tier (com armadura, escudo, cura do Lych e jogadores) e os balões/lacaios que ele solta. */
@@ -480,7 +609,7 @@ function nivelDaTorre(ctx: Contexto, t: TorreSim) {
   return Math.max(nivelHeroi(ctx), nivelPorXp(h, t.xp ?? 0));
 }
 function forcaTorre(ctx: Contexto, t: TorreSim, torres?: TorreSim[]): Forca {
-  const buff = torres ? buffsPara(torres, t) : SEM_BUFF;
+  const buff = torres ? buffsPara(ctx, torres, t) : SEM_RECEBER;
   if (t.tipo === 'heroi') return forcaHeroi(ctx, heroiPorId(t.id)!, nivelDaTorre(ctx, t), buff);
   return forcaMacaco(ctx, macacoPorId(t.id)!, t.cp, buff);
 }
@@ -489,24 +618,55 @@ function forcaTorre(ctx: Contexto, t: TorreSim, torres?: TorreSim[]): Forca {
 // Raio da Vila: 40; 48 com Raio Maior (1-x-x); 50 com Cidade dos Macacos (x-x-4). Arquivos do jogo (towers.json "alcance").
 const raioVila = (cp: Crosspath) => Math.max(40, cp[0] >= 1 ? 48 : 0, cp[2] >= 4 ? 50 : 0);
 const VILA = 'monkey-village';
+const ALQUIMISTA = 'alchemist';
 /** Se o macaco t está no raio da vila v (sem posição no mapa, a conta supõe que sim). */
 function noRaio(v: TorreSim, t: TorreSim) {
-  if (!v.pos || !t.pos) return true;
-  return Math.hypot(v.pos[0] - t.pos[0], v.pos[1] - t.pos[1]) <= raioVila(v.cp) + 3;
+  return perto(v, t, raioVila(v.cp));
+}
+/** Se t está a até "raio" de v (raio 0 = mapa todo; sem posição no mapa, a conta supõe que sim). */
+function perto(v: TorreSim, t: TorreSim, raio: number) {
+  if (raio <= 0 || !v.pos || !t.pos) return true;
+  return Math.hypot(v.pos[0] - t.pos[0], v.pos[1] - t.pos[1]) <= raio + 3;
+}
+/** Linhas e buffs da torre (macaco pela montagem, herói pelo nível), dos arquivos do jogo. */
+function entradaDaTorre(nivelDe: (t: TorreSim) => number, t: TorreSim) {
+  return t.tipo === 'heroi' ? entradaHeroi(t.id, nivelDe(t)) : entradaMacaco(t.id, t.cp);
 }
 /**
- * Buffs da Vila pro macaco t: Tambores da Selva (2-x-x) = +15% de velocidade de ataque; Treinamento Primário (3-x-x) = +1 de
- * perfuração nos Primários. Não somam entre vilas (vale a melhor), como no jogo.
+ * Buffs que o macaco t recebe (data/forca.json, tirados do dados-buffs.json do jogo): Vila (Tambores da Selva, Treinamento
+ * Primário, Chamado às Armas), poção do Alquimista, heróis e habilidades de zona (pela parte do tempo em que ficam ligadas),
+ * o Tiro Rápido do próprio herói. Buff igual não soma (vale o maior), como no jogo.
+ * nivelDe = nível de cada herói; hab = quantas vezes mais rápido as habilidades recarregam.
  */
-function buffsPara(torres: TorreSim[], t: TorreSim): Buff {
-  let vel = 1, perf = 0;
-  const primario = t.tipo === 'macaco' && macacoPorId(t.id)?.categoria === 'Primary';
+function buffsRecebidos(torres: TorreSim[], t: TorreSim, nivelDe: (t: TorreSim) => number, hab = 1): BuffRecebido[] {
+  const entradaDaTorre_ = (x: TorreSim) => entradaDaTorre(nivelDe, x);
+  const cat = t.tipo === 'macaco' ? macacoPorId(t.id)?.categoria : undefined;
+  const out: BuffRecebido[] = [];
   for (const v of torres) {
-    if (v === t || v.tipo !== 'macaco' || v.id !== VILA || !noRaio(v, t)) continue;
-    if (v.cp[0] >= 2) vel = Math.max(vel, 1.15);
-    if (v.cp[0] >= 3 && primario) perf = Math.max(perf, 1);
+    const e = entradaDaTorre_(v);
+    if (!e?.b) continue;
+    for (const b of e.b) {
+      if (b.so_eu ? v !== t : v === t && !b.si) continue;
+      if (b.cat && !(cat && b.cat.includes(cat))) continue;
+      if (b.nao_cat && cat && b.nao_cat.includes(cat)) continue;
+      if (b.ids && !b.ids.includes(t.id)) continue;
+      if (v !== t && !perto(v, t, b.raio)) continue;
+      let up = b.h ? Math.min(1, b.up * hab) : b.up;
+      if (b.k === 'brew') {
+        if (b.brew?.ign.includes(t.id)) continue;
+        const alvo = entradaDaTorre_(t);
+        if (!alvo?.l.length) continue;
+        const noAlcance = torres.filter((o) => o !== v && !b.brew!.ign.includes(o.id) && perto(v, o, b.raio) && (entradaDaTorre_(o)?.l.length ?? 0) > 0).length;
+        up = uptimePocao(b, alvo.l, noAlcance);
+      }
+      const de = v === t ? 'Habilidade' : v.tipo === 'heroi' ? heroiPorId(v.id)?.nome.pt ?? v.id : `${macacoPorId(v.id)?.nome.pt ?? v.id} #${v.idx}`;
+      if (up > 0) out.push({ b, up, de });
+    }
   }
-  return { vel, perf };
+  return out;
+}
+function buffsPara(ctx: Contexto, torres: TorreSim[], t: TorreSim): Recebido {
+  return juntarBuffs(buffsRecebidos(torres, t, (x) => nivelDaTorre(ctx, x), modsDe(ctx, null, [0, 0, 0]).hab));
 }
 /**
  * Alcance do macaco no mapa (com os upgrades e a Vila) e a lista de buffs que ele está recebendo, pra mostrar ao tocar nele.
@@ -532,9 +692,8 @@ export function alcanceEBuffs(t: TorreSim, torres: TorreSim[], nivel = 1): { alc
   const buffs: string[] = [];
   const vilas = torres.filter((v) => v !== t && v.tipo === 'macaco' && v.id === VILA && noRaio(v, t));
   if (vilas.length && alc !== null) { alc = alc * 1.1; buffs.push('Vila: +10% de alcance'); }
-  const b = buffsPara(torres, t);
-  if (b.vel > 1) buffs.push(`Vila (Tambores da Selva): +${Math.round((b.vel - 1) * 100)}% de velocidade de ataque`);
-  if (b.perf > 0) buffs.push(`Vila (Treinamento Primário): +${b.perf} de perfuração e mais alcance`);
+  // velocidade, perfuração, dano e poção: os mesmos buffs que entram na conta de força (arquivos do jogo)
+  for (const x of buffsRecebidos(torres, t, () => nivel)) buffs.push(textoBuff(x)); // nível do herói da estratégia nessa rodada
   const desc = Math.max(0, ...vilas.map((v) => (v.cp[2] >= 2 ? 15 : v.cp[2] >= 1 ? 10 : 0)));
   if (desc) buffs.push(`Vila: ${desc}% de desconto nos upgrades até tier 3`);
   if (vilas.some((v) => v.cp[1] >= 2)) buffs.push('Vila (Scanner Radar): vê Camo');
@@ -591,15 +750,16 @@ function faltasCobertura(ctx: Contexto, torres: TorreSim[], grupos: Grupo[]): { 
 }
 
 function forcaDefesa(ctx: Contexto, torres: TorreSim[]): Forca {
-  const f = { normal: 0, moab: 0 };
-  for (const t of torres) { const x = forcaTorre(ctx, t, torres); f.normal += x.normal; f.moab += x.moab; }
+  let f = FORCA_ZERO;
+  for (const t of torres) f = somarForca(f, forcaTorre(ctx, t, torres));
   return f;
 }
-/** Quantas vezes a força passa a vida da rodada (o menor entre balões normais e MOABs). */
-function folgaForca(ctx: Contexto, f: Forca, r: InfoRodada): number {
-  const a = r.vidaNormal > 0 ? (f.normal * r.tempo) / r.vidaNormal : Infinity;
-  const b = r.vidaMoab > 0 ? (f.moab * r.tempoMoab) / r.vidaMoab : Infinity;
-  return Math.min(a, b);
+/** Quantas vezes a força dá conta da rodada: o pedaço mais apertado dela (ver janelasDe). */
+function folgaForca(_ctx: Contexto, f: Forca, r: InfoRodada): number {
+  let menor = Infinity;
+  for (const w of r.janelas) menor = Math.min(menor, folgaJanela(w, f));
+  for (const a of r.arvores) menor = Math.min(menor, folgaArvore(a, f));
+  return menor;
 }
 
 /* ======================= Posições no mapa ======================= */
@@ -820,7 +980,8 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
       const tamanho = m.tamanho ?? TAMANHO_PADRAO;
       const quem = { id: m.id, categoria: m.categoria, classe_tamanho: m.classe_tamanho ?? null };
       // a Vila vai onde pega mais macacos no raio dela (o buff só vale pra quem está perto)
-      const p = m.id === VILA ? lugarVila() : ctx.pos.escolher(onde, tamanho, alcance, ocupados, quem);
+      // o Alquimista também: a poção só vale pra quem está no alcance dele
+      const p = m.id === VILA ? lugarVila() : m.id === ALQUIMISTA && torres.some((t) => t.pos) ? lugarApoio(ALQUIMISTA, alcance ?? 45) : ctx.pos.escolher(onde, tamanho, alcance, ocupados, quem);
       if (!p) return { celula: null, pos: null, texto: onde === 'agua' ? 'Na água (não sobrou lugar livre na água)' : 'Sem lugar livre perto da pista' };
       ocupados.push({ x: p[0], z: p[1], tamanho });
       const c = celulaDe(p[0], p[1], ctx.mapa.grade);
@@ -834,10 +995,14 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
 
   // onde uma Vila nova ficaria: o lugar livre que deixa mais macacos que atacam dentro do raio
   function lugarVila(): [number, number] | null {
-    const v = macacoPorId(VILA);
+    return lugarApoio(VILA, 40);
+  }
+  // onde um macaco de apoio (Vila, Alquimista) fica: o lugar livre que deixa mais macacos que atacam dentro do raio dele
+  function lugarApoio(id: string, raio: number): [number, number] | null {
+    const v = macacoPorId(id);
     if (!ctx.pos || !v) return null;
     const alvos = torres.filter((t) => t.pos && forcaTorre(ctx, t).normal > 0).map((t) => t.pos!);
-    return ctx.pos.escolherPerto((v.onde_coloca || 'terra') as Onde, v.tamanho ?? TAMANHO_PADRAO, 40, alvos, ocupados, { id: v.id, categoria: v.categoria, classe_tamanho: v.classe_tamanho ?? null });
+    return ctx.pos.escolherPerto((v.onde_coloca || 'terra') as Onde, v.tamanho ?? TAMANHO_PADRAO, raio, alvos, ocupados, { id: v.id, categoria: v.categoria, classe_tamanho: v.classe_tamanho ?? null });
   }
 
   // passos: colocar / subir tier
@@ -1079,7 +1244,8 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
     const gasto = inicio - dinheiro;
     const heroi = torres.find((t) => t.tipo === 'heroi');
     // o herói ganha o XP da rodada no fim dela
-    if (heroi) heroi.xp = (heroi.xp ?? 0) + xpHeroiRodada(r);
+    // (mapa Intermediário ×1,1, Avançado ×1,2, Expert ×1,3: dados-respostas-chimps.json, pelo wiki)
+    if (heroi) heroi.xp = (heroi.xp ?? 0) + xpHeroiRodada(r) * (REGRAS_XP.bonus_mapa[ctx.mapa.dificuldade] ?? 1);
     linhas.push({ rodada: r, dinheiroInicio: inicio, gasto, dinheiroFim: dinheiro, renda: info.renda, forca: folga, vidaNormal: info.vidaNormal, vidaMoab: info.vidaMoab, status, motivos, ameacas: info.ameacas, nivelHeroi: heroi ? nivelDaTorre(ctx, heroi) : undefined, perigosa: info.perigosa });
     dinheiro += info.renda;
   }
@@ -1158,16 +1324,19 @@ function melhorCompraDeForca(
   lugarVila: () => [number, number] | null, alvoDe: (x: InfoRodada) => number, orcamento = Infinity, maxPreco = Infinity,
 ): { tipo: 'colocar' | 'upgrade'; macaco?: Macaco; torre?: TorreSim; caminho?: number; preco: number } | null {
   const atual = forcaDefesa(ctx, torres);
-  const precisaN = Math.max(...proximas.map((x) => (x.vidaNormal / x.tempo) * alvoDe(x)));
-  const precisaM = Math.max(...proximas.map((x) => (x.vidaMoab / x.tempoMoab) * alvoDe(x)));
+  // o que as próximas rodadas pedem de cada tipo (o pedaço mais apertado), com a folga que o plano quer
+  const precisa = { normal: 0, ceramica: 0, moab: 0 };
+  for (const x of proximas) for (const k of ['normal', 'ceramica', 'moab'] as const) precisa[k] = Math.max(precisa[k], x.precisa[k] * alvoDe(x));
+  const PESO = { normal: 1, ceramica: 1, moab: 1.5 };
   const nota = (f: Forca) => {
-    const ganhoN = precisaN > 0 ? Math.min(f.normal, Math.max(0, precisaN - atual.normal)) / precisaN : 0;
-    const ganhoM = precisaM > 0 ? Math.min(f.moab, Math.max(0, precisaM - atual.moab)) / precisaM : 0;
-    return ganhoN + ganhoM * 1.5;
+    let g = 0;
+    for (const k of ['normal', 'ceramica', 'moab'] as const) if (precisa[k] > 0) g += (Math.min(f[k], Math.max(0, precisa[k] - atual[k])) / precisa[k]) * PESO[k];
+    return g;
   };
+  const menos = (a: Forca, b: Forca): Forca => ({ normal: a.normal - b.normal, ceramica: a.ceramica - b.ceramica, moab: a.moab - b.moab });
   let melhor: { tipo: 'colocar' | 'upgrade'; macaco?: Macaco; torre?: TorreSim; caminho?: number; preco: number; valor: number } | null = null;
   const pode = (id: string) => !v.foco || v.foco.split('+').includes(id);
-  const delta = (outras: TorreSim[]) => { const f = forcaDefesa(ctx, outras); return { normal: f.normal - atual.normal, moab: f.moab - atual.moab }; };
+  const delta = (outras: TorreSim[]) => menos(forcaDefesa(ctx, outras), atual);
   // Vila: o ganho é o buff nos vizinhos. Conta o pacote até os Tambores da Selva (2-x-x), que é onde o buff aparece.
   const vilaLiberada = liberados.find((m) => m.id === VILA);
   for (const t of torres) {
@@ -1193,8 +1362,10 @@ function melhorCompraDeForca(
   for (const t of torres) {
     if (t.tipo !== 'macaco' || !pode(t.id) || t.id === VILA) continue;
     const m = macacoPorId(t.id)!;
-    const buff = buffsPara(torres, t);
+    const buff = buffsPara(ctx, torres, t);
     const antes = forcaMacaco(ctx, m, t.cp, buff);
+    // macaco que dá buff (Alquimista com poção, Vila): o ganho conta a defesa toda
+    const daBuff = (cp: Crosspath) => !!entradaMacaco(t.id, cp)?.b?.some((b) => !b.so_eu);
     for (let i = 0; i < 3; i++) {
       if (!podeSubir(t, i)) continue;
       // pacote: subir 1, 2, 3... tiers no mesmo caminho e ver quanto rende no fim (o tier 4/5 costuma ser o pulo grande).
@@ -1205,8 +1376,9 @@ function melhorCompraDeForca(
       while (podeSubir(teste, i)) {
         custo += precoSubir(teste, i);
         teste.cp[i]++;
-        const depois = forcaMacaco(ctx, m, teste.cp, buff);
-        const ganho = nota({ normal: depois.normal - antes.normal, moab: depois.moab - antes.moab });
+        const ganho = daBuff(teste.cp) || daBuff(t.cp)
+          ? nota(delta(torres.map((x) => (x === t ? { ...teste, cp: [...teste.cp] as Crosspath } : x))))
+          : nota(menos(forcaMacaco(ctx, m, teste.cp, buff), antes));
         // pacote de mais de um tier: só conta se cabe no dinheiro que vem nas próximas rodadas
         if (teste.cp[i] - t.cp[i] > 1 && custo > orcamento) break;
         const valor = ganho / custoPontos(ctx, 'upgrade', custo);
@@ -1258,7 +1430,28 @@ function sugerirMira(t: TorreSim): string | undefined {
 export function forcaDeMontagem(id: string, cp: Crosspath, d: Desafio = desafioPadrao()): Forca {
   const m = macacoPorId(id);
   const ctx = contexto(d, null, null);
-  return m && typeof ctx !== 'string' ? forcaMacaco(ctx, m, cp) : { normal: 0, moab: 0 };
+  return m && typeof ctx !== 'string' ? forcaMacaco(ctx, m, cp) : FORCA_ZERO;
+}
+
+/** Diagnóstico de uma rodada (pros testes): força de cada macaco (com buffs) e o pedaço da rodada que mais aperta. */
+export function diagnosticoRodada(d: Desafio, areas: AreasMapa | null, e: Estrategia, rodada: number) {
+  const ctx = contexto(d, areas, null);
+  if (typeof ctx === 'string') return null;
+  const info = infoRodadas(ctx).get(rodada);
+  if (!info) return null;
+  // a defesa do jeito que estava naquela rodada (montagem pelas compras até ela; o herói com o XP até ali)
+  const naRodada = e.torres.filter((t) => t.desde <= rodada).map((t) => {
+    const ult = e.acoes.filter((a) => a.torre === t.idx && a.rodada <= rodada && a.cpDepois).at(-1);
+    return { ...t, cp: (ult?.cpDepois ?? t.cp) as Crosspath };
+  });
+  const xp = (r: number) => { let s = 0; for (let k = d.rodada_inicial; k < r; k++) s += xpHeroiRodada(k) * (REGRAS_XP.bonus_mapa[ctx.mapa.dificuldade] ?? 1); return s; };
+  for (const t of naRodada) if (t.tipo === 'heroi') t.xp = xp(rodada) - xp(t.desde);
+  const f = forcaDefesa(ctx, naRodada);
+  const pior = info.janelas.reduce<Janela | null>((a, w) => (!a || folgaJanela(w, f) < folgaJanela(a, f) ? w : a), null);
+  return {
+    folga: folgaForca(ctx, f, info), total: f, janela: pior, arvore: Math.min(Infinity, ...info.arvores.map((a) => folgaArvore(a, f))), precisa: info.precisa, tempo: info.tempo,
+    torres: naRodada.map((t) => ({ id: t.id, cp: t.cp.join('-'), nivel: t.tipo === 'heroi' ? nivelDaTorre(ctx, t) : undefined, forca: forcaTorre(ctx, t, naRodada), buffs: buffsRecebidos(naRodada, t, (x) => nivelDaTorre(ctx, x)).map(textoBuff) })),
+  };
 }
 
 /** Segue uma estratégia da comunidade (que já venceu no jogo) e mostra o que a conta do site acha dela. */

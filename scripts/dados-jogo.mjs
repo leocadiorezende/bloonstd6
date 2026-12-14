@@ -427,6 +427,11 @@ export function rodadaDoJogo(rj, antiga = null) {
     dinheiro_total: Math.round((estouros + (rj.bonus_fim_de_rodada ?? 100 + rj.rodada)) * 10) / 10,
     ameacas: ameacasRodada(baloes, rj.rodada),
     duracao_s: rj.duracao_s,
+    // fila de cada grupo: [balão, propriedades, quantos, segundo do 1º, segundo do último] (pra conta saber quando cada balão chega)
+    grupos_tempo: rj.grupos.filter((g) => IDS_BALAO.has(g.balao.toLowerCase())).map((g) => [
+      g.balao.toLowerCase(), g.propriedades.map((p) => p.toLowerCase()).sort((a, b) => ORDEM_PROPS.indexOf(a) - ORDEM_PROPS.indexOf(b)).join(','),
+      g.quantidade, Math.round(g.inicio_s * 100) / 100, Math.round(g.fim_s * 100) / 100,
+    ]),
     ...(antiga?.nota ? { nota: antiga.nota } : {}),
     verificar: problemas.length > 0,
     verificar_campos: problemas.length ? ['baloes'] : [],
@@ -645,5 +650,408 @@ export function montarChefoes() {
       diferencas_elite: c.diferencas_elite,
       lacaios: (c.lacaios || []).filter((l) => l.vida < 1e8).map((l) => ({ id_jogo: l.id_jogo, vida: l.vida, velocidade_x_vermelho: l.velocidade_x_vermelho })),
     })),
+  };
+}
+
+// ---------- Força do jogo (resposta do pedido do CHIMPS, commit 9e6f170) ----------
+// Arquivos: dados-buffs.json (buffs pros outros), dados-habilidades.json, dados-invocacoes.json (zumbis, sentinelas, feras),
+// dados-respostas-chimps.json (como ler bonus / dano contínuo / filtro de MOAB). Gera data/forca.json:
+// pra cada macaco e cada montagem válida (com crosspath) a lista de "linhas" de ataque que a conta de força soma,
+// e os buffs que essa montagem dá pros outros. Os heróis vão por nível (1 a 20).
+const lerJogo = (arq) => (fs.existsSync(arq) ? JSON.parse(fs.readFileSync(arq, 'utf8')) : null);
+export const BUFFS_JOGO = lerJogo('BloonsTD6-mapas/dados-buffs.json');
+export const HABILIDADES_JOGO = lerJogo('BloonsTD6-mapas/dados-habilidades.json');
+export const INVOCACOES_JOGO = lerJogo('BloonsTD6-mapas/dados-invocacoes.json');
+export const RESPOSTAS_JOGO = lerJogo('BloonsTD6-mapas/dados-respostas-chimps.json');
+
+const copia = (o) => JSON.parse(JSON.stringify(o));
+const finito = (x) => typeof x === 'number' && Number.isFinite(x) && x < INFINITO;
+const chaveAtaque = (a) => `${a.extra ?? ''}|${a.nome}`;
+const ehMoab = (lista) => (lista || []).some((x) => /^MOABs/.test(x) || x === 'MOAB');
+/** Montagens válidas do jogo: no máximo 2 caminhos e só um passando do tier 2. */
+export function montagensValidas() {
+  const out = [];
+  for (let a = 0; a <= 5; a++) for (let b = 0; b <= 5; b++) for (let c = 0; c <= 5; c++) {
+    const t = [a, b, c];
+    if (t.filter((x) => x > 0).length > 2 || t.filter((x) => x > 2).length > 1) continue;
+    out.push(t);
+  }
+  return out;
+}
+
+/** Montagem de um caminho só (com o extra e as invocações já juntos). */
+function montagemSimples(j, caminho, tier) {
+  if (tier === 0) return j.montagem_0_0_0;
+  return j.caminhos[caminho].upgrades[tier - 1];
+}
+function comInvocacoes(j, b) {
+  const inv = INVOCACOES_JOGO?.macacos.find((x) => x.id === j.id)?.montagens.find((e) => e.montagem === b.montagem || (b === j.montagem_0_0_0 && e.montagem === '0-0-0'));
+  if (!inv?.ataques || b.com_extra) return b; // o extra já corrigiu os ataques (e as invocações vêm junto)
+  return { ...b, ataques: [...copia(inv.ataques), ...(b.ataques || []).filter((a) => a.extra)] };
+}
+
+/** Diferença de um caminho secundário (sec × 0-0-0) aplicada na montagem principal, do jeito que o jogo faz o crosspath:
+ *  recarga multiplica pela mesma proporção; dano, perfuração e projéteis somam a diferença; ataque, arma, bônus, efeito e
+ *  sub-projétil que o caminho secundário cria entram inteiros; tipo de dano novo vale se o principal não mudou o dele. */
+function aplicarProjetil(B, Z, S) {
+  if (!B || !Z || !S) return;
+  if (finito(S.dano) && finito(Z.dano) && finito(B.dano)) B.dano = Math.max(0, B.dano + S.dano - Z.dano);
+  if (finito(S.perfuracao) && finito(Z.perfuracao) && finito(B.perfuracao)) B.perfuracao = Math.max(1, B.perfuracao + S.perfuracao - Z.perfuracao);
+  if (S.tipo_dano && S.tipo_dano !== Z.tipo_dano && B.tipo_dano === Z.tipo_dano) { B.tipo_dano = S.tipo_dano; B.nao_estoura = S.nao_estoura; }
+  if (S.acerta_camo && !Z.acerta_camo) B.acerta_camo = true;
+  const novos = (campo) => (S[campo] || []).filter((x) => !(Z[campo] || []).some((y) => JSON.stringify(y) === JSON.stringify(x)));
+  for (const campo of ['bonus', 'efeitos']) { const n = novos(campo); if (n.length) B[campo] = [...(B[campo] || []), ...copia(n)]; }
+  (S.sub_projeteis || []).forEach((s, i) => {
+    const z = Z.sub_projeteis?.[i], b = B.sub_projeteis?.[i];
+    if (z && b) aplicarProjetil(b.projetil, z.projetil, s.projetil);
+    else if (!z) B.sub_projeteis = [...(B.sub_projeteis || []), copia(s)];
+  });
+}
+function aplicarAtaque(B, Z, S) {
+  if (finito(B.alcance) && finito(Z.alcance) && finito(S.alcance)) B.alcance += S.alcance - Z.alcance;
+  S.armas.forEach((sw, i) => {
+    const zw = Z.armas[i];
+    if (!zw) { B.armas.push(copia(sw)); return; }
+    // a arma do mesmo índice e as armas a mais do principal que são cópia da arma base (as outras armas de dardo do Apache)
+    const alvos = [B.armas[i], ...(i === 0 ? B.armas.slice(Z.armas.length).filter((w) => w.projetil?.id === zw.projetil?.id && w.projetil?.tipo_dano === zw.projetil?.tipo_dano) : [])].filter(Boolean);
+    for (const bw of alvos) aplicarArma(bw, zw, sw);
+  });
+}
+function aplicarArma(bw, zw, sw) {
+  {
+    if (sw.recarga_s > 0 && zw.recarga_s > 0 && bw.recarga_s > 0 && bw.recarga_s < INFINITO) bw.recarga_s = r4(bw.recarga_s * (sw.recarga_s / zw.recarga_s));
+    // tiros a mais só valem se o principal ainda atira do mesmo jeito (Mais Tachinhas não dá anel a mais no Anel de Fogo)
+    if ((bw.projeteis_por_tiro || 1) === (zw.projeteis_por_tiro || 1) && (bw.emissao?.tipo ?? null) === (zw.emissao?.tipo ?? null)) {
+      bw.projeteis_por_tiro = Math.max(1, (bw.projeteis_por_tiro || 1) + (sw.projeteis_por_tiro || 1) - (zw.projeteis_por_tiro || 1));
+      if (sw.emissao && bw.emissao && sw.emissao.count) bw.emissao = { ...bw.emissao, count: bw.projeteis_por_tiro };
+    }
+    aplicarProjetil(bw.projetil, zw.projetil, sw.projetil);
+    for (const pe of sw.projeteis_extras || []) {
+      if ((zw.projeteis_extras || []).some((x) => x.origem === pe.origem) || (bw.projeteis_extras || []).some((x) => x.origem === pe.origem)) continue;
+      bw.projeteis_extras = [...(bw.projeteis_extras || []), copia(pe)];
+      if (pe.origem === 'AlternateProjectile' && !(bw.extras || []).includes('AlternateProjectile')) bw.extras = [...(bw.extras || []), 'AlternateProjectile'];
+    }
+    const crit = (sw.extras || []).find((e) => typeof e === 'object' && e.critico);
+    if (crit && !(zw.extras || []).some((e) => typeof e === 'object' && e.critico) && !(bw.extras || []).some((e) => typeof e === 'object' && e.critico)) bw.extras = [...(bw.extras || []), copia(crit)];
+  }
+}
+/** Ataques da montagem principal que nasceram de outro igual ao ataque base (o braço extra do Robô): recebem o mesmo crosspath. */
+function irmaos(base, zero, Z) {
+  const zw = Z.armas[0];
+  return base.ataques.filter((a) => !zero.ataques.some((z) => chaveAtaque(z) === chaveAtaque(a)) && !a.extra
+    && a.armas[0] && zw && a.armas[0].recarga_s === zw.recarga_s && a.armas[0].projetil?.id === zw.projetil?.id && a.armas[0].projetil?.tipo_dano === zw.projetil?.tipo_dano);
+}
+export function montagemCruzada(j, cp) {
+  const zero = comInvocacoes(j, j.montagem_0_0_0);
+  const principalCaminho = [0, 1, 2].reduce((a, i) => (cp[i] > cp[a] ? i : a), 0);
+  const base = copia(cp[principalCaminho] ? comInvocacoes(j, montagemSimples(j, principalCaminho, cp[principalCaminho])) : zero);
+  base.ataques = base.ataques || [];
+  for (let q = 0; q < 3; q++) {
+    if (q === principalCaminho || !cp[q]) continue;
+    const sec = comInvocacoes(j, montagemSimples(j, q, cp[q]));
+    if (finito(base.alcance) && finito(sec.alcance) && finito(zero.alcance)) base.alcance += sec.alcance - zero.alcance;
+    for (const S of sec.ataques || []) {
+      const Z = (zero.ataques || []).find((a) => chaveAtaque(a) === chaveAtaque(S));
+      const Bs = base.ataques.filter((a) => chaveAtaque(a) === chaveAtaque(S));
+      if (!Z) { if (!Bs.length) base.ataques.push(copia(S)); continue; }
+      for (const B of [...Bs, ...irmaos(base, zero, Z)]) aplicarAtaque(B, Z, S);
+    }
+  }
+  base.montagem = cp.join('-');
+  return base;
+}
+
+// ---- linhas de força ----
+// Arma que dispara de vez em quando, sem o arquivo dizer quanto: conta 1 a cada 4 tiros (Bomba de Luz do Ninja = 1 a cada 4).
+const PESO_ALTERNADO = 0.25;
+const PESO_LIMITADA = 0.5; // arma limitada (por rodada, por feitiço): metade
+const PESO_EXTRA = { 'AlternateProjectile': PESO_ALTERNADO, 'PrinceOfDarknessEmission.alternateProjectile': PESO_ALTERNADO, 'BonusProjectileAfterInterval': PESO_ALTERNADO, 'TheBlazingSun': PESO_ALTERNADO, 'MultiEmission.secondaryProjectileModel': 1, 'DuplicateProjectilePerEmit': 1, 'LineProjectileEmission.projectileAtEndModel': 1, 'LineProjectileEmission.projectileInitialHitModel': 1 };
+const CAP_TORRE_CRIADA = 6; // no máximo 6 sentinelas/torres criadas ao mesmo tempo na conta
+
+/** Dano contínuo por aplicação: o balão leva "dano" a cada "a_cada_s" enquanto dura (Bomba Grudenta 3000/2,95 s em 3 s = 1 vez). */
+function danoContinuo(p) {
+  return queimadura(p).t;
+}
+/** t = dano contínuo por aplicação; tps = o máximo por segundo num balão quando o efeito tem vários tiques (pegar de novo
+ *  renova o efeito, não soma: o Raio da Perdição acerta toda hora, mas o balão queima no ritmo do efeito). Efeito de 1 tique
+ *  só (Bomba Grudenta: explode 2,95 s depois) conta inteiro a cada acerto. */
+function queimadura(p) {
+  let t = 0, tps = 0;
+  for (const e of p.efeitos || []) {
+    if (typeof e !== 'object' || e.efeito !== 'dano contínuo' || !(e.dano > 0)) continue;
+    const tiques = e.a_cada_s > 0 && e.dura_s > 0 ? Math.max(1, Math.floor(e.dura_s / e.a_cada_s + 1e-9)) : 1;
+    t += e.dano * Math.min(tiques, 50);
+    if (tiques > 1) tps += e.dano / e.a_cada_s;
+  }
+  return { t, tps };
+}
+const FIM_DO_PROJETIL = /quando o projétil acaba|quando a perfuração acaba|quando o projétil some/;
+function bonusDe(p, alvo) {
+  let soma = 0, mult = 1;
+  for (const b of p.bonus || []) {
+    if (!b.contra) continue;
+    const ok = alvo === 'moab' ? ehMoab(b.contra) : b.contra.some((c) => c === 'Cerâmica' || c === 'Ceramic');
+    if (ok) { soma += b.soma || 0; mult *= b.multiplica || 1; }
+  }
+  return soma || mult !== 1 ? [r4(soma), r4(mult)] : null;
+}
+/** Bônus contra balão num estado (atordoado, com Bomba Grudenta): vale metade, se o próprio macaco causa esse estado. */
+function bonusEstado(p, estados) {
+  let s = 0;
+  for (const b of p.bonus || []) if (b.contra_estado?.some((e) => estados.has(e))) s += (b.soma || 0) * 0.5;
+  return s;
+}
+function estadosQueCausa(b) {
+  const out = new Set();
+  const ver = (p) => {
+    if (!p) return;
+    for (const e of p.efeitos || []) {
+      if (typeof e !== 'object') continue;
+      if (/atordoa/.test(e.efeito)) out.add('Stun');
+      if (/congela/.test(e.efeito)) { out.add('Freeze'); out.add('Ice'); }
+      if (e.id === 'StickyBombSplash' || e.id === 'MasterSticky') out.add('StickyBomb');
+    }
+    for (const s of p.sub_projeteis || []) ver(s.projetil);
+  };
+  for (const a of b.ataques || []) for (const w of a.armas || []) { ver(w.projetil); for (const pe of w.projeteis_extras || []) ver(pe.projetil); }
+  return out;
+}
+
+/** Linhas de um ataque: cada projétil que causa dano (ou dano contínuo), com quantos saem por tiro e o peso. */
+function linhasDoAtaque(a, ctx) {
+  const out = [];
+  const alvoAtk = ehMoab(a.so_mira) ? 1 : ehMoab(a.nao_mira) ? 2 : 0;
+  const alternada = a.armas.find((w) => (w.extras || []).includes('FireAlternateWeapon'));
+  const vistas = [];
+  for (const w of a.armas || []) {
+    const ex = (w.extras || []).filter((e) => typeof e === 'string');
+    const acompanha = ex.includes('FireWhenAlternateWeaponIsReady');
+    const rec = acompanha && alternada ? alternada.recarga_s : w.recarga_s;
+    if (!(rec > 0) || rec >= 9999 && !ctx.umaVez) continue;
+    // a mesma arma em dois alcances (Quincy: BaseProjectile e LongProjectile, mesmos números): conta uma só
+    const sig = [rec, w.projeteis_por_tiro, w.projetil?.dano, w.projetil?.perfuracao, danoContinuo(w.projetil || {})].join('|');
+    const igual = vistas.find((v) => v.sig === sig);
+    if (igual && igual.id !== w.projetil?.id) continue;
+    vistas.push({ sig, id: w.projetil?.id });
+    let peso = ex.some((e) => LIMITADAS.includes(e) && e !== 'NecroEmissionFilter') ? PESO_LIMITADA : 1;
+    const crit = (w.extras || []).find((e) => typeof e === 'object' && e.critico)?.critico;
+    const cadaCrit = crit ? (String(crit.a_cada_tiros).split('-').map(Number).reduce((s, x) => s + x, 0) / String(crit.a_cada_tiros).split('-').length) : 0;
+    let n = w.projeteis_por_tiro || 1;
+    let perfMax = null;
+    const em = w.emissao || {};
+    if (em.tipo === 'NecromancerEmission') { n = ((em.minBloonsSpawnedPerWave || 1) + (em.maxBloonsSpawnedPerWave || 1)) / 2; perfMax = em.maxPiercePerBloon || null; }
+    const temAlternado = ex.includes('AlternateProjectile') && (w.projeteis_extras || []).some((pe) => pe.origem === 'AlternateProjectile');
+    const projs = [{ p: w.projetil, f: temAlternado ? 1 - PESO_ALTERNADO : 1, crit: crit && cadaCrit ? crit.dano / cadaCrit : 0 }];
+    for (const pe of w.projeteis_extras || []) {
+      const f = PESO_EXTRA[pe.origem];
+      if (f) projs.push({ p: pe.projetil, f, crit: 0 });
+    }
+    for (const { p, f, crit: c } of projs) {
+      const lista = [];
+      const andar = (q, mult, alvoPai, topo) => {
+        if (!q) return;
+        const alvo = ehMoab(q.so_acerta) ? 1 : ehMoab(q.nao_acerta) ? 2 : alvoPai;
+        const t = danoContinuo(q);
+        const d = (q.dano || 0) + (topo ? c : 0);
+        if (d > 0 || t > 0) {
+          const perf = q.perfuracao >= INFINITO ? 999 : Math.max(1, perfMax ? Math.min(perfMax, Math.max(q.perfuracao || 1, perfMax)) : q.perfuracao || 1);
+          const l = { o: a.extra ? `${a.extra}` : a.nome, r: r4(rec), n: r4(n * mult), d: r4(d), p: perf };
+          // dano 9999999 = destrói o balão de uma vez (cipó do Druida, Abração do Pat): 1 balão por acerto ("mata")
+          if (q.dano >= INFINITO) { l.d = 0; l.p = 1; l.mata = 1; }
+          const bm = bonusDe(q, 'moab'), bc = bonusDe(q, 'ceramica'), e = bonusEstado(q, ctx.estados);
+          if (bm) l.m = bm;
+          if (bc) l.c = bc;
+          if (e) l.e = r4(e);
+          if (alvo) l.a = alvo;
+          if (t) l.t = r4(t);
+          if (q.anda_pela_pista) l.z = 1;
+          const qd = queimadura(q);
+          if (t && qd.tps) l.tps = r4(qd.tps);
+          if (q.nao_estoura?.length) l.ne = q.nao_estoura;
+          const pf = r4(peso * f * ctx.peso);
+          if (pf !== 1) l.f = pf;
+          if (ctx.hab) l.h = 1;
+          lista.push(l);
+        }
+        // o projétil termina de um jeito só (acaba a perfuração OU acaba o tempo): dos sub-projéteis do fim, vale o mais forte
+        const subs = q.sub_projeteis || [];
+        const doFim = subs.filter((s) => FIM_DO_PROJETIL.test(s.quando));
+        const forte = (s) => ((s.projetil?.dano || 0) + danoContinuo(s.projetil || {})) * (s.quantidade || 1) * Math.min(6, s.projetil?.perfuracao || 1);
+        const fim = doFim.length ? doFim.reduce((a, s) => (forte(s) > forte(a) ? s : a)) : null;
+        for (const s of subs) if (!FIM_DO_PROJETIL.test(s.quando) || s === fim) andar(s.projetil, mult * (s.quantidade || 1), alvo, false);
+        // torre criada pelo projétil (sentinelas do Engenheiro): quantas ficam vivas ao mesmo tempo × os ataques dela
+        for (const e of q.efeitos || []) {
+          if (typeof e !== 'object' || e.efeito !== 'cria torre' || !e.ataques) continue;
+          const vivas = Math.min(CAP_TORRE_CRIADA, e.dura_s > 0 ? e.dura_s / rec : e.dura_rodadas ? CAP_TORRE_CRIADA : 1);
+          for (const ta of e.ataques) out.push(...linhasDoAtaque({ ...ta, extra: `${a.extra ?? a.nome} → ${e.torre}` }, { ...ctx, peso: ctx.peso * vivas * mult }));
+        }
+      };
+      andar(p, 1, alvoAtk, true);
+      out.push(...lista);
+    }
+  }
+  return out;
+}
+
+/** Todas as linhas de força de uma montagem (ou nível de herói): ataques normais, sub-torres, invocações e habilidades. */
+export function linhasDaMontagem(b, habilidades = [], recargaHab = 1) {
+  const estados = estadosQueCausa(b);
+  const linhas = [];
+  for (const a of b.ataques || []) linhas.push(...linhasDoAtaque(a, { estados, peso: 1 }));
+  for (const h of habilidades) {
+    if (!(h.recarga_s > 0)) continue;
+    const rec = h.recarga_s * recargaHab;
+    const comp = h.comportamentos || [];
+    const ativa = comp.find((c) => c.tipo === 'ActivateAttack');
+    const enxame = comp.find((c) => c.tipo === 'DroneSwarm');
+    for (const a of h.ataques || []) {
+      if (enxame) {
+        const qtd = enxame.droneSupportModel?.count || 1;
+        linhas.push(...linhasDoAtaque({ ...a, extra: `habilidade ${h.nome?.pt || h.nome?.en}` }, { estados, peso: (qtd * (enxame.duration || 0)) / rec, hab: true }));
+        continue;
+      }
+      const criaTorre = comp.find((c) => c.tipo === 'AbilityCreateTower');
+      const dura = ativa?.lifespan || criaTorre?.towerLifetime || h.dura_s || 0;
+      const umaVez = !!ativa?.isOneShot || !(dura > 0) || a.armas.every((w) => w.recarga_s >= 9999);
+      const ataque = { ...a, extra: `habilidade ${h.nome?.pt || h.nome?.en}`, armas: a.armas.map((w) => (umaVez ? { ...w, recarga_s: rec } : w)) };
+      linhas.push(...linhasDoAtaque(ataque, { estados, peso: umaVez ? 1 : dura / rec, hab: true, umaVez }));
+    }
+    for (const c of comp) {
+      if (c.tipo !== 'AbilityDamageAll' || !(c.damage > 0)) continue;
+      // dano em todos os balões da tela: a conta pega 6 balões (a mesma trava de perfuração); dano 9999999 = destrói
+      const so = (c.tags || []).some((x) => /Moab/i.test(x)) && c.inclusive !== false ? { a: 1 } : {};
+      linhas.push(c.damage >= INFINITO
+        ? { o: `habilidade ${h.nome?.pt || h.nome?.en}`, r: r4(rec), n: 6, d: 0, p: 1, mata: 1, ...so, h: 1 }
+        : { o: `habilidade ${h.nome?.pt || h.nome?.en}`, r: r4(rec), n: 1, d: c.damage, p: 999, ...so, h: 1 });
+    }
+  }
+  return linhas;
+}
+
+// ---- buffs pros outros ----
+const SET_CATEGORIA = { 1: 'Primary', 2: 'Military', 4: 'Magic', 8: 'Support' };
+function emQuem(v, idSite) {
+  const out = {};
+  for (const f of v.filters || []) {
+    if (/InSet/.test(f.tipo)) {
+      const cats = (f.towerSets || [f.towerSet]).flatMap((s) => Object.entries(SET_CATEGORIA).filter(([bit]) => s & Number(bit)).map(([, c]) => c));
+      if (f.inclusive === false) out.nao_cat = cats; else out.cat = cats;
+    }
+    if (/BaseTowerId|TowerId/.test(f.tipo)) out.ids = (f.baseIds || f.towerIds || []).map(idSite).filter(Boolean);
+  }
+  if (v.filterTowers) out.ids = v.filterTowers.map(idSite).filter(Boolean);
+  if (v.towerTypeIds) out.ids = String(v.towerTypeIds).split(',').map(idSite).filter(Boolean);
+  return out;
+}
+/** Buffs que a montagem dá: velocidade (vel ×), perfuração (perf +, perfx ×), dano (dano +), poção do Alquimista (brew). */
+export function buffsDaMontagem(idJogo, chave, alcance, idSite, recargaBrew, recargaHab = 1) {
+  const m = BUFFS_JOGO?.macacos.find((x) => x.id === idJogo);
+  if (!m) return [];
+  const habs = HABILIDADES_JOGO?.macacos.find((x) => x.id === idJogo)?.habilidades || [];
+  const recDe = (onde) => {
+    const nome = onde.replace(/^habilidade: /, '');
+    const h = habs.find((x) => x.montagens.includes(chave) && (x.nome?.en === nome || x.nome?.pt === nome));
+    return h?.recarga_s ? h.recarga_s * recargaHab : null;
+  };
+  const out = [];
+  for (const b of m.buffs) {
+    if (!b.montagens.includes(chave)) continue;
+    const v = b.valores || {};
+    const hab = b.onde.startsWith('habilidade');
+    const raio = v.isGlobal || v.isGlobalRange || v.range >= INFINITO ? 0 : v.customRadius > 0 ? v.customRadius : v.range > 0 && !v.useTowerRange ? v.range : alcance;
+    const base = { raio: r4(raio || 0), uniq: v.mutatorId || v.mutationId || b.tipo, ...emQuem(v, idSite), ...(v.canEffectThisTower || v.canAffectThisTower || v.appliesToOwningTower ? { si: 1 } : {}) };
+    let up = 1;
+    if (hab) {
+      const rec = recDe(b.onde);
+      const dura = v.lifespan || 0;
+      if (!rec || !(dura > 0)) continue;
+      up = r4(Math.min(1, dura / rec));
+      base.h = 1;
+    }
+    const add = (k, val) => out.push({ k, v: r4(val), up, ...base });
+    switch (b.tipo) {
+      case 'RateSupport': case 'RateSupportExplosive': if (v.multiplier > 0 && v.multiplier < 1) add('vel', 1 / v.multiplier); break;
+      case 'ActivateRateSupportZone': if (v.rateModifier > 0 && v.rateModifier < 1) add('vel', 1 / v.rateModifier); break;
+      case 'PierceSupport': if (v.pierce > 0) add('perf', v.pierce); break;
+      case 'ActivatePierceSupportZone': if (v.pierceIncrease > 0) add('perf', v.pierceIncrease); break;
+      case 'ActivateTowerDamageSupportZone': if (v.damageIncrease > 0) add('dano', v.damageIncrease); break;
+      case 'CallToArms': if (v.multiplier > 1) { add('vel', v.multiplier); add('perfx', v.multiplier); } break;
+      case 'TradeEmpireBuff': if (v.damageBuff > 0) out.push({ k: 'dano', v: v.damageBuff, up: 1, ...base, raio: 0, ids: ['monkey-buccaneer'] }); break;
+      case 'SubCommanderSupport': if (v.pierceIncrease > 0) out.push({ k: 'perf', v: v.pierceIncrease, up: 1, ...base, ids: ['monkey-sub'], si: 1 }); if (v.damageScale > 1) out.push({ k: 'danox', v: v.damageScale, up: 1, ...base, ids: ['monkey-sub'], si: 1 }); break;
+      case 'PrinceOfDarknessZombieBuff': if (v.damageIncrease > 0) out.push({ k: 'zumbi', v: v.damageIncrease, up: 1, ...base, raio: 0, ids: ['wizard-monkey'], si: 1 }); break;
+      case 'AddBerserkerBrewToProjectile': {
+        if (!(v.damageUp || v.pierceUp || v.rateUp)) break;
+        const ign = String(v.ignoreList || '').split(',').map(idSite).filter(Boolean);
+        out.push({ k: 'brew', v: 1, up: 1, ...base, raio: r4(alcance), uniq: 'BerserkerBrew',
+          brew: { d: v.damageUp || 0, p: v.pierceUp || 0, vel: 1 + (v.rateUp || 0), dura: v.lifespan > 0 ? v.lifespan : -1, cap: v.cap >= INFINITO ? -1 : v.cap || -1, bloq: Math.max(0, v.rebuffBlockTime || 0), r: recargaBrew || 8, ign } });
+        break;
+      }
+      default: break;
+    }
+  }
+  return out;
+}
+/** Buffs do próprio macaco nas habilidades (Tiro Rápido do Quincy: recarga ×0,33 por 8 s a cada 60 s). */
+function turbosDe(habilidades, recargaHab = 1) {
+  const out = [];
+  for (const h of habilidades) for (const c of h.comportamentos || []) {
+    if (c.tipo !== 'Turbo' || !(c.multiplier > 0 && c.multiplier < 1) || !(c.lifespan > 0) || !(h.recarga_s > 0)) continue;
+    out.push({ k: 'vel', v: r4(1 / c.multiplier), up: r4(Math.min(1, c.lifespan / (h.recarga_s * recargaHab))), raio: 0, uniq: `turbo:${h.nome?.en}`, so_eu: 1, h: 1 });
+    if (c.extraDamage > 0) out.push({ k: 'dano', v: c.extraDamage, up: r4(Math.min(1, c.lifespan / (h.recarga_s * recargaHab))), raio: 0, uniq: `turbo-dano:${h.nome?.en}`, so_eu: 1, h: 1 });
+  }
+  return out;
+}
+const habilidadesDe = (idJogo, chave) => (HABILIDADES_JOGO?.macacos.find((x) => x.id === idJogo)?.habilidades || []).filter((h) => h.montagens.includes(chave));
+const recargaDoBrew = (b) => (b.ataques || []).find((a) => /Brew/i.test(a.nome))?.armas?.[0]?.recarga_s ?? null;
+
+/** data/forca.json: linhas de ataque e buffs de cada montagem (macacos) e de cada nível (heróis). torres/herois = os JSON do site. */
+export function montarForca(torres, herois) {
+  if (!MACACOS_JOGO) return null;
+  const porNomeEn = new Map([...torres.macacos, ...herois.herois].map((x) => [x.nome.en.toLowerCase(), x.id]));
+  const idSite = (idJogo) => {
+    const j = MACACOS_JOGO.macacos.find((x) => x.id === idJogo) || MACACOS_JOGO.herois.find((x) => x.id === idJogo);
+    return j ? porNomeEn.get(j.nome.en.toLowerCase()) ?? null : null;
+  };
+  const resumo = { montagens: 0, linhas: 0, buffs: 0, habilidades: 0, sem_par: [] };
+  const macacos = {};
+  for (const t of torres.macacos) {
+    const j = MACACOS_JOGO.macacos.find((x) => x.nome.en.toLowerCase() === t.nome.en.toLowerCase());
+    if (!j) { resumo.sem_par.push(t.id); continue; }
+    const alcances = BUFFS_JOGO?.macacos.find((x) => x.id === j.id)?.alcance_do_macaco_por_montagem || {};
+    macacos[t.id] = {};
+    for (const cp of montagensValidas()) {
+      const chave = cp.join('-');
+      const b = montagemCruzada(j, cp);
+      const habs = habilidadesDe(j.id, chave);
+      const l = linhasDaMontagem(b, habs);
+      const buffs = [...buffsDaMontagem(j.id, chave, alcances[chave] ?? b.alcance, idSite, recargaDoBrew(b)), ...turbosDe(habs)];
+      macacos[t.id][chave] = { l, ...(buffs.length ? { b: buffs } : {}) };
+      resumo.montagens++; resumo.linhas += l.length; resumo.buffs += buffs.length; resumo.habilidades += habs.length;
+    }
+  }
+  const heroisOut = {};
+  for (const h of herois.herois) {
+    const j = MACACOS_JOGO.herois.find((x) => x.nome.en.toLowerCase() === h.nome.en.toLowerCase());
+    if (!j) { resumo.sem_par.push(h.id); continue; }
+    heroisOut[h.id] = {};
+    const alcances = BUFFS_JOGO?.macacos.find((x) => x.id === j.id)?.alcance_do_macaco_por_montagem || {};
+    for (const nv of j.niveis) {
+      if (nv.faltando_no_arquivo) continue;
+      const chave = `nivel ${nv.nivel}`;
+      const habs = habilidadesDe(j.id, chave);
+      const l = linhasDaMontagem(nv, habs);
+      const buffs = [...buffsDaMontagem(j.id, chave, alcances[chave] ?? alcances[String(nv.nivel)] ?? nv.alcance, idSite, null), ...turbosDe(habs)];
+      heroisOut[h.id][nv.nivel] = { l, ...(buffs.length ? { b: buffs } : {}) };
+      resumo.montagens++; resumo.linhas += l.length; resumo.buffs += buffs.length; resumo.habilidades += habs.length;
+    }
+  }
+  return {
+    arquivo: {
+      _sobre: 'Força de cada montagem tirada dos arquivos do jogo (dados-macacos.json + extra + invocações + habilidades + buffs). "l" = linhas de ataque: r = segundos entre tiros, n = projéteis por tiro, d = dano por acerto, p = perfuração (999 = sem limite), m/c = bônus [soma, multiplica] contra MOAB/Cerâmica, e = bônus contra balão atordoado/grudado (metade, quando o próprio macaco causa o estado), a = 1 só MOAB / 2 não acerta MOAB, t = dano contínuo por aplicação, z = anda pela pista (zumbis), f = peso (arma alternada 0,25, limitada 0,5, habilidade = duração ÷ recarga), h = vem de habilidade. "b" = buffs pros outros: k = vel (velocidade ×), perf (+), perfx (×), dano (+), brew (poção do Alquimista), zumbi (dano + dos zumbis); raio 0 = mapa todo; up = parte do tempo em que vale (habilidade = duração ÷ recarga); cat/ids = em quem vale; uniq = buffs iguais não somam. Crosspath = montagem do caminho principal + a diferença do caminho secundário (recarga na mesma proporção, dano/perfuração somando, ataques novos inteiros). Gerado por scripts/aplicar-forca.mjs.',
+      versao_jogo: MACACOS_JOGO.versao_jogo,
+      fonte: `${FONTE_MACACOS}; BloonsTD6-mapas/dados-buffs.json, dados-habilidades.json, dados-invocacoes.json, dados-respostas-chimps.json`,
+      macacos, herois: heroisOut,
+    },
+    resumo,
   };
 }

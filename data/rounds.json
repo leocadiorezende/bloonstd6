@@ -59,6 +59,15 @@
       "dinheiro_total": 121,
       "ameacas": [],
       "duracao_s": 17.5125,
+      "grupos_tempo": [
+        [
+          "red",
+          "",
+          20,
+          0,
+          17.51
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -79,6 +88,15 @@
       "dinheiro_total": 137,
       "ameacas": [],
       "duracao_s": 19,
+      "grupos_tempo": [
+        [
+          "red",
+          "",
+          35,
+          0,
+          19
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -104,6 +122,29 @@
       "dinheiro_total": 138,
       "ameacas": [],
       "duracao_s": 16.71,
+      "grupos_tempo": [
+        [
+          "red",
+          "",
+          10,
+          0,
+          5.1
+        ],
+        [
+          "blue",
+          "",
+          5,
+          5.7,
+          7.95
+        ],
+        [
+          "red",
+          "",
+          15,
+          9.71,
+          16.71
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -129,6 +170,29 @@
       "dinheiro_total": 175,
       "ameacas": [],
       "duracao_s": 17.31,
+      "grupos_tempo": [
+        [
+          "red",
+          "",
+          25,
+          0,
+          12
+        ],
+        [
+          "blue",
+          "",
+          18,
+          7.9,
+          10.4
+        ],
+        [
+          "red",
+          "",
+          10,
+          14.51,
+          17.31
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -154,6 +218,29 @@
       "dinheiro_total": 164,
       "ameacas": [],
       "duracao_s": 16.5,
+      "grupos_tempo": [
+        [
+          "blue",
+          "",
+          12,
+          0,
+          5.14
+        ],
+        [
+          "red",
+          "",
+          5,
+          5.7,
+          7.98
+        ],
+        [
+          "blue",
+          "",
+          15,
+          8.6,
+          16.5
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -184,6 +271,29 @@
       "dinheiro_total": 163,
       "ameacas": [],
       "duracao_s": 18.7,
+      "grupos_tempo": [
+        [
+          "green",
+          "",
+          4,
+          0,
+          1.71
+        ],
+        [
+          "red",
+          "",
+          15,
+          5.33,
+          10.33
+        ],
+        [
+          "blue",
+          "",
+          15,
+          10.8,
+          18.7
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -214,6 +324,36 @@
       "dinheiro_total": 182,
       "ameacas": [],
       "duracao_s": 26.801,
+      "grupos_tempo": [
+        [
+          "blue",
+          "",
+          10,
+          0,
+          5.14
+        ],
+        [
+          "green",
+          "",
+          5,
+          5.7,
+          10.65
+        ],
+        [
+          "red",
+          "",
+          20,
+          11.81,
+          22.65
+        ],
+        [
+          "blue",
+          "",
+          10,
+          22.81,
+          26.8
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -244,6 +384,36 @@
       "dinheiro_total": 200,
       "ameacas": [],
       "duracao_s": 28.872,
+      "grupos_tempo": [
+        [
+          "blue",
+          "",
+          20,
+          0,
+          10.84
+        ],
+        [
+          "green",
+          "",
+          2,
+          11.42,
+          11.99
+        ],
+        [
+          "red",
+          "",
+          10,
+          14.03,
+          16
+        ],
+        [
+          "green",
+          "",
+          12,
+          18.27,
+          28.87
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -264,6 +434,15 @@
       "dinheiro_total": 199,
       "ameacas": [],
       "duracao_s": 18.95,
+      "grupos_tempo": [
+        [
+          "green",
+          "",
+          30,
+          0,
+          18.95
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -284,6 +463,29 @@
       "dinheiro_total": 314,
       "ameacas": [],
       "duracao_s": 47.987,
+      "grupos_tempo": [
+        [
+          "blue",
+          "",
+          60,
+          0,
+          35
+        ],
+        [
+          "blue",
+          "",
+          20,
+          35,
+          44
+        ],
+        [
+          "blue",
+          "",
+          22,
+          44,
+          47.99
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -319,6 +521,36 @@
       "dinheiro_total": 189,
       "ameacas": [],
       "duracao_s": 19.16,
+      "grupos_tempo": [
+        [
+          "yellow",
+          "",
+          3,
+          0,
+          1
+        ],
+        [
+          "green",
+          "",
+          12,
+          4.47,
+          10.75
+        ],
+        [
+          "blue",
+          "",
+          10,
+          10.87,
+          14.67
+        ],
+        [
+          "red",
+          "",
+          10,
+          14.59,
+          19.16
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -349,6 +581,29 @@
       "dinheiro_total": 192,
       "ameacas": [],
       "duracao_s": 17.3866,
+      "grupos_tempo": [
+        [
+          "green",
+          "",
+          10,
+          0,
+          5.13
+        ],
+        [
+          "blue",
+          "",
+          15,
+          5.7,
+          11.77
+        ],
+        [
+          "yellow",
+          "",
+          5,
+          14.27,
+          17.39
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -374,6 +629,22 @@
       "dinheiro_total": 282,
       "ameacas": [],
       "duracao_s": 32.21,
+      "grupos_tempo": [
+        [
+          "blue",
+          "",
+          50,
+          0,
+          30
+        ],
+        [
+          "green",
+          "",
+          23,
+          2.21,
+          32.21
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -409,6 +680,64 @@
       "dinheiro_total": 259,
       "ameacas": [],
       "duracao_s": 26.63,
+      "grupos_tempo": [
+        [
+          "red",
+          "",
+          18,
+          0,
+          9.71
+        ],
+        [
+          "blue",
+          "",
+          5,
+          2.85,
+          3.97
+        ],
+        [
+          "green",
+          "",
+          5,
+          5.71,
+          6.83
+        ],
+        [
+          "yellow",
+          "",
+          4,
+          8.56,
+          9.51
+        ],
+        [
+          "red",
+          "",
+          31,
+          9.5,
+          26.63
+        ],
+        [
+          "blue",
+          "",
+          10,
+          15.96,
+          17.34
+        ],
+        [
+          "green",
+          "",
+          5,
+          19.84,
+          21.22
+        ],
+        [
+          "yellow",
+          "",
+          5,
+          23.71,
+          25.26
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -449,6 +778,43 @@
       "dinheiro_total": 266,
       "ameacas": [],
       "duracao_s": 25,
+      "grupos_tempo": [
+        [
+          "red",
+          "",
+          20,
+          0,
+          25
+        ],
+        [
+          "blue",
+          "",
+          15,
+          2.78,
+          22.78
+        ],
+        [
+          "green",
+          "",
+          12,
+          5.68,
+          20.68
+        ],
+        [
+          "yellow",
+          "",
+          10,
+          8.87,
+          20.87
+        ],
+        [
+          "pink",
+          "",
+          5,
+          17.55,
+          20.55
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -474,6 +840,29 @@
       "dinheiro_total": 268,
       "ameacas": [],
       "duracao_s": 16.0233,
+      "grupos_tempo": [
+        [
+          "green",
+          "",
+          20,
+          0,
+          10.85
+        ],
+        [
+          "green",
+          "",
+          20,
+          0.2,
+          11.05
+        ],
+        [
+          "yellow",
+          "",
+          8,
+          14.59,
+          16.02
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -498,6 +887,15 @@
         "regrow"
       ],
       "duracao_s": 5,
+      "grupos_tempo": [
+        [
+          "yellow",
+          "regrow",
+          12,
+          0,
+          5
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -518,6 +916,22 @@
       "dinheiro_total": 358,
       "ameacas": [],
       "duracao_s": 26.8167,
+      "grupos_tempo": [
+        [
+          "green",
+          "",
+          60,
+          0,
+          25
+        ],
+        [
+          "green",
+          "",
+          20,
+          25,
+          26.82
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -557,6 +971,36 @@
         "regrow"
       ],
       "duracao_s": 15.7632,
+      "grupos_tempo": [
+        [
+          "green",
+          "",
+          10,
+          0,
+          2.89
+        ],
+        [
+          "yellow",
+          "regrow",
+          5,
+          2.86,
+          5.19
+        ],
+        [
+          "pink",
+          "",
+          15,
+          5.96,
+          13.58
+        ],
+        [
+          "yellow",
+          "",
+          4,
+          13.48,
+          15.76
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -579,6 +1023,15 @@
         "black"
       ],
       "duracao_s": 5.2458,
+      "grupos_tempo": [
+        [
+          "black",
+          "",
+          6,
+          0,
+          5.25
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -604,6 +1057,29 @@
       "dinheiro_total": 351,
       "ameacas": [],
       "duracao_s": 18.1175,
+      "grupos_tempo": [
+        [
+          "yellow",
+          "",
+          40,
+          0.09,
+          10.09
+        ],
+        [
+          "pink",
+          "",
+          10,
+          10.84,
+          15.98
+        ],
+        [
+          "pink",
+          "",
+          4,
+          16.68,
+          18.12
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -626,6 +1102,15 @@
         "white"
       ],
       "duracao_s": 8,
+      "grupos_tempo": [
+        [
+          "white",
+          "",
+          16,
+          0,
+          8
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -654,6 +1139,22 @@
         "white"
       ],
       "duracao_s": 6.82,
+      "grupos_tempo": [
+        [
+          "black",
+          "",
+          7,
+          0,
+          2.5
+        ],
+        [
+          "white",
+          "",
+          7,
+          4.82,
+          6.82
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -683,6 +1184,22 @@
         "camo"
       ],
       "duracao_s": 9,
+      "grupos_tempo": [
+        [
+          "green",
+          "camo",
+          1,
+          0,
+          1
+        ],
+        [
+          "blue",
+          "",
+          20,
+          3,
+          9
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -713,6 +1230,22 @@
         "purple"
       ],
       "duracao_s": 21.14,
+      "grupos_tempo": [
+        [
+          "yellow",
+          "regrow",
+          25,
+          0,
+          14
+        ],
+        [
+          "purple",
+          "",
+          10,
+          17.14,
+          21.14
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -741,6 +1274,22 @@
         "white"
       ],
       "duracao_s": 14.5093,
+      "grupos_tempo": [
+        [
+          "pink",
+          "",
+          23,
+          0,
+          8.7
+        ],
+        [
+          "zebra",
+          "",
+          4,
+          11.08,
+          14.51
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -776,6 +1325,36 @@
       "dinheiro_total": 662,
       "ameacas": [],
       "duracao_s": 34.255,
+      "grupos_tempo": [
+        [
+          "red",
+          "",
+          100,
+          0.02,
+          12.02
+        ],
+        [
+          "blue",
+          "",
+          60,
+          11.54,
+          19.54
+        ],
+        [
+          "green",
+          "",
+          45,
+          19.05,
+          26.4
+        ],
+        [
+          "yellow",
+          "",
+          45,
+          26.53,
+          34.26
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -799,6 +1378,15 @@
         "black"
       ],
       "duracao_s": 5,
+      "grupos_tempo": [
+        [
+          "lead",
+          "",
+          6,
+          0,
+          5
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -828,6 +1416,22 @@
         "regrow"
       ],
       "duracao_s": 15.25,
+      "grupos_tempo": [
+        [
+          "yellow",
+          "",
+          50,
+          0,
+          11
+        ],
+        [
+          "yellow",
+          "regrow",
+          15,
+          12.75,
+          15.25
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -851,6 +1455,15 @@
         "black"
       ],
       "duracao_s": 13.0701,
+      "grupos_tempo": [
+        [
+          "lead",
+          "",
+          9,
+          0,
+          13.07
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -892,6 +1505,36 @@
         "regrow"
       ],
       "duracao_s": 15.913,
+      "grupos_tempo": [
+        [
+          "black",
+          "",
+          8,
+          0,
+          5.09
+        ],
+        [
+          "white",
+          "",
+          8,
+          0.35,
+          5.44
+        ],
+        [
+          "zebra",
+          "",
+          8,
+          6.16,
+          11.25
+        ],
+        [
+          "zebra",
+          "regrow",
+          2,
+          14.2,
+          15.91
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -926,6 +1569,29 @@
         "purple"
       ],
       "duracao_s": 27.96,
+      "grupos_tempo": [
+        [
+          "black",
+          "",
+          15,
+          0,
+          9
+        ],
+        [
+          "white",
+          "",
+          20,
+          10.34,
+          21.34
+        ],
+        [
+          "purple",
+          "",
+          10,
+          21.96,
+          27.96
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -957,6 +1623,22 @@
         "camo"
       ],
       "duracao_s": 25.34,
+      "grupos_tempo": [
+        [
+          "red",
+          "camo",
+          20,
+          0,
+          5
+        ],
+        [
+          "yellow",
+          "camo",
+          13,
+          5.34,
+          25.34
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -985,6 +1667,22 @@
         "white"
       ],
       "duracao_s": 36,
+      "grupos_tempo": [
+        [
+          "yellow",
+          "",
+          160,
+          0,
+          36
+        ],
+        [
+          "zebra",
+          "",
+          6,
+          8.62,
+          26.7
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1023,6 +1721,36 @@
         "black"
       ],
       "duracao_s": 33.7558,
+      "grupos_tempo": [
+        [
+          "white",
+          "",
+          25,
+          0,
+          10.03
+        ],
+        [
+          "rainbow",
+          "",
+          5,
+          14.35,
+          16.64
+        ],
+        [
+          "pink",
+          "",
+          35,
+          19.21,
+          26.21
+        ],
+        [
+          "black",
+          "",
+          30,
+          26.76,
+          33.76
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1054,6 +1782,43 @@
         "regrow"
       ],
       "duracao_s": 20.99,
+      "grupos_tempo": [
+        [
+          "pink",
+          "",
+          40,
+          0,
+          1.51
+        ],
+        [
+          "green",
+          "camo,regrow",
+          10,
+          4.01,
+          5.36
+        ],
+        [
+          "pink",
+          "",
+          40,
+          8.49,
+          9.84
+        ],
+        [
+          "green",
+          "camo,regrow",
+          10,
+          12.67,
+          14.02
+        ],
+        [
+          "pink",
+          "",
+          60,
+          16.99,
+          20.99
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1101,6 +1866,43 @@
         "camo"
       ],
       "duracao_s": 43.5083,
+      "grupos_tempo": [
+        [
+          "black",
+          "",
+          25,
+          0,
+          10.85
+        ],
+        [
+          "white",
+          "",
+          25,
+          11.42,
+          22.27
+        ],
+        [
+          "lead",
+          "",
+          15,
+          22.84,
+          30.83
+        ],
+        [
+          "zebra",
+          "",
+          10,
+          31.41,
+          36.54
+        ],
+        [
+          "white",
+          "camo",
+          7,
+          41.92,
+          43.51
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1146,6 +1948,43 @@
         "ceramic"
       ],
       "duracao_s": 29.06,
+      "grupos_tempo": [
+        [
+          "white",
+          "",
+          17,
+          0,
+          3.6
+        ],
+        [
+          "pink",
+          "",
+          42,
+          2,
+          25.41
+        ],
+        [
+          "lead",
+          "",
+          14,
+          4.83,
+          13.4
+        ],
+        [
+          "zebra",
+          "",
+          10,
+          12.09,
+          18.37
+        ],
+        [
+          "ceramic",
+          "",
+          2,
+          27.06,
+          29.06
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1192,6 +2031,43 @@
         "regrow"
       ],
       "duracao_s": 37.93,
+      "grupos_tempo": [
+        [
+          "black",
+          "",
+          10,
+          0,
+          5.14
+        ],
+        [
+          "white",
+          "",
+          10,
+          5.71,
+          10.85
+        ],
+        [
+          "zebra",
+          "",
+          20,
+          12.79,
+          23.64
+        ],
+        [
+          "rainbow",
+          "",
+          18,
+          24.79,
+          34.5
+        ],
+        [
+          "rainbow",
+          "regrow",
+          2,
+          35.93,
+          37.93
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1216,6 +2092,15 @@
         "moab"
       ],
       "duracao_s": 1,
+      "grupos_tempo": [
+        [
+          "moab",
+          "",
+          1,
+          0,
+          1
+        ]
+      ],
       "nota": "On Easy mode the MOAB spawns with only 2/3 of its health",
       "verificar": false,
       "verificar_campos": []
@@ -1245,6 +2130,22 @@
         "white"
       ],
       "duracao_s": 46.2042,
+      "grupos_tempo": [
+        [
+          "black",
+          "",
+          60,
+          0,
+          18.77
+        ],
+        [
+          "zebra",
+          "",
+          60,
+          18.85,
+          46.2
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1279,6 +2180,22 @@
         "camo"
       ],
       "duracao_s": 11.6,
+      "grupos_tempo": [
+        [
+          "rainbow",
+          "regrow",
+          6,
+          0,
+          5
+        ],
+        [
+          "rainbow",
+          "camo",
+          5,
+          6.6,
+          11.6
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1308,6 +2225,22 @@
         "ceramic"
       ],
       "duracao_s": 9.2642,
+      "grupos_tempo": [
+        [
+          "rainbow",
+          "",
+          10,
+          0,
+          5.14
+        ],
+        [
+          "ceramic",
+          "",
+          7,
+          3.55,
+          9.26
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1331,6 +2264,43 @@
         "white"
       ],
       "duracao_s": 23.6667,
+      "grupos_tempo": [
+        [
+          "zebra",
+          "",
+          10,
+          0,
+          10
+        ],
+        [
+          "zebra",
+          "",
+          10,
+          9.92,
+          16.92
+        ],
+        [
+          "zebra",
+          "",
+          10,
+          16.83,
+          20.83
+        ],
+        [
+          "zebra",
+          "",
+          10,
+          20.75,
+          22.75
+        ],
+        [
+          "zebra",
+          "",
+          10,
+          22.67,
+          23.67
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1377,6 +2347,36 @@
         "lead"
       ],
       "duracao_s": 53.1,
+      "grupos_tempo": [
+        [
+          "rainbow",
+          "",
+          25,
+          0,
+          13.7
+        ],
+        [
+          "purple",
+          "camo",
+          10,
+          14.35,
+          17.35
+        ],
+        [
+          "pink",
+          "",
+          180,
+          18.08,
+          53.08
+        ],
+        [
+          "lead",
+          "fortified",
+          4,
+          50.6,
+          53.1
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1404,6 +2404,15 @@
         "ceramic"
       ],
       "duracao_s": 7,
+      "grupos_tempo": [
+        [
+          "ceramic",
+          "fortified",
+          6,
+          0,
+          7
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1436,6 +2445,22 @@
         "camo"
       ],
       "duracao_s": 24.6458,
+      "grupos_tempo": [
+        [
+          "ceramic",
+          "",
+          12,
+          0,
+          6.28
+        ],
+        [
+          "pink",
+          "camo",
+          70,
+          6.5,
+          24.65
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1486,6 +2511,36 @@
         "ceramic"
       ],
       "duracao_s": 55.72,
+      "grupos_tempo": [
+        [
+          "pink",
+          "regrow",
+          40,
+          0,
+          15
+        ],
+        [
+          "purple",
+          "camo,regrow",
+          30,
+          15.29,
+          30.29
+        ],
+        [
+          "rainbow",
+          "",
+          40,
+          30.54,
+          50.54
+        ],
+        [
+          "ceramic",
+          "fortified",
+          3,
+          51.72,
+          55.72
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1533,6 +2588,50 @@
         "regrow"
       ],
       "duracao_s": 50,
+      "grupos_tempo": [
+        [
+          "green",
+          "",
+          343,
+          0,
+          50
+        ],
+        [
+          "rainbow",
+          "",
+          10,
+          4,
+          9.14
+        ],
+        [
+          "ceramic",
+          "",
+          18,
+          15.5,
+          22.04
+        ],
+        [
+          "zebra",
+          "",
+          20,
+          29.28,
+          32.79
+        ],
+        [
+          "rainbow",
+          "",
+          10,
+          40.1,
+          45.24
+        ],
+        [
+          "rainbow",
+          "regrow",
+          10,
+          41.38,
+          46.52
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1577,6 +2676,43 @@
         "ceramic"
       ],
       "duracao_s": 28.9789,
+      "grupos_tempo": [
+        [
+          "moab",
+          "",
+          1,
+          0,
+          1
+        ],
+        [
+          "lead",
+          "fortified",
+          8,
+          3.06,
+          7.06
+        ],
+        [
+          "red",
+          "",
+          20,
+          9.89,
+          11.23
+        ],
+        [
+          "ceramic",
+          "",
+          20,
+          16.56,
+          27.41
+        ],
+        [
+          "moab",
+          "",
+          1,
+          27.98,
+          28.98
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1612,6 +2748,22 @@
         "regrow"
       ],
       "duracao_s": 24.139,
+      "grupos_tempo": [
+        [
+          "ceramic",
+          "camo",
+          15,
+          0,
+          18
+        ],
+        [
+          "rainbow",
+          "regrow",
+          10,
+          19,
+          24.14
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1647,6 +2799,43 @@
         "ceramic"
       ],
       "duracao_s": 20.5559,
+      "grupos_tempo": [
+        [
+          "rainbow",
+          "",
+          25,
+          0,
+          13.7
+        ],
+        [
+          "moab",
+          "",
+          1,
+          14.27,
+          15.27
+        ],
+        [
+          "ceramic",
+          "",
+          5,
+          14.85,
+          17.13
+        ],
+        [
+          "moab",
+          "",
+          1,
+          17.7,
+          18.7
+        ],
+        [
+          "ceramic",
+          "",
+          5,
+          18.27,
+          20.56
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1679,6 +2868,36 @@
         "moab"
       ],
       "duracao_s": 35,
+      "grupos_tempo": [
+        [
+          "pink",
+          "camo",
+          80,
+          0,
+          35
+        ],
+        [
+          "moab",
+          "",
+          1,
+          19.61,
+          20.61
+        ],
+        [
+          "moab",
+          "",
+          1,
+          27.07,
+          28.07
+        ],
+        [
+          "moab",
+          "",
+          1,
+          31.08,
+          32.08
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1709,6 +2928,29 @@
         "moab"
       ],
       "duracao_s": 19.414,
+      "grupos_tempo": [
+        [
+          "ceramic",
+          "",
+          35,
+          0,
+          19.41
+        ],
+        [
+          "moab",
+          "",
+          1,
+          6.23,
+          7.23
+        ],
+        [
+          "moab",
+          "",
+          1,
+          11.99,
+          12.99
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1739,6 +2981,43 @@
         "moab"
       ],
       "duracao_s": 29.7833,
+      "grupos_tempo": [
+        [
+          "ceramic",
+          "",
+          10,
+          0,
+          1.16
+        ],
+        [
+          "ceramic",
+          "",
+          10,
+          7.83,
+          9.3
+        ],
+        [
+          "ceramic",
+          "",
+          10,
+          14.42,
+          15.89
+        ],
+        [
+          "ceramic",
+          "",
+          15,
+          22.17,
+          23.07
+        ],
+        [
+          "moab",
+          "",
+          1,
+          28.78,
+          29.78
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1771,6 +3050,22 @@
         "moab"
       ],
       "duracao_s": 16.1791,
+      "grupos_tempo": [
+        [
+          "rainbow",
+          "camo",
+          40,
+          0,
+          12
+        ],
+        [
+          "moab",
+          "",
+          1,
+          15.18,
+          16.18
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1800,6 +3095,29 @@
         "moab"
       ],
       "duracao_s": 26.2283,
+      "grupos_tempo": [
+        [
+          "moab",
+          "",
+          2,
+          0,
+          0.57
+        ],
+        [
+          "rainbow",
+          "",
+          40,
+          0.97,
+          26.23
+        ],
+        [
+          "moab",
+          "",
+          2,
+          12.56,
+          13.13
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1838,6 +3156,29 @@
         "fortified"
       ],
       "duracao_s": 43.9833,
+      "grupos_tempo": [
+        [
+          "ceramic",
+          "",
+          15,
+          0,
+          22
+        ],
+        [
+          "moab",
+          "",
+          5,
+          0,
+          43.98
+        ],
+        [
+          "ceramic",
+          "fortified",
+          10,
+          23.53,
+          43.53
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1879,6 +3220,29 @@
         "regrow"
       ],
       "duracao_s": 26.16,
+      "grupos_tempo": [
+        [
+          "ceramic",
+          "",
+          20,
+          0,
+          10
+        ],
+        [
+          "lead",
+          "camo",
+          50,
+          10.17,
+          17.62
+        ],
+        [
+          "ceramic",
+          "regrow",
+          10,
+          18.16,
+          26.16
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1904,6 +3268,15 @@
         "bfb"
       ],
       "duracao_s": 1,
+      "grupos_tempo": [
+        [
+          "bfb",
+          "",
+          1,
+          0,
+          1
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1936,6 +3309,22 @@
         "moab"
       ],
       "duracao_s": 20,
+      "grupos_tempo": [
+        [
+          "zebra",
+          "regrow",
+          150,
+          0,
+          20
+        ],
+        [
+          "moab",
+          "",
+          5,
+          1.92,
+          15.95
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -1984,6 +3373,36 @@
         "regrow"
       ],
       "duracao_s": 48.294,
+      "grupos_tempo": [
+        [
+          "purple",
+          "",
+          250,
+          0,
+          40
+        ],
+        [
+          "moab",
+          "",
+          5,
+          1.08,
+          21.08
+        ],
+        [
+          "moab",
+          "fortified",
+          2,
+          32.14,
+          37.14
+        ],
+        [
+          "rainbow",
+          "camo,regrow",
+          15,
+          40.3,
+          48.29
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2014,6 +3433,36 @@
         "ceramic"
       ],
       "duracao_s": 42.254,
+      "grupos_tempo": [
+        [
+          "lead",
+          "",
+          75,
+          0,
+          42.25
+        ],
+        [
+          "ceramic",
+          "",
+          40,
+          3.88,
+          4.08
+        ],
+        [
+          "ceramic",
+          "",
+          40,
+          20.08,
+          20.28
+        ],
+        [
+          "ceramic",
+          "",
+          42,
+          36.42,
+          36.62
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2046,6 +3495,22 @@
         "fortified"
       ],
       "duracao_s": 9.53,
+      "grupos_tempo": [
+        [
+          "moab",
+          "",
+          6,
+          0,
+          4
+        ],
+        [
+          "moab",
+          "fortified",
+          3,
+          5.53,
+          9.53
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2092,6 +3557,43 @@
         "bfb"
       ],
       "duracao_s": 62,
+      "grupos_tempo": [
+        [
+          "zebra",
+          "",
+          100,
+          0,
+          32.36
+        ],
+        [
+          "rainbow",
+          "",
+          70,
+          32.6,
+          46.9
+        ],
+        [
+          "ceramic",
+          "",
+          50,
+          47.32,
+          58.17
+        ],
+        [
+          "moab",
+          "",
+          3,
+          58.57,
+          59.14
+        ],
+        [
+          "bfb",
+          "",
+          2,
+          60,
+          62
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2124,6 +3626,36 @@
         "fortified"
       ],
       "duracao_s": 22.75,
+      "grupos_tempo": [
+        [
+          "moab",
+          "",
+          2,
+          0,
+          0.5
+        ],
+        [
+          "moab",
+          "",
+          2,
+          7,
+          7.5
+        ],
+        [
+          "moab",
+          "",
+          4,
+          13.92,
+          14.92
+        ],
+        [
+          "moab",
+          "fortified",
+          3,
+          20.75,
+          22.75
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2161,6 +3693,29 @@
         "ceramic"
       ],
       "duracao_s": 26.4381,
+      "grupos_tempo": [
+        [
+          "moab",
+          "",
+          4,
+          0,
+          2.28
+        ],
+        [
+          "ceramic",
+          "camo,regrow,fortified",
+          13,
+          9.1,
+          17.09
+        ],
+        [
+          "moab",
+          "",
+          4,
+          24.15,
+          26.44
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2191,6 +3746,22 @@
         "bfb"
       ],
       "duracao_s": 8.4417,
+      "grupos_tempo": [
+        [
+          "moab",
+          "",
+          4,
+          0,
+          1.71
+        ],
+        [
+          "bfb",
+          "",
+          1,
+          7.44,
+          8.44
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2232,6 +3803,29 @@
         "ceramic"
       ],
       "duracao_s": 42.13,
+      "grupos_tempo": [
+        [
+          "lead",
+          "fortified",
+          40,
+          0,
+          16.56
+        ],
+        [
+          "black",
+          "regrow",
+          40,
+          5.46,
+          15.46
+        ],
+        [
+          "ceramic",
+          "",
+          50,
+          17.13,
+          42.13
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2271,6 +3865,29 @@
         "moab"
       ],
       "duracao_s": 41.142,
+      "grupos_tempo": [
+        [
+          "white",
+          "camo,regrow",
+          120,
+          0,
+          38
+        ],
+        [
+          "rainbow",
+          "",
+          200,
+          0,
+          40
+        ],
+        [
+          "moab",
+          "",
+          4,
+          40,
+          41.14
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2301,6 +3918,22 @@
         "moab"
       ],
       "duracao_s": 16.55,
+      "grupos_tempo": [
+        [
+          "ceramic",
+          "",
+          30,
+          0,
+          16.55
+        ],
+        [
+          "moab",
+          "",
+          10,
+          4.42,
+          9.42
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2335,6 +3968,29 @@
         "bfb"
       ],
       "duracao_s": 21.698,
+      "grupos_tempo": [
+        [
+          "ceramic",
+          "regrow",
+          38,
+          0,
+          21.7
+        ],
+        [
+          "bfb",
+          "",
+          1,
+          3.42,
+          3.92
+        ],
+        [
+          "bfb",
+          "",
+          1,
+          16.12,
+          16.62
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2365,6 +4021,29 @@
         "bfb"
       ],
       "duracao_s": 26.9543,
+      "grupos_tempo": [
+        [
+          "moab",
+          "",
+          7,
+          0,
+          2.28
+        ],
+        [
+          "bfb",
+          "",
+          2,
+          13.4,
+          16.4
+        ],
+        [
+          "moab",
+          "",
+          1,
+          26.38,
+          26.95
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2415,6 +4094,36 @@
         "bfb"
       ],
       "duracao_s": 82.385,
+      "grupos_tempo": [
+        [
+          "ceramic",
+          "",
+          50,
+          0,
+          20
+        ],
+        [
+          "ceramic",
+          "camo,regrow,fortified",
+          25,
+          21.14,
+          41.14
+        ],
+        [
+          "bfb",
+          "",
+          1,
+          43.93,
+          44.43
+        ],
+        [
+          "ceramic",
+          "fortified",
+          60,
+          54.86,
+          82.39
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2461,6 +4170,57 @@
         "fortified"
       ],
       "duracao_s": 22.5875,
+      "grupos_tempo": [
+        [
+          "bfb",
+          "",
+          1,
+          0,
+          0.1
+        ],
+        [
+          "lead",
+          "",
+          14,
+          0.57,
+          7.99
+        ],
+        [
+          "moab",
+          "fortified",
+          1,
+          8.72,
+          9.29
+        ],
+        [
+          "bfb",
+          "",
+          3,
+          9.71,
+          9.81
+        ],
+        [
+          "lead",
+          "fortified",
+          14,
+          10.28,
+          17.7
+        ],
+        [
+          "moab",
+          "fortified",
+          2,
+          18.27,
+          21.27
+        ],
+        [
+          "bfb",
+          "",
+          3,
+          22.49,
+          22.59
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2488,6 +4248,15 @@
         "ceramic"
       ],
       "duracao_s": 1.777,
+      "grupos_tempo": [
+        [
+          "ceramic",
+          "regrow",
+          60,
+          0,
+          1.78
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2518,6 +4287,22 @@
         "bfb"
       ],
       "duracao_s": 58.9208,
+      "grupos_tempo": [
+        [
+          "moab",
+          "",
+          11,
+          0,
+          58.92
+        ],
+        [
+          "bfb",
+          "",
+          5,
+          26.67,
+          31.22
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2568,6 +4353,43 @@
         "camo"
       ],
       "duracao_s": 90,
+      "grupos_tempo": [
+        [
+          "rainbow",
+          "",
+          150,
+          0,
+          90
+        ],
+        [
+          "ceramic",
+          "",
+          75,
+          10,
+          11.17
+        ],
+        [
+          "bfb",
+          "",
+          1,
+          44.08,
+          45.8
+        ],
+        [
+          "purple",
+          "",
+          80,
+          64.4,
+          79.4
+        ],
+        [
+          "ceramic",
+          "camo",
+          72,
+          77.92,
+          79.12
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2609,6 +4431,29 @@
         "fortified"
       ],
       "duracao_s": 60,
+      "grupos_tempo": [
+        [
+          "rainbow",
+          "regrow",
+          500,
+          0,
+          60
+        ],
+        [
+          "bfb",
+          "",
+          4,
+          3.17,
+          38.17
+        ],
+        [
+          "bfb",
+          "fortified",
+          2,
+          47.22,
+          57.22
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2635,6 +4480,15 @@
         "zomg"
       ],
       "duracao_s": 2,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "",
+          1,
+          0,
+          2
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2660,6 +4514,22 @@
         "bfb"
       ],
       "duracao_s": 26.47,
+      "grupos_tempo": [
+        [
+          "bfb",
+          "",
+          9,
+          0,
+          20
+        ],
+        [
+          "bfb",
+          "",
+          8,
+          21.47,
+          26.47
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2693,6 +4563,22 @@
         "fortified"
       ],
       "duracao_s": 35.68,
+      "grupos_tempo": [
+        [
+          "bfb",
+          "",
+          10,
+          0,
+          20
+        ],
+        [
+          "bfb",
+          "fortified",
+          5,
+          21.68,
+          35.68
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2739,6 +4625,36 @@
         "moab"
       ],
       "duracao_s": 60.2,
+      "grupos_tempo": [
+        [
+          "ceramic",
+          "",
+          40,
+          0,
+          60
+        ],
+        [
+          "ceramic",
+          "regrow",
+          40,
+          0.1,
+          60.1
+        ],
+        [
+          "ceramic",
+          "fortified",
+          40,
+          0.2,
+          60.2
+        ],
+        [
+          "moab",
+          "",
+          30,
+          24.94,
+          34.94
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2769,6 +4685,22 @@
         "bfb"
       ],
       "duracao_s": 25,
+      "grupos_tempo": [
+        [
+          "moab",
+          "",
+          50,
+          0,
+          25
+        ],
+        [
+          "bfb",
+          "",
+          10,
+          5,
+          25
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2795,6 +4727,15 @@
         "zomg"
       ],
       "duracao_s": 10,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "",
+          2,
+          0,
+          10
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2823,6 +4764,15 @@
         "bfb"
       ],
       "duracao_s": 20.85,
+      "grupos_tempo": [
+        [
+          "bfb",
+          "fortified",
+          5,
+          -0.15,
+          20.85
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2849,6 +4799,15 @@
         "zomg"
       ],
       "duracao_s": 10,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "",
+          4,
+          0,
+          10
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2885,6 +4844,29 @@
         "zomg"
       ],
       "duracao_s": 14.55,
+      "grupos_tempo": [
+        [
+          "bfb",
+          "",
+          8,
+          0,
+          5
+        ],
+        [
+          "moab",
+          "",
+          18,
+          5.84,
+          10.84
+        ],
+        [
+          "zomg",
+          "",
+          2,
+          11.55,
+          14.55
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2920,6 +4902,22 @@
         "bfb"
       ],
       "duracao_s": 20.74,
+      "grupos_tempo": [
+        [
+          "moab",
+          "fortified",
+          20,
+          0,
+          10
+        ],
+        [
+          "bfb",
+          "fortified",
+          8,
+          10.74,
+          20.74
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2959,6 +4957,22 @@
         "ddt"
       ],
       "duracao_s": 11.9,
+      "grupos_tempo": [
+        [
+          "lead",
+          "camo,regrow,fortified",
+          50,
+          0,
+          10
+        ],
+        [
+          "ddt",
+          "camo",
+          3,
+          10.4,
+          11.9
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -2993,6 +5007,22 @@
         "bfb"
       ],
       "duracao_s": 30,
+      "grupos_tempo": [
+        [
+          "ceramic",
+          "fortified",
+          100,
+          0,
+          30
+        ],
+        [
+          "bfb",
+          "",
+          20,
+          7.38,
+          17.38
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3027,6 +5057,22 @@
         "zomg"
       ],
       "duracao_s": 35,
+      "grupos_tempo": [
+        [
+          "moab",
+          "fortified",
+          50,
+          0,
+          35
+        ],
+        [
+          "zomg",
+          "",
+          4,
+          12.96,
+          18.96
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3065,6 +5111,22 @@
         "ddt"
       ],
       "duracao_s": 20,
+      "grupos_tempo": [
+        [
+          "bfb",
+          "fortified",
+          10,
+          0,
+          20
+        ],
+        [
+          "ddt",
+          "camo",
+          6,
+          12.35,
+          14.35
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3096,6 +5158,22 @@
         "zomg"
       ],
       "duracao_s": 15,
+      "grupos_tempo": [
+        [
+          "bfb",
+          "",
+          25,
+          0,
+          15
+        ],
+        [
+          "zomg",
+          "",
+          6,
+          1.61,
+          14.61
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3152,6 +5230,36 @@
         "ddt"
       ],
       "duracao_s": 50.81,
+      "grupos_tempo": [
+        [
+          "purple",
+          "camo,regrow",
+          500,
+          0,
+          30
+        ],
+        [
+          "lead",
+          "camo,regrow,fortified",
+          250,
+          0,
+          30
+        ],
+        [
+          "moab",
+          "fortified",
+          50,
+          30.81,
+          50.81
+        ],
+        [
+          "ddt",
+          "camo",
+          30,
+          30.81,
+          50.81
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3191,6 +5299,50 @@
         "zomg"
       ],
       "duracao_s": 32.12,
+      "grupos_tempo": [
+        [
+          "bfb",
+          "",
+          10,
+          0,
+          5
+        ],
+        [
+          "moab",
+          "fortified",
+          20,
+          5.5,
+          10.5
+        ],
+        [
+          "bfb",
+          "",
+          10,
+          10.74,
+          15.74
+        ],
+        [
+          "moab",
+          "fortified",
+          20,
+          16.04,
+          21.04
+        ],
+        [
+          "bfb",
+          "",
+          10,
+          21.62,
+          26.62
+        ],
+        [
+          "zomg",
+          "",
+          6,
+          27.12,
+          32.12
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3220,6 +5372,15 @@
         "zomg"
       ],
       "duracao_s": 5,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "fortified",
+          2,
+          0,
+          5
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3254,6 +5415,22 @@
         "fortified"
       ],
       "duracao_s": 30,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "",
+          8,
+          0,
+          5
+        ],
+        [
+          "bfb",
+          "fortified",
+          30,
+          0,
+          30
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3290,6 +5467,22 @@
         "ddt"
       ],
       "duracao_s": 12,
+      "grupos_tempo": [
+        [
+          "moab",
+          "",
+          60,
+          0,
+          12
+        ],
+        [
+          "ddt",
+          "camo,fortified",
+          9,
+          6.51,
+          11.51
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3318,6 +5511,15 @@
         "bad"
       ],
       "duracao_s": 0.1,
+      "grupos_tempo": [
+        [
+          "bad",
+          "",
+          1,
+          0,
+          0.1
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3359,6 +5561,36 @@
         "super_ceramic"
       ],
       "duracao_s": 9.5,
+      "grupos_tempo": [
+        [
+          "purple",
+          "",
+          250,
+          0,
+          6
+        ],
+        [
+          "moab",
+          "fortified",
+          10,
+          5,
+          7
+        ],
+        [
+          "ceramic",
+          "fortified",
+          50,
+          7,
+          8
+        ],
+        [
+          "purple",
+          "",
+          200,
+          7.5,
+          9.5
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3423,6 +5655,57 @@
         "ddt"
       ],
       "duracao_s": 46.5,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "",
+          1,
+          0,
+          0.1
+        ],
+        [
+          "zomg",
+          "fortified",
+          1,
+          9.5,
+          9.6
+        ],
+        [
+          "ddt",
+          "camo",
+          18,
+          10,
+          41
+        ],
+        [
+          "bfb",
+          "",
+          3,
+          12,
+          12.5
+        ],
+        [
+          "zomg",
+          "fortified",
+          2,
+          19,
+          19.1
+        ],
+        [
+          "ddt",
+          "camo,fortified",
+          12,
+          19.5,
+          46.5
+        ],
+        [
+          "bfb",
+          "fortified",
+          3,
+          21.5,
+          22.5
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3470,6 +5753,50 @@
         "purple"
       ],
       "duracao_s": 19,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "fortified",
+          10,
+          0,
+          7
+        ],
+        [
+          "moab",
+          "",
+          100,
+          5,
+          15
+        ],
+        [
+          "purple",
+          "",
+          64,
+          6,
+          7
+        ],
+        [
+          "moab",
+          "fortified",
+          50,
+          6.5,
+          15
+        ],
+        [
+          "purple",
+          "",
+          66,
+          12,
+          13
+        ],
+        [
+          "purple",
+          "",
+          68,
+          18,
+          19
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3535,6 +5862,106 @@
         "super_ceramic"
       ],
       "duracao_s": 22,
+      "grupos_tempo": [
+        [
+          "lead",
+          "fortified",
+          100,
+          0,
+          2.5
+        ],
+        [
+          "bfb",
+          "",
+          10,
+          0,
+          15
+        ],
+        [
+          "moab",
+          "fortified",
+          150,
+          0,
+          22
+        ],
+        [
+          "purple",
+          "",
+          100,
+          2.5,
+          5
+        ],
+        [
+          "bfb",
+          "",
+          8,
+          2.5,
+          14.25
+        ],
+        [
+          "ceramic",
+          "",
+          100,
+          5,
+          7.5
+        ],
+        [
+          "bfb",
+          "",
+          7,
+          5,
+          15
+        ],
+        [
+          "lead",
+          "fortified",
+          100,
+          7.5,
+          10
+        ],
+        [
+          "bfb",
+          "fortified",
+          5,
+          7.5,
+          14.25
+        ],
+        [
+          "purple",
+          "",
+          100,
+          10,
+          12.5
+        ],
+        [
+          "bfb",
+          "fortified",
+          4,
+          10,
+          15
+        ],
+        [
+          "bfb",
+          "fortified",
+          5,
+          12.5,
+          15
+        ],
+        [
+          "ceramic",
+          "",
+          100,
+          12.5,
+          15
+        ],
+        [
+          "moab",
+          "",
+          25,
+          18,
+          22
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3582,6 +6009,36 @@
         "bfb"
       ],
       "duracao_s": 9,
+      "grupos_tempo": [
+        [
+          "ceramic",
+          "",
+          100,
+          0,
+          4
+        ],
+        [
+          "lead",
+          "fortified",
+          25,
+          0,
+          9
+        ],
+        [
+          "bfb",
+          "",
+          30,
+          4,
+          7
+        ],
+        [
+          "ceramic",
+          "fortified",
+          300,
+          7,
+          9
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3618,6 +6075,57 @@
         "fortified"
       ],
       "duracao_s": 33.5,
+      "grupos_tempo": [
+        [
+          "ddt",
+          "camo",
+          21,
+          0,
+          30
+        ],
+        [
+          "ddt",
+          "camo",
+          18,
+          5,
+          30
+        ],
+        [
+          "ddt",
+          "camo",
+          15,
+          10,
+          30
+        ],
+        [
+          "ddt",
+          "camo,fortified",
+          12,
+          15,
+          30
+        ],
+        [
+          "ddt",
+          "camo,fortified",
+          9,
+          20,
+          30
+        ],
+        [
+          "ddt",
+          "camo,fortified",
+          6,
+          25,
+          30
+        ],
+        [
+          "ddt",
+          "camo",
+          12,
+          33,
+          33.5
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3664,6 +6172,29 @@
         "zomg"
       ],
       "duracao_s": 10,
+      "grupos_tempo": [
+        [
+          "ceramic",
+          "fortified",
+          100,
+          0,
+          9
+        ],
+        [
+          "purple",
+          "camo",
+          444,
+          1,
+          10
+        ],
+        [
+          "zomg",
+          "fortified",
+          10,
+          2,
+          7
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3698,6 +6229,22 @@
         "fortified"
       ],
       "duracao_s": 24,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "",
+          9,
+          0,
+          15
+        ],
+        [
+          "zomg",
+          "fortified",
+          10,
+          14,
+          24
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3750,6 +6297,50 @@
         "fortified"
       ],
       "duracao_s": 18,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "",
+          15,
+          0,
+          18
+        ],
+        [
+          "purple",
+          "",
+          15,
+          0,
+          18
+        ],
+        [
+          "bfb",
+          "",
+          15,
+          0,
+          18
+        ],
+        [
+          "moab",
+          "fortified",
+          15,
+          0,
+          18
+        ],
+        [
+          "bfb",
+          "fortified",
+          15,
+          0,
+          18
+        ],
+        [
+          "moab",
+          "fortified",
+          15,
+          0,
+          18
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3794,6 +6385,43 @@
         "fortified"
       ],
       "duracao_s": 36,
+      "grupos_tempo": [
+        [
+          "ddt",
+          "camo",
+          9,
+          0,
+          12
+        ],
+        [
+          "bfb",
+          "",
+          25,
+          0,
+          36
+        ],
+        [
+          "ddt",
+          "camo",
+          9,
+          12,
+          22
+        ],
+        [
+          "ddt",
+          "camo,fortified",
+          6,
+          22,
+          30
+        ],
+        [
+          "ddt",
+          "camo,fortified",
+          6,
+          30,
+          36
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3828,6 +6456,29 @@
         "fortified"
       ],
       "duracao_s": 18.5,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "",
+          17,
+          0,
+          13
+        ],
+        [
+          "zomg",
+          "fortified",
+          9,
+          7,
+          13
+        ],
+        [
+          "zomg",
+          "",
+          5,
+          16.5,
+          18.5
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3867,6 +6518,22 @@
         "ddt"
       ],
       "duracao_s": 20,
+      "grupos_tempo": [
+        [
+          "bfb",
+          "fortified",
+          27,
+          0,
+          20
+        ],
+        [
+          "ddt",
+          "camo,fortified",
+          21,
+          7,
+          20
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3918,6 +6585,36 @@
         "super_ceramic"
       ],
       "duracao_s": 21.5,
+      "grupos_tempo": [
+        [
+          "moab",
+          "fortified",
+          75,
+          0,
+          17.5
+        ],
+        [
+          "bfb",
+          "fortified",
+          15,
+          7,
+          21
+        ],
+        [
+          "ceramic",
+          "camo",
+          42,
+          14,
+          15.5
+        ],
+        [
+          "ceramic",
+          "fortified",
+          42,
+          20,
+          21.5
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -3994,6 +6691,64 @@
         "zomg"
       ],
       "duracao_s": 30,
+      "grupos_tempo": [
+        [
+          "moab",
+          "fortified",
+          36,
+          0,
+          10
+        ],
+        [
+          "ddt",
+          "camo",
+          9,
+          0,
+          30
+        ],
+        [
+          "ddt",
+          "camo,fortified",
+          6,
+          2.5,
+          30
+        ],
+        [
+          "moab",
+          "",
+          24,
+          5,
+          15
+        ],
+        [
+          "bfb",
+          "",
+          12,
+          10,
+          20
+        ],
+        [
+          "bfb",
+          "fortified",
+          8,
+          15,
+          25
+        ],
+        [
+          "zomg",
+          "",
+          5,
+          20,
+          25
+        ],
+        [
+          "zomg",
+          "fortified",
+          3,
+          25,
+          30
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4070,6 +6825,64 @@
         "ddt"
       ],
       "duracao_s": 30,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "fortified",
+          3,
+          0,
+          5
+        ],
+        [
+          "ddt",
+          "camo",
+          9,
+          0,
+          30
+        ],
+        [
+          "ddt",
+          "camo,fortified",
+          6,
+          2.5,
+          30
+        ],
+        [
+          "zomg",
+          "",
+          5,
+          5,
+          10
+        ],
+        [
+          "bfb",
+          "fortified",
+          8,
+          5,
+          15
+        ],
+        [
+          "bfb",
+          "",
+          12,
+          10,
+          20
+        ],
+        [
+          "moab",
+          "",
+          24,
+          15,
+          25
+        ],
+        [
+          "moab",
+          "fortified",
+          36,
+          20,
+          30
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4112,6 +6925,43 @@
         "purple"
       ],
       "duracao_s": 15,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "fortified",
+          8,
+          0,
+          3
+        ],
+        [
+          "bfb",
+          "fortified",
+          18,
+          5,
+          15
+        ],
+        [
+          "purple",
+          "",
+          100,
+          5,
+          15
+        ],
+        [
+          "purple",
+          "",
+          100,
+          8,
+          15
+        ],
+        [
+          "purple",
+          "",
+          200,
+          11,
+          15
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4154,6 +7004,29 @@
         "fortified"
       ],
       "duracao_s": 14,
+      "grupos_tempo": [
+        [
+          "lead",
+          "",
+          250,
+          0,
+          14
+        ],
+        [
+          "ddt",
+          "camo",
+          27,
+          3,
+          14
+        ],
+        [
+          "ddt",
+          "camo,fortified",
+          18,
+          3,
+          14
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4192,6 +7065,22 @@
         "ddt"
       ],
       "duracao_s": 16,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "",
+          12,
+          0,
+          16
+        ],
+        [
+          "ddt",
+          "camo,fortified",
+          30,
+          7.5,
+          14.5
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4220,6 +7109,22 @@
         "bad"
       ],
       "duracao_s": 26,
+      "grupos_tempo": [
+        [
+          "bad",
+          "",
+          2,
+          0,
+          10
+        ],
+        [
+          "bad",
+          "",
+          1,
+          25,
+          26
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4259,6 +7164,29 @@
         "fortified"
       ],
       "duracao_s": 51,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "",
+          12,
+          0,
+          45
+        ],
+        [
+          "bfb",
+          "",
+          12,
+          1.5,
+          46.5
+        ],
+        [
+          "moab",
+          "fortified",
+          24,
+          6,
+          51
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4302,6 +7230,29 @@
         "zomg"
       ],
       "duracao_s": 15,
+      "grupos_tempo": [
+        [
+          "bfb",
+          "fortified",
+          14,
+          0,
+          5
+        ],
+        [
+          "moab",
+          "fortified",
+          28,
+          5,
+          10
+        ],
+        [
+          "zomg",
+          "fortified",
+          6,
+          10,
+          15
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4343,6 +7294,43 @@
         "lead"
       ],
       "duracao_s": 20,
+      "grupos_tempo": [
+        [
+          "bfb",
+          "",
+          40,
+          0,
+          0.2
+        ],
+        [
+          "bfb",
+          "fortified",
+          20,
+          0.1,
+          0.1
+        ],
+        [
+          "lead",
+          "fortified",
+          75,
+          5,
+          20
+        ],
+        [
+          "lead",
+          "fortified",
+          75,
+          5,
+          20
+        ],
+        [
+          "lead",
+          "fortified",
+          75,
+          5,
+          20
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4377,6 +7365,22 @@
         "zomg"
       ],
       "duracao_s": 40,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "fortified",
+          8,
+          0,
+          40
+        ],
+        [
+          "moab",
+          "",
+          200,
+          0,
+          40
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4405,6 +7409,15 @@
         "bfb"
       ],
       "duracao_s": 30,
+      "grupos_tempo": [
+        [
+          "bfb",
+          "fortified",
+          75,
+          0,
+          30
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4441,6 +7454,134 @@
         "zomg"
       ],
       "duracao_s": 40,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "",
+          6,
+          0,
+          25
+        ],
+        [
+          "zomg",
+          "",
+          5,
+          5,
+          25
+        ],
+        [
+          "bfb",
+          "",
+          12,
+          5,
+          30
+        ],
+        [
+          "bfb",
+          "",
+          10,
+          9.55,
+          30
+        ],
+        [
+          "zomg",
+          "",
+          4,
+          10,
+          25
+        ],
+        [
+          "bfb",
+          "",
+          8,
+          14.1,
+          30
+        ],
+        [
+          "zomg",
+          "",
+          3,
+          15,
+          25
+        ],
+        [
+          "moab",
+          "",
+          18,
+          15,
+          40
+        ],
+        [
+          "bfb",
+          "",
+          6,
+          18.65,
+          30
+        ],
+        [
+          "moab",
+          "",
+          15,
+          19.42,
+          40
+        ],
+        [
+          "zomg",
+          "",
+          2,
+          20,
+          25
+        ],
+        [
+          "bfb",
+          "",
+          4,
+          23.2,
+          30
+        ],
+        [
+          "moab",
+          "",
+          12,
+          23.83,
+          40
+        ],
+        [
+          "zomg",
+          "",
+          1,
+          25,
+          26
+        ],
+        [
+          "bfb",
+          "",
+          2,
+          27.75,
+          30
+        ],
+        [
+          "moab",
+          "",
+          9,
+          28.25,
+          40
+        ],
+        [
+          "moab",
+          "",
+          6,
+          32.66,
+          39.99
+        ],
+        [
+          "moab",
+          "",
+          3,
+          37.08,
+          40
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4480,6 +7621,22 @@
         "ddt"
       ],
       "duracao_s": 27,
+      "grupos_tempo": [
+        [
+          "lead",
+          "camo,regrow,fortified",
+          1,
+          0,
+          1
+        ],
+        [
+          "ddt",
+          "camo",
+          99,
+          6,
+          27
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4510,6 +7667,22 @@
         "bfb"
       ],
       "duracao_s": 14,
+      "grupos_tempo": [
+        [
+          "moab",
+          "",
+          48,
+          0,
+          7
+        ],
+        [
+          "bfb",
+          "",
+          24,
+          5,
+          14
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4556,6 +7729,29 @@
         "bfb"
       ],
       "duracao_s": 28,
+      "grupos_tempo": [
+        [
+          "ddt",
+          "camo,fortified",
+          39,
+          0,
+          18
+        ],
+        [
+          "ceramic",
+          "camo,fortified",
+          200,
+          9,
+          13.5
+        ],
+        [
+          "bfb",
+          "",
+          30,
+          10,
+          28
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4624,6 +7820,71 @@
         "ddt"
       ],
       "duracao_s": 28,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "fortified",
+          7,
+          0,
+          17
+        ],
+        [
+          "lead",
+          "camo,fortified",
+          77,
+          4,
+          5
+        ],
+        [
+          "purple",
+          "camo",
+          77,
+          6,
+          7
+        ],
+        [
+          "ceramic",
+          "camo",
+          77,
+          8,
+          9
+        ],
+        [
+          "zomg",
+          "",
+          7,
+          10,
+          10
+        ],
+        [
+          "ddt",
+          "camo",
+          9,
+          17,
+          17
+        ],
+        [
+          "ddt",
+          "camo",
+          3,
+          21,
+          22
+        ],
+        [
+          "ddt",
+          "camo",
+          3,
+          24,
+          25
+        ],
+        [
+          "ddt",
+          "camo",
+          3,
+          27,
+          28
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4674,6 +7935,99 @@
         "ddt"
       ],
       "duracao_s": 40,
+      "grupos_tempo": [
+        [
+          "moab",
+          "",
+          12,
+          0,
+          0
+        ],
+        [
+          "moab",
+          "fortified",
+          9,
+          4,
+          4
+        ],
+        [
+          "ddt",
+          "camo",
+          27,
+          4,
+          20
+        ],
+        [
+          "moab",
+          "",
+          12,
+          8,
+          8
+        ],
+        [
+          "moab",
+          "fortified",
+          9,
+          12,
+          12
+        ],
+        [
+          "moab",
+          "",
+          12,
+          16,
+          16
+        ],
+        [
+          "ddt",
+          "camo",
+          9,
+          20,
+          20
+        ],
+        [
+          "ddt",
+          "camo,fortified",
+          3,
+          24,
+          24
+        ],
+        [
+          "moab",
+          "",
+          48,
+          24,
+          40
+        ],
+        [
+          "ddt",
+          "camo",
+          6,
+          28,
+          28
+        ],
+        [
+          "ddt",
+          "camo,fortified",
+          3,
+          32,
+          32
+        ],
+        [
+          "ddt",
+          "camo",
+          6,
+          36,
+          36
+        ],
+        [
+          "moab",
+          "fortified",
+          48,
+          40,
+          40
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4703,6 +8057,15 @@
         "zomg"
       ],
       "duracao_s": 39,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "fortified",
+          18,
+          0,
+          39
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4746,6 +8109,64 @@
         "purple"
       ],
       "duracao_s": 41,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "",
+          5,
+          0,
+          1
+        ],
+        [
+          "zomg",
+          "",
+          4,
+          5,
+          5
+        ],
+        [
+          "zomg",
+          "fortified",
+          3,
+          10,
+          11
+        ],
+        [
+          "purple",
+          "camo",
+          100,
+          15,
+          16
+        ],
+        [
+          "zomg",
+          "",
+          5,
+          25,
+          26
+        ],
+        [
+          "zomg",
+          "",
+          4,
+          30,
+          30
+        ],
+        [
+          "zomg",
+          "fortified",
+          3,
+          35,
+          36
+        ],
+        [
+          "purple",
+          "camo",
+          100,
+          40,
+          41
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4804,6 +8225,113 @@
         "zomg"
       ],
       "duracao_s": 43,
+      "grupos_tempo": [
+        [
+          "moab",
+          "fortified",
+          6,
+          0,
+          1
+        ],
+        [
+          "bfb",
+          "fortified",
+          6,
+          0,
+          1
+        ],
+        [
+          "zomg",
+          "fortified",
+          2,
+          0,
+          1
+        ],
+        [
+          "moab",
+          "fortified",
+          6,
+          12,
+          13
+        ],
+        [
+          "bfb",
+          "fortified",
+          6,
+          12,
+          13
+        ],
+        [
+          "zomg",
+          "fortified",
+          2,
+          12,
+          13
+        ],
+        [
+          "moab",
+          "",
+          9,
+          24,
+          25
+        ],
+        [
+          "bfb",
+          "",
+          9,
+          24,
+          25
+        ],
+        [
+          "zomg",
+          "",
+          3,
+          24,
+          25
+        ],
+        [
+          "moab",
+          "",
+          9,
+          36,
+          37
+        ],
+        [
+          "bfb",
+          "",
+          9,
+          36,
+          37
+        ],
+        [
+          "zomg",
+          "",
+          3,
+          36,
+          37
+        ],
+        [
+          "moab",
+          "",
+          9,
+          42,
+          43
+        ],
+        [
+          "bfb",
+          "",
+          9,
+          42,
+          43
+        ],
+        [
+          "zomg",
+          "",
+          3,
+          42,
+          43
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4837,6 +8365,43 @@
         "bfb"
       ],
       "duracao_s": 24.01,
+      "grupos_tempo": [
+        [
+          "bfb",
+          "fortified",
+          12,
+          0,
+          24
+        ],
+        [
+          "bfb",
+          "",
+          10,
+          4.36,
+          24
+        ],
+        [
+          "bfb",
+          "",
+          8,
+          8.74,
+          24
+        ],
+        [
+          "bfb",
+          "",
+          6,
+          13.1,
+          24
+        ],
+        [
+          "bfb",
+          "",
+          4,
+          17.46,
+          24.01
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4877,6 +8442,43 @@
         "ddt"
       ],
       "duracao_s": 24,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "fortified",
+          7,
+          0,
+          24
+        ],
+        [
+          "zomg",
+          "fortified",
+          7,
+          0,
+          24
+        ],
+        [
+          "ddt",
+          "camo,fortified",
+          7,
+          0,
+          24
+        ],
+        [
+          "ddt",
+          "camo,fortified",
+          7,
+          0,
+          24
+        ],
+        [
+          "ddt",
+          "camo,fortified",
+          7,
+          0,
+          24
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4910,6 +8512,22 @@
         "bfb"
       ],
       "duracao_s": 45,
+      "grupos_tempo": [
+        [
+          "moab",
+          "fortified",
+          96,
+          0,
+          45
+        ],
+        [
+          "bfb",
+          "",
+          24,
+          0,
+          45
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4946,6 +8564,29 @@
         "zomg"
       ],
       "duracao_s": 8.1,
+      "grupos_tempo": [
+        [
+          "zomg",
+          "",
+          18,
+          0,
+          0.1
+        ],
+        [
+          "bfb",
+          "",
+          24,
+          2,
+          2.1
+        ],
+        [
+          "moab",
+          "",
+          48,
+          8,
+          8.1
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -4982,6 +8623,50 @@
         "ddt"
       ],
       "duracao_s": 40,
+      "grupos_tempo": [
+        [
+          "ddt",
+          "camo,fortified",
+          33,
+          0,
+          40
+        ],
+        [
+          "ddt",
+          "camo,fortified",
+          27,
+          7,
+          40
+        ],
+        [
+          "ddt",
+          "camo,fortified",
+          21,
+          14,
+          40
+        ],
+        [
+          "ddt",
+          "camo",
+          18,
+          21,
+          40
+        ],
+        [
+          "ddt",
+          "camo",
+          15,
+          28,
+          40
+        ],
+        [
+          "ddt",
+          "camo",
+          12,
+          35,
+          40
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -5014,6 +8699,71 @@
         "fortified"
       ],
       "duracao_s": 45,
+      "grupos_tempo": [
+        [
+          "moab",
+          "",
+          109,
+          0,
+          45
+        ],
+        [
+          "moab",
+          "",
+          18,
+          5,
+          9
+        ],
+        [
+          "moab",
+          "fortified",
+          18,
+          9,
+          13
+        ],
+        [
+          "moab",
+          "",
+          18,
+          13,
+          21
+        ],
+        [
+          "moab",
+          "fortified",
+          18,
+          21,
+          25
+        ],
+        [
+          "moab",
+          "",
+          18,
+          25,
+          29
+        ],
+        [
+          "moab",
+          "fortified",
+          18,
+          29,
+          33
+        ],
+        [
+          "moab",
+          "",
+          18,
+          33,
+          41
+        ],
+        [
+          "moab",
+          "fortified",
+          18,
+          41,
+          45
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     },
@@ -5050,6 +8800,22 @@
         "bad"
       ],
       "duracao_s": 46,
+      "grupos_tempo": [
+        [
+          "bad",
+          "fortified",
+          1,
+          0,
+          1
+        ],
+        [
+          "bad",
+          "",
+          1,
+          45,
+          46
+        ]
+      ],
       "verificar": false,
       "verificar_campos": []
     }
