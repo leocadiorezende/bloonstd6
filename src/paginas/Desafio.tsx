@@ -438,12 +438,35 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
   const acoesAte = e.acoes.filter((a) => a.rodada <= rodada);
   // como cada macaco está NESTA rodada (upgrades comprados até aqui), pra aparência, alcance e buffs da Vila
   const naRodada = e.torres.filter((t) => t.desde <= rodada && (t.ate ?? Infinity) >= rodada).map((t) => (t.paragon ? t : { ...t, cp: ([...acoesAte].reverse().find((a) => a.torre === t.idx && a.cpDepois)?.cpDepois ?? [0, 0, 0]) as Crosspath }));
+  const acoesAgora = e.acoes.filter((a) => a.rodada === rodada);
+  const fmtCp = (cp: number[] | null | undefined) => (cp ? cp.join('-') : '0-0-0');
   const marcadores: Marcador[] = naRodada
     .filter((t) => t.celula)
     .map((t) => {
       const { alcance, buffs } = alcanceEBuffs(t, naRodada, linha?.nivelHeroi ?? 1);
       const nome = nomeTorre(t.tipo, t.id);
+      // ordem de compra nesta rodada (mesmos números da lista "Nesta rodada") e o que muda nele
+      const minhas = acoesAgora.filter((a) => a.torre === t.idx && a.tipo !== 'remover');
+      const ordem = acoesAgora.map((a, k) => (a.torre === t.idx && a.tipo !== 'remover' ? k + 1 : 0)).filter(Boolean);
+      const novo = t.desde === rodada;
+      const ultAntes = [...e.acoes].reverse().find((a) => a.rodada < rodada && a.torre === t.idx && a.cpDepois);
+      const ultAgora = [...minhas].reverse().find((a) => a.cpDepois);
+      const muda = !minhas.length ? undefined
+        : t.tipo === 'heroi' ? 'herói'
+        : minhas.some((a) => a.tipo === 'paragon') ? `Paragon g${t.paragon ?? ''}`
+        : novo ? (ultAgora ? `${fmtCp(ultAgora.cpDepois)}` : 'colocar')
+        : `${fmtCp(ultAntes?.cpDepois)} → ${fmtCp(ultAgora?.cpDepois)}`;
+      const prox = e.acoes.find((a) => a.rodada > rodada && a.torre === t.idx && (a.tipo === 'upgrade' || a.tipo === 'paragon'));
+      const proxima = prox ? `r${prox.rodada}: ${prox.tipo === 'paragon' ? 'Paragon' : fmtCp(prox.cpDepois)}` : undefined;
+      // fila completa das melhorias dele (pra ver tocando no macaco)
+      const fila = t.tipo === 'heroi' ? undefined : e.acoes
+        .filter((a) => a.torre === t.idx && (a.tipo === 'upgrade' || a.tipo === 'paragon'))
+        .map((a) => ({
+          texto: `${a.nomeUpgrade ?? 'Paragon'} → ${a.tipo === 'paragon' ? 'Paragon' : fmtCp(a.cpDepois)} · rodada ${a.rodada} · ${fmtDinheiro(a.preco)}`,
+          estado: (a.rodada < rodada ? 'feito' : a.rodada === rodada ? 'agora' : 'depois') as 'feito' | 'agora' | 'depois',
+        }));
       return {
+        ordem: ordem.length ? ordem : undefined, muda, proxima, novo, fila,
         celula: t.celula!, pct: t.pos ? paraPct(t.pos[0], t.pos[1]) : undefined, macacoId: t.id, tipo: t.tipo === 'heroi' ? 'heroes' : 'towers',
         rotulo: t.tipo === 'heroi' ? `herói nv ${linha?.nivelHeroi ?? 1}` : t.paragon ? `#${t.idx} Paragon g${t.paragon}` : `#${t.idx} ${t.cp.join('-')}`, destaque: e.acoes.some((a) => a.rodada === rodada && a.torre === t.idx),
         cp: t.tipo === 'heroi' || t.paragon ? undefined : t.cp, alcance, nome: `#${t.idx} ${nome}`, chao: tamanhoNoChao(t),
@@ -490,7 +513,7 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
           })} />}
           <div className="painel-madeira mt-3 p-3">
             <div className="texto-jogo mb-1 text-lg">Nesta rodada</div>
-            {acoesDaRodada.length ? acoesDaRodada.map((a, i) => <LinhaAcao key={i} a={a} />) : <p className="texto-jogo-fino text-sm">Nada pra comprar: guarde o dinheiro.</p>}
+            {acoesDaRodada.length ? acoesDaRodada.map((a, i) => <LinhaAcao key={i} a={a} n={i + 1} />) : <p className="texto-jogo-fino text-sm">Nada pra comprar: guarde o dinheiro.</p>}
           </div>
         </div>
       </div>
@@ -581,7 +604,7 @@ function CartaoRodada({ l, aoVazar }: { l: RodadaSim; aoVazar?: () => void }) {
   );
 }
 
-function LinhaAcao({ a, claro = false }: { a: Estrategia['acoes'][number]; claro?: boolean }) {
+function LinhaAcao({ a, claro = false, n }: { a: Estrategia['acoes'][number]; claro?: boolean; n?: number }) {
   const nome = nomeTorre(a.tipo === 'heroi' ? 'heroi' : 'macaco', a.id);
   const texto = a.tipo === 'remover' ? `Remover o obstáculo ${a.posicao}`
     : a.tipo === 'paragon' ? `Comprar o Paragon ${a.nomeUpgrade} (grau ${a.tier}): vira o ${nome} #${a.torre}`
@@ -590,6 +613,7 @@ function LinhaAcao({ a, claro = false }: { a: Estrategia['acoes'][number]; claro
       : `Comprar ${a.nomeUpgrade} no ${nome} #${a.torre} → ${a.cpDepois!.join('-')}`;
   return (
     <div className={`flex items-start gap-2 py-0.5 ${claro ? 'text-sm' : 'texto-jogo-fino text-sm'}`}>
+      {n != null && <span className="mt-0.5 flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full border-2 border-black bg-yellow-300 font-jogo text-xs text-black [text-shadow:none]" title="Mesmo número da bolinha no mapa">{n}</span>}
       {a.tipo === 'remover'
         ? <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-black bg-amber-700 text-sm" aria-hidden>🪓</span>
         : <IconeTorre id={a.id} tipo={a.tipo === 'heroi' ? 'heroes' : 'towers'} categoria={macacoPorId(a.id)?.categoria} tamanho={24} />}

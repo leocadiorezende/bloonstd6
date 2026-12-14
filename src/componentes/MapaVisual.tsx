@@ -22,6 +22,11 @@ export interface Marcador {
   nome?: string;
   info?: string[]; // linhas pra mostrar quando tocar (buffs, mira...)
   chao?: Tamanho; // espaço que ele ocupa no chão (o jogo não deixa outro macaco encostar nisso)
+  ordem?: number[]; // em que ordem mexer nele nesta rodada (1, 2, 3... igual à lista "Nesta rodada")
+  muda?: string; // o que muda nesta rodada (ex.: "2-0-3 → 3-0-3")
+  proxima?: string; // próxima melhoria planejada (ex.: "r42: 3-0-3")
+  novo?: boolean; // colocado nesta rodada: aparece meio transparente até você colocar no jogo
+  fila?: { texto: string; estado: 'feito' | 'agora' | 'depois' }[]; // todas as melhorias dele, na ordem
 }
 
 /** Espaço que um macaco ocupa no chão (coordenadas do jogo), desenhado em cima do mapa. */
@@ -100,6 +105,7 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, aoClicarPo
   const [verChao, setVerChao] = useState(true);
   const [zoom, setZoom] = useState(1);
   const [sel, setSel] = useState<number | null>(null);
+  const [verProximas, setVerProximas] = useState(true);
   const mostrarGrade = gradePadrao && (!controles || gradeLigada);
   const tocavel = controles && !aoClicarPonto && !aoClicar;
   const marcadorSel = sel !== null ? marcadores[sel] : null;
@@ -162,6 +168,7 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, aoClicarPo
       <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
         <button type="button" onClick={() => setGradeLigada((v) => !v)} aria-pressed={!gradeLigada} className="botao-jogo botao-cinza !px-2 !py-0.5 text-xs">{gradeLigada ? '▦ Tirar a grade' : '▦ Pôr a grade'}</button>
         {marcadores.some((m) => m.chao) && <button type="button" onClick={() => setVerChao((v) => !v)} aria-pressed={verChao} className="botao-jogo botao-cinza !px-2 !py-0.5 text-xs" title="O círculo/quadrado é o espaço que o macaco ocupa no chão. A imagem é maior que ele, por isso parece que encostam.">{verChao ? '⭕ Esconder espaço no chão' : '⭕ Ver espaço no chão'}</button>}
+        {marcadores.some((m) => m.proxima) && <button type="button" onClick={() => setVerProximas((v) => !v)} aria-pressed={verProximas} className="botao-jogo botao-cinza !px-2 !py-0.5 text-xs" title="Etiqueta cinza: a próxima melhoria de cada macaco e em que rodada">{verProximas ? '⏭ Esconder próximas' : '⏭ Ver próximas'}</button>}
         <span className="ml-auto flex items-center gap-1" role="group" aria-label="Zoom do mapa">
           <button type="button" className="botao-passo menos" aria-label="Diminuir zoom" disabled={zoom <= 1} onClick={() => setZoom((z) => Math.max(1, z - 0.5))}>−</button>
           <span key={zoom} className="texto-jogo-fino anima-numero w-12 text-center text-sm">🔍 {Math.round(zoom * 100)}%</span>
@@ -295,10 +302,18 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, aoClicarPo
         const chave = mk.cp && (mk.tipo ?? 'towers') === 'towers' ? chaveAparencia(mk.macacoId, mk.cp) : null;
         const tam = (pequena ? 24 : 34) * (controles ? Math.min(zoom, 2) : 1);
         const imagem = chave ? <Aparencia id={mk.macacoId} chave={chave} tamanho={tam * 1.25} /> : <IconeTorre id={mk.macacoId} categoria={m?.categoria} tipo={mk.tipo} tamanho={tam} />;
-        const classe = `absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center ${mk.fantasma ? 'z-10 opacity-60' : 'anima-pop'} ${mk.destaque || sel === i ? 'z-10' : ''}`;
+        const classe = `absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center ${mk.fantasma ? 'z-10 opacity-60' : 'anima-pop'} ${mk.destaque || mk.ordem?.length || sel === i ? 'z-10' : ''}`;
+        const letra = pequena ? 'text-[8px]' : 'text-[10px]';
         const conteudo = <>
-          <div className={`${mk.destaque ? 'anima-brilho rounded-full' : ''} ${sel === i ? 'rounded-full ring-4 ring-yellow-300' : ''} ${mk.erro ? 'anima-tremer rounded-full ring-2 ring-red-500' : ''}`}>{imagem}</div>
-          {mk.rotulo && <span className={`texto-jogo-fino -mt-1 whitespace-nowrap rounded bg-black/50 px-1 ${pequena ? 'text-[8px]' : 'text-[10px]'}`}>{mk.rotulo}</span>}
+          <div className={`relative ${mk.destaque ? 'anima-brilho rounded-full' : ''} ${sel === i ? 'rounded-full ring-4 ring-yellow-300' : ''} ${mk.erro ? 'anima-tremer rounded-full ring-2 ring-red-500' : ''}`}>
+            <div className={mk.novo ? 'opacity-55' : ''}>{imagem}</div>
+            {mk.ordem && mk.ordem.length > 0 && (
+              <span className={`absolute -left-2 -top-2 flex items-center justify-center rounded-full border-2 border-black bg-yellow-300 px-1 font-jogo leading-none text-black shadow ${pequena ? 'h-4 min-w-4 text-[9px]' : 'h-5 min-w-5 text-xs'}`} title="Ordem de compra nesta rodada">{mk.ordem.join('·')}</span>
+            )}
+          </div>
+          {mk.rotulo && <span className={`texto-jogo-fino -mt-1 whitespace-nowrap rounded bg-black/50 px-1 ${letra}`}>{mk.rotulo}</span>}
+          {mk.muda && <span className={`mt-px whitespace-nowrap rounded border border-black bg-yellow-300 px-1 font-black text-black ${letra}`}>{mk.novo ? '🆕 ' : '⬆ '}{mk.muda}</span>}
+          {!mk.muda && mk.proxima && verProximas && <span className={`mt-px whitespace-nowrap rounded bg-white/80 px-1 font-bold text-black/70 ${pequena ? 'text-[7px]' : 'text-[9px]'}`}>⏭ {mk.proxima}</span>}
         </>;
         return tocavel ? (
           <button key={mk.id ?? `${mk.celula}-${mk.macacoId}-${i}`} type="button" onClick={() => setSel(sel === i ? null : i)} aria-label={`Ver alcance: ${mk.nome ?? m?.nome.pt ?? mk.macacoId}`} className={`${classe} cursor-pointer transition-transform hover:scale-110 active:scale-90`} style={{ left: `${lugar[0]}%`, top: `${lugar[1]}%` }}>{conteudo}</button>
@@ -332,9 +347,21 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, aoClicarPo
           <button type="button" className="ml-auto text-xs font-black underline" onClick={() => setSel(null)}>fechar</button>
         </div>
         {marcadorSel.info?.map((l) => <p key={l} className="mt-1 font-semibold">{l}</p>)}
+        {marcadorSel.fila && marcadorSel.fila.length > 0 && (
+          <div className="mt-2">
+            <b>📋 Melhorias dele, na ordem:</b>
+            <ol className="mt-1 space-y-0.5">
+              {marcadorSel.fila.map((f, k) => (
+                <li key={k} className={`rounded px-1.5 py-0.5 font-semibold ${f.estado === 'agora' ? 'bg-yellow-300 font-black text-black' : f.estado === 'feito' ? 'text-black/45' : ''}`}>
+                  {k + 1}º {f.estado === 'feito' ? '✓ ' : f.estado === 'agora' ? '👉 ' : ''}{f.texto}{f.estado === 'feito' ? ' (já tem)' : f.estado === 'agora' ? ' (nesta rodada)' : ''}
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
       </div>
     )}
-    {tocavel && !marcadorSel && marcadores.length > 0 && <p className="mt-1 text-[11px] font-bold text-black/60">Toque num macaco pra ver o alcance e o que ele está ganhando da Vila.</p>}
+    {tocavel && !marcadorSel && marcadores.length > 0 && <p className="mt-1 text-[11px] font-bold text-black/60">{marcadores.some((m) => m.ordem?.length) ? 'Bolinha amarela = ordem de compra nesta rodada. ' : ''}Toque num macaco pra ver o alcance, o que ele ganha da Vila{marcadores.some((m) => m.fila?.length) ? ' e a fila de melhorias dele' : ''}.</p>}
     {temAreas && verAreas && pequena && (
       <div className="anima-subir mt-2 flex flex-wrap gap-x-3 gap-y-0.5 rounded-lg border-2 border-black/40 bg-white/85 px-2 py-1 text-[10px] font-extrabold leading-tight">
         {legenda}

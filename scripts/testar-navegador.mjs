@@ -238,6 +238,19 @@ if (roteiro.includes('desafio')) {
   await passo('rodadas na linha do tempo', () => js(`[...document.querySelectorAll('button')].filter(b=>/^Rodada \\d+ · /.test(b.textContent)).length`));
   await passo('ir pra rodada 40', () => js(`(() => { const b = [...document.querySelectorAll('[aria-label="Rodadas"] button')].find(b => b.textContent === '40'); if (!b) return false; b.click(); return true; })()`));
   await passo('macacos no mapa na rodada 40', () => js(`document.querySelectorAll('.anima-pop.absolute').length`));
+  await passo('próximas melhorias no mapa', () => js(`[...document.querySelectorAll('[aria-label^="Ver alcance"] span')].map(s => s.textContent).filter(t => t.startsWith('⏭')).slice(0, 3)`));
+  // rodada com compra: bolinha da ordem no mapa, mudança e a fila do macaco tocado
+  await passo('ir pra uma rodada com compra', () => js(`(() => { const b = [...document.querySelectorAll('button')].filter(b => /^Rodada \\d+ · /.test(b.textContent))[3]; if (!b) return false; b.click(); return b.textContent.slice(0, 12); })()`));
+  await sleep(500);
+  await passo('bolinhas de ordem no mapa', () => js(`[...document.querySelectorAll('[title="Ordem de compra nesta rodada"]')].map(s => s.textContent)`));
+  await passo('o que muda (no mapa)', () => js(`[...document.querySelectorAll('[aria-label^="Ver alcance"] span')].map(s => s.textContent).filter(t => /^(⬆|🆕)/.test(t))`));
+  await passo('tocar no macaco com bolinha', () => js(`(() => { const b = [...document.querySelectorAll('[aria-label^="Ver alcance"]')].find(b => b.querySelector('[title="Ordem de compra nesta rodada"]')); if (!b) return false; b.click(); return b.getAttribute('aria-label'); })()`));
+  await sleep(400);
+  await passo('fila de melhorias dele', () => js(`[...document.querySelectorAll('.balao-dica li')].map(l => l.textContent).slice(0, 4)`));
+  await js(`document.querySelector('.balao-dica')?.scrollIntoView({ block: 'end' })`);
+  await sleep(500);
+  await foto('9b-ordem-no-mapa.png');
+  await js(`[...document.querySelectorAll('.balao-dica button')].find(b => b.textContent === 'fechar')?.click()`);
   await js(`window.scrollTo(0, [...document.querySelectorAll('h3')].find(h=>h.textContent.includes('º')||h.closest('.painel')&&h.textContent.length<60&&h.parentElement.querySelector('[aria-label="Rodadas"]'))?.getBoundingClientRect().top + window.scrollY - 80 || 0)`);
   await sleep(600);
   await foto('9-desafio-resultado.png');
