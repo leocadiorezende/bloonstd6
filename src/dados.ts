@@ -11,6 +11,8 @@ import modosJson from '../data/modos.json';
 import paragonsJson from '../data/paragons.json';
 import forcaJson from '../data/forca.json';
 import fazendaJson from '../data/fazenda.json';
+import lentidaoJson from '../data/lentidao.json';
+import sheriffJson from '../data/sheriff.json';
 import type { ArquivoForca, Balao, Heroi, Macaco, Mapa, PontoMK, Propriedade, Rodada } from './tipos';
 
 /** Linhas de ataque e buffs de cada montagem e de cada nível de herói (arquivos do jogo, scripts/aplicar-forca.mjs). */
@@ -19,6 +21,28 @@ export const FORCA = forcaJson as unknown as ArquivoForca;
 /** Renda de cada montagem da Fazenda de Bananas (arquivos do jogo, scripts/aplicar-renda.mjs). */
 export interface RendaFazenda { bananas: number; valor: number; bonus: number; fixo: number; banco: { capacidade: number; juros: number } | null; central: number; mercado: number; auto: boolean }
 export const FAZENDA = (fazendaJson as unknown as { montagens: Record<string, RendaFazenda> }).montagens;
+
+/** Um efeito de lentidão/atordoar/congelar/empurrar (data/lentidao.json): texto em português e bônus de força (n = comuns, m = MOABs). */
+export interface ItemLentidao { onde: string; linhas: string[]; ef: { id: string; k: string; n: number; m: number }[]; montagens: string[] }
+export interface ArquivoLentidao {
+  versao_jogo: string; regras: string[];
+  macacos: Record<string, ItemLentidao[]>; herois: Record<string, ItemLentidao[]>;
+  melhores_moab: { id: string; montagem: string; m: number; texto: string }[];
+}
+export const LENTIDAO = lentidaoJson as unknown as ArquivoLentidao;
+
+/** Sheriff: heroína do modo Fronteira (data/sheriff.json). Só nível 1; melhora com equipamentos. */
+export interface Sheriff {
+  versao_jogo: string; id: string; nome: { pt: string; en: string }; resumo: string; alcance: number;
+  pode_estourar: Record<string, boolean>;
+  ataques: { nome: string; recarga_s: number; projeteis: number; dano: number; perfuracao: number; tipo_dano: string; nao_estoura: string[]; extra: string[] }[];
+  habilidade: string;
+  equipamentos: { id: string; grupo: string; nivel: number; nome: { pt: string; en: string }; efeito: { pt: string; en: string } }[];
+  como_ganha: { pt: string; en: string } | null;
+  lentidao: ItemLentidao[];
+  fonte: string;
+}
+export const SHERIFF = sheriffJson as unknown as Sheriff;
 
 /** Paragon de cada macaco (pelo id do macaco): nome, preço por dificuldade e frase do jogo. */
 export interface Paragon { nome: { en: string; pt: string | null }; preco: Record<'easy' | 'medium' | 'hard' | 'impoppable', number>; descricao_jogo: string | null }

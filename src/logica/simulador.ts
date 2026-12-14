@@ -2,8 +2,9 @@
 // É um PLANEJADOR (dinheiro, cobertura e força estimada), não a física do jogo.
 // Tudo que é estimativa está explicado em AVISOS_SIMULADOR (aparece na tela).
 import type { AreasMapa, ArquivoChefes, Balao, Cap, Categoria, Chefe, Dificuldade, EfeitoMK, Heroi, Macaco, Mapa, Rodada, Tamanho, TierChefe } from '../tipos';
-import { FAZENDA, HEROIS, PARAGONS, MACACOS, MK, MK_ULTIMO, MODOS_JOGO, REGRAS_XP, RODADAS, RODADAS_ABR, VELOCIDADE_BALOES, balaoPorId, heroiPorId, macacoPorId, mapaPorId } from '../dados';
+import { FAZENDA, HEROIS, LENTIDAO, PARAGONS, MACACOS, MK, MK_ULTIMO, MODOS_JOGO, REGRAS_XP, RODADAS, RODADAS_ABR, VELOCIDADE_BALOES, balaoPorId, heroiPorId, macacoPorId, mapaPorId } from '../dados';
 import { FORCA_ZERO, LOTE_MAX, PERFURACAO_MAX, PERFURACAO_MAX_MOAB_PISTA, SEM_RECEBER, entradaHeroi, entradaMacaco, entradaParagon, folgaArvore, grauParagon, linhasNoGrau, folgaJanela, juntarBuffs, somarForca, somarLinhas, textoBuff, uptimePocao, type Arvore, type BuffRecebido, type Forca, type Janela, type Recebido } from './forca';
+import { bonusLentidao, chaveLentidao, itensLentidao, resumoLentidao } from './lentidao';
 import { CAPS, capsDe, crosspathValido, exigenciasCompletas, type Crosspath, fmtDinheiro } from './torres';
 import { TAMANHO_PADRAO, X_MAX, X_MIN, Z_MAX, Z_MIN, caminhosAtivos, celulaDe, criarPosicionador, encostam, textoTamanho, type Ocupado, type Onde, type Posicionador, type Quem } from './areas';
 
@@ -155,7 +156,8 @@ export const AVISOS_SIMULADOR = [
   `Força de cada macaco = todos os ataques da montagem (arquivos do jogo 58.2, data/forca.json): ataque principal, ataques extras, explosões, dano contínuo (Bomba Grudenta, ácido, fogo), bônus contra MOAB e Cerâmica, invocações (zumbis do Necromante, sentinelas, feras) e habilidades pela parte do tempo em que ficam ligadas. Crosspath = montagem do caminho principal + a diferença do caminho secundário.`,
   `Cada tiro conta no máximo ${PERFURACAO_MAX} balões comuns. Contra MOAB, o tiro pega até ${LOTE_MAX} quando eles andam juntos (os 4 filhos de um BFB, ou BFBs que saem colados); zumbis pegam até ${PERFURACAO_MAX_MOAB_PISTA}. Ataque de arma alternada (que sai 1 a cada alguns tiros) conta 1 a cada 4.`,
   'Buffs que entram na força (dados-buffs.json do jogo): Vila (velocidade, perfuração dos Primários, Chamado às Armas), poção do Alquimista (pela parte do tempo em que o macaco está com ela: dura alguns segundos ou alguns tiros e ele reveza entre os macacos no alcance), heróis e habilidades de zona. Buff igual não soma.',
-  'Tempo: cada balão tem do segundo em que sai (arquivos do jogo) até chegar no fim da pista na velocidade dele (BFB 0,25× do vermelho, Cerâmica 2,5×). A defesa tem que dar conta de todo pedaço da rodada, e cada balão sozinho tem que ser estourado de cima pra baixo antes de os filhos (mais rápidos) fugirem. Atordoar e deixar lento ainda não contam (a conta fica um pouco pessimista com Ninja, Gelo e Cola).',
+  'Tempo: cada balão tem do segundo em que sai (arquivos do jogo) até chegar no fim da pista na velocidade dele (BFB 0,25× do vermelho, Cerâmica 2,5×). A defesa tem que dar conta de todo pedaço da rodada, e cada balão sozinho tem que ser estourado de cima pra baixo antes de os filhos (mais rápidos) fugirem.',
+  'Lentidão (arquivos do jogo, data/lentidao.json): quem deixa os balões lentos, atordoa, congela ou empurra dá um bônus pequeno na força do time, no máximo +15% nos balões comuns e +15% nos MOABs. Efeito igual (mesmo tipo no jogo) não soma; habilidade vale pela parte do tempo em que fica ligada. Em rodada com BAD ou chefão o bônus nos MOABs não conta (eles ignoram).',
   `Montagem que não está no data/forca.json usa a conta antiga: ataque principal do "muda" e ${PESO_SEM_NUMERO * 100}% do que o macaco rendia por dólar nos upgrades sem número (${UPGRADES_SEM_NUMERO} de ${TOTAL_UPGRADES}). Paragons ainda não entram.`,
   `Quando o desafio não limita, a estratégia usa no máximo ${MAX_COPIAS_PADRAO} do mesmo macaco (pra caber no mapa e ficar simples).`,
   'Herói começa no nível 1 (ou 3 com o Conhecimento "Empowered Heroes") e sobe com o XP de cada rodada (+10/20/30% em mapa Intermediário/Avançado/Expert); os ataques, habilidades e buffs de cada nível vêm dos arquivos do jogo.',
@@ -806,7 +808,32 @@ function forcaDefesa(ctx: Contexto, torres: TorreSim[]): Forca {
     const ft = forcaTorre(ctx, t, torres, doadores);
     f = somarForca(f, k < 1 ? escalarForca(ft, k) : ft);
   }
-  return ctx.calib > 1 ? escalarForca(f, 1 / ctx.calib) : f;
+  if (ctx.calib > 1) f = escalarForca(f, 1 / ctx.calib);
+  return comLentidao(f, bonusLentidao(torres.map((t) => lentidaoDaTorre(ctx, t))));
+}
+/** Itens de lentidão/atordoar da torre na montagem (ou nível) dela. */
+function lentidaoDaTorre(ctx: Contexto, t: TorreSim) {
+  return itensLentidao(t.tipo, t.id, chaveLentidao(t.tipo, t.cp, t.tipo === 'heroi' ? nivelDaTorre(ctx, t) : undefined, !!t.paragon));
+}
+/** "Cola #2 0-0-3", "Etienne #1 (nível 7)": como a torre aparece nos avisos da rodada. */
+function nomeTorre(ctx: Contexto, t: TorreSim) {
+  return `${t.tipo === 'heroi' ? heroiPorId(t.id)?.nome.pt : macacoPorId(t.id)?.nome.pt} #${t.idx}${t.tipo === 'heroi' ? ` (nível ${nivelDaTorre(ctx, t)})` : t.paragon ? ' (Paragon)' : ` ${t.cp.join('-')}`}`;
+}
+/** Balões mais lentos ficam mais tempo no alcance: a força do time sobe um pouco (n = comuns, m = MOABs; até +15%). */
+function comLentidao(f: Forca, b: { n: number; m: number }): Forca {
+  if (b.n <= 0 && b.m <= 0) return f;
+  const kn = 1 + b.n, km = 1 + b.m;
+  return {
+    normal: f.normal * kn, ceramica: f.ceramica * kn, semMoabN: (f.semMoabN ?? 0) * kn, semMoabC: (f.semMoabC ?? 0) * kn,
+    moab: f.moab * km, mk: f.mk?.map((x) => x * km), smk: f.smk?.map((x) => x * km), lm: km,
+  };
+}
+/** BAD e chefões ignoram lentidão e atordoar comuns: nessas rodadas a parte de MOAB fica sem o bônus. */
+const rodadaSemBonusMoab = (r: InfoRodada) => !!r.chefe || r.grupos.some((g) => g.balao.id === 'bad');
+function semBonusMoab(f: Forca): Forca {
+  const k = f.lm ?? 1;
+  if (k <= 1) return f;
+  return { ...f, moab: f.moab / k, mk: f.mk?.map((x) => x / k), smk: f.smk?.map((x) => x / k), lm: 1 };
 }
 const escalarForca = (f: Forca, k: number): Forca => ({
   normal: f.normal * k, ceramica: f.ceramica * k, moab: f.moab * k, mk: f.mk?.map((x) => x * k), smk: f.smk?.map((x) => x * k),
@@ -860,7 +887,8 @@ function fatorPosicao_(ctx: Contexto & { pos: Posicionador }, t: TorreSim & { po
   return f;
 }
 /** Quantas vezes a força dá conta da rodada: o pedaço mais apertado dela (ver janelasDe). */
-function folgaForca(_ctx: Contexto, f: Forca, r: InfoRodada): number {
+function folgaForca(_ctx: Contexto, f0: Forca, r: InfoRodada): number {
+  const f = rodadaSemBonusMoab(r) ? semBonusMoab(f0) : f0;
   let menor = Infinity;
   for (const w of r.janelas) menor = Math.min(menor, folgaJanela(w, f));
   for (const a of r.arvores) menor = Math.min(menor, folgaArvore(a, f));
@@ -1469,7 +1497,7 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
     for (const f of faltas) motivos.push(`${f.grupo.qtd}× ${nomeGrupo(f.grupo)}: falta ${f.falta.join(', ')}`);
     if (info.chefe) {
       // quanto da vida do chefe a defesa tira no tempo que tem (só o dano em MOAB conta)
-      const fc = (forcaDefesa(ctx, torres).moab * info.chefe.tempo) / (info.chefe.vida + info.chefe.lacaiosMoab);
+      const fc = (semBonusMoab(forcaDefesa(ctx, torres)).moab * info.chefe.tempo) / (info.chefe.vida + info.chefe.lacaiosMoab);
       if (fc < FOLGA_FORCA) motivos.push(`${info.chefe.nome}: a defesa tira ${fmtX2(fc)} da vida dele em ${fmtS(info.chefe.tempo)} (precisa de 1× pra derrubar até a rodada ${info.chefe.ate}; o ideal é ${fmtX2(FOLGA_FORCA)})`);
     }
     // rodada com Camo: mostra quem vê (pra conferir no jogo que essa torre está lá e alcança a pista)
@@ -1477,6 +1505,22 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
       const veem = torres.filter((t) => { const c = capsTorre(ctx, t); return (c.proprias.has('camo') && forcaTorre(ctx, t).normal > 0) || c.apoio.has('apoio_camo'); })
         .map((t) => `${t.tipo === 'heroi' ? heroiPorId(t.id)?.nome.pt : macacoPorId(t.id)?.nome.pt} #${t.idx}${t.tipo === 'heroi' ? ` (nível ${nivelDaTorre(ctx, t)})` : t.paragon ? ' (Paragon)' : ` ${t.cp.join('-')}`}`);
       if (veem.length) motivos.push(`👁 Camo nesta rodada: quem vê é ${veem.join(', ')}`);
+    }
+    // quem deixa os balões lentos (ou atordoa, congela, empurra) nesta rodada e quanto isso soma na força
+    const lentas = torres.map((t) => ({ t, its: lentidaoDaTorre(ctx, t) })).filter((x) => resumoLentidao(x.its));
+    const bonus = bonusLentidao(lentas.map((x) => x.its));
+    if (lentas.length && (info.perigosa || folga < alvoDe(info)) && bonus.n + bonus.m > 0) {
+      const semBad = rodadaSemBonusMoab(info);
+      const quem = lentas.slice(0, 4).map(({ t, its }) => `${nomeTorre(ctx, t)} (${resumoLentidao(its)})`);
+      motivos.push(`🐌 Deixa os balões lentos: ${quem.join(', ')}: +${Math.round(bonus.n * 100)}% de força nos comuns${bonus.m > 0 && !semBad ? `, +${Math.round(bonus.m * 100)}% nos MOABs` : ''}${semBad ? ' (BAD e chefões ignoram)' : ''}`);
+    }
+    // rodada de MOAB apertada e ninguém deixa MOAB lento: sugere quem faz isso (entre os macacos liberados)
+    if (info.vidaMoab > info.vidaNormal && folga < alvoDe(info) && !(bonus.m > 0) && !rodadaSemBonusMoab(info)) {
+      const ok = LENTIDAO.melhores_moab.filter((x) => {
+        const c = d.macacos[x.id];
+        return c?.liberado && x.montagem.split('-').every((v, i) => Number(v) <= c.tier_max[i]) && liberados.some((m) => m.id === x.id);
+      }).slice(0, 2);
+      if (ok.length) motivos.push(`💡 MOAB mais lento ajuda nesta rodada: ${ok.map((x) => `${macacoPorId(x.id)?.nome.pt} ${x.montagem} (${x.texto.replace(/^Zona: /, '')})`).join(' ou ')}`);
     }
     if (folga < 1 && parouPor) motivos.push(`o plano está ${parouPor}`);
     if (folga < 1) motivos.push(`a defesa deste plano só dá conta de ${Math.round(folga * 100)}% da vida dos balões antes de eles chegarem no fim: com este plano, balões passam${d.vidas <= 1 ? ' (com 1 vida, perde)' : ''}`);

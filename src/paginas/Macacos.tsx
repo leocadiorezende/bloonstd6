@@ -6,6 +6,7 @@ import { fmtDinheiro } from '../logica/torres';
 import DetalheMacaco from './DetalheMacaco';
 import { GaleriaMacaco } from '../componentes/ImagensUpgrade';
 import DetalheHeroi from './DetalheHeroi';
+import DetalheSheriff from './DetalheSheriff';
 
 const CATEGORIAS: Categoria[] = ['Primary', 'Military', 'Magic', 'Support'];
 // macaco que aparece na bolinha de cada categoria (como os botões de baixo da tela de macacos do jogo)
@@ -43,6 +44,7 @@ export default function Macacos() {
   const [busca, setBusca] = useState('');
   const [aberto, setAberto] = useState<Macaco | null>(null);
   const [heroi, setHeroi] = useState<Heroi | null>(null);
+  const [sheriff, setSheriff] = useState(false);
 
   const q = tirarAcento(busca);
   const lista = useMemo(
@@ -52,6 +54,7 @@ export default function Macacos() {
     [cat, q],
   );
   const herois = useMemo(() => HEROIS.filter((h) => !q || tirarAcento(h.nome.pt + ' ' + h.estilo).includes(q)), [q]);
+  const mostraSheriff = !q || tirarAcento('sheriff xerife fronteira frontier').includes(q);
 
   return (
     <section className="anima-subir">
@@ -133,10 +136,22 @@ export default function Macacos() {
                 canto={<span className="absolute right-1 top-1"><Selo item={h} /></span>}
               />
             ))}
+            {mostraSheriff && (
+              <CardTorre
+                id="sheriff"
+                tipo="heroes"
+                nome="Sheriff"
+                i={herois.length}
+                tamanho={pequena ? 72 : 92}
+                onClick={() => setSheriff(true)}
+                rodape={<span className="line-clamp-2 block px-1 text-center text-[11px] font-bold leading-tight text-white [text-shadow:0_1px_0_#000]">Só no modo Fronteira · melhora com equipamentos</span>}
+              />
+            )}
           </div>
         </div>
       )}
 
+      {sheriff && <DetalheSheriff aoFechar={() => setSheriff(false)} />}
       {aberto && <DetalheMacaco macaco={aberto} aoFechar={() => setAberto(null)} />}
       {heroi && <DetalheHeroi heroi={heroi} aoFechar={() => setHeroi(null)} />}
     </section>

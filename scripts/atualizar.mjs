@@ -13,6 +13,7 @@ const PASSOS = [
   ['aplicar-chefoes.mjs', 'dados-chefoes.json', 'chefões'],
   ['aplicar-forca.mjs', 'dados-buffs/habilidades/invocações/paragons', 'força de cada montagem'],
   ['aplicar-renda.mjs', 'dados-renda-e-zonas.json', 'renda da Fazenda de Bananas'],
+  ['aplicar-lentidao.mjs', 'dados-lentidao.json + dados-sheriff.json', 'lentidão, atordoar e Sheriff'],
 ];
 
 const versao = (() => {

@@ -3,6 +3,8 @@ import { PARAGONS } from '../dados';
 import type { Macaco, Upgrade } from '../tipos';
 import { BotaoIdioma, Cap, COR_CATEGORIA, DIFICULDADES, ImagensCtx, Modal, NOME_CATEGORIA, PrecosPorDificuldade, Selo, arquivo, classeCategoria, mostra, useDificuldade, useTelaPequena } from '../componentes/ui';
 import { Aparencia, GaleriaMacaco, IconeUpgrade, chaveAparencia } from '../componentes/ImagensUpgrade';
+import { PainelLentidao } from '../componentes/Lentidao';
+import { itensLentidao } from '../logica/lentidao';
 import { CAPS, capsDe, crosspathValido, fmtCrosspath, fmtDinheiro, precoTotal, type Crosspath } from '../logica/torres';
 
 const NOMES_CAMINHO = ['Caminho de cima', 'Caminho do meio', 'Caminho de baixo'];
@@ -214,6 +216,9 @@ export default function DetalheMacaco({ macaco: m, aoFechar }: { macaco: Macaco;
           {[...caps.apoio].map((k) => <Cap key={k} id={k} />)}
         </div>
       </div>
+
+      {/* Lentidão, atordoar, congelar e empurrar desta montagem (ou do Paragon) */}
+      <PainelLentidao itens={itensLentidao('macaco', m.id, verParagon ? 'paragon' : cp.join('-'))} titulo={verParagon ? 'do Paragon' : `do ${fmtCrosspath(cp)}`} />
 
       {/* Preço base e números */}
       <div className="mt-3 grid gap-3 md:grid-cols-[auto_1fr]">

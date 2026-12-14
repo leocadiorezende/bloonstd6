@@ -63,6 +63,20 @@ if (roteiro.includes('macacos')) {
   await foto('3-heroi.png');
   await passo('fechar', () => clicarTexto('button[aria-label="Fechar"]', 'X'));
 }
+if (roteiro.includes('sheriff')) {
+  await passo('aba heróis', () => clicarTexto('button', 'Heróis ('));
+  await passo('abrir Sheriff', () => clicarTexto('.card-torre', 'Sheriff'));
+  await passo('equipamentos da Sheriff', () => js(`[...document.querySelectorAll('.fundo-modal li')].filter(e=>/^(Dano|Alcance|Moral) \\d:/.test(e.textContent)).length`));
+  await passo('lentidão da Sheriff', () => js(`[...document.querySelectorAll('.fundo-modal p')].some(e=>e.textContent.includes('Lentidão e atordoar'))`));
+  await foto('sheriff.png');
+  await passo('fechar', () => clicarTexto('button[aria-label="Fechar"]', 'X'));
+  await passo('lista de macacos', () => clicarTexto('button', 'Macacos ('));
+  await passo('abrir Gelo', () => clicarTexto('.card-torre', 'Macaco de Gelo'));
+  for (let k = 0; k < 5; k++) await passo(`gelo meio tier ${k + 1}`, () => js(`(() => { const l = document.querySelectorAll('.fundo-modal .linha-caminho')[1]; const b = l?.querySelectorAll('button')[${k}]; if (!b) return false; b.click(); return true; })()`));
+  await passo('lentidão do Gelo 0-5-0', () => js(`[...document.querySelectorAll('.fundo-modal li')].map(e=>e.textContent).filter(t=>/velocidade/.test(t)).slice(0,3)`));
+  await foto('gelo-050.png');
+  await passo('fechar', () => clicarTexto('button[aria-label="Fechar"]', 'X'));
+}
 if (roteiro.includes('galeria')) {
   await passo('aba macacos', () => clicarTexto('nav button', 'Macacos'));
   await passo('lista de macacos', () => clicarTexto('button', 'Macacos ('));

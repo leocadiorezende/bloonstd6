@@ -2,16 +2,17 @@
 Detalhe de cada decisão antiga: `docs/historico.md` (NÃO leia inteiro; procure com grep o assunto que precisar).
 Regra: este arquivo fica com no máximo ~80 linhas. Ao terminar uma tarefa, troque o "Estado agora" e mande o detalhe pro topo do historico.md.
 
-## Estado agora (14/12/2026)
+## Estado agora (14/12/2026, noite)
 - Tudo publicado (https://leocadiorezende.github.io/bloonstd6/) e no branch `etapa-2-macacos-baloes` (PR #1 aberto pra `main`).
-- Últimas entregas: obstáculos removíveis, posição contando na força, Fazenda de Bananas, botão "vazou nesta rodada", Paragon, Regenerador, dica de poder, `npm run atualizar`, um tier 5 por caminho, "👁 quem vê Camo" na rodada.
-- Esperando o outro assistente: Sheriff (níveis 2-20) e lentidão/atordoar (pedido pronto em `docs/pedido-outro-assistente-sheriff-lentidao.md`).
-- IA: o dono disse que já funciona com a chave dele (14/12).
+- Última entrega: Sheriff (card nos Heróis, só nível 1 + 9 equipamentos, `data/sheriff.json`), lentidão/atordoar nas fichas (`data/lentidao.json`, `src/componentes/Lentidao.tsx`) e no motor (`src/logica/lentidao.ts`: bônus até +15% comuns/+15% MOAB, mesmo id não soma, BAD/chefão sem bônus em MOAB), "🐌 quem deixa lento" e "💡 MOAB mais lento ajuda" na rodada. Aplicador `scripts/aplicar-lentidao.mjs` (no `npm run atualizar`). Detalhe no topo do historico.md.
+- PEDIDO NOVO DO DONO (14/12, noite, ainda não aprovado o plano): "as estratégias do site não estão funcionando, pegue estratégias da comunidade". Hoje só tem 1 guia (`data/estrategias-comunidade.json`, GameSteed Campo CHIMPS). Propor plano e esperar OK.
+- O dono deu OK pra fazer tudo sem perguntar SÓ naquela sessão (14/12 noite). Nas próximas, volta a regra: plano + OK.
 
 ## Ideias pra depois (o dono escolhe)
+- Mais guias da comunidade (pedido acima).
 - Arquivo da partida por mod (BTD6 Mod Helper, numa conta separada e offline): o dono quer fazer depois.
-- Lentidão/atordoar e Sheriff quando chegarem os dados.
 - Bloonarius 5 tiers leva ~50 s pra calcular (o caso mais pesado): dá pra acelerar (Web Worker ou menos variantes).
+- Lentidão: os números do bônus são escolha do site; dá pra ajustar com o botão "vazou" (partidas reais).
 
 ## Regras do jogo que o motor TEM que respeitar (teste em `scripts/testar-motor.ts`)
 - Cobertura: cada grupo de balão precisa de quem estoure (Camo, Chumbo, Roxo, Preto, Branco, Congelado, MOAB); Camo só conta em macaco que vê Camo (ou apoio_camo / tira Camo). Rodada sem isso = vermelha. Sauda vê Camo desde o nível 1; Etienne no 5; Dardo no 0-0-2.
@@ -28,7 +29,8 @@ Regra: este arquivo fica com no máximo ~80 linhas. Ao terminar uma tarefa, troq
 ## Como testar (rodar sempre antes de publicar)
 - Tipos: `npx tsc -p tsconfig.json --noEmit` (se faltar node_modules: `npm ci`).
 - Motor: `npx rolldown scripts/testar-motor.ts --file .wiki-cache/testar-motor.mjs --format esm --platform node && node .wiki-cache/testar-motor.mjs` → nenhum ❌ (hoje 75 ✅).
-- Navegador (servidor e teste no MESMO comando): `(NAO_ABRIR=1 timeout 300 node server/index.js > .wiki-cache/dev.log 2>&1 &) ; sleep 6; CHROME=/inner_container/opt/playwright/chromium-1232/chrome-linux64/chrome ROTEIRO=macacos,mapas,colocar,estrategia,chefe,desafio,vazou,abr,perguntas timeout 280 node scripts/testar-navegador.mjs` → "ERROS/AVISOS NO CONSOLE: nenhum".
+- Se o Chrome "não abriu": apague `.wiki-cache/chrome-perfil`. Não use `pkill -f "node server..."` (mata o próprio comando).
+- Navegador (servidor e teste no MESMO comando): `(NAO_ABRIR=1 timeout 300 node server/index.js > .wiki-cache/dev.log 2>&1 &) ; sleep 6; CHROME=/inner_container/opt/playwright/chromium-1232/chrome-linux64/chrome ROTEIRO=macacos,sheriff,mapas,colocar,estrategia,chefe,desafio,vazou,abr,perguntas timeout 280 node scripts/testar-navegador.mjs` → "ERROS/AVISOS NO CONSOLE: nenhum".
 - Celular: mesmo servidor + `CHROME=... node scripts/testar-celular.mjs` → "erros: nenhum".
 - No link: `URL_SITE=https://leocadiorezende.github.io/bloonstd6/` no testar-navegador.
 - Publicar: `node scripts/publicar.mjs` (build + gh-pages). Não escrever a palavra "port" em comando (o ambiente bloqueia). `npm run dev` direto não funciona aqui.

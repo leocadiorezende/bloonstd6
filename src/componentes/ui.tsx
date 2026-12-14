@@ -39,7 +39,7 @@ export const NOME_CATEGORIA: Record<Categoria, string> = {
   Primary: 'Primário', Military: 'Militar', Magic: 'Mágico', Support: 'Suporte',
 };
 const EMOJI: Record<string, string> = {
-  'dart-monkey': '🎯', 'boomerang-monkey': '🪃', 'bomb-shooter': '💣', 'tack-shooter': '📌', 'ice-monkey': '🧊',
+  sheriff: '🤠', 'dart-monkey': '🎯', 'boomerang-monkey': '🪃', 'bomb-shooter': '💣', 'tack-shooter': '📌', 'ice-monkey': '🧊',
   'glue-gunner': '🧴', desperado: '🤠', 'sniper-monkey': '🔭', 'monkey-sub': '🛥️', 'monkey-buccaneer': '🏴‍☠️',
   'monkey-ace': '✈️', 'heli-pilot': '🚁', 'mortar-monkey': '🧨', 'dartling-gunner': '🔫', 'wizard-monkey': '🧙',
   'super-monkey': '🦸', 'ninja-monkey': '🥷', alchemist: '⚗️', druid: '🌿', mermonkey: '🧜', skywarden: '🏹',

@@ -2,6 +2,8 @@ import { useState } from 'react';
 import type { Heroi } from '../tipos';
 import { BotaoIdioma, Cap, IconeTorre, Modal, PrecosPorDificuldade, Selo, mostra, useDificuldade, useTelaPequena } from '../componentes/ui';
 import { CAPS } from '../logica/torres';
+import { PainelLentidao } from '../componentes/Lentidao';
+import { itensLentidao } from '../logica/lentidao';
 
 export default function DetalheHeroi({ heroi: h, aoFechar }: { heroi: Heroi; aoFechar: () => void }) {
   const { dif } = useDificuldade();
@@ -65,6 +67,8 @@ export default function DetalheHeroi({ heroi: h, aoFechar }: { heroi: Heroi; aoF
           <details className="mt-2 text-sm" open={ingles}><summary className="cursor-pointer font-extrabold">📖 Detalhes do Bloons Wiki (inglês)</summary><p className="mt-1 whitespace-pre-line">{nv.efeito_wiki}</p></details>
         )}
       </div>
+
+      <PainelLentidao itens={itensLentidao('heroi', h.id, `n${nivel}`)} titulo={`no nível ${nivel}`} />
 
       <div className="rolagem mt-4 grid gap-2 md:max-h-[28rem] md:grid-cols-2 md:overflow-y-auto md:pr-2">
         {h.niveis.map((n) => (

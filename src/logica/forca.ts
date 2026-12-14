@@ -12,7 +12,11 @@ export const LOTE_MAX = 4;
  * ataque que só mira MOAB (Bomba Grudenta): não gasta tempo dos outros balões.
  * semMoabN/semMoabC = parte do "normal"/"ceramica" que vem de ataque que não acerta MOAB.
  */
-export interface Forca { normal: number; ceramica: number; moab: number; mk?: number[]; smk?: number[]; semMoabN?: number; semMoabC?: number }
+export interface Forca {
+  normal: number; ceramica: number; moab: number; mk?: number[]; smk?: number[]; semMoabN?: number; semMoabC?: number;
+  /** Quanto a parte de MOAB foi multiplicada pela lentidão do time (1 + bônus): rodada com BAD ou chefão tira isso de volta. */
+  lm?: number;
+}
 export const FORCA_ZERO: Forca = { normal: 0, ceramica: 0, moab: 0, mk: [0, 0, 0, 0], smk: [0, 0, 0, 0], semMoabN: 0, semMoabC: 0 };
 const mkDe = (f: Forca) => f.mk ?? [f.moab, f.moab, f.moab, f.moab];
 export function somarForca(a: Forca, b: Forca): Forca {
