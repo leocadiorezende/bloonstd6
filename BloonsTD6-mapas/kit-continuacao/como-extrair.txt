@@ -157,6 +157,9 @@ PARTE D — RODAR, NESTA ORDEM
      cd /home/claude/r && python3 baloes.py dados-baloes.json
      python3 lentidao.py dados-lentidao.json             (zonas de lentidão, atordoar, congelar, empurrar)
      python3 sheriff.py dados-sheriff.json               (Sheriff: modelo único + equipamentos)
+     python3 comportamentos.py dados-comportamentos.json (números dos outros_comportamentos: Druida, Glaives, Totem do Transe,
+                                                          Ataque Preventivo, Pistoleiro, Templo, Fênix, Guardacéu, Morteiro, aviões e armas do Bucaneiro;
+                                                          pra pedir outro comportamento, acrescentar uma linha na lista ITENS do comportamentos.py)
      Todos copiados pra BloonsTD6-mapas/ do repo.
 
 9) PARTE 6 — dados-chefoes.json (dentro de /home/claude/b)
