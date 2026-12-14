@@ -2,6 +2,10 @@
 
 Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 
+## COMECE AQUI (nova conversa)
+- O outro assistente JÁ RESPONDEU o pedido do CHIMPS (commit 9e6f170: buffs, habilidades, invocações, paragons, renda/zonas, balões, mira, XP, diff dos upgrades e **filtros de MOAB corrigidos no dados-macacos.json**; programas novos em `BloonsTD6-mapas/kit-continuacao/`). Ainda NÃO aplicado no site. Próximo passo: ler os arquivos novos em `BloonsTD6-mapas/`, aplicar (aplicador novo no estilo dos outros, lógica no `scripts/dados-jogo.mjs`) e fazer a força usar efeitos, bônus, todos os ataques, invocações, buffs e habilidades. Prova: o guia GameSteed (`data/estrategias-comunidade.json`, botão "Testar no site") tem que cair das 42 vermelhas pra perto de 0.
+- Situação do motor no fim da sessão: CHIMPS Toras 12 vermelhas; Ravina 1 e ABR 0 (com Dinheiro Dobrado, que virou o padrão do dono).
+
 ## COMECE AQUI (14/12/2026, tarde): plano novo do dono, etapa 1 feita
 - Dono mandou 13 prints do jogo (Regras do Desafio com 765.000/4 macacos/modificadores; Território Contestado; tela de macacos por categoria; árvore de upgrades com Paragon). Combinado em 4 etapas (parar no fim de cada):
   1. ✅ **Visual igual ao jogo** (publicado 14/12).
