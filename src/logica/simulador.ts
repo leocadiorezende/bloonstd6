@@ -1472,6 +1472,12 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
       const fc = (forcaDefesa(ctx, torres).moab * info.chefe.tempo) / (info.chefe.vida + info.chefe.lacaiosMoab);
       if (fc < FOLGA_FORCA) motivos.push(`${info.chefe.nome}: a defesa tira ${fmtX2(fc)} da vida dele em ${fmtS(info.chefe.tempo)} (precisa de 1× pra derrubar até a rodada ${info.chefe.ate}; o ideal é ${fmtX2(FOLGA_FORCA)})`);
     }
+    // rodada com Camo: mostra quem vê (pra conferir no jogo que essa torre está lá e alcança a pista)
+    if (info.grupos.some((g) => g.req.has('camo')) && !faltas.some((f) => f.falta.some((x) => x.startsWith('Camo')))) {
+      const veem = torres.filter((t) => { const c = capsTorre(ctx, t); return (c.proprias.has('camo') && forcaTorre(ctx, t).normal > 0) || c.apoio.has('apoio_camo'); })
+        .map((t) => `${t.tipo === 'heroi' ? heroiPorId(t.id)?.nome.pt : macacoPorId(t.id)?.nome.pt} #${t.idx}${t.tipo === 'heroi' ? ` (nível ${nivelDaTorre(ctx, t)})` : t.paragon ? ' (Paragon)' : ` ${t.cp.join('-')}`}`);
+      if (veem.length) motivos.push(`👁 Camo nesta rodada: quem vê é ${veem.join(', ')}`);
+    }
     if (folga < 1 && parouPor) motivos.push(`o plano está ${parouPor}`);
     if (folga < 1) motivos.push(`a defesa deste plano só dá conta de ${Math.round(folga * 100)}% da vida dos balões antes de eles chegarem no fim: com este plano, balões passam${d.vidas <= 1 ? ' (com 1 vida, perde)' : ''}`);
     let status: Status = faltas.length || folga < 1 ? 'vermelho' : 'verde';

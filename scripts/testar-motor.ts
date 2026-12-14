@@ -255,3 +255,29 @@ function obstaculos(nome: string, d: Desafio) {
   ok(r.avisos.some((a) => a.includes('tier 5 no mesmo caminho')), 'partida em andamento: avisa tier 5 repetido');
   tier5Unico('Partida em andamento (plano a partir da 40)', r.estrategias.map((e) => ({ ...e, torres: e.torres.filter((t) => t.desde > 40) })));
 }
+
+// 15) Camo: rodada com balão Camo e ninguém que vê Camo tem que ser vermelha (conferido sem usar a conta do motor,
+// só com as capacidades/upgrades dos arquivos)
+import { RODADAS as RODADAS_N } from '../src/dados';
+{
+  const temCamo = (id: string, tipo: string, cp: number[], nivel: number) => {
+    if (tipo === 'heroi') { const h = heroiPorId(id)!; return h.capacidades.camo || h.niveis.some((n) => n.nivel <= nivel && n.ganha.some((g) => g === 'camo' || g === 'apoio_camo')); }
+    const m = macacoPorId(id)!;
+    return !!m.capacidades.camo || m.caminhos.some((c, i) => c.upgrades.slice(0, cp[i]).some((u) => u.ganha.includes('camo') || u.ganha.includes('apoio_camo')));
+  };
+  const casos: [string, Desafio][] = [
+    ['Padrão', desafioPadrao()],
+    ['Sem heróis', { ...desafioPadrao(), herois: [], herois_favoritos: [] }],
+    ['CHIMPS Toras', { ...desafioParaModo(desafioPadrao(), 'chimps'), mapa: 'logs' }],
+    ['Teste da especificação', desafioDeTeste()],
+  ];
+  for (const [n, d] of casos) {
+    const r = gerarEstrategias(d, areas(d.mapa));
+    const ruins = r.estrategias.flatMap((e) => e.rodadas.filter((l) => {
+      if (!RODADAS_N.find((x) => x.rodada === l.rodada)?.baloes.some((b) => b.props.includes('camo')) || l.status === 'vermelho') return false;
+      return !e.torres.filter((t) => t.desde <= l.rodada && (t.ate ?? 999) >= l.rodada).some((t) => temCamo(t.id, t.tipo,
+        t.paragon ? [5, 5, 5] : ([...e.acoes].reverse().find((a) => a.torre === t.idx && a.rodada <= l.rodada && a.cpDepois)?.cpDepois ?? [0, 0, 0]), l.nivelHeroi ?? 1));
+    }).map((l) => `${e.nome} r${l.rodada}`));
+    ok(ruins.length === 0, `${n}: toda rodada com Camo tem quem vê Camo (ou fica vermelha)${ruins.length ? ': ' + ruins.slice(0, 6).join(', ') : ''}`);
+  }
+}
