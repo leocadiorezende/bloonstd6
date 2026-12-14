@@ -1,0 +1,36 @@
+{
+  "_sobre": "Estratégias que já venceram no jogo, copiadas de guias da comunidade (com a fonte). 'antes_da_rodada' = quando comprar: o guia diz 'Round 12' = no fim da rodada 12, ou seja, antes da 13. 'n' = qual cópia do macaco (1ª, 2ª...). 'ate' = como o macaco fica depois do passo. O site testa a estratégia exata pra ver onde a conta dele erra.",
+  "estrategias": [
+    {
+      "id": "gamesteed-campo-chimps",
+      "nome": "Campo dos Símios CHIMPS (GameSteed)",
+      "mapa": "monkey-meadow",
+      "modo": "chimps",
+      "fonte": "https://www.gamesteed.org/guide/btd6-monkey-meadow-chimps-guide",
+      "autor": "GameSteed",
+      "versao_jogo": "gravado no patch 37 (julho de 2023); o guia avisa que alguns preços mudaram depois",
+      "resultado_no_jogo": "venceu (medalha preta), sobrando $2.824 antes da rodada 100",
+      "passos": [
+        { "antes_da_rodada": 6, "tipo": "heroi", "id": "quincy", "onde": "grama à direita do laço de cima, colado na pista" },
+        { "antes_da_rodada": 13, "tipo": "macaco", "id": "ninja-monkey", "n": 1, "ate": [1, 0, 0], "onde": "dentro do laço de cima, à esquerda do Quincy" },
+        { "antes_da_rodada": 16, "tipo": "macaco", "id": "ninja-monkey", "n": 1, "ate": [1, 0, 2] },
+        { "antes_da_rodada": 23, "tipo": "macaco", "id": "wizard-monkey", "n": 1, "ate": [0, 2, 1], "onde": "dentro do laço de cima, entre o Ninja e o Quincy" },
+        { "antes_da_rodada": 33, "tipo": "macaco", "id": "wizard-monkey", "n": 1, "ate": [0, 2, 3] },
+        { "antes_da_rodada": 36, "tipo": "macaco", "id": "wizard-monkey", "n": 1, "ate": [0, 2, 4] },
+        { "antes_da_rodada": 40, "tipo": "macaco", "id": "super-monkey", "n": 1, "ate": [1, 1, 0], "onde": "logo abaixo do Quincy, no meio do mapa" },
+        { "antes_da_rodada": 45, "tipo": "macaco", "id": "super-monkey", "n": 1, "ate": [2, 2, 0] },
+        { "antes_da_rodada": 50, "tipo": "macaco", "id": "alchemist", "n": 1, "ate": [4, 0, 2], "mira": "Forte", "onde": "no meio do grupo, todos no alcance dele" },
+        { "antes_da_rodada": 50, "tipo": "macaco", "id": "monkey-village", "n": 1, "ate": [2, 2, 0], "onde": "no meio do grupo, todos no raio" },
+        { "antes_da_rodada": 55, "tipo": "macaco", "id": "super-monkey", "n": 1, "ate": [2, 3, 0] },
+        { "antes_da_rodada": 71, "tipo": "macaco", "id": "wizard-monkey", "n": 1, "ate": [0, 2, 5] },
+        { "antes_da_rodada": 76, "tipo": "macaco", "id": "ninja-monkey", "n": 1, "ate": [1, 0, 4], "mira": "Forte" },
+        { "antes_da_rodada": 80, "tipo": "macaco", "id": "monkey-village", "n": 1, "ate": [2, 3, 0] },
+        { "antes_da_rodada": 92, "tipo": "macaco", "id": "ninja-monkey", "n": 1, "ate": [1, 0, 5] },
+        { "antes_da_rodada": 93, "tipo": "macaco", "id": "heli-pilot", "n": 1, "ate": [3, 0, 2], "mira": "Perseguir", "onde": "grama à esquerda do laço de cima" },
+        { "antes_da_rodada": 97, "tipo": "macaco", "id": "heli-pilot", "n": 1, "ate": [4, 0, 2] },
+        { "antes_da_rodada": 99, "tipo": "macaco", "id": "super-monkey", "n": 2, "ate": [2, 2, 0], "onde": "do lado da Vila, pra pegar os buffs" },
+        { "antes_da_rodada": 100, "tipo": "macaco", "id": "super-monkey", "n": 2, "ate": [2, 3, 0] }
+      ]
+    }
+  ]
+}

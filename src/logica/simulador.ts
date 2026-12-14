@@ -690,6 +690,8 @@ export interface Estrategia {
   gastoTotal: number;
   /** Quantos níveis de upgrade foram comprados no total (pontuação "menos níveis"). */
   niveis: number;
+  /** Estratégia da comunidade: passos que a conta do site não conseguiu pagar na rodada do guia. */
+  atrasos?: string[];
 }
 export interface Resultado {
   estrategias: Estrategia[];
@@ -703,7 +705,10 @@ export interface Resultado {
   soComOQueTem?: Estrategia;
 }
 
-interface Variante { id: string; nome: string; descricao: string; foco: string | null; heroi: string | null; semComprar?: boolean }
+/** Um passo de estratégia da comunidade: antes da rodada X, coloque/suba o macaco até "ate". */
+export interface PassoGuia { antes_da_rodada: number; tipo: 'macaco' | 'heroi'; id: string; n?: number; ate?: number[]; mira?: string; onde?: string }
+export interface EstrategiaComunidade { id: string; nome: string; mapa: string; modo: string; fonte: string; autor: string; versao_jogo: string; resultado_no_jogo: string; passos: PassoGuia[] }
+interface Variante { id: string; nome: string; descricao: string; foco: string | null; heroi: string | null; semComprar?: boolean; passos?: PassoGuia[] }
 
 /** Monta o contexto (preços, MK, modo) a partir do formulário. */
 function contexto(d: Desafio, areas: AreasMapa | null, chefes: ArquivoChefes | null): Contexto | string {
@@ -878,9 +883,11 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
 
   // macaco grátis do Conhecimento Símio (só 1 por partida)
   const gratis = ctx.efeitos.find((e) => e.tipo === 'torre_gratis' && liberados.some((m) => m.id === e.torre)) as { torre: string } | undefined;
-  if (gratis && !cheio() && !andamento) colocar(d.rodada_inicial, macacoPorId(gratis.torre)!, 'Macaco grátis do Conhecimento Símio: não custa nada, então entra logo na primeira rodada.', false, true);
+  if (gratis && !cheio() && !andamento && !v.passos) colocar(d.rodada_inicial, macacoPorId(gratis.torre)!, 'Macaco grátis do Conhecimento Símio: não custa nada, então entra logo na primeira rodada.', false, true);
 
-  let heroiPendente = v.heroi && !v.semComprar && !torres.some((t) => t.tipo === 'heroi') ? heroiPorId(v.heroi) : null;
+  let proximoGuia = 0;
+  const atrasos: string[] = [];
+  let heroiPendente = v.heroi && !v.semComprar && !v.passos && !torres.some((t) => t.tipo === 'heroi') ? heroiPorId(v.heroi) : null;
   // plano de cobertura em andamento: torre-alvo e crosspath-alvo
   let plano: { torre: TorreSim | null; macaco: Macaco; alvo: Crosspath; motivo: string; custo: number } | null = null;
 
@@ -913,6 +920,45 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
       }
     }
 
+    // estratégia da comunidade: faz os passos do guia na ordem, quando o dinheiro deixa (sem reserva), e nada mais
+    if (v.passos) {
+      guard = 999;
+      while (proximoGuia < v.passos.length && v.passos[proximoGuia].antes_da_rodada <= r) {
+        const p = v.passos[proximoGuia];
+        if (p.tipo === 'heroi') {
+          const h = heroiPorId(p.id);
+          const preco = h ? precoHeroi(ctx, h) : 0;
+          if (!h || preco > dinheiro) break;
+          const pos = posicaoPara(h);
+          const t: TorreSim = { idx: torres.length + 1, tipo: 'heroi', id: h.id, cp: [0, 0, 0], celula: pos.celula, pos: pos.pos, posicao: pos.texto, desde: r, xp: xpDoNivel(h, nivelHeroi(ctx)), mira: p.mira };
+          torres.push(t);
+          acoes.push({ rodada: r, tipo: 'heroi', torre: t.idx, id: h.id, cpDepois: null, preco, posicao: pos.texto, celula: pos.celula, pos: pos.pos, dinheiroAntes: dinheiro, dinheiroDepois: dinheiro - preco, motivo: `Passo do guia${p.onde ? `: ${p.onde}` : ''}.`, semFolga: false });
+          dinheiro -= preco; gastoTotal += preco;
+        } else {
+          const m = macacoPorId(p.id);
+          if (!m) { proximoGuia++; continue; }
+          const copias = torres.filter((t) => t.tipo === 'macaco' && t.id === p.id);
+          let t = copias[(p.n ?? 1) - 1];
+          if (!t) {
+            if (precoColocar(m) > dinheiro) break;
+            t = colocar(r, m, `Passo do guia${p.onde ? `: ${p.onde}` : ''}.`, false);
+            if (p.mira) t.mira = p.mira;
+          }
+          const alvo = (p.ate ?? [0, 0, 0]) as Crosspath;
+          let faltou = false;
+          for (const i of [0, 1, 2].sort((a, b) => alvo[a] - alvo[b])) {
+            while (t.cp[i] < alvo[i]) {
+              if (precoSubir(t, i) > dinheiro) { faltou = true; break; }
+              subir(r, t, i, `Passo do guia: ${t.cp.join('-')} → ${alvo.join('-')}.`, false);
+            }
+            if (faltou) break;
+          }
+          if (faltou) break;
+        }
+        if (r > p.antes_da_rodada) atrasos.push(`${p.tipo === 'heroi' ? heroiPorId(p.id)?.nome.pt : `${macacoPorId(p.id)?.nome.pt} ${(p.ate ?? []).join('-')}`}: o guia compra antes da rodada ${p.antes_da_rodada}; pela conta do site o dinheiro só deu na ${r}`);
+        proximoGuia++;
+      }
+    }
     if (v.semComprar) guard = 999; // "só com o que já tenho": não compra nada
     // 2) cobertura: detectar/estourar tudo desta rodada e da próxima
     while (guard++ < 40) {
@@ -1011,6 +1057,7 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
     id: v.id, nome: v.nome, descricao: v.descricao, acoes, rodadas: linhas, torres,
     vermelhas, amarelas, tiposDiferentes: new Set(torres.map((t) => t.id)).size, gastoTotal,
     niveis: acoes.filter((a) => a.tipo === 'upgrade').length,
+    atrasos: atrasos.length ? atrasos : undefined,
   };
 }
 
@@ -1172,6 +1219,30 @@ function sugerirMira(t: TorreSim): string | undefined {
   const moab = comprados.some((u) => /moab|zomg|bfb|forte|strong/i.test(`${u.efeito ?? ''} ${u.descricao_jogo ?? ''} ${u.nome.pt}`));
   if (t.id === 'sniper-monkey') return moab ? 'Forte (o dano grande dele é pra MOAB)' : 'Primeiro';
   return moab ? 'Forte (os upgrades dele são bons contra MOAB e Cerâmica)' : 'Primeiro (pega quem está perto de sair)';
+}
+
+/** Força estimada de uma montagem (pra diagnóstico): estouros/s e dano/s em MOAB, sem buff. */
+export function forcaDeMontagem(id: string, cp: Crosspath, d: Desafio = desafioPadrao()): Forca {
+  const m = macacoPorId(id);
+  const ctx = contexto(d, null, null);
+  return m && typeof ctx !== 'string' ? forcaMacaco(ctx, m, cp) : { normal: 0, moab: 0 };
+}
+
+/** Segue uma estratégia da comunidade (que já venceu no jogo) e mostra o que a conta do site acha dela. */
+export function testarEstrategiaComunidade(est: EstrategiaComunidade, areas: AreasMapa | null): { d: Desafio; r: Resultado } {
+  const d = { ...desafioParaModo({ ...desafioPadrao(), mapa: est.mapa }, est.modo), herois: [] as string[] };
+  const ctx = contexto(d, areas, null);
+  const base: Resultado = { estrategias: [], xpConta: 0, testadas: 1, avisos: [], mkAtivos: [], mkNoCalculo: [] };
+  if (typeof ctx === 'string') return { d, r: { ...base, erro: ctx } };
+  const e = simular(ctx, { id: est.id, nome: est.nome, descricao: `Guia de ${est.autor}. No jogo: ${est.resultado_no_jogo}.`, foco: null, heroi: null, passos: est.passos }, infoRodadas(ctx));
+  for (const t of e.torres) t.mira ??= sugerirMira(t);
+  const vermelhas = e.rodadas.filter((x) => x.status === 'vermelho').map((x) => x.rodada);
+  const avisos = [
+    `Esta estratégia VENCEU no jogo (${est.autor}, ${est.versao_jogo}). Cada rodada vermelha aqui é um lugar onde a conta do site está pessimista demais: ${vermelhas.length ? `rodadas ${vermelhas.join(', ')}` : 'nenhuma, a conta concorda com o jogo'}.`,
+    ...(e.atrasos ?? []).map((a) => `💰 ${a}.`),
+    `Fonte: ${est.fonte}`,
+  ];
+  return { d, r: { ...base, estrategias: [e], avisos } };
 }
 
 /* ======================= Gerar e ordenar ======================= */

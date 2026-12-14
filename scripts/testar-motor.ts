@@ -155,3 +155,15 @@ import { aplicarLeitura } from '../src/logica/lerPrint';
   ok(d.modificadores.monkey_knowledge === 'nenhum' && d.modificadores.todos_camo === true && d.modificadores.custo_remover_pct === null && d.modificadores.vida_moab_pct === 2000, 'print: regras e modificadores');
   console.log('   o dono vê:', mudou.slice(0, 6).join(' · '));
 }
+
+// 10) Estratégia da comunidade que VENCEU no jogo: onde a conta do site discorda
+import comunidade from '../data/estrategias-comunidade.json';
+import { testarEstrategiaComunidade, type EstrategiaComunidade } from '../src/logica/simulador';
+for (const est of (comunidade as unknown as { estrategias: EstrategiaComunidade[] }).estrategias) {
+  const { r } = testarEstrategiaComunidade(est, areas(est.mapa));
+  const e = r.estrategias[0];
+  if (!e) { console.log(`❌ ${est.nome}: ${r.erro}`); continue; }
+  console.log(`• ${est.nome}: ${e.vermelhas} vermelhas, ${e.amarelas} amarelas · ${e.torres.length} torres · gasta $${e.gastoTotal}`);
+  for (const l of e.rodadas.filter((x) => x.status === 'vermelho')) console.log(`   ${l.rodada}: força ${l.forca.toFixed(2)} · ${l.motivos[0]?.slice(0, 110)}`);
+  for (const a of (e.atrasos ?? []).slice(0, 8)) console.log('   💰 ' + a);
+}

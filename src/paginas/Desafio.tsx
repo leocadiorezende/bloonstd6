@@ -1,10 +1,11 @@
 // Tela DESAFIO DO DIA: formulário, estratégias geradas e simulador rodada a rodada.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { MK, MK_ULTIMO, MK_VERSAO, heroiPorId, macacoPorId, mapaPorId } from '../dados';
-import { Botao, IconeTorre, Titulo, useDificuldade } from '../componentes/ui';
+import { Botao, IconeTorre, useTelaPequena, Titulo, useDificuldade } from '../componentes/ui';
 import MapaVisual, { type Marcador } from '../componentes/MapaVisual';
 import PassoAPasso from '../componentes/PassoAPasso';
 import LerPrint from '../componentes/LerPrint';
+import comunidadeJson from '../../data/estrategias-comunidade.json';
 import { Caixa, EscolherTipo, MacacosDisponiveis, Modificadores, PartidaEmAndamento, PontuacaoDesafio, QuadrosPartida, Regras, tipoDo } from '../componentes/RegrasDesafio';
 import { carregarAreas } from '../logica/carregarAreas';
 import { carregarChefoes, useChefoes } from '../logica/carregarChefoes';
@@ -12,7 +13,7 @@ import { GradeChefoes } from '../componentes/Chefoes';
 import { paraPct } from '../logica/areas';
 import { fmtDinheiro, type Crosspath } from '../logica/torres';
 import {
-  AVISOS_SIMULADOR, alcanceEBuffs, desafioDeTeste, desafioPadrao, fimDoEventoChefe, fmtPontuacao, gerarEstrategias, modoPorId, pontosMKAtivos, valorPontuacao, NOME_PONTUACAO,
+  AVISOS_SIMULADOR, alcanceEBuffs, testarEstrategiaComunidade, type EstrategiaComunidade, desafioDeTeste, desafioPadrao, fimDoEventoChefe, fmtPontuacao, gerarEstrategias, modoPorId, pontosMKAtivos, valorPontuacao, NOME_PONTUACAO,
   type Desafio as TDesafio, type Estrategia, type OpcaoMK, type Resultado, type RodadaSim, type Status,
 } from '../logica/simulador';
 
@@ -33,6 +34,11 @@ function carregar(): TDesafio {
 const COR_STATUS: Record<Status, string> = { verde: '#3fbf3f', amarelo: '#f4c430', vermelho: '#e2463a' };
 const NOME_STATUS: Record<Status, string> = { verde: 'Com folga', amarelo: 'Pouca folga', vermelho: 'Plano fraco: balão passa' };
 const nomeTorre = (tipo: string, id: string) => (tipo === 'heroi' ? heroiPorId(id)?.nome.pt : macacoPorId(id)?.nome.pt) || id;
+const NOMES_AMEACA: Record<string, string> = {
+  camo: 'Camo', fortified: 'Fortificado', regrow: 'Regenerador', lead: 'Chumbo', black: 'Preto', white: 'Branco', purple: 'Roxo', zebra: 'Zebra', rainbow: 'Arco-íris',
+  ceramic: 'Cerâmica', super_ceramic: 'Supercerâmica', moab: 'MOAB', bfb: 'BFB', zomg: 'ZOMG', ddt: 'DDT', bad: 'BAD', frozen: 'Congelado',
+};
+const nomeAmeaca = (a: string) => NOMES_AMEACA[a] ?? a.replace(/^chefe_(\d+)$/, 'Chefão tier $1');
 const NOME_ARVORE: Record<string, string> = { Primary: 'Primário', Military: 'Militar', Magic: 'Mágico', Support: 'Suporte', Heroes: 'Heróis', Powers: 'Poderes' };
 
 function Secao({ titulo, children, extra }: { titulo: string; children: ReactNode; extra?: ReactNode }) {
@@ -59,7 +65,7 @@ const estiloEntrada = 'min-w-0 rounded-lg border-2 border-black bg-white px-2 py
 export default function Desafio() {
   const [d, setD] = useState<TDesafio>(carregar);
   // o resultado guarda o formulário usado: se você mexer depois, o plano mostrado não muda sozinho
-  const [resultado, setResultado] = useState<{ r: Resultado; d: TDesafio } | null>(null);
+  const [resultado, setResultado] = useState<{ r: Resultado; d: TDesafio; guia?: boolean } | null>(null);
   const [calculando, setCalculando] = useState(false);
   const { setDif } = useDificuldade();
   const fimDoFormulario = useRef<HTMLDivElement>(null);
@@ -119,12 +125,48 @@ export default function Desafio() {
         </button>
       </div>
 
+      <EstrategiasComunidade aoTestar={(d2, r) => { setResultado({ r, d: d2, guia: true }); }} />
+
       <div ref={fimDoFormulario} className="scroll-mt-4" />
-      {resultado && JSON.stringify(resultado.d) !== JSON.stringify(d) && (
+      {resultado && !resultado.guia && JSON.stringify(resultado.d) !== JSON.stringify(d) && (
         <p className="painel mb-3 p-3 text-center font-extrabold text-amber-800">⚠ Você mudou o formulário depois de gerar. O plano abaixo é do formulário antigo: aperte <b>Gerar estratégias</b> de novo.</p>
       )}
       {resultado && <Resultados r={resultado.r} d={resultado.d} />}
     </div>
+  );
+}
+
+/* ---------- Estratégias que já venceram no jogo (guias da comunidade) ---------- */
+const COMUNIDADE = (comunidadeJson as unknown as { estrategias: EstrategiaComunidade[] }).estrategias;
+function EstrategiasComunidade({ aoTestar }: { aoTestar: (d: TDesafio, r: Resultado) => void }) {
+  const [testando, setTestando] = useState<string | null>(null);
+  const testar = (est: EstrategiaComunidade) => {
+    setTestando(est.id);
+    carregarAreas(est.mapa).then((areas) => setTimeout(() => { const { d, r } = testarEstrategiaComunidade(est, areas); aoTestar(d, r); setTestando(null); }, 30));
+  };
+  return (
+    <section className="painel anima-pop my-4 p-3 sm:p-4">
+      <h3 className="texto-jogo text-xl sm:text-2xl">📚 Estratégias que já venceram no jogo</h3>
+      <p className="mt-1 text-sm font-semibold">Guias da comunidade, passo a passo. "Testar no site" segue o guia exatamente e mostra o que a conta do site acha. Como elas venceram no jogo, cada rodada vermelha mostra onde a conta do site ainda erra.</p>
+      <div className="mt-2 grid gap-2 md:grid-cols-2">
+        {COMUNIDADE.map((est) => (
+          <div key={est.id} className="painel-madeira p-2.5">
+            <div className="texto-jogo-fino text-base">{est.nome}</div>
+            <p className="text-xs font-semibold">Por {est.autor} · {est.resultado_no_jogo} · {est.passos.length} passos</p>
+            <div className="mt-1 flex flex-wrap gap-1">
+              {[...new Map(est.passos.map((p) => [`${p.id}-${p.n ?? 1}`, p])).values()].map((p) => {
+                const ultimo = [...est.passos].reverse().find((x) => x.id === p.id && (x.n ?? 1) === (p.n ?? 1));
+                return <span key={`${p.id}-${p.n ?? 1}`} className="flex items-center gap-0.5 rounded-full bg-black/25 py-0.5 pl-0.5 pr-1.5 text-[11px] font-black"><IconeTorre id={p.id} tipo={p.tipo === 'heroi' ? 'heroes' : 'towers'} tamanho={20} />{ultimo?.ate ? ultimo.ate.join('-') : 'herói'}</span>;
+              })}
+            </div>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <Botao cor="botao-verde" className="!py-1 text-sm" onClick={() => testar(est)}>{testando === est.id ? <><span className="anima-girar">🎯</span> Testando...</> : '🧪 Testar no site'}</Botao>
+              <a href={est.fonte} target="_blank" rel="noreferrer" className="text-xs font-black underline">Ver o guia</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -308,6 +350,7 @@ function Pilula({ cor, children }: { cor: string; children: ReactNode }) {
 
 function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
   const [rodada, setRodada] = useState(d.rodada_inicial);
+  const pequena = useTelaPequena();
   const mapa = mapaPorId(d.mapa)!;
   const linha = e.rodadas.find((x) => x.rodada === rodada);
   const acoesAte = e.acoes.filter((a) => a.rodada <= rodada);
@@ -383,6 +426,22 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
       </div>
 
       <h4 className="texto-jogo mt-5 mb-2 text-2xl">🛡 Cobertura rodada a rodada</h4>
+      {pequena ? (
+        <div className="rolagem max-h-[520px] space-y-1.5 overflow-y-auto pr-1">
+          {e.rodadas.map((x) => (
+            <button key={x.rodada} type="button" onClick={() => setRodada(x.rodada)} className="block w-full rounded-xl border-2 border-black/40 p-2 text-left text-xs text-[#1d2433]" style={{ background: x.status === 'verde' ? '#f3fbef' : x.status === 'amarelo' ? '#fff8d6' : '#ffe3df', boxShadow: `inset 6px 0 0 ${COR_STATUS[x.status]}` }}>
+              <span className="flex flex-wrap items-center gap-1.5 pl-1.5">
+                <b className="text-sm">Rodada {x.rodada}{x.perigosa ? ' ⚠' : ''}</b>
+                <span className="rounded-full border border-black/50 px-1.5 py-px text-[10px] font-black text-black" style={{ background: COR_STATUS[x.status] }}>{NOME_STATUS[x.status]}</span>
+                <span className="ml-auto font-black">💪 {fmtX(x.forca)}</span>
+              </span>
+              <span className="mt-0.5 block pl-1.5 font-bold">💰 {fmtDinheiro(x.dinheiroInicio)} · gasta {x.gasto ? fmtDinheiro(x.gasto) : '—'} · ganha +{fmtDinheiro(x.renda)}</span>
+              {x.ameacas.length > 0 && <span className="block pl-1.5 font-semibold">🎈 {x.ameacas.map(nomeAmeaca).join(', ')}</span>}
+              {x.motivos.length > 0 && <span className="mt-0.5 block pl-1.5 font-semibold">{x.motivos.join('; ')}</span>}
+            </button>
+          ))}
+        </div>
+      ) : (
       <div className="rolagem max-h-[420px] overflow-auto rounded-xl border-2 border-black/40 bg-white">
         <table className="w-full min-w-[620px] text-left text-xs text-[#1d2433]">
           <thead className="sticky top-0 z-[1] bg-[#1f3f73] text-white">
@@ -396,13 +455,14 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
                 <td className="p-1">{x.gasto ? fmtDinheiro(x.gasto) : '—'}</td>
                 <td className="p-1">+{fmtDinheiro(x.renda)}</td>
                 <td className="p-1">{fmtX(x.forca)}</td>
-                <td className="p-1">{x.ameacas.join(', ') || '—'}</td>
+                <td className="p-1">{x.ameacas.map(nomeAmeaca).join(', ') || '—'}</td>
                 <td className="p-1"><span className="mr-1 inline-block rounded-full border border-black/50 px-1.5 py-px text-[10px] font-black text-black" style={{ background: COR_STATUS[x.status] }}>{NOME_STATUS[x.status]}</span><span className="font-semibold">{x.motivos.join('; ')}</span></td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+      )}
     </div>
   );
 }
