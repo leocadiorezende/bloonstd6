@@ -30,7 +30,7 @@ function carregar(): TDesafio {
 }
 
 const COR_STATUS: Record<Status, string> = { verde: '#3fbf3f', amarelo: '#f4c430', vermelho: '#e2463a' };
-const NOME_STATUS: Record<Status, string> = { verde: 'Com folga', amarelo: 'Pouca folga', vermelho: 'Sem cobertura' };
+const NOME_STATUS: Record<Status, string> = { verde: 'Com folga', amarelo: 'Pouca folga', vermelho: 'Plano fraco: balão passa' };
 const nomeTorre = (tipo: string, id: string) => (tipo === 'heroi' ? heroiPorId(id)?.nome.pt : macacoPorId(id)?.nome.pt) || id;
 const NOME_ARVORE: Record<string, string> = { Primary: 'Primário', Military: 'Militar', Magic: 'Mágico', Support: 'Suporte', Heroes: 'Heróis', Powers: 'Poderes' };
 
@@ -250,7 +250,7 @@ export function Resultados({ r, d }: { r: Resultado; d: TDesafio }) {
             <div className="mt-2 flex flex-wrap gap-1 text-xs font-black">
               <Pilula cor={COR_STATUS.verde}>{x.rodadas.length - x.vermelhas - x.amarelas} ✓</Pilula>
               <Pilula cor={COR_STATUS.amarelo}>{x.amarelas} pouca folga</Pilula>
-              <Pilula cor={COR_STATUS.vermelho}>{x.vermelhas} sem cobertura</Pilula>
+              <Pilula cor={COR_STATUS.vermelho}>{x.vermelhas} plano fraco</Pilula>
             </div>
             <div className="mt-1 text-xs font-bold">{x.tiposDiferentes} tipos de macaco · {x.torres.length} no mapa · {x.acoes.length} ações · gasta {fmtDinheiro(x.gastoTotal)} · {x.niveis} níveis</div>
             <Placar e={x} d={d} />
@@ -387,7 +387,7 @@ function CartaoRodada({ l }: { l: RodadaSim }) {
         <span>🏦 Sobra: {fmtDinheiro(l.dinheiroFim)}</span>
         <span>➕ Ganha: {fmtDinheiro(l.renda)}</span>
         <span title="Força estimada ÷ vida da rodada">💪 Força: {fmtX(l.forca)}</span>
-        <span title="Vida total dos balões normais / dos MOABs">🎈 Vida: {Math.round(l.vidaNormal).toLocaleString('pt-BR')}{l.vidaMoab ? ` + ${Math.round(l.vidaMoab).toLocaleString('pt-BR')} MOAB` : ''}</span>
+        <span title="Quanto de dano todos os balões desta rodada aguentam juntos (com os filhos). NÃO é a sua vida.">🎈 Vida dos balões: {Math.round(l.vidaNormal).toLocaleString('pt-BR')}{l.vidaMoab ? ` + ${Math.round(l.vidaMoab).toLocaleString('pt-BR')} MOAB` : ''}</span>
       </div>
       {l.ameacas.length > 0 && <p className="mt-1 text-xs font-bold">Ameaças: {l.ameacas.join(', ')}</p>}
       {l.motivos.map((m) => <p key={m} className="mt-1 text-sm font-extrabold">• {m}</p>)}
@@ -443,7 +443,7 @@ function GraficoDinheiro({ rodadas, atual, aoEscolher }: { rodadas: RodadaSim[];
         <polyline points={linhaSobra} fill="none" stroke="#0284c7" strokeWidth={1.5} strokeDasharray="4 3" />
         {iAtual >= 0 && <line x1={x(iAtual)} x2={x(iAtual)} y1={0} y2={A} stroke="#000" strokeWidth={1.5} />}
       </svg>
-      <p className="text-[11px] font-bold text-black/60">Faixa colorida embaixo: rodadas com pouca folga (amarelo) ou sem cobertura (vermelho). Clique no gráfico pra ir pra rodada.</p>
+      <p className="text-[11px] font-bold text-black/60">Faixa colorida embaixo: rodadas com pouca folga (amarelo) ou com o plano fraco, balão passa (vermelho). Clique no gráfico pra ir pra rodada.</p>
     </div>
   );
 }

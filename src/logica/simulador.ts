@@ -819,7 +819,7 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
       const fc = (forcaDefesa(ctx, torres).moab * info.chefe.tempo) / (info.chefe.vida + info.chefe.lacaiosMoab);
       if (fc < FOLGA_FORCA) motivos.push(`${info.chefe.nome}: a defesa tira ${fmtX2(fc)} da vida dele em ${fmtS(info.chefe.tempo)} (precisa de 1× pra derrubar até a rodada ${info.chefe.ate}; o ideal é ${fmtX2(FOLGA_FORCA)})`);
     }
-    if (folga < 1) motivos.push(`Força estimada abaixo da vida da rodada (${fmtX(folga)})`);
+    if (folga < 1) motivos.push(`a defesa deste plano só dá conta de ${Math.round(folga * 100)}% da vida dos balões antes de eles chegarem no fim: com este plano, balões passam${d.vidas <= 1 ? ' (com 1 vida, perde)' : ''}`);
     let status: Status = faltas.length || folga < 1 ? 'vermelho' : 'verde';
     if (status === 'verde' && folga < alvoForca) { status = 'amarelo'; motivos.push(`Pouca folga de força (${fmtX(folga)}, o ideal é ${fmtX2(alvoForca)})`); }
     if (status === 'verde' && gastouSemFolga) { status = 'amarelo'; motivos.push('Teve que gastar quase todo o dinheiro (menos de 15% de reserva)'); }

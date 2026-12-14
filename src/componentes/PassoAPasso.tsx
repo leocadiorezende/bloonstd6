@@ -87,7 +87,10 @@ function CartaoFase({ f, irPara }: { f: Fase; irPara: (r: number) => void }) {
       {f.dica && <p className="mt-2 rounded-lg bg-white/85 px-2 py-1 text-sm font-extrabold">💡 {f.dica}</p>}
       {(f.vermelhas.length > 0 || f.amarelas.length > 0) && (
         <div className="mt-2 rounded-lg bg-white/85 px-2 py-1 text-sm font-bold">
-          {f.vermelhas.length > 0 && <p className="text-red-700">⛔ Sem cobertura: {f.vermelhas.map((r) => `rodada ${r.rodada} (${r.motivos[0] ?? ''})`).join(' · ')}</p>}
+          {f.vermelhas.length > 0 && <>
+            <p className="text-red-700">⛔ Plano fraco (balão passa): {f.vermelhas.map((r) => `rodada ${r.rodada} (${r.motivos[0] ?? ''})`).join(' · ')}</p>
+            <p className="text-xs text-black/60">Isso é sobre o plano que o site montou, não quer dizer que o desafio é impossível. A conta ainda não usa habilidades, os buffs da Vila e de outros macacos, o herói subindo de nível nem o Paragon, que é como os bons jogadores passam dessas rodadas.</p>
+          </>}
           {f.amarelas.length > 0 && <p className="text-amber-800">⚠ Pouca folga: rodadas {f.amarelas.map((r) => r.rodada).join(', ')}</p>}
         </div>
       )}
