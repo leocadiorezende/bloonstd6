@@ -105,6 +105,8 @@ export interface Recebido { vel: number; perf: number; perfx: number; dano: numb
 export const SEM_RECEBER: Recebido = { vel: 1, perf: 0, perfx: 1, dano: 0, danox: 1, zumbi: 0 };
 
 export const PERFURACAO_MAX = 6; // um tiro raramente pega mais que isso de uma vez
+/** Zona de dano na pista toda (trepadeiras do Espírito da Floresta): cada tique pega vários balões da fila. */
+export const PERFURACAO_ZONA = 20;
 /** Zumbis andam pela pista na contramão e trombam em vários MOABs da fila: contam até 3 MOABs por zumbi. */
 export const PERFURACAO_MAX_MOAB_PISTA = 3;
 /** Dano contínuo num balão comum: no máximo 10 (o que um balão comum e os filhos aguentam de uma vez, na conta). */
@@ -177,8 +179,9 @@ export function somarLinhas(linhas: LinhaForca[], rec: Recebido = SEM_RECEBER, m
       continue;
     }
     const d = l.d > 0 ? (l.d + rec.dano + (l.z ? rec.zumbi : 0)) * rec.danox : 0;
-    const pBase = l.p >= 999 ? PERFURACAO_MAX : (l.p + (l.d > 0 ? rec.perf + mods.perf : 0)) * rec.perfx;
-    const p = Math.max(1, Math.min(PERFURACAO_MAX, pBase));
+    const pMax = l.g ? PERFURACAO_ZONA : PERFURACAO_MAX;
+    const pBase = l.p >= 999 ? pMax : (l.p + (l.d > 0 ? rec.perf + mods.perf : 0)) * rec.perfx;
+    const p = Math.max(1, Math.min(pMax, pBase));
     const t = l.t ?? 0;
     // dano contínuo por segundo em cada balão: o efeito de vários tiques renova quando pega de novo (não passa do ritmo dele)
     const queima = (max: number) => Math.min(taxa * l.n * Math.min(t, max), l.tps ? l.tps : Infinity);

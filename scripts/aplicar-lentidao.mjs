@@ -174,6 +174,28 @@ for (const m of L.macacos) {
   (m.categoria === 'heroi' ? heroisOut : macacos)[site.id] = lista;
 }
 
+// Totem do Transe do Macaquático (dados-comportamentos.json, item 3): prende balões girando em volta dele (quase parado)
+const ARQ_C = 'BloonsTD6-mapas/dados-comportamentos.json';
+if (fs.existsSync(ARQ_C)) {
+  const C = ler(ARQ_C);
+  const t = C.itens.find((x) => x.n === 3);
+  const site = porNomeEn.get('mermonkey');
+  if (t && site) {
+    for (const v of t.variacoes) {
+      const z = v.itens.find((x) => x.resumo?.zona_do_totem)?.resumo.zona_do_totem;
+      if (!z) continue;
+      const it = {
+        onde: 'passivo',
+        linhas: [`Totem do Transe: prende até ${z.perfuracao} balões girando em volta dele por ${num(z.dura_s)} s e tira o Camo (não prende Roxo; MOAB gasta mais da perfuração)`],
+        ef: [{ id: 'TranceBloon', k: 'atordoa', n: 0.08, m: 0.04 }],
+        montagens: v.montagens.map(chaveMontagem),
+      };
+      (macacos[site.id] ??= []).push(it);
+      nItens++;
+    }
+  }
+}
+
 // melhores pra deixar MOAB lento (dica nas rodadas de MOAB): o maior bônus "m" de cada macaco, montagem mais barata
 const melhoresMoab = [];
 for (const [id, itens] of Object.entries(macacos)) {

@@ -225,6 +225,7 @@ export interface LinhaForca {
   f?: number; // peso (arma alternada, limitada, habilidade = duração ÷ recarga)
   h?: 1; // vem de habilidade
   mata?: 1; // destrói o balão de uma vez (dano 9999999 no jogo)
+  g?: 1; // zona na pista (Espírito da Floresta): pega todos os balões que passam, até PERFURACAO_ZONA por tique
 }
 export interface PocaoForca { d: number; p: number; vel: number; dura: number; cap: number; bloq: number; r: number; ign: string[] }
 /** Buff que uma montagem dá pros outros macacos (ou pra ela mesma). */

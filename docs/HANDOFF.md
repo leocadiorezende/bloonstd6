@@ -2,12 +2,12 @@
 Detalhe de cada decisão antiga: `docs/historico.md` (NÃO leia inteiro; procure com grep o assunto que precisar).
 Regra: este arquivo fica com no máximo ~80 linhas. Ao terminar uma tarefa, troque o "Estado agora" e mande o detalhe pro topo do historico.md.
 
-## Estado agora (15/12/2026)
+## Estado agora (15/12/2026, tarde)
 - Tudo publicado e no branch `etapa-2-macacos-baloes` (PR #1 aberto pra `main`).
-- Última entrega: estratégias da comunidade no CHIMPS. 5 guias reais (`data/estrategias-comunidade.json`: Campo, No Loop, Centro, Toco = GameSteed; Outro Tijolo = Flea/Steam) + 2 "moldes" (receitas sem mapa: Flea uma pista, Ninja+Alquimista) que o site testa em qualquer mapa. `scripts/chimps-todos-mapas.ts` → `data/chimps-mapas.json` (89 mapas: guia, moldes e site; ~8 min; rodar de novo quando a conta mudar). Tela: seção "📚 Estratégias da comunidade" no Desafio (guia do mapa escolhido primeiro, receitas no mapa, lista "🗺 CHIMPS em todos os mapas"). Correção: Porta-Aviões/Nave Mãe contavam 6 aviões, agora 3 (`MAX_CRIADAS` em `dados-jogo.mjs`, Bloons Wiki).
-- A conta erra nos dois sentidos: os guias que VENCERAM dão vermelhas (No Loop 20, Outro Tijolo 4, Centro 2, Toco 1; rodada 95 e o Espírito da Floresta), e o site dá 0 vermelhas pra si mesmo em quase todo mapa (suspeito de otimismo, ex.: Bucaneiro em mapa Expert). Teste do motor: só o guia do Campo é estrito (`GUIAS_ACERTADOS`); os outros dão ⚠.
-- Falta dado: pedido pronto em `docs/pedido-outro-assistente-comportamentos.md` (Espírito da Floresta, glaives em órbita, Templo, aviões, arma dupla do Bucaneiro...).
-- Os "vazou" do dono ficam só no navegador dele (localStorage `btd6:vazamentos`): o assistente NÃO enxerga. Ideia (falta OK): botão "📋 Copiar minhas partidas" pra ele colar no chat.
+- Última entrega: `dados-comportamentos.json` aplicado (`linhasComportamento` em `scripts/dados-jogo.mjs`, roda no `aplicar-forca`): Espírito da Floresta (zona na pista, `g: 1` = até 20 balões por tique, `PERFURACAO_ZONA`), Ataque Preventivo (750 no MOAB a cada ~3 s), Bucaneiro com a arma do outro lado contando metade e sem a secundária órfã do 0-3-0; Totem do Transe virou lentidão (`aplicar-lentidao`). Glaives, Fênix e para-raios já estavam. Fora: Templo (depende do sacrifício), Pistoleiro (só depois de perder vida), +1 em BAD do Morteiro.
+- Guias CHIMPS na conta: No Loop 20 → 11 vermelhas; Centro 2, Toco 1, Outro Tijolo 4 (iguais; todos caem na rodada 95). Site: Bucaneiro deixou de ser a melhor em 35 mapas (→ 0). Bloonarius 5 tiers piorou (30 → 49 amarelas, 0 vermelhas).
+- O que ainda deixa o No Loop vermelho antes da 74: a trava de 6 balões por tiro (Kylie tem 18). Não mexi pra não deixar o site mais otimista.
+- Os "vazou" do dono ficam só no navegador dele. Ideia (falta OK): botão "📋 Copiar minhas partidas".
 
 ## Ideias pra depois (o dono escolhe)
 - Mais guias da comunidade (pedido acima).

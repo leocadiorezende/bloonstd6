@@ -771,6 +771,40 @@ const CAP_TORRE_CRIADA = 6; // no máximo 6 sentinelas/torres criadas ao mesmo t
 // Torres criadas com um limite que não vem nos arquivos exportados: o Porta-Aviões (4-0-0) e a Nave Mãe (5-0-0) têm 3 aviões
 // (Bloons Wiki, "Aircraft Carrier" e "Carrier Flagship": "3 separate planes"). Sem isso a conta contava 6.
 const MAX_CRIADAS = { BuccaneerPlane: 3 };
+const PESO_SECUNDARIA = 0.5;
+
+// ---------- Comportamentos que causam dano e não estão nos ataques (BloonsTD6-mapas/dados-comportamentos.json) ----------
+const ARQ_COMP = 'BloonsTD6-mapas/dados-comportamentos.json';
+const COMP_JOGO = fs.existsSync(ARQ_COMP) ? JSON.parse(fs.readFileSync(ARQ_COMP, 'utf8')) : null;
+/** Quanto da pista fica em cada faixa de distância do Druida (perto até 50, meio até 100, longe): escolha do site. */
+const FAIXAS_DRUIDA = { perto: 0.15, meio: 0.2, longe: 0.65 };
+/** Ataque Preventivo: 750 em cada MOAB que entra; nas rodadas de MOAB, um a cada ~3 s (escolha do site). */
+const INTERVALO_PREVENTIVO = 3;
+const NE_TIPO = { Sharp: ['chumbo', 'congelado'], Normal: [] };
+/** Linhas a mais de uma montagem ("0-5-0" ou "Paragon") vindas dos comportamentos. */
+function linhasComportamento(idJogo, chave) {
+  if (!COMP_JOGO) return [];
+  const out = [];
+  for (const it of COMP_JOGO.itens) {
+    if (it.macaco !== idJogo) continue;
+    const v = it.variacoes.find((x) => x.montagens.includes(chave));
+    if (!v) continue;
+    if (it.n === 1) {
+      // Espírito da Floresta: 3 zonas de dano contínuo na pista toda (a cada 0,5 s), pegam MOAB e Camo
+      const z = v.itens.find((x) => x.resumo?.zonas)?.resumo.zonas;
+      if (!z) continue;
+      const media = (k) => Object.entries(FAIXAS_DRUIDA).reduce((s2, [f, peso]) => s2 + (z[f]?.[k] ?? 0) * peso, 0);
+      const ne = z.longe?.nao_estoura ?? NE_TIPO[z.longe?.tipo_dano] ?? [];
+      const extra = r4(media('extra_soma'));
+      out.push({ o: 'Espírito da Floresta (trepadeiras na pista)', r: z.longe?.a_cada_s ?? 0.5, n: 1, d: r4(media('dano_por_tique')), p: 999, m: [extra, 1], c: [extra, 1], g: 1, ...(ne.length ? { ne } : {}) });
+    } else if (it.n === 4) {
+      // Ataque Preventivo: míssil de 750 em cada MOAB que entra
+      const alvo = v.itens.find((x) => x.resumo?.projetil)?.resumo.projetil.sub_projeteis?.[0]?.projetil;
+      if (alvo?.dano > 0) out.push({ o: 'Ataque Preventivo (míssil no MOAB que entra)', r: INTERVALO_PREVENTIVO, n: 1, d: alvo.dano, p: 1, a: 1 });
+    }
+  }
+  return out;
+}
 
 /** Dano contínuo por aplicação: o balão leva "dano" a cada "a_cada_s" enquanto dura (Bomba Grudenta 3000/2,95 s em 3 s = 1 vez). */
 function danoContinuo(p) {
@@ -830,6 +864,10 @@ function linhasDoAtaque(a, ctx) {
   for (const w of a.armas || []) {
     const ex = (w.extras || []).filter((e) => typeof e === 'string');
     const acompanha = ex.includes('FireWhenAlternateWeaponIsReady');
+    // secundária sem a principal do par (Bucaneiro 0-3-0): pelo arquivo ela nunca atira
+    // (cada par = arma principal + secundária com o mesmo projétil; dados-comportamentos.json, item 11)
+    const mesmoTiro = (x) => x !== w && !(x.extras || []).includes('FireWhenAlternateWeaponIsReady') && x.projetil?.dano === w.projetil?.dano && x.projetil?.tipo_dano === w.projetil?.tipo_dano && x.projetil?.perfuracao === w.projetil?.perfuracao;
+    if (acompanha && (!alternada || !a.armas.some(mesmoTiro))) continue;
     const rec = acompanha && alternada ? alternada.recarga_s : w.recarga_s;
     if (!(rec > 0) || rec >= 9999 && !ctx.umaVez) continue;
     // a mesma arma em dois alcances (Quincy: BaseProjectile e LongProjectile, mesmos números): conta uma só
@@ -838,6 +876,9 @@ function linhasDoAtaque(a, ctx) {
     if (igual && igual.id !== w.projetil?.id) continue;
     vistas.push({ sig, id: w.projetil?.id });
     let peso = ex.some((e) => LIMITADAS.includes(e) && e !== 'NecroEmissionFilter') ? PESO_LIMITADA : 1;
+    // secundária (o outro lado do navio do Bucaneiro): só atira em balão que está do lado dela, no máximo 1 vez por tiro
+    // da principal (dados-comportamentos.json, item 11). Conta metade.
+    if (acompanha) peso *= PESO_SECUNDARIA;
     const crit = (w.extras || []).find((e) => typeof e === 'object' && e.critico)?.critico;
     const cadaCrit = crit ? (String(crit.a_cada_tiros).split('-').map(Number).reduce((s, x) => s + x, 0) / String(crit.a_cada_tiros).split('-').length) : 0;
     let n = w.projeteis_por_tiro || 1;
@@ -1027,7 +1068,7 @@ export function montarForca(torres, herois) {
       const chave = cp.join('-');
       const b = montagemCruzada(j, cp);
       const habs = habilidadesDe(j.id, chave);
-      const l = linhasDaMontagem(b, habs);
+      const l = [...linhasDaMontagem(b, habs), ...linhasComportamento(j.id, chave)];
       const buffs = [...buffsDaMontagem(j.id, chave, alcances[chave] ?? b.alcance, idSite, recargaDoBrew(b)), ...turbosDe(habs)];
       macacos[t.id][chave] = { l, ...(buffs.length ? { b: buffs } : {}) };
       resumo.montagens++; resumo.linhas += l.length; resumo.buffs += buffs.length; resumo.habilidades += habs.length;
@@ -1036,7 +1077,7 @@ export function montarForca(torres, herois) {
     const par = PARAGONS_JOGO?.paragons.find((x) => x.macaco === j.id);
     if (par) {
       const habs = habilidadesDe(j.id, 'Paragon');
-      const l = linhasDaMontagem(par.grau_1, habs);
+      const l = [...linhasDaMontagem(par.grau_1, habs), ...linhasComportamento(j.id, 'Paragon')];
       const buffs = [...buffsDaMontagem(j.id, 'Paragon', par.grau_1.alcance, idSite, recargaDoBrew(par.grau_1)), ...turbosDe(habs)];
       macacos[t.id].paragon = { l, ...(buffs.length ? { b: buffs } : {}), alcance: par.grau_1.alcance };
       resumo.paragons = (resumo.paragons || 0) + 1;

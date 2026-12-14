@@ -1,6 +1,10 @@
 # Histórico (antigo handoff): NÃO leia inteiro
 O resumo atual está em `docs/HANDOFF.md`. Aqui fica o detalhe de cada sessão (mais nova em cima). Procure com grep o assunto que precisar.
 
+## (15/12, tarde) dados-comportamentos.json ✅ (publicado)
+- Faixas do Druida (escolha do site): perto 15%, meio 20%, longe 65% da pista → 1,65 de dano + 8,1 em Cerâmica/MOAB a cada 0,5 s. Ataque Preventivo: `INTERVALO_PREVENTIVO = 3`. Secundária do Bucaneiro: `PESO_SECUNDARIA = 0,5`; órfã = secundária sem arma principal com o mesmo projétil (dano, tipo, perfuração) → fora. Totem: ef `TranceBloon` atordoa n 0,08 / m 0,04.
+- chimps-mapas.json refeito: melhor do site = Macaquático 23, Equilibrada 19, Sauda 17, Etienne 15; 13 mapas com vermelha (antes 11).
+
 ## (15/12) Guias CHIMPS da comunidade ✅ (publicado)
 - Fontes com tabela rodada a rodada: só GameSteed (Campo, No Loop, Centro da Cidade, Toco; 4 páginas de lista em gamesteed.org/games/bloons-td-6) e Flea/Steam (Outro Tijolo, rodadas aproximadas, usa habilidade da Sauda). bloonsguide.com fora do ar (500). Fandom `<Mapa>/Strategies`: 47 páginas, texto solto, sem passo a passo. BTD6 Index (`btd6index.win/fetch-lcc`): LCC de todos os mapas, mas a montagem só vem em imagem.
 - "Round 9" no guia = antes da rodada 10. Moldes: `antes_da_rodada` 6 = compra quando o dinheiro der.
