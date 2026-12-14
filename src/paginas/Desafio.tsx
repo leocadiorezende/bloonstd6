@@ -6,6 +6,7 @@ import MapaVisual, { type Marcador } from '../componentes/MapaVisual';
 import PassoAPasso from '../componentes/PassoAPasso';
 import LerPrint from '../componentes/LerPrint';
 import comunidadeJson from '../../data/estrategias-comunidade.json';
+import chimpsMapasJson from '../../data/chimps-mapas.json';
 import { Caixa, EscolherTipo, MacacosDisponiveis, Modificadores, PartidaEmAndamento, PontuacaoDesafio, QuadrosPartida, Regras, tipoDo } from '../componentes/RegrasDesafio';
 import { carregarAreas } from '../logica/carregarAreas';
 import { carregarChefoes, useChefoes } from '../logica/carregarChefoes';
@@ -14,7 +15,7 @@ import { paraPct } from '../logica/areas';
 import { anotarVazamento, apagarVazamento, fatorCalibracao, useVazamentos } from '../logica/calibrar';
 import { fmtDinheiro, type Crosspath } from '../logica/torres';
 import {
-  AVISOS_SIMULADOR, alcanceEBuffs, tamanhoNoChao, testarEstrategiaComunidade, type EstrategiaComunidade, desafioDeTeste, desafioPadrao, fimDoEventoChefe, fmtPontuacao, gerarEstrategias, modoPorId, pontosMKAtivos, valorPontuacao, NOME_PONTUACAO,
+  AVISOS_SIMULADOR, alcanceEBuffs, tamanhoNoChao, testarEstrategiaComunidade, type EstrategiaComunidade, desafioDeTeste, desafioPadrao, desafioParaModo, fimDoEventoChefe, fmtPontuacao, gerarEstrategias, modoPorId, pontosMKAtivos, valorPontuacao, NOME_PONTUACAO,
   type Desafio as TDesafio, type Estrategia, type OpcaoMK, type Resultado, type RodadaSim, type Status,
 } from '../logica/simulador';
 
@@ -127,7 +128,7 @@ export default function Desafio() {
         </button>
       </div>
 
-      <EstrategiasComunidade aoTestar={(d2, r) => { setResultado({ r, d: d2, guia: true }); }} />
+      <EstrategiasComunidade d={d} setD={setD} aoTestar={(d2, r) => { setResultado({ r, d: d2, guia: true }); }} />
 
       <div ref={fimDoFormulario} className="scroll-mt-4" />
       {resultado && !resultado.guia && JSON.stringify(resultado.d) !== JSON.stringify(d) && (
@@ -139,37 +140,116 @@ export default function Desafio() {
 }
 
 /* ---------- Estratégias que já venceram no jogo (guias da comunidade) ---------- */
-const COMUNIDADE = (comunidadeJson as unknown as { estrategias: EstrategiaComunidade[] }).estrategias;
-function EstrategiasComunidade({ aoTestar }: { aoTestar: (d: TDesafio, r: Resultado) => void }) {
+const COMUNIDADE_JSON = comunidadeJson as unknown as { estrategias: EstrategiaComunidade[]; moldes: Omit<EstrategiaComunidade, 'mapa'>[] };
+const COMUNIDADE = COMUNIDADE_JSON.estrategias;
+const MOLDES = COMUNIDADE_JSON.moldes ?? [];
+interface NotaMapa { id: string; nome: string; vermelhas: number; amarelas: number; menor: number; primeira_vermelha: number | null; torres: string[] }
+const CHIMPS_MAPAS = (chimpsMapasJson as unknown as { gerado_em: string; mapas: Record<string, { guias: NotaMapa[]; moldes: NotaMapa[]; site: NotaMapa | null; melhor: string | null }> });
+
+/** Ícones das torres que o guia usa, com a montagem final de cada uma. */
+function TorresDoGuia({ est }: { est: Pick<EstrategiaComunidade, 'passos'> }) {
+  return (
+    <div className="mt-1 flex flex-wrap gap-1">
+      {[...new Map(est.passos.map((p) => [`${p.id}-${p.n ?? 1}`, p])).values()].map((p) => {
+        const ultimo = [...est.passos].reverse().find((x) => x.id === p.id && (x.n ?? 1) === (p.n ?? 1));
+        return <span key={`${p.id}-${p.n ?? 1}`} className="flex items-center gap-0.5 rounded-full bg-black/25 py-0.5 pl-0.5 pr-1.5 text-[11px] font-black"><IconeTorre id={p.id} tipo={p.tipo === 'heroi' ? 'heroes' : 'towers'} tamanho={20} />{ultimo?.ate ? ultimo.ate.join('-') : 'herói'}</span>;
+      })}
+    </div>
+  );
+}
+const textoNota = (n: NotaMapa | undefined | null) => (!n ? '' : n.vermelhas ? `a conta do site dá ${n.vermelhas} rodada(s) vermelha(s) (a 1ª na ${n.primeira_vermelha})` : `a conta do site dá 0 vermelhas, ${n.amarelas} amarela(s)`);
+
+function EstrategiasComunidade({ d, setD, aoTestar }: { d: TDesafio; setD: (f: (x: TDesafio) => TDesafio) => void; aoTestar: (d: TDesafio, r: Resultado) => void }) {
   const [testando, setTestando] = useState<string | null>(null);
-  const testar = (est: EstrategiaComunidade) => {
-    setTestando(est.id);
-    carregarAreas(est.mapa).then((areas) => setTimeout(() => { const { d, r } = testarEstrategiaComunidade(est, areas); aoTestar(d, r); setTestando(null); }, 30));
+  const [verTodos, setVerTodos] = useState(false);
+  const testar = (est: EstrategiaComunidade, chave = est.id) => {
+    setTestando(chave);
+    carregarAreas(est.mapa).then((areas) => setTimeout(() => { const { d: d2, r } = testarEstrategiaComunidade(est, areas); aoTestar(d2, r); setTestando(null); }, 30));
   };
+  const nomeMapa = mapaPorId(d.mapa)?.nome.pt ?? d.mapa;
+  const chimps = !!modoPorId(d.modo).chimps;
+  // guias deste mapa primeiro (e do modo escolhido antes dos outros modos)
+  const guias = [...COMUNIDADE].sort((x, y) => Number(y.mapa === d.mapa) * 2 + Number(y.modo === d.modo) - (Number(x.mapa === d.mapa) * 2 + Number(x.modo === d.modo)));
+  const doMapa = guias.filter((g) => g.mapa === d.mapa);
+  const notas = CHIMPS_MAPAS.mapas[d.mapa];
+  const Cartao = ({ est, destaque, nota, chave }: { est: EstrategiaComunidade; destaque?: boolean; nota?: NotaMapa | null; chave?: string }) => (
+    <div className={`painel-madeira p-2.5 ${destaque ? 'ring-4 ring-lime-300' : ''}`}>
+      <div className="texto-jogo-fino text-base">{destaque ? '✅ ' : ''}{est.nome}</div>
+      <p className="text-xs font-semibold">Por {est.autor} · {est.resultado_no_jogo} · {est.passos.length} passos</p>
+      {nota && <p className="text-xs font-bold text-black/70">No {mapaPorId(est.mapa)?.nome.pt}: {textoNota(nota)}</p>}
+      <TorresDoGuia est={est} />
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <Botao cor="botao-verde" className="!py-1 text-sm" onClick={() => testar(est, chave)}>{testando === (chave ?? est.id) ? <><span className="anima-girar">🎯</span> Testando...</> : '🧪 Ver passo a passo'}</Botao>
+        <a href={est.fonte} target="_blank" rel="noreferrer" className="text-xs font-black underline">Ver o guia</a>
+      </div>
+    </div>
+  );
   return (
     <section className="painel anima-pop my-4 p-3 sm:p-4">
-      <h3 className="texto-jogo text-xl sm:text-2xl">📚 Estratégias que já venceram no jogo</h3>
-      <p className="mt-1 text-sm font-semibold">Guias da comunidade, passo a passo. "Testar no site" segue o guia exatamente e mostra o que a conta do site acha. Como elas venceram no jogo, cada rodada vermelha mostra onde a conta do site ainda erra.</p>
-      <div className="mt-2 grid gap-2 md:grid-cols-2">
-        {COMUNIDADE.map((est) => (
-          <div key={est.id} className="painel-madeira p-2.5">
-            <div className="texto-jogo-fino text-base">{est.nome}</div>
-            <p className="text-xs font-semibold">Por {est.autor} · {est.resultado_no_jogo} · {est.passos.length} passos</p>
-            <div className="mt-1 flex flex-wrap gap-1">
-              {[...new Map(est.passos.map((p) => [`${p.id}-${p.n ?? 1}`, p])).values()].map((p) => {
-                const ultimo = [...est.passos].reverse().find((x) => x.id === p.id && (x.n ?? 1) === (p.n ?? 1));
-                return <span key={`${p.id}-${p.n ?? 1}`} className="flex items-center gap-0.5 rounded-full bg-black/25 py-0.5 pl-0.5 pr-1.5 text-[11px] font-black"><IconeTorre id={p.id} tipo={p.tipo === 'heroi' ? 'heroes' : 'towers'} tamanho={20} />{ultimo?.ate ? ultimo.ate.join('-') : 'herói'}</span>;
-              })}
-            </div>
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              <Botao cor="botao-verde" className="!py-1 text-sm" onClick={() => testar(est)}>{testando === est.id ? <><span className="anima-girar">🎯</span> Testando...</> : '🧪 Testar no site'}</Botao>
-              <a href={est.fonte} target="_blank" rel="noreferrer" className="text-xs font-black underline">Ver o guia</a>
-            </div>
+      <h3 className="texto-jogo text-xl sm:text-2xl">📚 Estratégias da comunidade</h3>
+      <p className="mt-1 text-sm font-semibold">Guias que jogadores usaram e venceram no jogo, passo a passo. "Ver passo a passo" segue o guia e mostra o que a conta do site acha. Quando o guia venceu e a conta mostra rodada vermelha, quem erra é a conta do site, não o guia.</p>
+
+      {doMapa.length > 0 ? (
+        <>
+          <p className="texto-jogo-fino mt-3 text-base">⭐ Para o {nomeMapa}</p>
+          <div className="mt-1 grid gap-2 md:grid-cols-2">{doMapa.map((est) => <Cartao key={est.id} est={est} destaque={est.modo === d.modo || chimps} />)}</div>
+        </>
+      ) : (
+        <p className="mt-3 rounded-lg bg-white/70 p-2 text-sm font-bold">Ainda não achei um guia escrito, rodada a rodada, para o {nomeMapa}. Abaixo estão as receitas da comunidade testadas neste mapa.</p>
+      )}
+
+      {MOLDES.length > 0 && (
+        <>
+          <p className="texto-jogo-fino mt-3 text-base">🧩 Receitas da comunidade no {nomeMapa} (CHIMPS)</p>
+          <p className="text-xs font-semibold">Receitas que não são de um mapa só. O site coloca as torres nos melhores lugares deste mapa e compra na ordem do guia.</p>
+          <div className="mt-1 grid gap-2 md:grid-cols-2">
+            {MOLDES.map((m) => <Cartao key={m.id} chave={`${m.id}@${d.mapa}`} est={{ ...m, mapa: d.mapa }} nota={notas?.moldes.find((x) => x.id === m.id)} />)}
           </div>
-        ))}
+        </>
+      )}
+
+      <div className="mt-3">
+        <Botao cor="botao-azul" className="!py-1 text-sm" ativo={verTodos} onClick={() => setVerTodos((v) => !v)}>🗺 CHIMPS em todos os mapas ({Object.keys(CHIMPS_MAPAS.mapas).length})</Botao>
       </div>
+      {verTodos && (
+        <div className="mt-2 rounded-xl bg-white/70 p-2">
+          <p className="mb-2 text-xs font-semibold">Em cada mapa, o que testar no CHIMPS: o guia do mapa (se tiver), senão a opção com menos rodadas vermelhas na conta do site. Conta feita em {CHIMPS_MAPAS.gerado_em}. A conta ainda erra (às vezes otimista, às vezes pessimista): use o botão "😬 Vazou nesta rodada" quando vazar no jogo.</p>
+          <div className="rolagem grid max-h-[28rem] gap-1 overflow-y-auto pr-1 text-sm md:grid-cols-2">
+            {(mapasOrdenados()).map(({ id, nome, info }) => {
+              const tudo = [...info.guias, ...info.moldes, ...(info.site ? [info.site] : [])];
+              const m = tudo.find((x) => x.id === info.melhor);
+              const ehGuia = info.guias.some((g) => g.id === info.melhor);
+              const ehMolde = info.moldes.some((g) => g.id === info.melhor);
+              return (
+                <div key={id} className={`flex items-center gap-2 rounded-lg border-2 px-2 py-1 ${id === d.mapa ? 'border-black bg-yellow-100' : 'border-black/20 bg-white'}`}>
+                  <div className="min-w-0 flex-1">
+                    <div className="font-extrabold">{nome}</div>
+                    <div className="text-xs font-semibold">{ehGuia ? '✅ Guia que venceu: ' : ehMolde ? '🧩 Receita: ' : '🧮 Do site: '}{m?.nome}{m ? ` · ${m.vermelhas ? `🔴 ${m.vermelhas}` : '🟢 0'} vermelhas` : ''}</div>
+                  </div>
+                  <Botao cor="botao-cinza" className="!px-2 !py-0.5 text-xs" onClick={() => {
+                    const g = COMUNIDADE.find((x) => x.id === info.melhor && x.mapa === id);
+                    const ml = MOLDES.find((x) => x.id === info.melhor);
+                    setD((x) => ({ ...desafioParaModo({ ...x, mapa: id }, 'chimps') }));
+                    if (g) testar(g); else if (ml) testar({ ...ml, mapa: id }, `${ml.id}@${id}`);
+                  }}>{ehGuia || ehMolde ? 'Ver' : 'Escolher'}</Botao>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {guias.length > doMapa.length && (
+        <details className="mt-3">
+          <summary className="cursor-pointer text-sm font-extrabold">Guias de outros mapas ({guias.length - doMapa.length})</summary>
+          <div className="mt-2 grid gap-2 md:grid-cols-2">{guias.filter((g) => g.mapa !== d.mapa).map((est) => <Cartao key={est.id} est={est} />)}</div>
+        </details>
+      )}
     </section>
   );
+}
+function mapasOrdenados() {
+  return Object.entries(CHIMPS_MAPAS.mapas).map(([id, info]) => ({ id, nome: mapaPorId(id)?.nome.pt ?? id, info }));
 }
 
 /* ---------- Evento de Chefão ---------- */

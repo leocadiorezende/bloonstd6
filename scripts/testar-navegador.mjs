@@ -77,6 +77,18 @@ if (roteiro.includes('sheriff')) {
   await foto('gelo-050.png');
   await passo('fechar', () => clicarTexto('button[aria-label="Fechar"]', 'X'));
 }
+if (roteiro.includes('comunidade')) {
+  await passo('aba desafio', () => clicarTexto('nav button', 'Desafio'));
+  await passo('seção da comunidade', () => js(`[...document.querySelectorAll('h3')].some(e=>e.textContent.includes('Estratégias da comunidade'))`));
+  await passo('receitas no mapa', () => js(`[...document.querySelectorAll('p')].some(e=>e.textContent.includes('Receitas da comunidade no'))`));
+  await passo('abrir todos os mapas', () => clicarTexto('button', 'CHIMPS em todos os mapas'));
+  const linhasMapa = `[...document.querySelectorAll('div.rolagem > div')].filter(e=>/Guia que venceu|Receita:|Do site:/.test(e.textContent))`;
+  await passo('linhas de mapas', () => js(`${linhasMapa}.length`));
+  await passo('ver o guia do No Loop', () => js(`(() => { const l=${linhasMapa}.find(e=>e.textContent.includes('No Loop')); const b=l?.querySelector('button'); if(!b) return false; b.click(); return true; })()`));
+  await sleep(6000);
+  await passo('passo a passo apareceu', () => js(`document.body.innerText.includes('Passo do guia')`));
+  await foto('comunidade.png');
+}
 if (roteiro.includes('galeria')) {
   await passo('aba macacos', () => clicarTexto('nav button', 'Macacos'));
   await passo('lista de macacos', () => clicarTexto('button', 'Macacos ('));

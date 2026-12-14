@@ -1,6 +1,12 @@
 # Histórico (antigo handoff): NÃO leia inteiro
 O resumo atual está em `docs/HANDOFF.md`. Aqui fica o detalhe de cada sessão (mais nova em cima). Procure com grep o assunto que precisar.
 
+## (15/12) Guias CHIMPS da comunidade ✅ (publicado)
+- Fontes com tabela rodada a rodada: só GameSteed (Campo, No Loop, Centro da Cidade, Toco; 4 páginas de lista em gamesteed.org/games/bloons-td-6) e Flea/Steam (Outro Tijolo, rodadas aproximadas, usa habilidade da Sauda). bloonsguide.com fora do ar (500). Fandom `<Mapa>/Strategies`: 47 páginas, texto solto, sem passo a passo. BTD6 Index (`btd6index.win/fetch-lcc`): LCC de todos os mapas, mas a montagem só vem em imagem.
+- "Round 9" no guia = antes da rodada 10. Moldes: `antes_da_rodada` 6 = compra quando o dinheiro der.
+- Resultado dos moldes: o do Flea dá 0 vermelhas só em Toras/Ferro-velho/Piscinas/Três Minas; o Ninja+Alquimista vai muito pior. O site escolhe Bucaneiro em 30 mapas.
+- Diagnóstico (No Loop r63/78): Bumerangue Kylie (perfuração 18) fica limitado a 6 na conta; Druida 2-5-0 sem as trepadeiras do Espírito da Floresta (só o nome no arquivo). Não mexi na trava de 6 porque deixaria o site mais otimista (o dono já vê vazar).
+
 ## (14/12, noite) Sheriff + lentidão/atordoar ✅ (publicado)
 - Dados do outro assistente: `BloonsTD6-mapas/dados-lentidao.json` (30 macacos/heróis, zonas e projéteis) e `dados-sheriff.json`. `node scripts/aplicar-lentidao.mjs` gera `data/lentidao.json` (213 itens: texto PT simples + `ef` {id = mutationId, k, n, m} + montagens "0-0-2"/"paragon"/"n5"; `melhores_moab` pra dica) e `data/sheriff.json`.
 - Bônus (escolha do site): zona (1−speedScale)×0,25; lentidão (1−x)×0,15; atordoar 0,08; congelar 0,07; soprar 0,06; empurrar 0,04; Aleijar MOAB 0,03/s de MOAB parado; < 2 s pesa menos; habilidade × duração÷recarga (0,05 a 0,5); cada efeito ≤ 0,15. Projétil que não acerta MOAB → m = 0; preventMutation em Moab(s) → m = 0. No time: mesmo id = vale o maior, soma o resto, total ≤ 0,15 (`bonusLentidao`). `forcaDefesa` aplica (`comLentidao`, guarda `lm`); `folgaForca` e a conta do chefão tiram o bônus de MOAB em rodada com BAD ou chefão (`semBonusMoab`).

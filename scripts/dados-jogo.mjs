@@ -768,6 +768,9 @@ const PESO_ALTERNADO = 0.25;
 const PESO_LIMITADA = 0.5; // arma limitada (por rodada, por feitiço): metade
 const PESO_EXTRA = { 'AlternateProjectile': PESO_ALTERNADO, 'PrinceOfDarknessEmission.alternateProjectile': PESO_ALTERNADO, 'BonusProjectileAfterInterval': PESO_ALTERNADO, 'TheBlazingSun': PESO_ALTERNADO, 'MultiEmission.secondaryProjectileModel': 1, 'DuplicateProjectilePerEmit': 1, 'LineProjectileEmission.projectileAtEndModel': 1, 'LineProjectileEmission.projectileInitialHitModel': 1 };
 const CAP_TORRE_CRIADA = 6; // no máximo 6 sentinelas/torres criadas ao mesmo tempo na conta
+// Torres criadas com um limite que não vem nos arquivos exportados: o Porta-Aviões (4-0-0) e a Nave Mãe (5-0-0) têm 3 aviões
+// (Bloons Wiki, "Aircraft Carrier" e "Carrier Flagship": "3 separate planes"). Sem isso a conta contava 6.
+const MAX_CRIADAS = { BuccaneerPlane: 3 };
 
 /** Dano contínuo por aplicação: o balão leva "dano" a cada "a_cada_s" enquanto dura (Bomba Grudenta 3000/2,95 s em 3 s = 1 vez). */
 function danoContinuo(p) {
@@ -883,7 +886,7 @@ function linhasDoAtaque(a, ctx) {
         // torre criada pelo projétil (sentinelas do Engenheiro): quantas ficam vivas ao mesmo tempo × os ataques dela
         for (const e of q.efeitos || []) {
           if (typeof e !== 'object' || e.efeito !== 'cria torre' || !e.ataques) continue;
-          const vivas = Math.min(CAP_TORRE_CRIADA, e.dura_s > 0 ? e.dura_s / rec : e.dura_rodadas ? CAP_TORRE_CRIADA : 1);
+          const vivas = Math.min(MAX_CRIADAS[e.torre] ?? CAP_TORRE_CRIADA, e.dura_s > 0 ? e.dura_s / rec : e.dura_rodadas ? CAP_TORRE_CRIADA : 1);
           for (const ta of e.ataques) out.push(...linhasDoAtaque({ ...ta, extra: `${a.extra ?? a.nome} → ${e.torre}` }, { ...ctx, peso: ctx.peso * vivas * mult }));
         }
       };

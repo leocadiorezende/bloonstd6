@@ -1,36 +1,1452 @@
 {
-  "_sobre": "Estratégias que já venceram no jogo, copiadas de guias da comunidade (com a fonte). 'antes_da_rodada' = quando comprar: o guia diz 'Round 12' = no fim da rodada 12, ou seja, antes da 13. 'n' = qual cópia do macaco (1ª, 2ª...). 'ate' = como o macaco fica depois do passo. O site testa a estratégia exata pra ver onde a conta dele erra.",
-  "estrategias": [
+ "_sobre": "Estratégias que já venceram no jogo, copiadas de guias da comunidade (com a fonte). 'antes_da_rodada' = quando comprar: o guia diz 'Round 12' = no fim da rodada 12, ou seja, antes da 13. 'n' = qual cópia do macaco (1ª, 2ª...). 'ate' = como o macaco fica depois do passo. O site testa a estratégia exata pra ver onde a conta dele erra. Moldes: receitas da comunidade sem mapa fixo (o site testa no mapa escolhido); \"antes_da_rodada\" 6 = compra assim que o dinheiro der.",
+ "estrategias": [
+  {
+   "id": "gamesteed-campo-chimps",
+   "nome": "Campo dos Símios CHIMPS (GameSteed)",
+   "mapa": "monkey-meadow",
+   "modo": "chimps",
+   "fonte": "https://www.gamesteed.org/guide/btd6-monkey-meadow-chimps-guide",
+   "autor": "GameSteed",
+   "versao_jogo": "gravado no patch 37 (julho de 2023); o guia avisa que alguns preços mudaram depois",
+   "resultado_no_jogo": "venceu (medalha preta), sobrando $2.824 antes da rodada 100",
+   "passos": [
     {
-      "id": "gamesteed-campo-chimps",
-      "nome": "Campo dos Símios CHIMPS (GameSteed)",
-      "mapa": "monkey-meadow",
-      "modo": "chimps",
-      "fonte": "https://www.gamesteed.org/guide/btd6-monkey-meadow-chimps-guide",
-      "autor": "GameSteed",
-      "versao_jogo": "gravado no patch 37 (julho de 2023); o guia avisa que alguns preços mudaram depois",
-      "resultado_no_jogo": "venceu (medalha preta), sobrando $2.824 antes da rodada 100",
-      "passos": [
-        { "antes_da_rodada": 6, "tipo": "heroi", "id": "quincy", "onde": "grama à direita do laço de cima, colado na pista" },
-        { "antes_da_rodada": 13, "tipo": "macaco", "id": "ninja-monkey", "n": 1, "ate": [1, 0, 0], "onde": "dentro do laço de cima, à esquerda do Quincy" },
-        { "antes_da_rodada": 16, "tipo": "macaco", "id": "ninja-monkey", "n": 1, "ate": [1, 0, 2] },
-        { "antes_da_rodada": 23, "tipo": "macaco", "id": "wizard-monkey", "n": 1, "ate": [0, 2, 1], "onde": "dentro do laço de cima, entre o Ninja e o Quincy" },
-        { "antes_da_rodada": 33, "tipo": "macaco", "id": "wizard-monkey", "n": 1, "ate": [0, 2, 3] },
-        { "antes_da_rodada": 36, "tipo": "macaco", "id": "wizard-monkey", "n": 1, "ate": [0, 2, 4] },
-        { "antes_da_rodada": 40, "tipo": "macaco", "id": "super-monkey", "n": 1, "ate": [1, 1, 0], "onde": "logo abaixo do Quincy, no meio do mapa" },
-        { "antes_da_rodada": 45, "tipo": "macaco", "id": "super-monkey", "n": 1, "ate": [2, 2, 0] },
-        { "antes_da_rodada": 50, "tipo": "macaco", "id": "alchemist", "n": 1, "ate": [4, 0, 2], "mira": "Forte", "onde": "no meio do grupo, todos no alcance dele" },
-        { "antes_da_rodada": 50, "tipo": "macaco", "id": "monkey-village", "n": 1, "ate": [2, 2, 0], "onde": "no meio do grupo, todos no raio" },
-        { "antes_da_rodada": 55, "tipo": "macaco", "id": "super-monkey", "n": 1, "ate": [2, 3, 0] },
-        { "antes_da_rodada": 71, "tipo": "macaco", "id": "wizard-monkey", "n": 1, "ate": [0, 2, 5] },
-        { "antes_da_rodada": 76, "tipo": "macaco", "id": "ninja-monkey", "n": 1, "ate": [1, 0, 4], "mira": "Forte" },
-        { "antes_da_rodada": 80, "tipo": "macaco", "id": "monkey-village", "n": 1, "ate": [2, 3, 0] },
-        { "antes_da_rodada": 92, "tipo": "macaco", "id": "ninja-monkey", "n": 1, "ate": [1, 0, 5] },
-        { "antes_da_rodada": 93, "tipo": "macaco", "id": "heli-pilot", "n": 1, "ate": [3, 0, 2], "mira": "Perseguir", "onde": "grama à esquerda do laço de cima" },
-        { "antes_da_rodada": 97, "tipo": "macaco", "id": "heli-pilot", "n": 1, "ate": [4, 0, 2] },
-        { "antes_da_rodada": 99, "tipo": "macaco", "id": "super-monkey", "n": 2, "ate": [2, 2, 0], "onde": "do lado da Vila, pra pegar os buffs" },
-        { "antes_da_rodada": 100, "tipo": "macaco", "id": "super-monkey", "n": 2, "ate": [2, 3, 0] }
-      ]
+     "antes_da_rodada": 6,
+     "tipo": "heroi",
+     "id": "quincy",
+     "onde": "grama à direita do laço de cima, colado na pista"
+    },
+    {
+     "antes_da_rodada": 13,
+     "tipo": "macaco",
+     "id": "ninja-monkey",
+     "n": 1,
+     "ate": [
+      1,
+      0,
+      0
+     ],
+     "onde": "dentro do laço de cima, à esquerda do Quincy"
+    },
+    {
+     "antes_da_rodada": 16,
+     "tipo": "macaco",
+     "id": "ninja-monkey",
+     "n": 1,
+     "ate": [
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "antes_da_rodada": 23,
+     "tipo": "macaco",
+     "id": "wizard-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      1
+     ],
+     "onde": "dentro do laço de cima, entre o Ninja e o Quincy"
+    },
+    {
+     "antes_da_rodada": 33,
+     "tipo": "macaco",
+     "id": "wizard-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "antes_da_rodada": 36,
+     "tipo": "macaco",
+     "id": "wizard-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "antes_da_rodada": 40,
+     "tipo": "macaco",
+     "id": "super-monkey",
+     "n": 1,
+     "ate": [
+      1,
+      1,
+      0
+     ],
+     "onde": "logo abaixo do Quincy, no meio do mapa"
+    },
+    {
+     "antes_da_rodada": 45,
+     "tipo": "macaco",
+     "id": "super-monkey",
+     "n": 1,
+     "ate": [
+      2,
+      2,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 50,
+     "tipo": "macaco",
+     "id": "alchemist",
+     "n": 1,
+     "ate": [
+      4,
+      0,
+      2
+     ],
+     "mira": "Forte",
+     "onde": "no meio do grupo, todos no alcance dele"
+    },
+    {
+     "antes_da_rodada": 50,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 1,
+     "ate": [
+      2,
+      2,
+      0
+     ],
+     "onde": "no meio do grupo, todos no raio"
+    },
+    {
+     "antes_da_rodada": 55,
+     "tipo": "macaco",
+     "id": "super-monkey",
+     "n": 1,
+     "ate": [
+      2,
+      3,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 71,
+     "tipo": "macaco",
+     "id": "wizard-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      5
+     ]
+    },
+    {
+     "antes_da_rodada": 76,
+     "tipo": "macaco",
+     "id": "ninja-monkey",
+     "n": 1,
+     "ate": [
+      1,
+      0,
+      4
+     ],
+     "mira": "Forte"
+    },
+    {
+     "antes_da_rodada": 80,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 1,
+     "ate": [
+      2,
+      3,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 92,
+     "tipo": "macaco",
+     "id": "ninja-monkey",
+     "n": 1,
+     "ate": [
+      1,
+      0,
+      5
+     ]
+    },
+    {
+     "antes_da_rodada": 93,
+     "tipo": "macaco",
+     "id": "heli-pilot",
+     "n": 1,
+     "ate": [
+      3,
+      0,
+      2
+     ],
+     "mira": "Perseguir",
+     "onde": "grama à esquerda do laço de cima"
+    },
+    {
+     "antes_da_rodada": 97,
+     "tipo": "macaco",
+     "id": "heli-pilot",
+     "n": 1,
+     "ate": [
+      4,
+      0,
+      2
+     ]
+    },
+    {
+     "antes_da_rodada": 99,
+     "tipo": "macaco",
+     "id": "super-monkey",
+     "n": 2,
+     "ate": [
+      2,
+      2,
+      0
+     ],
+     "onde": "do lado da Vila, pra pegar os buffs"
+    },
+    {
+     "antes_da_rodada": 100,
+     "tipo": "macaco",
+     "id": "super-monkey",
+     "n": 2,
+     "ate": [
+      2,
+      3,
+      0
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "id": "gamesteed-no-loop-chimps",
+   "nome": "No Loop CHIMPS (GameSteed)",
+   "mapa": "in-the-loop",
+   "modo": "chimps",
+   "fonte": "https://www.gamesteed.org/guide/btd6-in-the-loop-chimps-guide",
+   "autor": "GameSteed",
+   "versao_jogo": "gravado no patch 39; o guia avisa que alguns preços mudaram depois",
+   "resultado_no_jogo": "venceu (medalha preta), sem vender e sem habilidades",
+   "passos": [
+    {
+     "antes_da_rodada": 6,
+     "tipo": "heroi",
+     "id": "quincy",
+     "onde": "no meio do mapa, na grama entre o laço de cima à esquerda e o de baixo à direita"
+    },
+    {
+     "antes_da_rodada": 10,
+     "tipo": "macaco",
+     "id": "boomerang-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      0,
+      2
+     ],
+     "onde": "embaixo do laço de baixo à direita, perto da pista"
+    },
+    {
+     "antes_da_rodada": 12,
+     "tipo": "macaco",
+     "id": "boomerang-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      2
+     ]
+    },
+    {
+     "antes_da_rodada": 15,
+     "tipo": "macaco",
+     "id": "druid",
+     "n": 1,
+     "ate": [
+      1,
+      0,
+      0
+     ],
+     "onde": "logo à esquerda do Bumerangue"
+    },
+    {
+     "antes_da_rodada": 19,
+     "tipo": "macaco",
+     "id": "druid",
+     "n": 1,
+     "ate": [
+      2,
+      0,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 25,
+     "tipo": "macaco",
+     "id": "druid",
+     "n": 1,
+     "ate": [
+      2,
+      2,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 32,
+     "tipo": "macaco",
+     "id": "druid",
+     "n": 1,
+     "ate": [
+      2,
+      3,
+      0
+     ],
+     "mira": "Forte"
+    },
+    {
+     "antes_da_rodada": 32,
+     "tipo": "macaco",
+     "id": "boomerang-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "antes_da_rodada": 37,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 1,
+     "ate": [
+      1,
+      2,
+      0
+     ],
+     "onde": "dentro do laço de baixo à direita, acima do Bumerangue e do Druida (os dois no alcance)"
+    },
+    {
+     "antes_da_rodada": 40,
+     "tipo": "macaco",
+     "id": "heli-pilot",
+     "n": 1,
+     "ate": [
+      2,
+      0,
+      2
+     ],
+     "mira": "Perseguir",
+     "onde": "logo à esquerda da Vila"
+    },
+    {
+     "antes_da_rodada": 47,
+     "tipo": "macaco",
+     "id": "boomerang-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      4
+     ],
+     "mira": "Forte"
+    },
+    {
+     "antes_da_rodada": 47,
+     "tipo": "macaco",
+     "id": "druid",
+     "n": 1,
+     "ate": [
+      2,
+      4,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 47,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 1,
+     "ate": [
+      2,
+      2,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 52,
+     "tipo": "macaco",
+     "id": "heli-pilot",
+     "n": 1,
+     "ate": [
+      2,
+      0,
+      4
+     ]
+    },
+    {
+     "antes_da_rodada": 52,
+     "tipo": "macaco",
+     "id": "alchemist",
+     "n": 1,
+     "ate": [
+      2,
+      0,
+      1
+     ],
+     "onde": "à direita da Vila, acima e à direita do Bumerangue"
+    },
+    {
+     "antes_da_rodada": 75,
+     "tipo": "macaco",
+     "id": "druid",
+     "n": 1,
+     "ate": [
+      2,
+      5,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 92,
+     "tipo": "macaco",
+     "id": "boomerang-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      5
+     ]
+    },
+    {
+     "antes_da_rodada": 92,
+     "tipo": "macaco",
+     "id": "alchemist",
+     "n": 1,
+     "ate": [
+      4,
+      0,
+      2
+     ]
+    },
+    {
+     "antes_da_rodada": 99,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 1,
+     "ate": [
+      5,
+      2,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 100,
+     "tipo": "macaco",
+     "id": "sniper-monkey",
+     "n": 1,
+     "ate": [
+      3,
+      0,
+      2
+     ],
+     "mira": "Forte",
+     "onde": "acima da Vila, à direita do Quincy"
+    }
+   ]
+  },
+  {
+   "id": "gamesteed-centro-chimps",
+   "nome": "Centro da Cidade CHIMPS (GameSteed)",
+   "mapa": "town-center",
+   "modo": "chimps",
+   "fonte": "https://www.gamesteed.org/guide/btd6-town-center-chimps-guide",
+   "autor": "GameSteed",
+   "versao_jogo": "gravado no patch 37; o guia avisa que alguns preços mudaram depois",
+   "resultado_no_jogo": "venceu (medalha preta), sem vender e sem habilidades",
+   "passos": [
+    {
+     "antes_da_rodada": 6,
+     "tipo": "heroi",
+     "id": "quincy",
+     "onde": "na grama ao lado da escada da casa grande"
+    },
+    {
+     "antes_da_rodada": 12,
+     "tipo": "macaco",
+     "id": "ninja-monkey",
+     "n": 1,
+     "ate": [
+      1,
+      0,
+      1
+     ],
+     "onde": "à esquerda do Quincy, do outro lado da pista, acima das pás do moinho"
+    },
+    {
+     "antes_da_rodada": 19,
+     "tipo": "macaco",
+     "id": "ninja-monkey",
+     "n": 1,
+     "ate": [
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "antes_da_rodada": 19,
+     "tipo": "macaco",
+     "id": "bomb-shooter",
+     "n": 1,
+     "ate": [
+      0,
+      0,
+      0
+     ],
+     "onde": "na grama à direita do moinho, abaixo do Ninja"
+    },
+    {
+     "antes_da_rodada": 26,
+     "tipo": "macaco",
+     "id": "ninja-monkey",
+     "n": 1,
+     "ate": [
+      3,
+      0,
+      2
+     ]
+    },
+    {
+     "antes_da_rodada": 26,
+     "tipo": "macaco",
+     "id": "bomb-shooter",
+     "n": 1,
+     "ate": [
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "antes_da_rodada": 36,
+     "tipo": "macaco",
+     "id": "bomb-shooter",
+     "n": 1,
+     "ate": [
+      2,
+      0,
+      4
+     ]
+    },
+    {
+     "antes_da_rodada": 40,
+     "tipo": "macaco",
+     "id": "alchemist",
+     "n": 1,
+     "ate": [
+      4,
+      0,
+      1
+     ],
+     "onde": "entre o Ninja e a Bomba, acima do canhão"
+    },
+    {
+     "antes_da_rodada": 48,
+     "tipo": "macaco",
+     "id": "ninja-monkey",
+     "n": 1,
+     "ate": [
+      4,
+      0,
+      2
+     ]
+    },
+    {
+     "antes_da_rodada": 48,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 1,
+     "ate": [
+      3,
+      2,
+      0
+     ],
+     "onde": "abaixo do Quincy, com o Quincy, o Ninja, o Alquimista e a Bomba no alcance"
+    },
+    {
+     "antes_da_rodada": 57,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 1,
+     "ate": [
+      4,
+      2,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 57,
+     "tipo": "macaco",
+     "id": "tack-shooter",
+     "n": 1,
+     "ate": [
+      2,
+      0,
+      4
+     ],
+     "onde": "no alto do grupo, acima do Ninja, no alcance da Vila"
+    },
+    {
+     "antes_da_rodada": 60,
+     "tipo": "macaco",
+     "id": "boomerang-monkey",
+     "n": 1,
+     "ate": [
+      4,
+      2,
+      0
+     ],
+     "onde": "abaixo da Bomba, no fim do grupo, no alcance da Vila"
+    },
+    {
+     "antes_da_rodada": 75,
+     "tipo": "macaco",
+     "id": "ninja-monkey",
+     "n": 1,
+     "ate": [
+      5,
+      0,
+      2
+     ]
+    },
+    {
+     "antes_da_rodada": 83,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 1,
+     "ate": [
+      5,
+      2,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 92,
+     "tipo": "macaco",
+     "id": "boomerang-monkey",
+     "n": 1,
+     "ate": [
+      5,
+      2,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 95,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 2,
+     "ate": [
+      0,
+      3,
+      0
+     ],
+     "onde": "na grama acima do moinho, no lado esquerdo do grupo"
+    },
+    {
+     "antes_da_rodada": 97,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 2,
+     "ate": [
+      2,
+      3,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 97,
+     "tipo": "macaco",
+     "id": "bomb-shooter",
+     "n": 2,
+     "ate": [
+      0,
+      4,
+      2
+     ],
+     "onde": "perto da segunda Vila"
+    },
+    {
+     "antes_da_rodada": 97,
+     "tipo": "macaco",
+     "id": "bomb-shooter",
+     "n": 3,
+     "ate": [
+      0,
+      3,
+      2
+     ],
+     "onde": "perto da segunda Vila, embaixo do laço"
+    },
+    {
+     "antes_da_rodada": 97,
+     "tipo": "macaco",
+     "id": "bomb-shooter",
+     "n": 4,
+     "ate": [
+      0,
+      3,
+      2
+     ],
+     "onde": "perto da segunda Vila"
+    },
+    {
+     "antes_da_rodada": 97,
+     "tipo": "macaco",
+     "id": "bomb-shooter",
+     "n": 5,
+     "ate": [
+      0,
+      2,
+      2
+     ],
+     "onde": "perto da segunda Vila"
+    },
+    {
+     "antes_da_rodada": 99,
+     "tipo": "macaco",
+     "id": "bomb-shooter",
+     "n": 5,
+     "ate": [
+      0,
+      3,
+      2
+     ]
+    },
+    {
+     "antes_da_rodada": 99,
+     "tipo": "macaco",
+     "id": "bomb-shooter",
+     "n": 6,
+     "ate": [
+      0,
+      3,
+      2
+     ],
+     "onde": "na grama à esquerda da segunda Vila, embaixo do laço"
+    },
+    {
+     "antes_da_rodada": 99,
+     "tipo": "macaco",
+     "id": "bomb-shooter",
+     "n": 7,
+     "ate": [
+      0,
+      3,
+      2
+     ],
+     "onde": "ao lado da anterior"
+    },
+    {
+     "antes_da_rodada": 99,
+     "tipo": "macaco",
+     "id": "bomb-shooter",
+     "n": 3,
+     "ate": [
+      0,
+      4,
+      2
+     ]
+    },
+    {
+     "antes_da_rodada": 100,
+     "tipo": "macaco",
+     "id": "bomb-shooter",
+     "n": 7,
+     "ate": [
+      0,
+      4,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gamesteed-toco-chimps",
+   "nome": "Toco de Árvore CHIMPS (GameSteed)",
+   "mapa": "tree-stump",
+   "modo": "chimps",
+   "fonte": "https://www.gamesteed.org/guide/btd6-tree-stump-chimps-guide-2",
+   "autor": "GameSteed",
+   "versao_jogo": "gravado no patch 37; o guia avisa que alguns preços mudaram depois",
+   "resultado_no_jogo": "venceu (medalha preta), sem vender e sem habilidades",
+   "passos": [
+    {
+     "antes_da_rodada": 6,
+     "tipo": "heroi",
+     "id": "quincy",
+     "onde": "na grama à esquerda do toco, dentro da curva da pista"
+    },
+    {
+     "antes_da_rodada": 11,
+     "tipo": "macaco",
+     "id": "sniper-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      0,
+      1
+     ],
+     "onde": "em cima do toco"
+    },
+    {
+     "antes_da_rodada": 17,
+     "tipo": "macaco",
+     "id": "sniper-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      2
+     ]
+    },
+    {
+     "antes_da_rodada": 19,
+     "tipo": "macaco",
+     "id": "boomerang-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      1,
+      2
+     ],
+     "onde": "na grama logo acima do Quincy"
+    },
+    {
+     "antes_da_rodada": 30,
+     "tipo": "macaco",
+     "id": "sniper-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "antes_da_rodada": 40,
+     "tipo": "macaco",
+     "id": "sniper-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "antes_da_rodada": 40,
+     "tipo": "macaco",
+     "id": "boomerang-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "antes_da_rodada": 40,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 1,
+     "ate": [
+      1,
+      1,
+      0
+     ],
+     "onde": "em cima do toco, do lado do Atirador"
+    },
+    {
+     "antes_da_rodada": 43,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 1,
+     "ate": [
+      2,
+      2,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 48,
+     "tipo": "macaco",
+     "id": "alchemist",
+     "n": 1,
+     "ate": [
+      4,
+      0,
+      2
+     ],
+     "onde": "no toco, abaixo da Vila (Atirador, Bumerangue e Vila no alcance)"
+    },
+    {
+     "antes_da_rodada": 60,
+     "tipo": "macaco",
+     "id": "sniper-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      5
+     ]
+    },
+    {
+     "antes_da_rodada": 60,
+     "tipo": "macaco",
+     "id": "boomerang-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "antes_da_rodada": 60,
+     "tipo": "macaco",
+     "id": "wizard-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      4
+     ],
+     "onde": "no alto à esquerda do toco, no alcance da Vila e do Alquimista"
+    },
+    {
+     "antes_da_rodada": 73,
+     "tipo": "macaco",
+     "id": "super-monkey",
+     "n": 1,
+     "ate": [
+      2,
+      3,
+      0
+     ],
+     "onde": "na parte direita do toco"
+    },
+    {
+     "antes_da_rodada": 83,
+     "tipo": "macaco",
+     "id": "wizard-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      5
+     ]
+    },
+    {
+     "antes_da_rodada": 83,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 1,
+     "ate": [
+      2,
+      3,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 92,
+     "tipo": "macaco",
+     "id": "wizard-monkey",
+     "n": 2,
+     "ate": [
+      4,
+      2,
+      0
+     ],
+     "onde": "na grama à esquerda do toco, depois do Quincy"
+    },
+    {
+     "antes_da_rodada": 92,
+     "tipo": "macaco",
+     "id": "wizard-monkey",
+     "n": 3,
+     "ate": [
+      2,
+      4,
+      0
+     ],
+     "onde": "abaixo do segundo Mago"
+    },
+    {
+     "antes_da_rodada": 99,
+     "tipo": "macaco",
+     "id": "wizard-monkey",
+     "n": 2,
+     "ate": [
+      5,
+      2,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 100,
+     "tipo": "macaco",
+     "id": "heli-pilot",
+     "n": 1,
+     "ate": [
+      3,
+      0,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flea-outro-tijolo-chimps",
+   "nome": "Outro Tijolo CHIMPS (Flea, Steam)",
+   "mapa": "another-brick",
+   "modo": "chimps",
+   "fonte": "https://steamcommunity.com/sharedfiles/filedetails/?id=3241860974",
+   "autor": "Flea (Steam)",
+   "versao_jogo": "Steam, 2024",
+   "resultado_no_jogo": "venceu, sobrando $17 mil; o autor usou a habilidade da Sauda nas rodadas 40, 50, 78 e 80, e as rodadas do guia são aproximadas",
+   "passos": [
+    {
+     "antes_da_rodada": 6,
+     "tipo": "heroi",
+     "id": "sauda",
+     "onde": "num canto, onde ela alcança o máximo de pista"
+    },
+    {
+     "antes_da_rodada": 7,
+     "tipo": "macaco",
+     "id": "dart-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      0
+     ],
+     "onde": "onde, com mais alcance depois, pega o máximo de pista; longe da Sauda"
+    },
+    {
+     "antes_da_rodada": 22,
+     "tipo": "macaco",
+     "id": "dart-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "antes_da_rodada": 24,
+     "tipo": "macaco",
+     "id": "alchemist",
+     "n": 1,
+     "ate": [
+      4,
+      0,
+      0
+     ],
+     "mira": "Forte",
+     "onde": "perto do Dardo, sem a Sauda no alcance, com lugar pra uma Tachinha depois"
+    },
+    {
+     "antes_da_rodada": 30,
+     "tipo": "macaco",
+     "id": "alchemist",
+     "n": 1,
+     "ate": [
+      4,
+      2,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 36,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 1,
+     "ate": [
+      3,
+      0,
+      0
+     ],
+     "onde": "perto do Dardo e do Alquimista"
+    },
+    {
+     "antes_da_rodada": 38,
+     "tipo": "macaco",
+     "id": "tack-shooter",
+     "n": 1,
+     "ate": [
+      4,
+      0,
+      2
+     ],
+     "onde": "no alcance do Alquimista e da Vila"
+    },
+    {
+     "antes_da_rodada": 53,
+     "tipo": "macaco",
+     "id": "dart-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      5
+     ]
+    },
+    {
+     "antes_da_rodada": 53,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 1,
+     "ate": [
+      4,
+      2,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 82,
+     "tipo": "macaco",
+     "id": "tack-shooter",
+     "n": 1,
+     "ate": [
+      5,
+      0,
+      2
+     ]
+    },
+    {
+     "antes_da_rodada": 85,
+     "tipo": "macaco",
+     "id": "glue-gunner",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      5
+     ],
+     "onde": "no alcance da Vila"
+    },
+    {
+     "antes_da_rodada": 90,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 1,
+     "ate": [
+      5,
+      2,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "moldes": [
+  {
+   "id": "molde-flea-uma-pista",
+   "nome": "Receita do Flea (mapas de uma pista)",
+   "modo": "chimps",
+   "fonte": "https://steamcommunity.com/sharedfiles/filedetails/?id=3241860974",
+   "autor": "Flea (Steam)",
+   "versao_jogo": "Steam, 2024",
+   "resultado_no_jogo": "o autor diz que vence em 95% dos mapas de uma pista só; mapas com várias pistas pedem outra estratégia",
+   "passos": [
+    {
+     "antes_da_rodada": 6,
+     "tipo": "heroi",
+     "id": "sauda",
+     "onde": "num canto, onde ela alcança o máximo de pista"
+    },
+    {
+     "antes_da_rodada": 7,
+     "tipo": "macaco",
+     "id": "dart-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      0
+     ],
+     "onde": "onde, com mais alcance depois, pega o máximo de pista; longe da Sauda"
+    },
+    {
+     "antes_da_rodada": 22,
+     "tipo": "macaco",
+     "id": "dart-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "antes_da_rodada": 24,
+     "tipo": "macaco",
+     "id": "alchemist",
+     "n": 1,
+     "ate": [
+      4,
+      0,
+      0
+     ],
+     "mira": "Forte",
+     "onde": "perto do Dardo, sem a Sauda no alcance, com lugar pra uma Tachinha depois"
+    },
+    {
+     "antes_da_rodada": 30,
+     "tipo": "macaco",
+     "id": "alchemist",
+     "n": 1,
+     "ate": [
+      4,
+      2,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 36,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 1,
+     "ate": [
+      3,
+      0,
+      0
+     ],
+     "onde": "perto do Dardo e do Alquimista"
+    },
+    {
+     "antes_da_rodada": 38,
+     "tipo": "macaco",
+     "id": "tack-shooter",
+     "n": 1,
+     "ate": [
+      4,
+      0,
+      2
+     ],
+     "onde": "no alcance do Alquimista e da Vila"
+    },
+    {
+     "antes_da_rodada": 53,
+     "tipo": "macaco",
+     "id": "dart-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      5
+     ]
+    },
+    {
+     "antes_da_rodada": 53,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 1,
+     "ate": [
+      4,
+      2,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 82,
+     "tipo": "macaco",
+     "id": "tack-shooter",
+     "n": 1,
+     "ate": [
+      5,
+      0,
+      2
+     ]
+    },
+    {
+     "antes_da_rodada": 85,
+     "tipo": "macaco",
+     "id": "glue-gunner",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      5
+     ],
+     "onde": "no alcance da Vila"
+    },
+    {
+     "antes_da_rodada": 90,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 1,
+     "ate": [
+      5,
+      2,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "molde-ninja-alquimista",
+   "nome": "Ninja + Alquimista (qualquer mapa)",
+   "modo": "chimps",
+   "fonte": "https://steamcommunity.com/sharedfiles/filedetails/?id=2831702780",
+   "autor": "Steam, \"How TO Beat Any CHIMPS map\"",
+   "versao_jogo": "Steam, 2022",
+   "resultado_no_jogo": "o guia só dá a ordem das compras (sem rodada): o site compra cada passo assim que o dinheiro dá",
+   "passos": [
+    {
+     "antes_da_rodada": 6,
+     "tipo": "macaco",
+     "id": "dart-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      0,
+      0
+     ],
+     "onde": "perto do começo da pista"
+    },
+    {
+     "antes_da_rodada": 6,
+     "tipo": "heroi",
+     "id": "obyn-greenfoot"
+    },
+    {
+     "antes_da_rodada": 6,
+     "tipo": "macaco",
+     "id": "ninja-monkey",
+     "n": 1,
+     "ate": [
+      3,
+      0,
+      2
+     ],
+     "onde": "perto de onde a Vila e o Alquimista vão ficar"
+    },
+    {
+     "antes_da_rodada": 6,
+     "tipo": "macaco",
+     "id": "alchemist",
+     "n": 1,
+     "ate": [
+      3,
+      0,
+      1
+     ],
+     "mira": "Forte"
+    },
+    {
+     "antes_da_rodada": 6,
+     "tipo": "macaco",
+     "id": "ninja-monkey",
+     "n": 1,
+     "ate": [
+      4,
+      0,
+      2
+     ]
+    },
+    {
+     "antes_da_rodada": 6,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 1,
+     "ate": [
+      2,
+      0,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 6,
+     "tipo": "macaco",
+     "id": "heli-pilot",
+     "n": 1,
+     "ate": [
+      3,
+      0,
+      2
+     ],
+     "mira": "Perseguir"
+    },
+    {
+     "antes_da_rodada": 6,
+     "tipo": "macaco",
+     "id": "monkey-village",
+     "n": 1,
+     "ate": [
+      2,
+      2,
+      0
+     ]
+    },
+    {
+     "antes_da_rodada": 6,
+     "tipo": "macaco",
+     "id": "heli-pilot",
+     "n": 1,
+     "ate": [
+      4,
+      0,
+      2
+     ]
+    },
+    {
+     "antes_da_rodada": 6,
+     "tipo": "macaco",
+     "id": "wizard-monkey",
+     "n": 1,
+     "ate": [
+      0,
+      2,
+      5
+     ]
+    },
+    {
+     "antes_da_rodada": 6,
+     "tipo": "macaco",
+     "id": "heli-pilot",
+     "n": 1,
+     "ate": [
+      5,
+      0,
+      2
+     ]
+    },
+    {
+     "antes_da_rodada": 6,
+     "tipo": "macaco",
+     "id": "bomb-shooter",
+     "n": 1,
+     "ate": [
+      2,
+      5,
+      0
+     ]
+    }
+   ]
+  }
+ ]
 }

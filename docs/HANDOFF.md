@@ -2,11 +2,12 @@
 Detalhe de cada decisão antiga: `docs/historico.md` (NÃO leia inteiro; procure com grep o assunto que precisar).
 Regra: este arquivo fica com no máximo ~80 linhas. Ao terminar uma tarefa, troque o "Estado agora" e mande o detalhe pro topo do historico.md.
 
-## Estado agora (14/12/2026, noite)
-- Tudo publicado (https://leocadiorezende.github.io/bloonstd6/) e no branch `etapa-2-macacos-baloes` (PR #1 aberto pra `main`).
-- Última entrega: Sheriff (card nos Heróis, só nível 1 + 9 equipamentos, `data/sheriff.json`), lentidão/atordoar nas fichas (`data/lentidao.json`, `src/componentes/Lentidao.tsx`) e no motor (`src/logica/lentidao.ts`: bônus até +15% comuns/+15% MOAB, mesmo id não soma, BAD/chefão sem bônus em MOAB), "🐌 quem deixa lento" e "💡 MOAB mais lento ajuda" na rodada. Aplicador `scripts/aplicar-lentidao.mjs` (no `npm run atualizar`). Detalhe no topo do historico.md.
-- PEDIDO NOVO DO DONO (14/12, noite, ainda não aprovado o plano): "as estratégias do site não estão funcionando, pegue estratégias da comunidade". Hoje só tem 1 guia (`data/estrategias-comunidade.json`, GameSteed Campo CHIMPS). Propor plano e esperar OK.
-- O dono deu OK pra fazer tudo sem perguntar SÓ naquela sessão (14/12 noite). Nas próximas, volta a regra: plano + OK.
+## Estado agora (15/12/2026)
+- Tudo publicado e no branch `etapa-2-macacos-baloes` (PR #1 aberto pra `main`).
+- Última entrega: estratégias da comunidade no CHIMPS. 5 guias reais (`data/estrategias-comunidade.json`: Campo, No Loop, Centro, Toco = GameSteed; Outro Tijolo = Flea/Steam) + 2 "moldes" (receitas sem mapa: Flea uma pista, Ninja+Alquimista) que o site testa em qualquer mapa. `scripts/chimps-todos-mapas.ts` → `data/chimps-mapas.json` (89 mapas: guia, moldes e site; ~8 min; rodar de novo quando a conta mudar). Tela: seção "📚 Estratégias da comunidade" no Desafio (guia do mapa escolhido primeiro, receitas no mapa, lista "🗺 CHIMPS em todos os mapas"). Correção: Porta-Aviões/Nave Mãe contavam 6 aviões, agora 3 (`MAX_CRIADAS` em `dados-jogo.mjs`, Bloons Wiki).
+- A conta erra nos dois sentidos: os guias que VENCERAM dão vermelhas (No Loop 20, Outro Tijolo 4, Centro 2, Toco 1; rodada 95 e o Espírito da Floresta), e o site dá 0 vermelhas pra si mesmo em quase todo mapa (suspeito de otimismo, ex.: Bucaneiro em mapa Expert). Teste do motor: só o guia do Campo é estrito (`GUIAS_ACERTADOS`); os outros dão ⚠.
+- Falta dado: pedido pronto em `docs/pedido-outro-assistente-comportamentos.md` (Espírito da Floresta, glaives em órbita, Templo, aviões, arma dupla do Bucaneiro...).
+- Os "vazou" do dono ficam só no navegador dele (localStorage `btd6:vazamentos`): o assistente NÃO enxerga. Ideia (falta OK): botão "📋 Copiar minhas partidas" pra ele colar no chat.
 
 ## Ideias pra depois (o dono escolhe)
 - Mais guias da comunidade (pedido acima).
@@ -30,7 +31,7 @@ Regra: este arquivo fica com no máximo ~80 linhas. Ao terminar uma tarefa, troq
 - Tipos: `npx tsc -p tsconfig.json --noEmit` (se faltar node_modules: `npm ci`).
 - Motor: `npx rolldown scripts/testar-motor.ts --file .wiki-cache/testar-motor.mjs --format esm --platform node && node .wiki-cache/testar-motor.mjs` → nenhum ❌ (hoje 75 ✅).
 - Se o Chrome "não abriu": apague `.wiki-cache/chrome-perfil`. Não use `pkill -f "node server..."` (mata o próprio comando).
-- Navegador (servidor e teste no MESMO comando): `(NAO_ABRIR=1 timeout 300 node server/index.js > .wiki-cache/dev.log 2>&1 &) ; sleep 6; CHROME=/inner_container/opt/playwright/chromium-1232/chrome-linux64/chrome ROTEIRO=macacos,sheriff,mapas,colocar,estrategia,chefe,desafio,vazou,abr,perguntas timeout 280 node scripts/testar-navegador.mjs` → "ERROS/AVISOS NO CONSOLE: nenhum".
+- Navegador (servidor e teste no MESMO comando): `(NAO_ABRIR=1 timeout 300 node server/index.js > .wiki-cache/dev.log 2>&1 &) ; sleep 6; CHROME=/inner_container/opt/playwright/chromium-1232/chrome-linux64/chrome ROTEIRO=comunidade,macacos,sheriff,mapas,colocar,estrategia,chefe,desafio,vazou,abr,perguntas timeout 280 node scripts/testar-navegador.mjs` → "ERROS/AVISOS NO CONSOLE: nenhum".
 - Celular: mesmo servidor + `CHROME=... node scripts/testar-celular.mjs` → "erros: nenhum".
 - No link: `URL_SITE=https://leocadiorezende.github.io/bloonstd6/` no testar-navegador.
 - Publicar: `node scripts/publicar.mjs` (build + gh-pages). Não escrever a palavra "port" em comando (o ambiente bloqueia). `npm run dev` direto não funciona aqui.
