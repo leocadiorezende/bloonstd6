@@ -155,6 +155,8 @@ PARTE D — RODAR, NESTA ORDEM
      python3 diffups.py dados-upgrades-diff.json            (o que cada upgrade muda; usa docs/lista-upgrades-sem-numero.txt)
      python3 respostas.py dados-respostas-chimps.json       (mira, XP de herói, regras do CHIMPS, leitura de campos)
      cd /home/claude/r && python3 baloes.py dados-baloes.json
+     python3 lentidao.py dados-lentidao.json             (zonas de lentidão, atordoar, congelar, empurrar)
+     python3 sheriff.py dados-sheriff.json               (Sheriff: modelo único + equipamentos)
      Todos copiados pra BloonsTD6-mapas/ do repo.
 
 9) PARTE 6 — dados-chefoes.json (dentro de /home/claude/b)
