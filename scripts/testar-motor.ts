@@ -168,3 +168,37 @@ for (const est of (comunidade as unknown as { estrategias: EstrategiaComunidade[
   for (const l of e.rodadas.filter((x) => x.status === 'vermelho')) console.log(`   ${l.rodada}: força ${l.forca.toFixed(2)} · ${l.motivos[0]?.slice(0, 110)}`);
   for (const a of (e.atrasos ?? []).slice(0, 8)) console.log('   💰 ' + a);
 }
+
+// 11) Obstáculos removíveis: o plano paga pra remover quando não sobra lugar ou o lugar liberado pega bem mais pista
+import { criarPosicionador } from '../src/logica/areas';
+import { TAMANHO_PADRAO } from '../src/logica/areas';
+import { heroiPorId, macacoPorId } from '../src/dados';
+function obstaculos(nome: string, d: Desafio) {
+  const a = areas(d.mapa)!;
+  const r = gerarEstrategias(d, a);
+  if (r.erro) { console.log(`❌ ${nome}: ${r.erro}`); return []; }
+  const todas = r.estrategias.flatMap((e) => e.acoes.filter((x) => x.tipo === 'remover').map((x) => ({ e, x })));
+  const e = r.estrategias[0];
+  const rem = e.acoes.filter((x) => x.tipo === 'remover');
+  // os macacos têm que caber no mapa depois das remoções (e só depois delas)
+  const pos = criarPosicionador(a, rem.map((x) => x.id));
+  const erradas = e.torres.filter((t) => {
+    if (!t.pos) return false;
+    const m = t.tipo === 'heroi' ? heroiPorId(t.id) : macacoPorId(t.id);
+    const onde = (m?.onde_coloca || 'terra') as 'terra' | 'agua' | 'ambos';
+    return !pos.cabe(onde, m?.tamanho ?? TAMANHO_PADRAO, t.pos[0], t.pos[1], { id: t.id, categoria: (m as { categoria?: string })?.categoria, classe_tamanho: m?.classe_tamanho ?? null });
+  });
+  console.log(`• ${nome}: ${e.vermelhas} vermelhas · ${e.torres.length} torres · remove ${rem.length} (${rem.map((x) => `r${x.rodada} ${x.posicao} $${x.preco}`).join('; ') || 'nada'}) · nas 3 estratégias: ${todas.length}`);
+  for (const { x } of todas.slice(0, 2)) console.log(`   🪓 ${x.motivo}`);
+  ok(erradas.length === 0, `${nome}: macacos fora de lugar depois das remoções: ${erradas.length}`);
+  return todas.map((t) => t.x);
+}
+{
+  const base: Desafio = { ...desafioPadrao(), mapa: 'midnight-mansion', rodada_inicial: 1, rodada_final: 80 };
+  const com = obstaculos('Mansão da Meia-Noite, Médio 1-80', base);
+  ok(com.every((x) => x.preco === 250), `preço de remover no Médio = $250 (${[...new Set(com.map((x) => x.preco))].join(', ') || 'sem remoção'})`);
+  const caro = obstaculos('Mansão, custo de remover 200%', { ...base, modificadores: { ...base.modificadores, custo_remover_pct: 200 } });
+  ok(caro.every((x) => x.preco === 500), `custo 200% = $500 (${[...new Set(caro.map((x) => x.preco))].join(', ') || 'sem remoção'})`);
+  const off = obstaculos('Mansão, remover desabilitado', { ...base, modificadores: { ...base.modificadores, custo_remover_pct: null } });
+  ok(off.length === 0, `remover desabilitado = nenhuma remoção (${off.length})`);
+}

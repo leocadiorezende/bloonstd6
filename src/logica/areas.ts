@@ -35,9 +35,11 @@ const COD: Record<Terreno, number> = { pista: 0, agua: 1, terra: 2, proibido: 3 
 const NOME: Terreno[] = ['pista', 'agua', 'terra', 'proibido'];
 // num ponto vale a área mais alta; empate: terra < água < proibido < pista (como_ler do dados-mapas.json)
 export const ORDEM_EMPATE: Record<string, number> = { terra: 0, agua: 1, proibido: 2, pista: 3 };
-/** Áreas que valem no começo da partida, da de baixo pra de cima (a última que cobre um ponto é a que vale). */
-export function areasEmOrdem(a: AreasMapa) {
-  return a.areas.filter((ar) => !ar.desligada && ar.tipo in ORDEM_EMPATE)
+/** Áreas que valem no começo da partida, da de baixo pra de cima (a última que cobre um ponto é a que vale).
+ * "removidos" = obstáculos já pagos: as áreas que eles liberam (areas_liberadas) saem da lista. */
+export function areasEmOrdem(a: AreasMapa, removidos: string[] = []) {
+  const fora = new Set(a.removiveis.filter((r) => removidos.includes(r.nome)).flatMap((r) => r.areas_liberadas));
+  return a.areas.filter((ar) => !ar.desligada && ar.tipo in ORDEM_EMPATE && !fora.has(ar.nome))
     .map((ar, i) => ({ ar, i })).sort((p, q) => (p.ar.altura ?? 0) - (q.ar.altura ?? 0) || ORDEM_EMPATE[p.ar.tipo] - ORDEM_EMPATE[q.ar.tipo] || p.i - q.i)
     .map((p) => p.ar);
 }
@@ -73,6 +75,8 @@ export function encostam(a: Ocupado, b: Ocupado): boolean {
 export interface Posicionador {
   /** Melhor lugar livre pra um macaco: o que alcança mais pista (alcance null = infinito: um lugar fora do caminho dos outros). */
   escolher(onde: Onde, tamanho: Tamanho, alcance: number | null, ocupados: Ocupado[], quem?: Quem): [number, number] | null;
+  /** Igual ao escolher, mas devolve também a nota (quantos pontos da pista o alcance pega). */
+  melhorLugar(onde: Onde, tamanho: Tamanho, alcance: number | null, ocupados: Ocupado[], quem?: Quem): { pos: [number, number]; nota: number } | null;
   /** Lugar livre que deixa o maior número de alvos (outros macacos) dentro do raio. Usado pra Vila. */
   escolherPerto(onde: Onde, tamanho: Tamanho, raio: number, alvos: [number, number][], ocupados: Ocupado[], quem?: Quem): [number, number] | null;
   terreno(x: number, z: number): Terreno;
@@ -81,12 +85,13 @@ export interface Posicionador {
   temAgua: boolean;
 }
 
-export function criarPosicionador(a: AreasMapa): Posicionador {
+/** removidos = nomes dos obstáculos (removiveis) já pagos na partida. */
+export function criarPosicionador(a: AreasMapa, removidos: string[] = []): Posicionador {
   // 1) mapa de terreno, de 1 em 1 unidade
   const W = X_MAX - X_MIN + 1, H = Z_MAX - Z_MIN + 1;
   const ras = new Uint8Array(W * H).fill(COD[a.terreno_padrao] ?? COD.terra);
   const qual = new Int16Array(W * H).fill(-1); // índice (em "ordem") da área que vale no ponto
-  const ordem = areasEmOrdem(a);
+  const ordem = areasEmOrdem(a, removidos);
   ordem.forEach((ar, idx) => {
     const cod = COD[ar.tipo as Terreno];
     const marca = (x: number, z: number) => { const k = (z - Z_MIN) * W + (x - X_MIN); ras[k] = cod; qual[k] = idx; };
@@ -196,11 +201,7 @@ export function criarPosicionador(a: AreasMapa): Posicionador {
     return coberturas.get(R)!;
   };
 
-  return {
-    temAgua: a.terreno_padrao === 'agua' || ras.includes(COD.agua),
-    terreno: (x, z) => NOME[codEm(x, z)],
-    cabe,
-    escolher(onde, tamanho, alcance, ocupados, quem) {
+  const melhorLugar: Posicionador['melhorLugar'] = (onde, tamanho, alcance, ocupados, quem) => {
       const lugares = lugaresValidos(onde, tamanho, quem);
       const perto = alcance === null ? cobertura(30) : cobertura(alcance);
       const longe = alcance === null ? cobertura(55) : null;
@@ -211,8 +212,14 @@ export function criarPosicionador(a: AreasMapa): Posicionador {
         const n = alcance === null ? (perto[i] === 0 ? 100000 : 0) + longe![i] : perto[i];
         if (n > nota) { nota = n; melhor = i; }
       }
-      return melhor < 0 ? null : [cx[melhor], cz[melhor]];
-    },
+      return melhor < 0 ? null : { pos: [cx[melhor], cz[melhor]], nota };
+  };
+  return {
+    temAgua: a.terreno_padrao === 'agua' || ras.includes(COD.agua),
+    terreno: (x, z) => NOME[codEm(x, z)],
+    cabe,
+    melhorLugar,
+    escolher: (onde, tamanho, alcance, ocupados, quem) => melhorLugar(onde, tamanho, alcance, ocupados, quem)?.pos ?? null,
     escolherPerto(onde, tamanho, raio, alvos, ocupados, quem) {
       // lugar livre que deixa mais alvos (outros macacos) dentro do raio; empate = mais perto do grupo
       const lugares = lugaresValidos(onde, tamanho, quem);

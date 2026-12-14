@@ -71,7 +71,9 @@ function CartaoFase({ f, irPara }: { f: Fase; irPara: (r: number) => void }) {
             <li key={i} className="anima-subir rounded-xl border-2 border-black/50 bg-[var(--color-creme)] p-2" style={{ animationDelay: `${Math.min(i, 10) * 40}ms` }}>
               <button type="button" onClick={() => irPara(p.acao.rodada)} className="flex w-full items-start gap-2 text-left">
                 <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-black bg-yellow-300 font-jogo text-sm">{i + 1}</span>
-                <IconeTorre id={p.acao.id} tipo={tipo} categoria={macacoPorId(p.acao.id)?.categoria} tamanho={32} />
+                {p.acao.tipo === 'remover'
+                  ? <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-black bg-amber-700 text-base" aria-hidden>🪓</span>
+                  : <IconeTorre id={p.acao.id} tipo={tipo} categoria={macacoPorId(p.acao.id)?.categoria} tamanho={32} />}
                 <span className="min-w-0 flex-1">
                   <span className="block text-[11px] font-black uppercase text-black/50">Rodada {p.acao.rodada} · você tem {fmtDinheiro(p.acao.dinheiroAntes)}</span>
                   <span className="block font-extrabold leading-snug">{p.texto}</span>

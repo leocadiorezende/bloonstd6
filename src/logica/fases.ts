@@ -39,6 +39,7 @@ const nomeDe = (a: Acao) => (a.tipo === 'heroi' ? heroiPorId(a.id)?.nome.pt : ma
 
 function ondeColocar(a: Acao): string | null {
   if (a.tipo === 'upgrade') return null;
+  if (a.tipo === 'remover') return `Toque no obstáculo ${a.posicao} e pague a remoção. O lugar que ele libera é usado pelo próximo macaco.`;
   const t = a.tipo === 'heroi' ? heroiPorId(a.id) : macacoPorId(a.id);
   if (!a.celula) return `${a.posicao}.`;
   const alc = t?.stats.alcance;
@@ -49,6 +50,7 @@ function ondeColocar(a: Acao): string | null {
 
 function textoAcao(a: Acao): string {
   const nome = nomeDe(a);
+  if (a.tipo === 'remover') return `Remova o obstáculo ${a.posicao} (${fmtDinheiro(a.preco)})`;
   if (a.tipo === 'colocar') return `Coloque ${nome} #${a.torre} em ${a.posicao}${a.preco ? ` (${fmtDinheiro(a.preco)})` : ' (grátis)'}`;
   if (a.tipo === 'heroi') return `Coloque o herói ${nome} em ${a.posicao} (${fmtDinheiro(a.preco)})`;
   return `Compre ${a.nomeUpgrade} no ${nome} #${a.torre}: fica ${a.cpDepois!.join('-')} (${fmtDinheiro(a.preco)})`;

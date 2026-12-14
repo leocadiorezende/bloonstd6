@@ -216,6 +216,22 @@ if (roteiro.includes('desafio')) {
   await sleep(600);
   await foto('9-desafio-resultado.png');
 }
+if (roteiro.includes('remover')) {
+  // obstáculo removível: na Mansão da Meia-Noite o plano paga pra tirar um quadro e pôr o herói grande lá
+  await js(`localStorage.removeItem('btd6:desafio')`);
+  await passo('recarregar com o desafio padrão', () => js(`location.reload(), true`));
+  await sleep(3000);
+  await passo('aba desafio', () => clicarTexto('nav button', 'Desafio do Dia'));
+  await passo('escolher Mansão da Meia-Noite', () => js(`(() => { const s = document.querySelector('select[aria-label="Mapa"]'); if (!s) return false; const set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set; set.call(s, 'midnight-mansion'); s.dispatchEvent(new Event('change', { bubbles: true })); return s.value; })()`));
+  await sleep(1500);
+  await passo('gerar', () => clicarTexto('button', 'Gerar estratégias'));
+  await sleep(6000);
+  await passo('linhas de remover na lista de ações', () => js(`[...document.querySelectorAll('main > div:not([hidden]) span.font-extrabold')].map(e => e.textContent).filter(t => t.startsWith('Remov')).slice(0, 3)`));
+  await passo('passo a passo com remover', () => js(`[...document.querySelectorAll('main > div:not([hidden]) li span.font-extrabold')].map(e => e.textContent).filter(t => t.startsWith('Remova')).slice(0, 3)`));
+  await js(`(() => { const e = [...document.querySelectorAll('main > div:not([hidden]) span.font-extrabold')].find(e => e.textContent.startsWith('Remov')); if (e) e.scrollIntoView({ block: 'center' }); })()`);
+  await sleep(600);
+  await foto('15-remover.png');
+}
 if (roteiro.includes('abr')) {
   // modo ABR (rodadas alternativas, arquivos do jogo) no Desafio e nas Perguntas
   await passo('aba desafio', () => clicarTexto('nav button', 'Desafio do Dia'));

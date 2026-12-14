@@ -493,12 +493,15 @@ function CartaoRodada({ l }: { l: RodadaSim }) {
 
 function LinhaAcao({ a, claro = false }: { a: Estrategia['acoes'][number]; claro?: boolean }) {
   const nome = nomeTorre(a.tipo === 'heroi' ? 'heroi' : 'macaco', a.id);
-  const texto = a.tipo === 'colocar' ? `Colocar ${nome} #${a.torre} em ${a.posicao}`
+  const texto = a.tipo === 'remover' ? `Remover o obstáculo ${a.posicao}`
+    : a.tipo === 'colocar' ? `Colocar ${nome} #${a.torre} em ${a.posicao}`
     : a.tipo === 'heroi' ? `Colocar o herói ${nome} em ${a.posicao}`
       : `Comprar ${a.nomeUpgrade} no ${nome} #${a.torre} → ${a.cpDepois!.join('-')}`;
   return (
     <div className={`flex items-start gap-2 py-0.5 ${claro ? 'text-sm' : 'texto-jogo-fino text-sm'}`}>
-      <IconeTorre id={a.id} tipo={a.tipo === 'heroi' ? 'heroes' : 'towers'} categoria={macacoPorId(a.id)?.categoria} tamanho={24} />
+      {a.tipo === 'remover'
+        ? <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-black bg-amber-700 text-sm" aria-hidden>🪓</span>
+        : <IconeTorre id={a.id} tipo={a.tipo === 'heroi' ? 'heroes' : 'towers'} categoria={macacoPorId(a.id)?.categoria} tamanho={24} />}
       <div className="min-w-0 flex-1">
         <span className="font-extrabold">{texto}</span> <span className="font-black">· {fmtDinheiro(a.preco)}</span>
         {a.semFolga && <span className="ml-1 rounded bg-yellow-300 px-1 text-[10px] font-black text-black [text-shadow:none]">pouca reserva</span>}

@@ -5,7 +5,7 @@ import type { AreasMapa, ArquivoChefes, Balao, Cap, Categoria, Chefe, Dificuldad
 import { HEROIS, MACACOS, MK, MK_ULTIMO, MODOS_JOGO, REGRAS_XP, RODADAS, RODADAS_ABR, VELOCIDADE_BALOES, balaoPorId, heroiPorId, macacoPorId, mapaPorId } from '../dados';
 import { FORCA_ZERO, LOTE_MAX, PERFURACAO_MAX, PERFURACAO_MAX_MOAB_PISTA, SEM_RECEBER, entradaHeroi, entradaMacaco, folgaArvore, folgaJanela, juntarBuffs, somarForca, somarLinhas, textoBuff, uptimePocao, type Arvore, type BuffRecebido, type Forca, type Janela, type Recebido } from './forca';
 import { CAPS, capsDe, crosspathValido, exigenciasCompletas, type Crosspath, fmtDinheiro } from './torres';
-import { TAMANHO_PADRAO, X_MAX, X_MIN, Z_MAX, Z_MIN, caminhosAtivos, celulaDe, criarPosicionador, encostam, textoTamanho, type Ocupado, type Onde, type Posicionador } from './areas';
+import { TAMANHO_PADRAO, X_MAX, X_MIN, Z_MAX, Z_MIN, caminhosAtivos, celulaDe, criarPosicionador, encostam, textoTamanho, type Ocupado, type Onde, type Posicionador, type Quem } from './areas';
 
 /* ======================= Formulário ======================= */
 export type OpcaoMK = 'todos' | 'sem_ultimo_update' | 'nenhum' | 'personalizado';
@@ -194,6 +194,13 @@ function efeitosMK(ids: string[]): EfeitoMK[] {
   return MK.filter((p) => set.has(p.id) && p.simulador).flatMap((p) => (Array.isArray(p.simulador) ? p.simulador : [p.simulador!]));
 }
 
+/** Obstáculo removível do mapa, com o preço já na dificuldade e no "custo de remover" do desafio. */
+export interface Removivel { nome: string; preco: number; lado: string; celula: string | null; aviso: string | null }
+const DIF_REMOVER: Record<Dificuldade, 'facil' | 'medio' | 'dificil' | 'impoppable'> = { easy: 'facil', medium: 'medio', hard: 'dificil', impoppable: 'impoppable' };
+/** Remover só vale a pena se o lugar novo pegar pelo menos 25% mais pista (e 5 pontos a mais, ~10 unidades)
+ * e se o que o macaco ganha pagar a remoção: % de pista a mais × (preço dele × 4, porque ele ainda vai receber upgrades). */
+const GANHO_REMOVER = 1.25, GANHO_REMOVER_MIN = 5, INVESTIMENTO_REMOVER = 4;
+
 /* ======================= Preços ======================= */
 const redondo5 = (n: number) => Math.round(n / 5) * 5;
 interface Contexto {
@@ -202,6 +209,10 @@ interface Contexto {
   d: Desafio; dif: Dificuldade; mapa: Mapa; efeitos: EfeitoMK[]; tempo: number; multRenda: number; semRenda: boolean;
   categorias: Categoria[] | null;
   pos: Posicionador | null; // áreas do jogo (null = mapa ainda sem áreas: usa a grade)
+  /** Obstáculos que dá pra pagar pra remover no começo da partida (vazio = mapa sem obstáculo ou remover desabilitado). */
+  removiveis: Removivel[];
+  /** Posicionador com esses obstáculos já removidos (guardado: cada combinação é montada uma vez só). */
+  posCom: (nomes: string[]) => Posicionador | null;
   agua: boolean | null; // se dá pra usar macaco de água (as áreas do jogo mandam; senão o maps.json)
   moabRodada: Record<string, number>; // vida do MOAB em rodadas específicas (Fácil: rodada 40 × 0,6667)
   vel: number; // velocidade dos balões na dificuldade
@@ -814,12 +825,12 @@ function escolherCelula(mapa: Mapa, alcance: number | string | null, usadas: Set
 }
 
 /* ======================= Estratégia ======================= */
-export type TipoAcao = 'colocar' | 'upgrade' | 'heroi';
+export type TipoAcao = 'colocar' | 'upgrade' | 'heroi' | 'remover';
 export interface Acao {
   rodada: number;
   tipo: TipoAcao;
-  torre: number; // idx da torre
-  id: string;
+  torre: number; // idx da torre (0 no "remover")
+  id: string; // macaco/herói; no "remover" = nome do obstáculo no jogo
   caminho?: number;
   tier?: number;
   nomeUpgrade?: string;
@@ -903,6 +914,24 @@ function contexto(d: Desafio, areas: AreasMapa | null, chefes: ArquivoChefes | n
   const efeitos = efeitosMK(pontosMKAtivos(d));
   const doMapa = areas && areas.id === mapa.id ? areas : null;
   const pos = doMapa ? criarPosicionador(doMapa) : null;
+  // obstáculos removíveis: só os normais que já estão no mapa no começo (os que aparecem depois, interruptores,
+  // os que demoram rodadas e os prédios de Altas Finanças ficam fora)
+  const pctRemover = d.modificadores.custo_remover_pct === undefined ? 100 : d.modificadores.custo_remover_pct;
+  const removiveis: Removivel[] = doMapa && pctRemover !== null && !doMapa.removiveis_constroem
+    ? doMapa.removiveis.filter((r) => r.tipo === 'normal' && r.aparece_no_inicio && !r.easter_egg && r.areas_liberadas.length && r.preco_por_dificuldade)
+      .map((r) => ({
+        nome: r.nome, preco: Math.round((r.preco_por_dificuldade![DIF_REMOVER[d.dificuldade]] * pctRemover) / 100),
+        lado: r.posicao?.lado ?? '', celula: r.posicao ? celulaDe(r.posicao.centro[0], r.posicao.centro[1], mapa.grade) : null, aviso: r.obs_dados ?? null,
+      }))
+    : [];
+  const memoPos = new Map<string, Posicionador>();
+  const posCom = (nomes: string[]) => {
+    if (!doMapa) return null;
+    if (!nomes.length) return pos;
+    const k = [...nomes].sort().join('|');
+    if (!memoPos.has(k)) memoPos.set(k, criarPosicionador(doMapa, nomes));
+    return memoPos.get(k)!;
+  };
   const agua = pos ? pos.temAgua : mapa.agua; // com as áreas do jogo: tem água livre pra macaco no começo da partida?
   // tempo que um vermelho leva pra atravessar: com as áreas do jogo = pista na tela ÷ velocidade do vermelho (25 por segundo);
   // senão o "comprimento_rbs" do wiki. Nos dois casos dividido pela velocidade da dificuldade (Médio 1,1×, Difícil 1,25×).
@@ -912,7 +941,7 @@ function contexto(d: Desafio, areas: AreasMapa | null, chefes: ArquivoChefes | n
   const base = comp > 0 ? comp / (VELOCIDADE_BALOES.Red || 25) / (doMapa?.velocidade_mapa ?? 1) : (tempoWiki(mapa) ?? TEMPO_PADRAO_S) * VEL_MEDIO;
   const tempo = (base / vel) * (100 / Math.max(10, d.modificadores.velocidade_baloes_pct));
   const objetivo: Pontuacao = d.pontuacao ?? 'nenhuma';
-  return { objetivo, d, dif: d.dificuldade, mapa, efeitos, tempo, multRenda: mult, semRenda: !!modo.sem_renda, categorias: modo.categorias || null, pos, agua, moabRodada: moab_rodada, vel, chefe };
+  return { objetivo, d, dif: d.dificuldade, mapa, efeitos, tempo, multRenda: mult, semRenda: !!modo.sem_renda, categorias: modo.categorias || null, pos, agua, moabRodada: moab_rodada, vel, chefe, removiveis, posCom };
 }
 
 /** Tempo de travessia do wiki ("comprimento_rbs"); abaixo de 5 s não é um valor de verdade (ex.: Equilíbrio = 1). */
@@ -972,20 +1001,56 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
   const tierMax = (id: string) => d.macacos[id]?.tier_max ?? [5, 5, 5];
 
   const ocupados: Ocupado[] = [];
-  const posicaoPara = (m: { id: string; onde_coloca?: string; tamanho?: Tamanho; categoria?: string; classe_tamanho?: string; stats: { alcance: number | string | null } }): { celula: string | null; pos: [number, number] | null; texto: string } => {
+  // obstáculos removidos nesta estratégia e o posicionador que vale depois deles
+  const removidos: string[] = [];
+  let posAtual = ctx.pos;
+  let rodadaAtual = d.rodada_inicial, reservaAtual = 0;
+  /** Paga pra remover um obstáculo quando não sobra lugar ou quando o lugar liberado pega bem mais pista.
+   * "preco" = o que o macaco vai custar (o dinheiro tem que dar pros dois, guardando a reserva da rodada). */
+  const talvezRemover = (m: { id: string; nome: { pt: string } }, onde: Onde, tamanho: Tamanho, alcance: number | null, quem: Quem, preco: number) => {
+    if (!posAtual || v.passos || !ctx.removiveis.length) return;
+    const apoio = m.id === VILA || m.id === ALQUIMISTA;
+    const agora = posAtual.melhorLugar(onde, tamanho, alcance, ocupados, quem);
+    const semLugar = !agora;
+    if (!semLugar && (alcance === null || apoio)) return; // alcance infinito e apoio não precisam de pista perto
+    let melhor: { r: Removivel; nota: number } | null = null;
+    for (const r of ctx.removiveis) {
+      if (removidos.includes(r.nome)) continue;
+      if (dinheiro - preco - r.preco < (semLugar ? 0 : reservaAtual)) continue;
+      const lugar = ctx.posCom([...removidos, r.nome])?.melhorLugar(onde, tamanho, alcance, ocupados, quem);
+      if (!lugar) continue;
+      const ganho = lugar.nota / Math.max(1, agora?.nota ?? 0) - 1;
+      const vale = semLugar || (lugar.nota >= agora!.nota * GANHO_REMOVER && lugar.nota - agora!.nota >= GANHO_REMOVER_MIN && ganho * preco * INVESTIMENTO_REMOVER >= r.preco);
+      // o que mais rende; empate = o mais barato
+      if (vale && (!melhor || lugar.nota > melhor.nota || (lugar.nota === melhor.nota && r.preco < melhor.r.preco))) melhor = { r, nota: lugar.nota };
+    }
+    if (!melhor) return;
+    const { r } = melhor;
+    removidos.push(r.nome);
+    posAtual = ctx.posCom(removidos);
+    const qual = `${r.lado ? `(${r.lado}${r.celula ? `, casa ${r.celula}` : ''})` : r.celula ? `da casa ${r.celula}` : r.nome}`;
+    const porque = semLugar
+      ? `Não sobrou lugar livre pro ${m.nome.pt}: remover o obstáculo ${qual} abre espaço pra ele.`
+      : `Com o obstáculo ${qual} fora, o ${m.nome.pt} fica num lugar que pega ${Math.round((melhor.nota / Math.max(1, agora!.nota) - 1) * 100)}% mais pista do que o melhor lugar livre de agora.`;
+    acoes.push({ rodada: rodadaAtual, tipo: 'remover', torre: 0, id: r.nome, cpDepois: null, preco: r.preco, posicao: qual, celula: r.celula, pos: null,
+      dinheiroAntes: dinheiro, dinheiroDepois: dinheiro - r.preco, motivo: `${porque}${r.aviso ? ' ⚠ Os arquivos do jogo não dizem com certeza o que fica livre embaixo dele: confira no jogo.' : ''}`, semFolga: dinheiro - r.preco - preco < reservaAtual });
+    dinheiro -= r.preco; gastoTotal += r.preco;
+  };
+  const posicaoPara = (m: { id: string; nome: { pt: string }; onde_coloca?: string; tamanho?: Tamanho; categoria?: string; classe_tamanho?: string; stats: { alcance: number | string | null } }, preco: number | null = null): { celula: string | null; pos: [number, number] | null; texto: string } => {
     const onde = (m.onde_coloca || 'terra') as Onde;
-    if (ctx.pos) {
+    if (posAtual) {
       // mapa com as áreas do jogo: lugar livre de verdade, onde o alcance pega mais pista
       const alcance = m.stats.alcance === 'infinito' ? null : num(m.stats.alcance);
       const tamanho = m.tamanho ?? TAMANHO_PADRAO;
       const quem = { id: m.id, categoria: m.categoria, classe_tamanho: m.classe_tamanho ?? null };
+      if (preco !== null) talvezRemover(m, onde, tamanho, alcance, quem, preco);
       // a Vila vai onde pega mais macacos no raio dela (o buff só vale pra quem está perto)
       // o Alquimista também: a poção só vale pra quem está no alcance dele
-      const p = m.id === VILA ? lugarVila() : m.id === ALQUIMISTA && torres.some((t) => t.pos) ? lugarApoio(ALQUIMISTA, alcance ?? 45) : ctx.pos.escolher(onde, tamanho, alcance, ocupados, quem);
+      const p = m.id === VILA ? lugarVila() : m.id === ALQUIMISTA && torres.some((t) => t.pos) ? lugarApoio(ALQUIMISTA, alcance ?? 45) : posAtual.escolher(onde, tamanho, alcance, ocupados, quem);
       if (!p) return { celula: null, pos: null, texto: onde === 'agua' ? 'Na água (não sobrou lugar livre na água)' : 'Sem lugar livre perto da pista' };
       ocupados.push({ x: p[0], z: p[1], tamanho });
       const c = celulaDe(p[0], p[1], ctx.mapa.grade);
-      return { celula: c, pos: p, texto: ctx.pos.terreno(p[0], p[1]) === 'agua' ? `${c} (na água)` : c };
+      return { celula: c, pos: p, texto: posAtual.terreno(p[0], p[1]) === 'agua' ? `${c} (na água)` : c };
     }
     if (onde === 'agua') return { celula: null, pos: null, texto: 'Na água (escolha um ponto na água perto da pista)' };
     const c = escolherCelula(ctx.mapa, m.stats.alcance, usadas, cache);
@@ -1000,16 +1065,16 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
   // onde um macaco de apoio (Vila, Alquimista) fica: o lugar livre que deixa mais macacos que atacam dentro do raio dele
   function lugarApoio(id: string, raio: number): [number, number] | null {
     const v = macacoPorId(id);
-    if (!ctx.pos || !v) return null;
+    if (!posAtual || !v) return null;
     const alvos = torres.filter((t) => t.pos && forcaTorre(ctx, t).normal > 0).map((t) => t.pos!);
-    return ctx.pos.escolherPerto((v.onde_coloca || 'terra') as Onde, v.tamanho ?? TAMANHO_PADRAO, raio, alvos, ocupados, { id: v.id, categoria: v.categoria, classe_tamanho: v.classe_tamanho ?? null });
+    return posAtual.escolherPerto((v.onde_coloca || 'terra') as Onde, v.tamanho ?? TAMANHO_PADRAO, raio, alvos, ocupados, { id: v.id, categoria: v.categoria, classe_tamanho: v.classe_tamanho ?? null });
   }
 
   // passos: colocar / subir tier
   const precoColocar = (m: Macaco) => precoBase(ctx, m, qtd(m.id) === 0, !categoriasCompradas.has(m.categoria));
   const colocar = (rodada: number, m: Macaco, motivo: string, semFolga: boolean, gratis = false) => {
     const preco = gratis ? 0 : precoColocar(m);
-    const pos = posicaoPara(m);
+    const pos = posicaoPara(m, preco);
     const t: TorreSim = { idx: torres.length + 1, tipo: 'macaco', id: m.id, cp: [0, 0, 0], celula: pos.celula, pos: pos.pos, posicao: pos.texto, desde: rodada };
     torres.push(t);
     categoriasCompradas.add(m.categoria);
@@ -1082,6 +1147,7 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
     const inicio = dinheiro;
     // reserva da rodada: 15% do dinheiro do começo dela (não 15% do que sobra a cada compra)
     const reserva = inicio * FOLGA_DINHEIRO;
+    rodadaAtual = r; reservaAtual = reserva;
     const cabe = (preco: number) => dinheiro - preco >= reserva;
     // sem poder perder vida, olha 3 rodadas pra frente (compra antes da rodada difícil chegar)
     const proximas = [info, ...[1, 2, 3].slice(0, rigoroso ? 3 : 1).map((k) => rodadas.get(r + k))].filter((x): x is InfoRodada => !!x);
@@ -1095,7 +1161,7 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
     if (heroiPendente) {
       const p = precoHeroi(ctx, heroiPendente);
       if (cabe(p)) {
-        const pos = posicaoPara(heroiPendente);
+        const pos = posicaoPara(heroiPendente, p);
         const t: TorreSim = { idx: torres.length + 1, tipo: 'heroi', id: heroiPendente.id, cp: [0, 0, 0], celula: pos.celula, pos: pos.pos, posicao: pos.texto, desde: r, xp: xpDoNivel(heroiPendente, nivelHeroi(ctx)) };
         torres.push(t);
         acoes.push({ rodada: r, tipo: 'heroi', torre: t.idx, id: heroiPendente.id, cpDepois: null, preco: p, posicao: pos.texto, celula: pos.celula, pos: pos.pos, dinheiroAntes: dinheiro, dinheiroDepois: dinheiro - p, motivo: `Herói desta estratégia: entra assim que o dinheiro dá, pra ajudar desde o começo (no jogo ele ganha XP e fica mais forte; a conta faz ele subir de nível com o XP de cada rodada).`, semFolga: false });
