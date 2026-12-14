@@ -145,6 +145,18 @@ PARTE D — RODAR, NESTA ORDEM
 8) PARTE 5 — dados-conhecimento.json (dentro de /home/claude/m)
      python3 conhecimento.py dados-conhecimento.json  -> copiar pro repo
 
+9a) PEDIDO DO CHIMPS (13/12) — dentro de /home/claude/m (e /home/claude/r pro baloes.py)
+     python3 macacos_v1.py ../bloonstd6/BloonsTD6-mapas/dados-macacos.json   e depois   python3 extra.py
+     python3 buffs.py dados-buffs.json                      (buffs que um macaco dá pros outros)
+     MODO=renda python3 buffs.py dados-renda-e-zonas.json    (renda e zonas que agem nos balões)
+     python3 habilidades.py dados-habilidades.json          (todas as habilidades, todas as montagens e níveis)
+     python3 invocacoes.py dados-invocacoes.json            (Necromante, sentinelas, feras, Druida, Macaquático, Guardacéu, Usina)
+     python3 paragons.py dados-paragons.json                (14 Paragons + paragonDegreeData.json do zip 2)
+     python3 diffups.py dados-upgrades-diff.json            (o que cada upgrade muda; usa docs/lista-upgrades-sem-numero.txt)
+     python3 respostas.py dados-respostas-chimps.json       (mira, XP de herói, regras do CHIMPS, leitura de campos)
+     cd /home/claude/r && python3 baloes.py dados-baloes.json
+     Todos copiados pra BloonsTD6-mapas/ do repo.
+
 9) PARTE 6 — dados-chefoes.json (dentro de /home/claude/b)
      python3 chefoes.py dados-chefoes.json  -> copiar pro repo
      Chefão novo aparece sozinho (vem da pasta Bosses do zip 2). Ação de tipo novo sai com o nome interno + valores:

@@ -58,16 +58,27 @@ def filtros(fl):
         if t in ('FilterInvisibleModel', 'FilterInvisibleSubIntelModel') and f.get('isActive', True): camo = False
         elif t == 'FilterOutTagModel': fora.append(tag_pt(f['tag']))
         elif t == 'FilterWithTagModel':
-            (so if f.get('inclusive') else fora).append(tag_pt(f['tag']))
+            (fora if f.get('inclusive') else so).append(tag_pt(f['tag']))
         elif t == 'FilterWithTagsModel':
-            (so if f.get('inclusive') else fora).extend(tag_pt(x) for x in f.get('tags') or [])
+            (fora if f.get('inclusive') else so).extend(tag_pt(x) for x in f.get('tags') or [])
         elif t == 'FilterMoabModel':
-            (fora if not f.get('flip') else so).append('MOABs (dirigíveis)')
+            (so if not f.get('flip') else fora).append('MOABs (dirigíveis)')
         elif t == 'FilterOnlyCamoInModel': so.append('Camo')
         elif t == 'FilterFrozenBloonsModel': fora.append('balões já congelados')
         elif t == 'FilterOutBloonModel': fora.append(tag_pt(f.get('bloonId')))
         elif t == 'FilterGlueLevelModel': fora.append('balões já com cola')
     return camo, sorted(set(fora)), sorted(set(so))
+
+def emissao_det(e):
+    """Campos numéricos da emissão quando ela não é a simples (ex.: zumbis do Necromante)."""
+    if not isinstance(e, dict): return None
+    t = T(e)
+    if t in ('SingleEmissionModel', 'InstantDamageEmissionModel'): return None
+    c = {k: num(v) for k, v in e.items() if isinstance(v, (int, float)) and not isinstance(v, bool) and not k.endswith('Frames') and k[0].islower()}
+    c.update({k: v for k, v in e.items() if isinstance(v, bool) and v and k[0].islower()})
+    for k, v in e.items():
+        if isinstance(v, dict) and T(v) == 'ProjectileModel': c[k] = '(projétil, ver sub_projeteis/projeteis_extras)'
+    return dict({'tipo': t.replace('Model', '')}, **c) if c else None
 
 def emissao(e):
     if not isinstance(e, dict): return 1
@@ -144,10 +155,24 @@ def projetil(p, depth=0, seen=None):
         elif t == 'RemoveBloonModifiersModel':
             r = [k for k, lab in (('cleanseCamo', 'camo'), ('cleanseRegen', 'regeneração'), ('cleanseFortified', 'fortificado'), ('cleanseLead', 'chumbo')) if b.get(k)]
             if r: ef.append({'efeito': 'remove propriedade', 'remove': r})
+        elif t == 'AgeModel':
+            o['dura_s'] = num(b.get('lifespan'))
+            if b.get('rounds') and b.get('rounds') > 1: o['dura_rodadas'] = b['rounds']
+            if b.get('useRoundTime'): o['dura_conta_tempo_da_rodada'] = True
+        elif t == 'TravelAlongPathModel':
+            o['anda_pela_pista'] = {'velocidade': num(b.get('speed')), 'dura_s': num(b.get('lifespan')), 'contra_mao': bool(b.get('reverse'))}
+        elif t == 'TravelStraitModel':
+            o['velocidade'] = num(b.get('speed')); o.setdefault('dura_s', num(b.get('lifespan')))
         elif t == 'CashModel':
             ef.append({'efeito': 'dá dinheiro', 'min': num(b.get('minimum')), 'max': num(b.get('maximum'))})
         elif t == 'CreateTowerModel' and isinstance(b.get('tower'), dict):
-            ef.append({'efeito': 'cria torre', 'torre': b['tower'].get('name')})
+            tw = b['tower']
+            ats = [ataque(y) for y in tw.get('behaviors') or [] if T(y) in ATTACKS] if depth < 2 else []
+            ats = [a for a in ats if a['armas']]
+            vida = next((num(y.get('lifespan')) for y in tw.get('behaviors') or [] if T(y) == 'TowerExpireModel'), None)
+            vida_r = next((y.get('rounds') for y in tw.get('behaviors') or [] if T(y) == 'TowerExpireModel' and y.get('rounds')), None)
+            ef.append({'efeito': 'cria torre', 'torre': tw.get('name'), 'alcance': num(tw.get('range')), 'dura_s': vida, 'dura_rodadas': vida_r,
+                       **({'ataques': ats} if ats else {})})
         if t not in SUBPROJ and depth < 4:
             for kk, vv in b.items():
                 if isinstance(vv, dict) and T(vv) == 'ProjectileModel':
@@ -185,7 +210,7 @@ def ataque(a):
     for w in a.get('weapons') or []:
         if not isinstance(w, dict): continue
         p = w.get('projectile')
-        wo = {'recarga_s': num(w.get('rate')), 'projeteis_por_tiro': emissao(w.get('emission')),
+        wo = {'recarga_s': num(w.get('rate')), 'projeteis_por_tiro': emissao(w.get('emission')), **({'emissao': emissao_det(w.get('emission'))} if emissao_det(w.get('emission')) else {}),
               'projetil': projetil(p) if isinstance(p, dict) else None}
         ex = []
         for wb in w.get('behaviors') or []:
@@ -293,8 +318,15 @@ def footprint(t):
 def pode(ataques):
     """Junta o que o macaco consegue estourar com os ataques normais (sem habilidades)."""
     r = {'camo': False, 'chumbo': False, 'preto': False, 'branco': False, 'roxo': False, 'congelado': False, 'moab': False}
+    MOABTAGS = ('MOAB', 'BFB', 'ZOMG', 'DDT', 'BAD', 'Chefões')
+    so_moab = [False]
     def proj(p):
         if not p: return
+        so = p.get('so_acerta', [])
+        if so and all(any(t in x for t in MOABTAGS) for x in so):
+            if (p.get('dano') or 0) > 0: r['moab'] = True
+            for s_ in p.get('sub_projeteis', []): proj(s_['projetil'])
+            return
         dmg = (p.get('dano') or 0) > 0 or any(e.get('efeito') == 'dano contínuo' and (e.get('dano') or 0) > 0 for e in p.get('efeitos', []))
         if dmg:
             ne = set(p.get('nao_estoura', []))
@@ -307,6 +339,12 @@ def pode(ataques):
     for a in ataques:
         if a.get('mira_camo') and any((w.get('projetil') or {}).get('acerta_camo') for w in a['armas']): r['camo'] = True
         if a.get('solta_na_pista') and any((w.get('projetil') or {}).get('acerta_camo') and (w['projetil'].get('dano') or w['projetil'].get('sub_projeteis')) for w in a['armas']): r['camo'] = True
+        som = a.get('so_mira', [])
+        if som and all(any(t in x for t in MOABTAGS) for x in som):
+            for w in a['armas']:
+                pr = w.get('projetil') or {}
+                if (pr.get('dano') or 0) > 0 or pr.get('sub_projeteis'): r['moab'] = True
+            continue
         for w in a['armas']: proj(w.get('projetil'))
         for x in a.get('dano_sem_arma', []):
             if 'projetil' in x: proj(x['projetil'])
@@ -445,7 +483,7 @@ def macaco(m):
     pf = f'{d}/{b}-Paragon.json'
     if os.path.exists(pf):
         pj = json.load(open(pf)); pu = base.get('paragonUpgrade') or {}
-        pn = pu.get('upgrade') if isinstance(pu, dict) else None
+        pn = (pu.get('upgrade') if isinstance(pu, dict) else None) or f'{b} Paragon'
         ui = upgrade_info(pn) if pn else None
         o['paragon'] = {'id_upgrade': pn, 'nome': nome(pn, pn) if pn else None,
                         'preco_base': (ui or {}).get('cost'), 'preco_por_dificuldade': precos(ui['cost']) if ui else None,
@@ -503,8 +541,11 @@ COMO_LER = {
     'renda': 'Dinheiro que o macaco gera fora dos estouros (fazenda, banco...). A fazenda de bananas comum solta bananas: aparece como projétil com efeito "dá dinheiro".',
     'outros_comportamentos': 'Nomes internos de outros comportamentos que o macaco tem e que não foram traduzidos em números (pra saber que existem). Alguns macacos novos guardam o dano principal num comportamento próprio (ex.: Sucateiro de balões tem "Bloonscrapper"); nesses, pode_estourar pode vir tudo false mesmo o macaco causando dano.',
     'herois': 'Heróis têm "niveis" 1 a 20 em vez de caminhos. xp_deste_nivel = XP pra subir do nível anterior pra este (os arquivos de upgrade de cada herói já trazem o XP dele, por isso heróis "caros" como o Brickell somam mais; multiplicador_xp é o xpScale do jogo, hoje 1 em todos, e já está aplicado); xp_total = soma desde o nível 1. Cada nível traz o estado completo do herói naquele nível (alcance, ataques, habilidades...).',
+    'correcao_filtros': 'Correção de 13/12: os filtros de MOAB e de tags estavam invertidos. Agora: so_acerta/so_mira ["MOABs"] = só MOAB (Bomba Grudenta, Concoção Instável...); nao_acerta/nao_mira = não acerta. pode_estourar não conta mais ataques só-MOAB pra chumbo/preto/branco/roxo/congelado.',
     'paragon': 'Só nome e preço (os ataques do Paragon ficam pra depois, se precisar).',
     'numeros_gigantes': '9999999 (ou 2000 em alcance de submarino/avião) é o jeito do jogo dizer "infinito": alcance no mapa todo, perfuração ilimitada.',
+    'emissao': 'Como a arma solta os projéteis, quando não é 1 tiro simples (leque, rajada, zumbis do Necromante etc.), com os números do jogo. Ex.: NecromancerEmission maxRbeStored = tamanho do "cemitério" (RBE de balões estourados guardado), maxRbeSpawnedPerSecond = quanto RBE vira zumbi por segundo, maxPiercePerBloon = perfuração máxima de cada zumbi, roundsBeforeDecay = rodadas antes do cemitério esvaziar.',
+    'dura_s': 'Projétil: quanto tempo ele existe (AgeModel/TravelStraitModel lifespan, em s). dura_rodadas = quantas rodadas fica (espinhos, minas). velocidade = velocidade do projétil.',
     'extras': 'Comportamentos da arma: critico = dano do tiro crítico e a cada quantos tiros ele sai; os outros são nomes internos (ex.: BurstWeaponBehavior = rajada).',
     'heroi_sheriff': 'Sheriff aparece nos arquivos só com o nível 1 (sem os níveis 2 a 20 e sem textos). Deve ser herói ainda não lançado.',
 }
