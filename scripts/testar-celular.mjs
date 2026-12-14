@@ -113,6 +113,17 @@ if (quer('mapas')) {
   await cdp('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [ponto(60, 20)] }); await sleep(100);
   await cdp('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [ponto(60, 130)] }); await sleep(200);
   await cdp('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await sleep(400);
+  // soltou no vermelho: o macaco continua selecionado; arrastar em qualquer lugar move ele devagar (metade do dedo)
+  await tocar(17.74, 73.43);
+  console.log('continua selecionado:', await js(`[...document.querySelectorAll('.fundo-modal div')].some(d => d.textContent.startsWith('✋'))`));
+  const previa = () => js(`(() => { const c = [...document.querySelectorAll('.fundo-modal svg[aria-hidden] circle')].find(c => c.getAttribute('stroke-dasharray')); return c ? [Math.round(c.getAttribute('cx')), Math.round(c.getAttribute('cy'))] : null; })()`);
+  const antes = await previa();
+  await cdp('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [ponto(50, 40)] }); await sleep(100);
+  await cdp('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [ponto(50, 20)] }); await sleep(300);
+  console.log('arrasto devagar (prévia antes → depois):', JSON.stringify(antes), '→', JSON.stringify(await previa()));
+  await cdp('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await sleep(400);
+  console.log('depois de soltar, ainda selecionado?', await js(`[...document.querySelectorAll('.fundo-modal div')].some(d => d.textContent.startsWith('✋'))`));
+  await clicarTexto('.fundo-modal button', 'Cancelar'); await sleep(200);
   console.log('marcações:', await js(`localStorage.getItem('btd6:marcacoes:monkey-meadow')`));
   await foto('07-mapa.jpg'); await vazando('detalhe mapa'); await foto('07b-mapa.jpg', true);
   await clicarTexto('.fundo-modal button', 'Ampliar'); await sleep(500); await foto('07c-mapa-ampliado.jpg');

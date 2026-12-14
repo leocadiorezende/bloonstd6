@@ -4,6 +4,8 @@ import { IconeTorre, ImagensCtx, arquivo, useTelaPequena } from './ui';
 import { MAPAS_COM_AREAS, macacoPorId } from '../dados';
 import { MEIA_FAIXA_PISTA, areasEmOrdem, caminhosAtivos } from '../logica/areas';
 import { useAreas } from '../logica/carregarAreas';
+import { Aparencia, chaveAparencia } from './ImagensUpgrade';
+import type { Crosspath } from '../logica/torres';
 
 export interface Marcador {
   celula: string; // ex.: "C7"
@@ -15,6 +17,10 @@ export interface Marcador {
   id?: string; // marcações feitas à mão (pra tirar uma sem mexer nas outras da mesma casa)
   fantasma?: boolean; // prévia de onde o macaco vai ficar (segue o mouse)
   erro?: boolean; // em lugar que o jogo não deixa
+  cp?: Crosspath; // upgrades que ele tem: o mapa mostra a aparência upada (ex.: Druida 3-0-2)
+  alcance?: number | null; // alcance em unidades do mapa (null = mapa todo); tocando no macaco aparece o círculo
+  nome?: string;
+  info?: string[]; // linhas pra mostrar quando tocar (buffs, mira...)
 }
 
 /** Espaço que um macaco ocupa no chão (coordenadas do jogo), desenhado em cima do mapa. */
@@ -74,19 +80,27 @@ function CamadaAreas({ a }: { a: AreasMapa }) {
 }
 
 /** Mapa com imagem (se existir) ou esquema do caminho, grade de coordenadas e macacos marcados. */
-export default function MapaVisual({ mapa, marcadores = [], aoClicar, aoClicarPonto, aoMoverPonto, pegadas = [], celulaSelecionada, mostrarGrade = true, miniatura = false, areasInicial = false }: {
+export default function MapaVisual({ mapa, marcadores = [], aoClicar, aoClicarPonto, aoMoverPonto, aoComecarToque, pegadas = [], celulaSelecionada, mostrarGrade: gradePadrao = true, miniatura = false, areasInicial = false, controles = false }: {
   mapa: Mapa;
   marcadores?: Marcador[];
   aoClicar?: (celula: string) => void;
-  aoClicarPonto?: (pct: [number, number]) => void; // clique no ponto exato (em % da imagem), em vez da casa da grade
+  aoClicarPonto?: (pct: [number, number], toque?: boolean) => void; // clique no ponto exato (em % da imagem); toque = soltou o dedo
+  aoComecarToque?: (pct: [number, number]) => void; // encostou o dedo (pra arrastar um macaco que ficou selecionado)
   aoMoverPonto?: (pct: [number, number] | null) => void; // mouse passando por cima (null = saiu do mapa)
   pegadas?: Pegada[];
   celulaSelecionada?: string | null;
   mostrarGrade?: boolean;
   miniatura?: boolean;
   areasInicial?: boolean; // já abre mostrando onde pode colocar macaco
+  controles?: boolean; // botões de tirar a grade e de zoom, e tocar no macaco pra ver o alcance
 }) {
   const temAreas = !miniatura && MAPAS_COM_AREAS.has(mapa.id);
+  const [gradeLigada, setGradeLigada] = useState(true);
+  const [zoom, setZoom] = useState(1);
+  const [sel, setSel] = useState<number | null>(null);
+  const mostrarGrade = gradePadrao && (!controles || gradeLigada);
+  const tocavel = controles && !aoClicarPonto && !aoClicar;
+  const marcadorSel = sel !== null ? marcadores[sel] : null;
   const [verAreas, setVerAreas] = useState(areasInicial);
   const areas = useAreas(mapa.id, temAreas && verAreas);
   const imgs = useContext(ImagensCtx);
@@ -103,20 +117,21 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, aoClicarPo
       if (e.pointerType === 'mouse') return;
       arrastando.current = e.pointerId;
       e.currentTarget.setPointerCapture(e.pointerId);
+      aoComecarToque?.(pctBruto(e));
       aoMoverPonto?.(pctDoEvento(e));
     },
     onPointerMove: (e: PointerEvent<HTMLDivElement>) => {
       if (e.pointerType === 'mouse') return aoMoverPonto?.(pctDoEvento(e));
       if (arrastando.current !== e.pointerId) return;
       const p = pctBruto(e);
-      aoMoverPonto?.(dentro(p) ? p : null); // dedo fora do mapa: some a prévia (soltar ali = desistir)
+      aoMoverPonto?.(dentro(p) || aoComecarToque ? p : null); // dedo fora do mapa: some a prévia (soltar ali = desistir)
     },
     onPointerUp: (e: PointerEvent<HTMLDivElement>) => {
       if (e.pointerType === 'mouse' || arrastando.current !== e.pointerId) return;
       arrastando.current = null;
       const p = pctBruto(e);
       aoMoverPonto?.(null);
-      if (dentro(p)) aoClicarPonto(p);
+      if (dentro(p) || aoComecarToque) aoClicarPonto(p, true);
     },
     onPointerCancel: () => { arrastando.current = null; aoMoverPonto?.(null); },
     onPointerLeave: (e: PointerEvent<HTMLDivElement>) => { if (e.pointerType === 'mouse') aoMoverPonto?.(null); },
@@ -133,9 +148,26 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, aoClicarPo
     </>
   );
 
+  const lugarDe = (mk: Marcador): [number, number] | null => {
+    const c = lerCelula(mk.celula);
+    return mk.pct ?? (c ? [((c.col + 0.5) / colunas) * 100, ((c.lin + 0.5) / linhas) * 100] : null);
+  };
+  const lugarSel = marcadorSel ? lugarDe(marcadorSel) : null;
+
   return (
     <div className="w-full">
-    <div className="relative w-full overflow-hidden rounded-2xl border-4 border-[var(--color-madeira-escura)] shadow-[0_6px_0_rgba(60,30,5,0.5)]" style={temImagem ? undefined : { aspectRatio: '1024 / 716' }}>
+    {controles && (
+      <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
+        <button type="button" onClick={() => setGradeLigada((v) => !v)} aria-pressed={!gradeLigada} className="botao-jogo botao-cinza !px-2 !py-0.5 text-xs">{gradeLigada ? '▦ Tirar a grade' : '▦ Pôr a grade'}</button>
+        <span className="ml-auto flex items-center gap-1" role="group" aria-label="Zoom do mapa">
+          <button type="button" className="botao-passo menos" aria-label="Diminuir zoom" disabled={zoom <= 1} onClick={() => setZoom((z) => Math.max(1, z - 0.5))}>−</button>
+          <span key={zoom} className="texto-jogo-fino anima-numero w-12 text-center text-sm">🔍 {Math.round(zoom * 100)}%</span>
+          <button type="button" className="botao-passo" aria-label="Aumentar zoom" disabled={zoom >= 3} onClick={() => setZoom((z) => Math.min(3, z + 0.5))}>+</button>
+        </span>
+      </div>
+    )}
+    <div className={controles ? 'rolagem overflow-auto rounded-2xl' : ''} style={controles ? { maxHeight: zoom > 1 ? '75vh' : undefined } : undefined}>
+    <div className="relative overflow-hidden rounded-2xl border-4 border-[var(--color-madeira-escura)] shadow-[0_6px_0_rgba(60,30,5,0.5)] transition-[width] duration-300" style={{ width: `${zoom * 100}%`, ...(temImagem ? {} : { aspectRatio: '1024 / 716' }) }}>
       {temImagem ? (
         <img src={arquivo(`img/maps/${mapa.id}.png`)} alt={mapa.nome.pt} className="block h-auto w-full" />
       ) : (
@@ -191,6 +223,13 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, aoClicarPo
         </svg>
       )}
 
+      {/* alcance do macaco tocado (como no jogo: círculo claro em volta dele) */}
+      {lugarSel && marcadorSel?.alcance != null && (
+        <svg viewBox="-155 -115 310 230" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 z-[2] h-full w-full" aria-label={`Alcance do ${marcadorSel.nome ?? ''}`}>
+          <circle cx={(lugarSel[0] / 100) * 310 - 155} cy={(lugarSel[1] / 100) * 230 - 115} r={marcadorSel.alcance} fill="#ffffff" fillOpacity={0.25} stroke="#ffffff" strokeWidth={2.5} vectorEffect="non-scaling-stroke" className="anima-pop" style={{ transformOrigin: `${(lugarSel[0] / 100) * 310 - 155}px ${(lugarSel[1] / 100) * 230 - 115}px` }} />
+        </svg>
+      )}
+
       {/* grade */}
       {mostrarGrade && (
         <div
@@ -231,19 +270,22 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, aoClicarPo
 
       {/* macacos marcados */}
       {marcadores.map((mk, i) => {
-        const c = lerCelula(mk.celula);
-        const lugar = mk.pct ?? (c ? [((c.col + 0.5) / colunas) * 100, ((c.lin + 0.5) / linhas) * 100] : null);
+        const lugar = lugarDe(mk);
         if (!lugar) return null;
         const m = macacoPorId(mk.macacoId);
-        return (
-          <div
-            key={mk.id ?? `${mk.celula}-${mk.macacoId}-${i}`}
-            className={`pointer-events-none absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center ${mk.fantasma ? 'z-10 opacity-60' : 'anima-pop'} ${mk.destaque ? 'z-10' : ''}`}
-            style={{ left: `${lugar[0]}%`, top: `${lugar[1]}%` }}
-          >
-            <div className={`${mk.destaque ? 'anima-brilho rounded-full' : ''} ${mk.erro ? 'anima-tremer rounded-full ring-2 ring-red-500' : ''}`}><IconeTorre id={mk.macacoId} categoria={m?.categoria} tipo={mk.tipo} tamanho={pequena ? 24 : 34} /></div>
-            {mk.rotulo && <span className={`texto-jogo-fino -mt-1 whitespace-nowrap rounded bg-black/50 px-1 ${pequena ? 'text-[8px]' : 'text-[10px]'}`}>{mk.rotulo}</span>}
-          </div>
+        // aparência upada (Druida 3-0-2 = imagem do 3-0-2); sem imagem dessa combinação, o ícone do macaco
+        const chave = mk.cp && (mk.tipo ?? 'towers') === 'towers' ? chaveAparencia(mk.macacoId, mk.cp) : null;
+        const tam = (pequena ? 24 : 34) * (controles ? Math.min(zoom, 2) : 1);
+        const imagem = chave ? <Aparencia id={mk.macacoId} chave={chave} tamanho={tam * 1.25} /> : <IconeTorre id={mk.macacoId} categoria={m?.categoria} tipo={mk.tipo} tamanho={tam} />;
+        const classe = `absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center ${mk.fantasma ? 'z-10 opacity-60' : 'anima-pop'} ${mk.destaque || sel === i ? 'z-10' : ''}`;
+        const conteudo = <>
+          <div className={`${mk.destaque ? 'anima-brilho rounded-full' : ''} ${sel === i ? 'rounded-full ring-4 ring-yellow-300' : ''} ${mk.erro ? 'anima-tremer rounded-full ring-2 ring-red-500' : ''}`}>{imagem}</div>
+          {mk.rotulo && <span className={`texto-jogo-fino -mt-1 whitespace-nowrap rounded bg-black/50 px-1 ${pequena ? 'text-[8px]' : 'text-[10px]'}`}>{mk.rotulo}</span>}
+        </>;
+        return tocavel ? (
+          <button key={mk.id ?? `${mk.celula}-${mk.macacoId}-${i}`} type="button" onClick={() => setSel(sel === i ? null : i)} aria-label={`Ver alcance: ${mk.nome ?? m?.nome.pt ?? mk.macacoId}`} className={`${classe} cursor-pointer transition-transform hover:scale-110 active:scale-90`} style={{ left: `${lugar[0]}%`, top: `${lugar[1]}%` }}>{conteudo}</button>
+        ) : (
+          <div key={mk.id ?? `${mk.celula}-${mk.macacoId}-${i}`} className={`pointer-events-none ${classe}`} style={{ left: `${lugar[0]}%`, top: `${lugar[1]}%` }}>{conteudo}</div>
         );
       })}
 
@@ -262,6 +304,19 @@ export default function MapaVisual({ mapa, marcadores = [], aoClicar, aoClicarPo
         </div>
       )}
     </div>
+    </div>
+    {marcadorSel && (
+      <div key={sel} className="balao-dica anima-pop mt-3 p-2.5 text-sm" style={{ ['--rabo' as string]: `${Math.min(90, Math.max(5, lugarSel?.[0] ?? 50))}%` }}>
+        <div className="flex flex-wrap items-center gap-2">
+          <b className="text-base">{marcadorSel.nome ?? macacoPorId(marcadorSel.macacoId)?.nome.pt}</b>
+          {marcadorSel.cp && <span className="font-jogo text-lg">{marcadorSel.cp.join('-')}</span>}
+          <span className="rounded-full border-2 border-black/40 bg-white px-2 text-xs font-black">📏 Alcance: {marcadorSel.alcance === null || marcadorSel.alcance === undefined ? 'mapa todo' : Math.round(marcadorSel.alcance)}</span>
+          <button type="button" className="ml-auto text-xs font-black underline" onClick={() => setSel(null)}>fechar</button>
+        </div>
+        {marcadorSel.info?.map((l) => <p key={l} className="mt-1 font-semibold">{l}</p>)}
+      </div>
+    )}
+    {tocavel && !marcadorSel && marcadores.length > 0 && <p className="mt-1 text-[11px] font-bold text-black/60">Toque num macaco pra ver o alcance e o que ele está ganhando da Vila.</p>}
     {temAreas && verAreas && pequena && (
       <div className="anima-subir mt-2 flex flex-wrap gap-x-3 gap-y-0.5 rounded-lg border-2 border-black/40 bg-white/85 px-2 py-1 text-[10px] font-extrabold leading-tight">
         {legenda}

@@ -505,6 +505,40 @@ function buffsPara(torres: TorreSim[], t: TorreSim): Buff {
   }
   return { vel, perf };
 }
+/**
+ * Alcance do macaco no mapa (com os upgrades e a Vila) e a lista de buffs que ele está recebendo, pra mostrar ao tocar nele.
+ * alcance null = mapa todo. Vila: +10% de alcance pra quem está no raio (Bloons Wiki, Monkey Village).
+ */
+export function alcanceEBuffs(t: TorreSim, torres: TorreSim[], nivel = 1): { alcance: number | null; base: number | null; buffs: string[] } {
+  let alc: number | null = null;
+  if (t.tipo === 'heroi') {
+    const h = heroiPorId(t.id);
+    alc = num(h?.stats.alcance);
+    for (const nv of h?.niveis ?? []) if (nv.nivel <= nivel) { const a = (nv.muda as Record<string, unknown> | undefined)?.alcance; if (a === 'infinito') alc = null; else if (num(a) !== null) alc = num(a); }
+  } else {
+    const m = macacoPorId(t.id);
+    if (!m) return { alcance: null, base: null, buffs: [] };
+    alc = m.stats.alcance === 'infinito' ? null : num(m.stats.alcance);
+    // mesma ordem da força: caminhos menores primeiro, o principal por último
+    for (const i of [0, 1, 2].sort((a, b) => t.cp[a] - t.cp[b])) for (let k = 0; k < t.cp[i]; k++) {
+      const a = m.caminhos[i].upgrades[k].muda.alcance;
+      if (a === 'infinito') alc = null; else if (num(a) !== null) alc = num(a);
+    }
+  }
+  const base = alc;
+  const buffs: string[] = [];
+  const vilas = torres.filter((v) => v !== t && v.tipo === 'macaco' && v.id === VILA && noRaio(v, t));
+  if (vilas.length && alc !== null) { alc = alc * 1.1; buffs.push('Vila: +10% de alcance'); }
+  const b = buffsPara(torres, t);
+  if (b.vel > 1) buffs.push(`Vila (Tambores da Selva): +${Math.round((b.vel - 1) * 100)}% de velocidade de ataque`);
+  if (b.perf > 0) buffs.push(`Vila (Treinamento Primário): +${b.perf} de perfuração e mais alcance`);
+  const desc = Math.max(0, ...vilas.map((v) => (v.cp[2] >= 2 ? 15 : v.cp[2] >= 1 ? 10 : 0)));
+  if (desc) buffs.push(`Vila: ${desc}% de desconto nos upgrades até tier 3`);
+  if (vilas.some((v) => v.cp[1] >= 2)) buffs.push('Vila (Scanner Radar): vê Camo');
+  if (vilas.some((v) => v.cp[1] >= 3)) buffs.push('Vila (Agência de Inteligência): estoura todo tipo de balão');
+  return { alcance: alc, base, buffs };
+}
+
 /** Desconto da Vila no upgrade (Negócios Símios 10%, Comércio Símio +5%), só até o tier 3 e no raio. */
 function descontoVila(torres: TorreSim[], t: TorreSim, tier: number) {
   if (tier > 3) return 0;

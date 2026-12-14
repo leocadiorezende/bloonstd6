@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { celulaDe, criarPosicionador, encostam, paraPct } from '../logica/areas';
 import { deJogo, infoTorre, motivo, type InfoTorre, type Torre, type Vizinho } from '../logica/colocar';
 import { MACACOS, MAPAS, MAPAS_COM_AREAS, NUMERO_NO_JOGO, RODADAS } from '../dados';
@@ -89,6 +89,10 @@ function DetalheMapa({ mapa, aoFechar }: { mapa: Mapa; aoFechar: () => void }) {
   const [ampliado, setAmpliado] = useState(false);
   const [aba, setAba] = useState<'marcar' | 'estrategia'>('marcar');
   const [mira, setMira] = useState<[number, number] | null>(null); // mouse em cima do mapa (prévia)
+  // como no jogo: soltou no vermelho, o macaco continua selecionado ali; arrastar o dedo (em qualquer lugar) move ele devagar
+  const [pendente, setPendente] = useState<[number, number] | null>(null); // em coordenadas do jogo
+  const arrasto = useRef<{ inicio: [number, number]; origem: [number, number] } | null>(null);
+  useEffect(() => { setPendente(null); arrasto.current = null; }, [escolha.id, escolha.tipo]); // escolheu outro macaco: solta o selecionado
   const [aviso, setAviso] = useState<{ texto: string; pct: [number, number]; n: number } | null>(null);
   const pequena = useTelaPequena();
   // com as áreas do jogo, só deixa colocar onde o jogo deixa (mesmas regras do Desafio)
@@ -118,21 +122,52 @@ function DetalheMapa({ mapa, aoFechar }: { mapa: Mapa; aoFechar: () => void }) {
     setCelula(c);
     setMarcas((m) => (m.some((x) => x.celula === c) ? m.filter((x) => x.celula !== c) : [...m, { id: novoId(), celula: c, macacoId: escolha.id, ...(escolha.tipo === 'heroes' ? { tipo: 'heroes' } : {}) }]));
   };
-  const clicarPonto = (pct: [number, number]) => {
+  const colocarEm = (x: number, z: number) => {
+    setAviso(null);
+    setPendente(null);
+    setMarcas((m) => [...m, { id: novoId(), celula: celulaDe(x, z, mapa.grade), pct: paraPct(x, z), macacoId: escolha.id, ...(escolha.tipo === 'heroes' ? { tipo: 'heroes' } : {}) }]);
+  };
+  const comecarToque = (pct: [number, number]) => {
+    arrasto.current = pendente ? { inicio: pct, origem: pendente } : null;
+  };
+  const moverPonto = (pct: [number, number] | null) => {
+    if (arrasto.current && pct) {
+      // move metade do que o dedo andou: dá pra ajustar devagar, com precisão
+      const { inicio, origem } = arrasto.current;
+      const LENTO = 0.5;
+      setPendente([Math.max(-155, Math.min(155, origem[0] + ((pct[0] - inicio[0]) / 100) * 310 * LENTO)), Math.max(-115, Math.min(115, origem[1] - ((pct[1] - inicio[1]) / 100) * 230 * LENTO))]);
+      return;
+    }
+    if (!pendente) setMira(pct ? [Math.min(100, Math.max(0, pct[0])), Math.min(100, Math.max(0, pct[1]))] : null);
+  };
+  const clicarPonto = (pct: [number, number], toque = false) => {
     if (!pos) return;
+    if (pendente && toque) {
+      // soltou depois de arrastar o macaco selecionado: verde = coloca; vermelho = continua selecionado
+      arrasto.current = null;
+      const erro = motivo(pos, infoEscolha, pendente[0], pendente[1], vizinhos);
+      if (erro) { setAviso({ texto: erro, pct: paraPct(pendente[0], pendente[1]), n: Date.now() }); return; }
+      colocarEm(pendente[0], pendente[1]);
+      return;
+    }
+    if (pct[0] < 0 || pct[0] > 100 || pct[1] < 0 || pct[1] > 100) { setMira(null); return; } // soltou fora do mapa = desistir
     const [x, z] = deJogo(pct);
     // tocar num macaco que já está no mapa tira ele
     const tocado = checadas.find((c) => encostam({ x: c.x, z: c.z, tamanho: c.info.tamanho }, { x, z, tamanho: { formato: 'circulo', raio: 1 } }));
     if (tocado) { setMarcas((m) => m.filter((o) => o.id !== tocado.mk.id)); setAviso(null); return; }
     // igual no jogo: fica exatamente onde soltou (o círculo vermelho já mostrou que não pode)
     const erro = motivo(pos, infoEscolha, x, z, vizinhos);
-    if (erro) { setAviso({ texto: erro, pct, n: Date.now() }); return; }
-    setAviso(null);
-    setMarcas((m) => [...m, { id: novoId(), celula: celulaDe(x, z, mapa.grade), pct: paraPct(x, z), macacoId: escolha.id, ...(escolha.tipo === 'heroes' ? { tipo: 'heroes' } : {}) }]);
+    if (erro) {
+      setAviso({ texto: erro, pct, n: Date.now() });
+      if (toque) { setPendente([x, z]); setMira(null); } // no celular ele fica selecionado ali, esperando você ajustar
+      return;
+    }
+    colocarEm(x, z);
   };
 
   // prévia (mouse): onde o macaco vai ficar e se pode
   const previa = (() => {
+    if (pos && pendente) return { x: pendente[0], z: pendente[1], ok: !motivo(pos, infoEscolha, pendente[0], pendente[1], vizinhos) };
     if (!pos || !mira) return null;
     const [x, z] = deJogo(mira);
     if (checadas.some((c) => encostam({ x: c.x, z: c.z, tamanho: c.info.tamanho }, { x, z, tamanho: { formato: 'circulo', raio: 1 } }))) return null; // em cima de um macaco: o clique tira
@@ -145,7 +180,7 @@ function DetalheMapa({ mapa, aoFechar }: { mapa: Mapa; aoFechar: () => void }) {
   const marcadores: Marcador[] = [
     ...checadas.map((c) => ({ ...c.mk, erro: !!c.erro })),
     ...(previa ? [{ celula: '', pct: paraPct(previa.x, previa.z), macacoId: escolha.id, tipo: escolha.tipo, fantasma: true }] : []),
-    ...(aviso ? [{ id: `aviso-${aviso.n}`, celula: '', pct: aviso.pct, macacoId: escolha.id, tipo: escolha.tipo, erro: true, fantasma: true }] : []),
+    ...(aviso && !pendente ? [{ id: `aviso-${aviso.n}`, celula: '', pct: aviso.pct, macacoId: escolha.id, tipo: escolha.tipo, erro: true, fantasma: true }] : []),
   ];
   const ruins = checadas.filter((c) => c.erro).length;
   const zoom = pequena && ampliado;
@@ -185,12 +220,18 @@ function DetalheMapa({ mapa, aoFechar }: { mapa: Mapa; aoFechar: () => void }) {
           <div className={zoom ? 'rolagem overflow-x-auto rounded-2xl' : ''}>
             <div style={zoom ? { width: '220%' } : undefined}>
               {pos
-                ? <MapaVisual mapa={mapa} marcadores={marcadores} pegadas={pegadas} aoClicarPonto={clicarPonto} aoMoverPonto={setMira} areasInicial />
+                ? <MapaVisual mapa={mapa} marcadores={marcadores} pegadas={pegadas} aoClicarPonto={clicarPonto} aoMoverPonto={moverPonto} aoComecarToque={comecarToque} areasInicial />
                 : <MapaVisual mapa={mapa} marcadores={marcas} aoClicar={clicar} celulaSelecionada={celula} areasInicial />}
               {/* mapa ampliado: no mapa o dedo arrasta o macaco, então a tela rola por esta faixa */}
               {zoom && pos && <div className="texto-jogo-fino mt-1 flex h-8 items-center justify-around rounded-lg bg-black/30 text-xs" style={{ touchAction: 'pan-x' }}>{Array.from({ length: 4 }, (_, i) => <span key={i}>⇠ arraste aqui pra ver o resto ⇢</span>)}</div>}
             </div>
           </div>
+          {pendente && (
+            <div className="anima-pop mt-2 flex flex-wrap items-center gap-2 rounded-xl border-2 border-black bg-yellow-200 px-3 py-1.5 text-sm font-extrabold text-black">
+              <span className="min-w-0 flex-1">✋ O macaco continua selecionado. Arraste o dedo em qualquer lugar do mapa pra mover ele devagar; solte quando o círculo ficar branco pra colocar.</span>
+              <button type="button" className="botao-jogo botao-vermelho !px-2 !py-0.5 text-xs" onClick={() => { setPendente(null); setAviso(null); arrasto.current = null; }}>Cancelar</button>
+            </div>
+          )}
           {aviso && <p key={aviso.n} role="alert" className="anima-tremer mt-2 rounded-xl border-2 border-red-800 bg-red-100 px-3 py-1.5 text-sm font-extrabold text-red-800">🚫 {aviso.texto}</p>}
           {!aviso && ruins > 0 && <p className="mt-2 rounded-xl border-2 border-amber-700 bg-amber-100 px-3 py-1.5 text-sm font-extrabold text-amber-900">⚠ {ruins === 1 ? '1 macaco está' : `${ruins} macacos estão`} num lugar que o jogo não deixa (em vermelho). Foram marcados antes dessa regra: toque neles pra tirar.</p>}
           {MAPAS_COM_AREAS.has(mapa.id) && !pos && <p className="mt-2 text-xs font-bold text-black/60">Carregando as áreas do mapa…</p>}

@@ -9,9 +9,9 @@ import { carregarAreas } from '../logica/carregarAreas';
 import { carregarChefoes, useChefoes } from '../logica/carregarChefoes';
 import { GradeChefoes } from '../componentes/Chefoes';
 import { paraPct } from '../logica/areas';
-import { fmtDinheiro } from '../logica/torres';
+import { fmtDinheiro, type Crosspath } from '../logica/torres';
 import {
-  AVISOS_SIMULADOR, desafioDeTeste, desafioPadrao, fimDoEventoChefe, fmtPontuacao, gerarEstrategias, modoPorId, pontosMKAtivos, valorPontuacao, NOME_PONTUACAO,
+  AVISOS_SIMULADOR, alcanceEBuffs, desafioDeTeste, desafioPadrao, fimDoEventoChefe, fmtPontuacao, gerarEstrategias, modoPorId, pontosMKAtivos, valorPontuacao, NOME_PONTUACAO,
   type Desafio as TDesafio, type Estrategia, type OpcaoMK, type Resultado, type RodadaSim, type Status,
 } from '../logica/simulador';
 
@@ -309,11 +309,19 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
   const mapa = mapaPorId(d.mapa)!;
   const linha = e.rodadas.find((x) => x.rodada === rodada);
   const acoesAte = e.acoes.filter((a) => a.rodada <= rodada);
-  const marcadores: Marcador[] = e.torres
-    .filter((t) => t.desde <= rodada && t.celula)
+  // como cada macaco está NESTA rodada (upgrades comprados até aqui), pra aparência, alcance e buffs da Vila
+  const naRodada = e.torres.filter((t) => t.desde <= rodada).map((t) => ({ ...t, cp: ([...acoesAte].reverse().find((a) => a.torre === t.idx && a.cpDepois)?.cpDepois ?? [0, 0, 0]) as Crosspath }));
+  const marcadores: Marcador[] = naRodada
+    .filter((t) => t.celula)
     .map((t) => {
-      const ult = [...acoesAte].reverse().find((a) => a.torre === t.idx && a.cpDepois);
-      return { celula: t.celula!, pct: t.pos ? paraPct(t.pos[0], t.pos[1]) : undefined, macacoId: t.id, tipo: t.tipo === 'heroi' ? 'heroes' : 'towers', rotulo: t.tipo === 'heroi' ? 'herói' : `#${t.idx} ${(ult?.cpDepois ?? [0, 0, 0]).join('-')}`, destaque: e.acoes.some((a) => a.rodada === rodada && a.torre === t.idx) };
+      const { alcance, buffs } = alcanceEBuffs(t, naRodada, linha?.nivelHeroi ?? 1);
+      const nome = nomeTorre(t.tipo, t.id);
+      return {
+        celula: t.celula!, pct: t.pos ? paraPct(t.pos[0], t.pos[1]) : undefined, macacoId: t.id, tipo: t.tipo === 'heroi' ? 'heroes' : 'towers',
+        rotulo: t.tipo === 'heroi' ? `herói nv ${linha?.nivelHeroi ?? 1}` : `#${t.idx} ${t.cp.join('-')}`, destaque: e.acoes.some((a) => a.rodada === rodada && a.torre === t.idx),
+        cp: t.tipo === 'heroi' ? undefined : t.cp, alcance, nome: `#${t.idx} ${nome}`,
+        info: [...(buffs.length ? buffs.map((b) => '✨ ' + b) : ['Sem buff de Vila.']), ...(t.mira ? [`🎯 Mira: ${t.mira}`] : [])],
+      };
     });
   const semCelula = e.torres.filter((t) => t.desde <= rodada && !t.celula);
   const acoesDaRodada = e.acoes.filter((a) => a.rodada === rodada);
@@ -343,7 +351,7 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
             <span key={rodada} className="texto-jogo anima-numero text-2xl whitespace-nowrap">Rodada {rodada}</span>
             <input type="range" min={d.rodada_inicial} max={d.rodada_final} value={rodada} onChange={(ev) => setRodada(Number(ev.target.value))} className="h-3 w-full accent-green-500" aria-label="Rodada" />
           </div>
-          <MapaVisual mapa={mapa} marcadores={marcadores} />
+          <MapaVisual mapa={mapa} marcadores={marcadores} controles />
           {semCelula.length > 0 && <p className="mt-1 text-xs font-bold">Sem casa na grade: {semCelula.map((t) => `#${t.idx} ${nomeTorre(t.tipo, t.id)} (${t.posicao})`).join(' · ')}</p>}
           <GraficoDinheiro rodadas={e.rodadas} atual={rodada} aoEscolher={setRodada} />
         </div>
