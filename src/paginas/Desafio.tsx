@@ -1,17 +1,17 @@
 // Tela DESAFIO DO DIA: formulário, estratégias geradas e simulador rodada a rodada.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { Dificuldade } from '../tipos';
-import { HEROIS, MACACOS, MAPAS, MAPAS_COM_AREAS, MK, MK_ULTIMO, MK_VERSAO, heroiPorId, macacoPorId, mapaPorId } from '../dados';
-import { Botao, DIFICULDADES, IconeTorre, Titulo, useDificuldade } from '../componentes/ui';
+import { MK, MK_ULTIMO, MK_VERSAO, heroiPorId, macacoPorId, mapaPorId } from '../dados';
+import { Botao, IconeTorre, Titulo, useDificuldade } from '../componentes/ui';
 import MapaVisual, { type Marcador } from '../componentes/MapaVisual';
 import PassoAPasso from '../componentes/PassoAPasso';
+import { Caixa, EscolherTipo, MacacosDisponiveis, Modificadores, PontuacaoDesafio, QuadrosPartida, Regras, tipoDo } from '../componentes/RegrasDesafio';
 import { carregarAreas } from '../logica/carregarAreas';
 import { carregarChefoes, useChefoes } from '../logica/carregarChefoes';
 import { GradeChefoes } from '../componentes/Chefoes';
 import { paraPct } from '../logica/areas';
-import { fmtDinheiro, type Crosspath } from '../logica/torres';
+import { fmtDinheiro } from '../logica/torres';
 import {
-  AVISOS_SIMULADOR, MODOS, desafioDeTeste, desafioPadrao, desafioParaModo, fimDoEventoChefe, gerarEstrategias, modoPorId, pontosMKAtivos,
+  AVISOS_SIMULADOR, desafioDeTeste, desafioPadrao, fimDoEventoChefe, fmtPontuacao, gerarEstrategias, modoPorId, pontosMKAtivos, valorPontuacao, NOME_PONTUACAO,
   type Desafio as TDesafio, type Estrategia, type OpcaoMK, type Resultado, type RodadaSim, type Status,
 } from '../logica/simulador';
 
@@ -36,9 +36,9 @@ const NOME_ARVORE: Record<string, string> = { Primary: 'Primário', Military: 'M
 
 function Secao({ titulo, children, extra }: { titulo: string; children: ReactNode; extra?: ReactNode }) {
   return (
-    <section className="painel anima-pop mb-4 p-3 sm:p-4">
+    <section className="painel-madeira anima-pop mt-3 p-3 sm:p-4">
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <h3 className="texto-jogo text-2xl">{titulo}</h3>
+        <h3 className="texto-jogo text-xl sm:text-2xl">{titulo}</h3>
         <div className="ml-auto flex flex-wrap gap-2">{extra}</div>
       </div>
       {children}
@@ -68,11 +68,8 @@ export default function Desafio() {
   }, [resultado?.r]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { localStorage.setItem(CHAVE, JSON.stringify(d)); }, [d]);
 
-  const muda = (p: Partial<TDesafio>) => setD((x) => ({ ...x, ...p }));
   const mudaMod = (p: Partial<TDesafio['modificadores']>) => setD((x) => ({ ...x, modificadores: { ...x.modificadores, ...p } }));
   const modo = modoPorId(d.modo);
-
-  const escolherModo = (id: string) => setD((x) => desafioParaModo(x, id));
 
   const gerar = () => {
     setCalculando(true);
@@ -84,99 +81,33 @@ export default function Desafio() {
     });
   };
 
-  const mapasOrdenados = useMemo(() => {
-    const ordem = { Beginner: 0, Intermediate: 1, Advanced: 2, Expert: 3 } as const;
-    return [...MAPAS].sort((a, b) => ordem[a.dificuldade] - ordem[b.dificuldade] || a.nome.pt.localeCompare(b.nome.pt));
-  }, []);
-  const mapa = mapaPorId(d.mapa);
-
   return (
     <div>
-      <Titulo className="mb-3">📅 Desafio do Dia</Titulo>
-      <p className="texto-jogo-fino mb-4 text-lg">Preencha como está no jogo e aperte <b>Gerar estratégias</b>. Fica salvo neste navegador.</p>
+      <div className="mb-3 text-center"><Titulo>Regras do Desafio</Titulo></div>
+      <p className="texto-jogo-fino mb-4 text-center text-base sm:text-lg">Escolha o tipo e toque nos quadros pra copiar as regras da tela do jogo. Fica salvo neste navegador.</p>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div>
-          <Secao titulo="🗺 Partida" extra={<Botao cor="botao-amarelo" className="text-sm" onClick={() => { setD(desafioDeTeste()); setResultado(null); }} titulo="Só Dart + Boomerang + Ninja, tier máximo 3, dinheiro em dobro">🧪 Desafio de teste</Botao>}>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              <Campo rotulo="Mapa" className="col-span-2 sm:col-span-1">
-                <select value={d.mapa} onChange={(e) => muda({ mapa: e.target.value })} className={estiloEntrada}>
-                  {mapasOrdenados.map((m) => <option key={m.id} value={m.id}>{m.nome.pt}{MAPAS_COM_AREAS.has(m.id) ? ' ✓' : ''}</option>)}
-                </select>
-              </Campo>
-              <Campo rotulo="Modo" className="col-span-2 sm:col-span-1">
-                <select value={d.modo} onChange={(e) => escolherModo(e.target.value)} className={estiloEntrada}>
-                  {MODOS.map((m) => <option key={m.id} value={m.id}>{m.nome}</option>)}
-                </select>
-              </Campo>
-              <Campo rotulo="Preços de" dica="Dificuldade usada nos preços">
-                <select value={d.dificuldade} onChange={(e) => muda({ dificuldade: e.target.value as Dificuldade })} className={estiloEntrada}>
-                  {DIFICULDADES.map((x) => <option key={x.id} value={x.id}>{x.nome}</option>)}
-                </select>
-              </Campo>
-              <Campo rotulo="Rodada inicial">
-                <input type="number" min={1} max={140} value={d.rodada_inicial} onChange={(e) => muda({ rodada_inicial: Number(e.target.value) })} className={estiloEntrada} />
-              </Campo>
-              <Campo rotulo="Rodada final">
-                <input type="number" min={1} max={140} value={d.rodada_final} onChange={(e) => muda({ rodada_final: Number(e.target.value) })} className={estiloEntrada} />
-              </Campo>
-              <Campo rotulo="Dinheiro inicial">
-                <input type="number" min={0} step={50} value={d.dinheiro_inicial} onChange={(e) => muda({ dinheiro_inicial: Number(e.target.value) })} className={estiloEntrada} />
-              </Campo>
-              <Campo rotulo="Vidas">
-                <input type="number" min={1} value={d.vidas} onChange={(e) => muda({ vidas: Number(e.target.value) })} className={estiloEntrada} />
-              </Campo>
-            </div>
-            {mapa && (
-              <p className="mt-2 text-xs font-bold text-black/60">
-                {mapa.caminho ? '✓ Este mapa tem o caminho traçado: o site sugere a casa da grade de cada macaco.' : '⚠ Este mapa ainda não tem o caminho traçado: as posições ficam como "perto da pista". (Mapas com ✓ têm caminho.)'}
-              </p>
-            )}
-            {modo.nota && <p className="mt-1 text-xs font-bold text-amber-800">ℹ {modo.nota}</p>}
-            {modo.indisponivel && <p className="mt-1 text-sm font-extrabold text-red-700">⛔ {modo.indisponivel}</p>}
-          </Secao>
+      <div className="painel p-2.5 sm:p-4">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
+          <div className="min-w-0 flex-1"><EscolherTipo d={d} setD={setD} /></div>
+          <Botao cor="botao-cinza" className="shrink-0 self-center text-xs" onClick={() => { setD(desafioDeTeste()); setResultado(null); }} titulo="Só Dart + Boomerang + Ninja, tier máximo 3, dinheiro em dobro">🧪 Desafio de teste</Botao>
+        </div>
+        {modo.nota && <p className="mt-2 text-xs font-bold text-amber-800">ℹ {modo.nota}</p>}
+        {modo.indisponivel && <p className="mt-2 text-sm font-extrabold text-red-700">⛔ {modo.indisponivel}</p>}
 
-          {d.modo === 'chefe' && <SecaoChefe d={d} setD={setD} />}
-
-          <Secao titulo="⚙ Modificadores">
-            <div className="grid gap-2 sm:grid-cols-2">
-              <Marcar v={d.modificadores.dinheiro_dobro} on={(v) => { mudaMod({ dinheiro_dobro: v }); if (modo.sem_renda) return; if (v && d.dinheiro_inicial === modo.dinheiro) muda({ dinheiro_inicial: modo.dinheiro * 2 }); if (!v && d.dinheiro_inicial === modo.dinheiro * 2) muda({ dinheiro_inicial: modo.dinheiro }); }} texto="💰 Dinheiro em dobro" dica="Dobra estouros e bônus de fim de rodada (e o dinheiro inicial do modo)" />
-              <Marcar v={d.modificadores.poderes} on={(v) => mudaMod({ poderes: v })} texto="⚡ Poderes liberados" dica="O simulador nunca usa poderes" />
-              <Marcar v={d.modificadores.vender} on={(v) => mudaMod({ vender: v })} texto="💸 Pode vender" dica="O simulador nunca vende" />
-              <Marcar v={d.modificadores.renda_extra} on={(v) => mudaMod({ renda_extra: v })} texto="🍌 Renda extra (fazendas etc.)" dica="As estratégias não usam Banana Farm" />
-            </div>
-            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <Pct rotulo="Velocidade dos balões" v={d.modificadores.velocidade_baloes_pct} on={(v) => mudaMod({ velocidade_baloes_pct: v })} />
-              <Pct rotulo="Vida dos balões" v={d.modificadores.vida_baloes_pct} on={(v) => mudaMod({ vida_baloes_pct: v })} />
-              <Pct rotulo="Vida da Cerâmica" v={d.modificadores.vida_ceramica_pct} on={(v) => mudaMod({ vida_ceramica_pct: v })} />
-              <Pct rotulo="Vida dos MOABs" v={d.modificadores.vida_moab_pct} on={(v) => mudaMod({ vida_moab_pct: v })} />
-            </div>
-            <p className="mt-2 text-xs font-bold text-black/60">Poderes, vender e renda extra ficam guardados no desafio, mas as estratégias nunca dependem deles.</p>
-          </Secao>
-
-          <SecaoMK d={d} mudaMod={mudaMod} chimps={!!modo.chimps} />
+        <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+          <MacacosDisponiveis d={d} setD={setD} />
+          <Caixa titulo="🎯 Partida"><QuadrosPartida d={d} setD={setD} /></Caixa>
         </div>
 
-        <div>
-          <SecaoMacacos d={d} setD={setD} categorias={modo.categorias} />
-          <Secao titulo="⭐ Heróis liberados" extra={<>
-            <Botao cor="botao-verde" className="!px-2 !py-1 text-xs" onClick={() => muda({ herois: HEROIS.map((h) => h.id) })}>Todos</Botao>
-            <Botao cor="botao-cinza" className="!px-2 !py-1 text-xs" onClick={() => muda({ herois: [] })}>Nenhum</Botao>
-          </>}>
-            <div className="flex flex-wrap gap-2">
-              {HEROIS.map((h) => {
-                const on = d.herois.includes(h.id);
-                return (
-                  <button key={h.id} type="button" onClick={() => muda({ herois: on ? d.herois.filter((x) => x !== h.id) : [...d.herois, h.id] })}
-                    className={`flex items-center gap-1 rounded-full border-2 border-black px-2 py-0.5 text-xs font-extrabold transition-transform hover:scale-105 active:scale-95 ${on ? 'bg-yellow-300' : 'bg-white/60 opacity-60'}`}>
-                    <IconeTorre id={h.id} tipo="heroes" tamanho={22} /> {h.nome.pt}
-                  </button>
-                );
-              })}
-            </div>
-            <p className="mt-2 text-xs font-bold text-black/60">O motor testa os 3 heróis liberados que mais rendem pelo preço (no nível inicial).</p>
-          </Secao>
+        {d.modo === 'chefe' && <SecaoChefe d={d} setD={setD} />}
+        {(tipoDo(d) === 'territorio' || tipoDo(d) === 'dia' || (d.pontuacao ?? 'nenhuma') !== 'nenhuma') && <div className="mt-3"><PontuacaoDesafio d={d} setD={setD} /></div>}
+
+        <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
+          <Modificadores d={d} mudaMod={mudaMod} />
+          <Regras d={d} mudaMod={mudaMod} setD={setD} chimps={!!modo.chimps} />
         </div>
+
+        {d.modificadores.monkey_knowledge !== 'nenhum' && <SecaoMK d={d} mudaMod={mudaMod} chimps={!!modo.chimps} />}
       </div>
 
       <div className="my-5 flex justify-center">
@@ -234,71 +165,6 @@ function SecaoChefe({ d, setD }: { d: TDesafio; setD: (f: (x: TDesafio) => TDesa
         </div>
       )}
       <p className="mt-2 text-xs font-bold text-black/60">Dinheiro inicial, vidas, dificuldade e mapa mudam a cada evento (vêm do servidor do jogo): copie da tela do evento nos campos de cima.</p>
-    </Secao>
-  );
-}
-
-function Marcar({ v, on, texto, dica }: { v: boolean; on: (v: boolean) => void; texto: string; dica?: string }) {
-  return (
-    <label title={dica} className={`flex cursor-pointer items-center gap-2 rounded-xl border-2 border-black/60 px-2 py-1 font-extrabold transition-colors ${v ? 'bg-green-200' : 'bg-white/50'}`}>
-      <input type="checkbox" checked={v} onChange={(e) => on(e.target.checked)} className="h-4 w-4 accent-green-600" />
-      {texto}
-    </label>
-  );
-}
-function Pct({ rotulo, v, on }: { rotulo: string; v: number; on: (v: number) => void }) {
-  return (
-    <Campo rotulo={rotulo}>
-      <div className="flex items-center gap-1">
-        <input type="number" min={10} max={1000} step={5} value={v} onChange={(e) => on(Number(e.target.value) || 100)} className={estiloEntrada + ' w-20'} />
-        <span className="font-black">%</span>
-      </div>
-    </Campo>
-  );
-}
-
-/* ---------- Macacos liberados, tier máximo e limite ---------- */
-function SecaoMacacos({ d, setD, categorias }: { d: TDesafio; setD: (f: (x: TDesafio) => TDesafio) => void; categorias?: string[] }) {
-  const [tierTodos, setTierTodos] = useState(5);
-  const mudaM = (id: string, p: Partial<TDesafio['macacos'][string]>) => setD((x) => ({ ...x, macacos: { ...x.macacos, [id]: { ...x.macacos[id], ...p } } }));
-  const todos = (f: (id: string) => Partial<TDesafio['macacos'][string]>) => setD((x) => ({ ...x, macacos: Object.fromEntries(Object.entries(x.macacos).map(([id, c]) => [id, { ...c, ...f(id) }])) }));
-  const liberados = MACACOS.filter((m) => d.macacos[m.id]?.liberado).length;
-  return (
-    <Secao titulo={`🐵 Macacos (${liberados} liberados)`} extra={<>
-      <Botao cor="botao-verde" className="!px-2 !py-1 text-xs" onClick={() => todos(() => ({ liberado: true }))}>Todos</Botao>
-      <Botao cor="botao-cinza" className="!px-2 !py-1 text-xs" onClick={() => todos(() => ({ liberado: false }))}>Nenhum</Botao>
-      <span className="flex items-center gap-1 text-xs font-extrabold">Tier máx. de todos:
-        <select value={tierTodos} onChange={(e) => { const t = Number(e.target.value); setTierTodos(t); todos(() => ({ tier_max: [t, t, t] })); }} className={estiloEntrada + ' !py-0'}>
-          {[0, 1, 2, 3, 4, 5].map((t) => <option key={t} value={t}>{t}</option>)}
-        </select>
-      </span>
-    </>}>
-      {categorias && <p className="mb-2 text-xs font-extrabold text-amber-800">ℹ Este modo só aceita macacos {categorias.join(', ')}: os outros são ignorados.</p>}
-      <div className="rolagem grid gap-1.5 sm:max-h-[520px] sm:grid-cols-2 sm:overflow-x-hidden sm:overflow-y-auto sm:pr-1 lg:grid-cols-1 xl:grid-cols-2">
-        {MACACOS.map((m) => {
-          const c = d.macacos[m.id];
-          const fora = categorias && !categorias.includes(m.categoria);
-          return (
-            <div key={m.id} className={`flex items-center gap-2 rounded-xl border-2 border-black/50 px-2 py-1 transition-opacity ${c.liberado && !fora ? 'bg-sky-100' : 'bg-white/40 opacity-55'}`}>
-              <input type="checkbox" checked={c.liberado} onChange={(e) => mudaM(m.id, { liberado: e.target.checked })} className="h-4 w-4 accent-green-600" aria-label={`Liberar ${m.nome.pt}`} />
-              <IconeTorre id={m.id} categoria={m.categoria} tamanho={30} />
-              <div className="min-w-0 flex-1">
-                <div className="truncate text-xs font-black">{m.nome.pt}</div>
-                <div className="flex flex-wrap items-center gap-1 text-[11px] font-bold">
-                  <span title="Tier máximo em cada caminho (cima-meio-baixo)">Tier:</span>
-                  {[0, 1, 2].map((i) => (
-                    <select key={i} value={c.tier_max[i]} aria-label={`Tier máximo do caminho ${i + 1}`} onChange={(e) => { const t = [...c.tier_max] as Crosspath; t[i] = Number(e.target.value); mudaM(m.id, { tier_max: t }); }} className="rounded border border-black bg-white px-0.5">
-                      {[0, 1, 2, 3, 4, 5].map((t) => <option key={t} value={t}>{t}</option>)}
-                    </select>
-                  ))}
-                  <span className="ml-1" title="Quantos desse macaco pode colocar (vazio = sem limite)">Máx.:</span>
-                  <input type="number" min={0} value={c.limite ?? ''} placeholder="∞" onChange={(e) => mudaM(m.id, { limite: e.target.value === '' ? null : Number(e.target.value) })} className="w-9 rounded border border-black bg-white px-0.5" />
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
     </Secao>
   );
 }
@@ -386,12 +252,28 @@ export function Resultados({ r, d }: { r: Resultado; d: TDesafio }) {
               <Pilula cor={COR_STATUS.amarelo}>{x.amarelas} pouca folga</Pilula>
               <Pilula cor={COR_STATUS.vermelho}>{x.vermelhas} sem cobertura</Pilula>
             </div>
-            <div className="mt-1 text-xs font-bold">{x.tiposDiferentes} tipos de macaco · {x.torres.length} no mapa · {x.acoes.length} ações · gasta {fmtDinheiro(x.gastoTotal)}</div>
+            <div className="mt-1 text-xs font-bold">{x.tiposDiferentes} tipos de macaco · {x.torres.length} no mapa · {x.acoes.length} ações · gasta {fmtDinheiro(x.gastoTotal)} · {x.niveis} níveis</div>
+            <Placar e={x} d={d} />
           </button>
         ))}
       </div>
 
       {e && <DetalheEstrategia key={e.id + sel} e={e} d={d} />}
+    </div>
+  );
+}
+
+/** Pontuação da estratégia (Território Contestado e desafios com pontuação) e se ela bate a do outro time. */
+function Placar({ e, d }: { e: Estrategia; d: TDesafio }) {
+  const v = valorPontuacao(d.pontuacao, e);
+  if (v === null) return null;
+  const bate = d.recorde == null ? null : v < d.recorde;
+  return (
+    <div className={`mt-2 flex flex-wrap items-center gap-1.5 rounded-lg border-2 px-2 py-1 text-xs font-black ${bate === false ? 'border-red-800 bg-red-200' : 'border-green-800 bg-green-200'}`}>
+      <span>🏆 {NOME_PONTUACAO[d.pontuacao!]}: <span className="font-jogo text-sm">{fmtPontuacao(d.pontuacao, v)}</span></span>
+      {bate === true && <span className="anima-estouro">✅ bate {fmtPontuacao(d.pontuacao, d.recorde!)}</span>}
+      {bate === false && <span>❌ não bate {fmtPontuacao(d.pontuacao, d.recorde!)}</span>}
+      {e.vermelhas > 0 && <span className="text-red-800">(tem rodada vermelha)</span>}
     </div>
   );
 }

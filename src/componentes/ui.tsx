@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useSyncExternalStore, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import listaImagens from 'virtual:imagens';
 import type { Categoria, ComVerificar, Dificuldade, Preco } from '../tipos';

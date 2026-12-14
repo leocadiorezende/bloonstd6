@@ -88,3 +88,38 @@ chefe('Bloonarius Elite 2 tiers', 'bloonarius', true, 2);
 chefe('Dreadbloon normal 3 tiers', 'dreadbloon', false, 3);
 chefe('Lych normal 2 tiers', 'lych', false, 2);
 chefe('Blastapopoulos normal 1 tier', 'blastapopoulos', false, 1);
+
+// 7) Regras do Desafio e Território Contestado (prints do dono, 14/12/2026)
+function so(ids: string[], tier: [number, number, number] = [5, 5, 5]) {
+  const p = desafioPadrao();
+  return Object.fromEntries(Object.keys(p.macacos).map((id) => [id, { liberado: ids.includes(id), tier_max: tier, limite: null }]));
+}
+function regras(nome: string, d: Desafio) {
+  const r = gerarEstrategias(d, areas(d.mapa));
+  if (r.erro) { console.log(`❌ ${nome}: ${r.erro}`); return null; }
+  const e = r.estrategias[0];
+  console.log(`• ${nome}: ${e.vermelhas} vermelhas, ${e.amarelas} amarelas · ${e.nome} · ${e.torres.length} torres (máx. ${d.max_macacos ?? '∞'}) · gasta $${e.gastoTotal} · ${e.niveis} níveis`);
+  ok(d.max_macacos == null || r.estrategias.every((x) => x.torres.length <= d.max_macacos!), `${nome}: nenhuma estratégia passa do máximo de macacos`);
+  return r;
+}
+const tc = ['sniper-monkey', 'monkey-ace', 'dartling-gunner', 'spike-factory', 'engineer-monkey'];
+const base = { ...desafioDeTeste(), ...desafioParaModo(desafioPadrao(), 'desafio') };
+const ctDinheiro = regras('TC menos dinheiro (12 macacos, $650, 1-49)', { ...base, territorio: true, pontuacao: 'menos_dinheiro', max_macacos: 12, macacos: so(tc), dinheiro_inicial: 650, rodada_inicial: 1, rodada_final: 49, vidas: 150, dificuldade: 'medium' });
+const ctNormal = regras('Mesmo desafio sem pontuação', { ...base, territorio: false, pontuacao: 'nenhuma', max_macacos: 12, macacos: so(tc), dinheiro_inicial: 650, rodada_inicial: 1, rodada_final: 49, vidas: 150, dificuldade: 'medium' });
+if (ctDinheiro && ctNormal) ok(ctDinheiro.estrategias[0].gastoTotal <= ctNormal.estrategias[0].gastoTotal, `menos dinheiro gasta menos ($${ctDinheiro.estrategias[0].gastoTotal} × $${ctNormal.estrategias[0].gastoTotal})`);
+const ctNiveis = regras('TC menos níveis (19 macacos, 1-42)', { ...base, territorio: true, pontuacao: 'menos_niveis', max_macacos: 19, macacos: so(['boomerang-monkey', 'monkey-buccaneer', 'mortar-monkey', 'mermonkey', 'spike-factory', 'bloonscrapper']), dinheiro_inicial: 650, rodada_inicial: 1, rodada_final: 42, vidas: 150, dificuldade: 'medium' });
+const ctNiveisNormal = regras('Mesmo sem pontuação', { ...base, pontuacao: 'nenhuma', max_macacos: 19, macacos: so(['boomerang-monkey', 'monkey-buccaneer', 'mortar-monkey', 'mermonkey', 'spike-factory', 'bloonscrapper']), dinheiro_inicial: 650, rodada_inicial: 1, rodada_final: 42, vidas: 150, dificuldade: 'medium' });
+if (ctNiveis && ctNiveisNormal) ok(ctNiveis.estrategias[0].niveis <= ctNiveisNormal.estrategias[0].niveis, `menos níveis compra menos upgrades (${ctNiveis.estrategias[0].niveis} × ${ctNiveisNormal.estrategias[0].niveis})`);
+// macacos e limites dos prints 1 a 3 (cada um 1 vez)
+const LIMITES_PRINT: Record<string, [number, number, number]> = {
+  'dart-monkey': [5, 5, 1], 'boomerang-monkey': [4, 5, 4], 'bomb-shooter': [5, 3, 4], 'tack-shooter': [4, 5, 5], 'ice-monkey': [1, 4, 3], 'glue-gunner': [1, 4, 2],
+  'sniper-monkey': [5, 0, 5], 'monkey-sub': [1, 3, 5], 'monkey-buccaneer': [5, 3, 1], 'monkey-ace': [5, 1, 5], 'heli-pilot': [5, 1, 5], 'mortar-monkey': [5, 4, 2],
+  'dartling-gunner': [4, 0, 5], 'wizard-monkey': [4, 3, 1], 'super-monkey': [5, 3, 1], alchemist: [5, 4, 4], druid: [2, 1, 5], 'monkey-village': [2, 0, 2], 'engineer-monkey': [4, 2, 5],
+};
+const MACACOS_ID_PRINT = Object.keys(LIMITES_PRINT);
+const r765 = regras('Desafio 765.000, 4 macacos, rodada 76, todos Camo e Regeneradores, MOAB 500% vel. e 2000% vida', {
+  ...base, max_macacos: 4, dinheiro_inicial: 765000, rodada_inicial: 76, rodada_final: 76, vidas: 1, dificuldade: 'medium',
+  macacos: Object.fromEntries(Object.entries(so(MACACOS_ID_PRINT)).map(([id, c]) => [id, { ...c, tier_max: LIMITES_PRINT[id] ?? c.tier_max, limite: LIMITES_PRINT[id] ? 1 : null }])), herois: [],
+  modificadores: { ...base.modificadores, monkey_knowledge: 'nenhum', poderes: false, vender: false, velocidade_baloes_pct: 76, velocidade_moab_pct: 500, regeneracao_pct: 1500, recarga_habilidade_pct: 50, vida_ceramica_pct: 25, vida_moab_pct: 2000, custo_remover_pct: null, todos_camo: true, todos_regen: true, nenhuma_vida_perdida: true, sem_continuar: true, sem_recompensa_100: true },
+});
+if (r765) ok(r765.avisos.some((a) => /Todos são camuflados/.test(a)) && r765.avisos.some((a) => /guardadas/.test(a)), 'avisos de Camo e das regras guardadas aparecem');

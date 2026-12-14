@@ -178,7 +178,7 @@ if (roteiro.includes('chefe')) {
   await passo('escolher Dreadbloon', () => clicarTexto('.card-torre', 'Dreadbloon'));
   await passo('até o tier 2', () => js(`(() => { const s = [...document.querySelectorAll('select')].find(s => [...s.options].some(o => o.textContent.startsWith('Tier 2 '))); const set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set; set.call(s, '2'); s.dispatchEvent(new Event('change', { bubbles: true })); return s.value; })()`));
   await passo('resumo do chefão', () => js(`[...document.querySelectorAll('section .anima-pop')].map(e => e.innerText).find(t => t.includes('Dreadbloon'))?.replace(/\\n/g, ' ')`));
-  await passo('rodada final', () => js(`[...document.querySelectorAll('input[type=number]')][1]?.value`));
+  await passo('rodada final', () => js(`document.querySelector('input[aria-label="Rodada final"]')?.value`));
   await passo('gerar', () => clicarTexto('button', 'Gerar estratégias'));
   await sleep(6000);
   await passo('estratégias', () => js(`[...document.querySelectorAll('button .texto-jogo')].map(e=>e.textContent).filter(t=>/^\\dº/.test(t))`));
