@@ -1477,6 +1477,14 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
     let status: Status = faltas.length || folga < 1 ? 'vermelho' : 'verde';
     if (status === 'verde' && folga < alvoDe(info)) { status = 'amarelo'; motivos.push(`Pouca folga de força (${fmtX(folga)}, o ideal é ${fmtX2(alvoDe(info))}${alvoDe(info) > alvoForca ? ': rodada perigosa' : ''})`); }
     if (status === 'verde' && gastouSemFolga) { status = 'amarelo'; motivos.push('Teve que gastar quase todo o dinheiro (menos de 15% de reserva)'); }
+    // poderes liberados (fora do CHIMPS): sugere um poder pra rodada apertada (nomes do jogo; custam Dinheiro Macaco, não entram na conta)
+    if (status !== 'verde' && d.modificadores.poderes && !modoPorId(d.modo).chimps) {
+      const camo = faltas.some((f) => f.falta.some((x) => x.startsWith('Camo')));
+      const p = camo ? 'Armadilha de Camuflados (tira o Camo dos primeiros balões que passam)'
+        : info.vidaMoab > info.vidaNormal ? 'Mina MOAB (explode em 10 MOABs) ou Super Tempestade de Macacos (dano em todos da tela)'
+          : 'Impulso Símio (todos os macacos atacam 2× mais rápido por 15 s) ou Espinhos no fim da pista';
+      motivos.push(`💡 Poder que ajuda nesta rodada: ${p}`);
+    }
     const gasto = inicio - dinheiro;
     const heroi = torres.find((t) => t.tipo === 'heroi');
     // o herói ganha o XP da rodada no fim dela

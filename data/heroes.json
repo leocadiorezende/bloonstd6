@@ -2113,7 +2113,8 @@
         "docs/regras-base.md",
         "https://bloons.fandom.com/wiki/Ezili_(BTD6)",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": false,
       "verificar_campos": [],

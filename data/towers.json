@@ -4292,7 +4292,8 @@
         "https://bloons.fandom.com/wiki/Monkey_Buccaneer_(BTD6)",
         "https://bloons.fandom.com/wiki/Module:PricesBTD6/data",
         "BloonsTD6-mapas/dados-gerais.json (arquivos do jogo, versão 58.2.12456)",
-        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)"
+        "BloonsTD6-mapas/dados-macacos.json (arquivos do jogo, versão 58.2.12456)",
+        "BloonsTD6-mapas/dados-macacos-extra.json (arquivos do jogo, versão 58.2.12456)"
       ],
       "verificar": true,
       "verificar_campos": [],
@@ -4832,10 +4833,7 @@
               "efeito": "Voa rápido e lança mísseis contra MOABs.",
               "efeito_wiki": "Every 4 seconds shoots twin anti-MOAB missiles that deal 18 damage per shot and affect up to 4 blimps. Anti-MOAB missiles can only target MOAB-class bloons, and are locked on Strong. The Ace also flies noticeably faster.",
               "muda": {},
-              "ganha": [
-                "lead",
-                "frozen"
-              ],
+              "ganha": [],
               "habilidade": null,
               "verificar": false,
               "verificar_campos": [],
@@ -4893,6 +4891,8 @@
                 ]
               },
               "ganha": [
+                "lead",
+                "frozen",
                 "lead_e_preto"
               ],
               "habilidade": null,
@@ -6074,9 +6074,7 @@
               "efeito": "Tiram as propriedades especiais de quase todos os balões. O fogo derrete 5 camadas por tiro e queima MOABs com dano extra.",
               "efeito_wiki": "Strips all Camo and Regrow from all bloon types with each hit, and strips Fortified from all non-MOAB-class bloons, MOABs, and BFBs. Also deals 5 burn damage to Bloons instead of 1, and 25 to MOAB-class Bloons. With Bloon Buster, burn damage deals +3 damage per tick and deals 33 damage to MOAB-class bloons.",
               "muda": {},
-              "ganha": [
-                "black"
-              ],
+              "ganha": [],
               "habilidade": null,
               "verificar": false,
               "verificar_campos": [],
@@ -6104,6 +6102,7 @@
                 ]
               },
               "ganha": [
+                "black",
                 "lead_e_preto"
               ],
               "habilidade": null,
@@ -8089,10 +8088,7 @@
               "efeito": "Gruda bombas nos MOABs a cada poucos segundos. Explodem depois de 3 s: 450 de dano no dirigível e 100 de dano em volta. Alcance vai de 47 pra 55.",
               "efeito_wiki": "Throws sticky bombs onto nearby MOAB-class bloons every few seconds. Sticky bombs detonate after 3.0s, dealing 450 damage to that blimp and 100 damage, 10 pierce, and 40 blast radius to bloons around it upon detonation. Range increases from 47 to 55. Shuriken deals +3 damage to stickied targets.",
               "muda": {},
-              "ganha": [
-                "lead",
-                "frozen"
-              ],
+              "ganha": [],
               "habilidade": null,
               "verificar": false,
               "verificar_campos": [],
