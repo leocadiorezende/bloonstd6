@@ -10,10 +10,15 @@ import areasIndiceJson from '../data/areas-indice.json';
 import modosJson from '../data/modos.json';
 import paragonsJson from '../data/paragons.json';
 import forcaJson from '../data/forca.json';
+import fazendaJson from '../data/fazenda.json';
 import type { ArquivoForca, Balao, Heroi, Macaco, Mapa, PontoMK, Propriedade, Rodada } from './tipos';
 
 /** Linhas de ataque e buffs de cada montagem e de cada nível de herói (arquivos do jogo, scripts/aplicar-forca.mjs). */
 export const FORCA = forcaJson as unknown as ArquivoForca;
+
+/** Renda de cada montagem da Fazenda de Bananas (arquivos do jogo, scripts/aplicar-renda.mjs). */
+export interface RendaFazenda { bananas: number; valor: number; bonus: number; fixo: number; banco: { capacidade: number; juros: number } | null; central: number; mercado: number; auto: boolean }
+export const FAZENDA = (fazendaJson as unknown as { montagens: Record<string, RendaFazenda> }).montagens;
 
 /** Paragon de cada macaco (pelo id do macaco): nome, preço por dificuldade e frase do jogo. */
 export interface Paragon { nome: { en: string; pt: string | null }; preco: Record<'easy' | 'medium' | 'hard' | 'impoppable', number>; descricao_jogo: string | null }

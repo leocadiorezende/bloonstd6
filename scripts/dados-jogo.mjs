@@ -1055,3 +1055,30 @@ export function montarForca(torres, herois) {
     resumo,
   };
 }
+
+/* ======================= Renda da Fazenda de Bananas (dados-renda-e-zonas.json) ======================= */
+export const RENDA_JOGO = lerJogo('BloonsTD6-mapas/dados-renda-e-zonas.json');
+/**
+ * Renda de cada montagem da Fazenda de Bananas, com os números do jogo: bananas por rodada (EmissionsPerRoundFilter),
+ * valor de cada uma (Cash minimum) e o bônus (bonusMultiplier: Bananas Valiosas +25%), banco (capacidade e juros),
+ * dinheiro fixo por rodada (PerRoundCashBonusTower), Central de Bananas (todas as fazendas ×1,25) e Mercado Central
+ * (+10% por mercado, até 10). Saída: { versao_jogo, montagens: { "x-y-z": {...} } }.
+ */
+export function montarFazenda() {
+  const m = RENDA_JOGO?.macacos.find((x) => x.id === 'BananaFarm');
+  if (!m) return null;
+  const montagens = {};
+  const de = (cp) => (montagens[cp] ??= { bananas: 0, valor: 0, bonus: 0, fixo: 0, banco: null, central: 1, mercado: 1, auto: false });
+  for (const b of m.buffs) for (const cp of b.montagens) {
+    const x = de(cp), v = b.valores;
+    if (b.tipo === 'EmissionsPerRoundFilter') x.bananas = v.count;
+    else if (b.tipo === 'Cash') { x.valor = v.minimum; x.bonus = v.bonusMultiplier; }
+    else if (b.tipo === 'Bank') { x.banco = { capacidade: v.capacity, juros: v.interest }; if (v.autoCollect) x.auto = true; }
+    else if (b.tipo === 'PerRoundCashBonusTower') x.fixo = v.cashPerRound;
+    else if (b.tipo === 'BananaCentralBuff') x.central = v.multiplier;
+    else if (b.tipo === 'CentralMarketBuff') x.mercado = v.multiplier;
+    else if (b.tipo === 'CollectCashZone') x.auto = true;
+  }
+  const ordem = Object.keys(montagens).sort();
+  return { versao_jogo: RENDA_JOGO.versao_jogo, fonte: 'BloonsTD6-mapas/dados-renda-e-zonas.json (BananaFarm)', montagens: Object.fromEntries(ordem.map((k) => [k, montagens[k]])) };
+}

@@ -2,7 +2,7 @@
 // É um PLANEJADOR (dinheiro, cobertura e força estimada), não a física do jogo.
 // Tudo que é estimativa está explicado em AVISOS_SIMULADOR (aparece na tela).
 import type { AreasMapa, ArquivoChefes, Balao, Cap, Categoria, Chefe, Dificuldade, EfeitoMK, Heroi, Macaco, Mapa, Rodada, Tamanho, TierChefe } from '../tipos';
-import { HEROIS, MACACOS, MK, MK_ULTIMO, MODOS_JOGO, REGRAS_XP, RODADAS, RODADAS_ABR, VELOCIDADE_BALOES, balaoPorId, heroiPorId, macacoPorId, mapaPorId } from '../dados';
+import { FAZENDA, HEROIS, MACACOS, MK, MK_ULTIMO, MODOS_JOGO, REGRAS_XP, RODADAS, RODADAS_ABR, VELOCIDADE_BALOES, balaoPorId, heroiPorId, macacoPorId, mapaPorId } from '../dados';
 import { FORCA_ZERO, LOTE_MAX, PERFURACAO_MAX, PERFURACAO_MAX_MOAB_PISTA, SEM_RECEBER, entradaHeroi, entradaMacaco, folgaArvore, folgaJanela, juntarBuffs, somarForca, somarLinhas, textoBuff, uptimePocao, type Arvore, type BuffRecebido, type Forca, type Janela, type Recebido } from './forca';
 import { CAPS, capsDe, crosspathValido, exigenciasCompletas, type Crosspath, fmtDinheiro } from './torres';
 import { TAMANHO_PADRAO, X_MAX, X_MIN, Z_MAX, Z_MIN, caminhosAtivos, celulaDe, criarPosicionador, encostam, textoTamanho, type Ocupado, type Onde, type Posicionador, type Quem } from './areas';
@@ -158,7 +158,7 @@ export const AVISOS_SIMULADOR = [
   `Quando o desafio não limita, a estratégia usa no máximo ${MAX_COPIAS_PADRAO} do mesmo macaco (pra caber no mapa e ficar simples).`,
   'Herói começa no nível 1 (ou 3 com o Conhecimento "Empowered Heroes") e sobe com o XP de cada rodada (+10/20/30% em mapa Intermediário/Avançado/Expert); os ataques, habilidades e buffs de cada nível vêm dos arquivos do jogo.',
   'Da rodada 81 em diante valem as regras de Freeplay (Bloons Wiki, conferidas com o RBE dos arquivos do jogo): Cerâmica vira Supercerâmica, balão comum solta só o 1º filho (a Zebra solta só o Preto), MOABs ganham vida (+2% por rodada até a 100, +5% da 101 à 124, +15% depois) e todos os balões ficam mais rápidos (+2% por rodada; na 101 pula pra 1,6×).',
-  'Dinheiro: estouros + bônus de fim de rodada (100 + rodada), arquivos do jogo (rounds.json; no ABR, rounds-abr.json). Da rodada 51 em diante só os estouros pagam menos (×0,5 até a 60, ×0,2 até a 85, ×0,1 até a 100, ×0,05 até a 120, ×0,04 até a 140); o bônus continua cheio. Banana Farm e outras rendas não são usadas nas estratégias.',
+  'Dinheiro: estouros + bônus de fim de rodada (100 + rodada), arquivos do jogo (rounds.json; no ABR, rounds-abr.json). Da rodada 51 em diante só os estouros pagam menos (×0,5 até a 60, ×0,2 até a 85, ×0,1 até a 100, ×0,05 até a 120, ×0,04 até a 140); o bônus continua cheio. Fazenda de Bananas (fora do CHIMPS, com "Renda extra" liberada e sem pontuação de menos dinheiro/níveis): renda de cada montagem pelos arquivos do jogo (bananas × valor, +25% das Bananas Valiosas, banco com 1 rodada de juros, Wall Street +$4.000, Central de Bananas ×1,25, Mercado Central +10% cada); só compra quando as próximas rodadas já estão com folga e o upgrade se paga com sobra (1,5×) até a última rodada. Outras rendas (Vila, Bucaneiro, Benjamin) não entram.',
   `Reserva: em cada rodada o plano guarda ${FOLGA_DINHEIRO * 100}% do dinheiro que tinha no começo dela, a não ser que falte algo JÁ naquela rodada.`,
   `Posição: nos mapas com as áreas do jogo (✓ na lista), cada macaco vai num lugar livre de terra ou de água (conforme o macaco), sem encostar em pista, árvore, pedra ou outro macaco, onde o alcance dele pega o maior pedaço da pista. O espaço que cada macaco ocupa vem dos arquivos do jogo (o Dart é um círculo de raio 6, a Fazenda um quadrado de 30). Nos outros mapas a posição é só uma orientação.`,
   'Velocidade: os balões andam 1,1× mais rápido no Médio e 1,25× no Difícil, Inestourável e CHIMPS (arquivos do jogo). Nos mapas com as áreas do jogo, o tempo de travessia é a pista na tela ÷ 25 (velocidade do vermelho por segundo); nos outros, o tempo do wiki.',
@@ -1035,7 +1035,7 @@ function macacosLiberados(ctx: Contexto): Macaco[] {
     if (!c?.liberado) return false;
     if (ctx.categorias && !ctx.categorias.includes(m.categoria)) return false;
     if (m.onde_coloca === 'agua' && ctx.agua === false) return false;
-    if (m.id === 'banana-farm') return false; // renda: fora das estratégias (ver avisos)
+    if (m.id === FAZENDA_ID) return false; // renda: tem passo próprio no simular (fazendaLiberada)
     return true;
   });
 }
@@ -1063,6 +1063,12 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
   const alvoDe = (x: InfoRodada) => (rigoroso && x.perigosa ? Math.max(alvoForca, FOLGA_PERIGOSA) : alvoForca);
   const qtd = (id: string) => torres.filter((t) => t.tipo === 'macaco' && t.id === id).length;
   const tierMax = (id: string) => d.macacos[id]?.tier_max ?? [5, 5, 5];
+  // Fazenda de Bananas: liberada no desafio, "Renda extra" ligada, modo com renda (fora do CHIMPS), categoria permitida
+  // e sem pontuação de menos dinheiro/menos níveis (a fazenda gasta dinheiro e níveis pra render)
+  const fazendaM = macacoPorId(FAZENDA_ID);
+  const fazendaLiberada = !!fazendaM && !!d.macacos[FAZENDA_ID]?.liberado && d.modificadores.renda_extra !== false && !ctx.semRenda
+    && !modoPorId(d.modo).chimps && !(ctx.categorias && !ctx.categorias.includes(fazendaM.categoria))
+    && ctx.objetivo !== 'menos_dinheiro' && ctx.objetivo !== 'menos_niveis' && !v.passos && !v.semComprar;
 
   const ocupados: Ocupado[] = [];
   // obstáculos removidos nesta estratégia e o posicionador que vale depois deles
@@ -1104,7 +1110,8 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
     const onde = (m.onde_coloca || 'terra') as Onde;
     if (posAtual) {
       // mapa com as áreas do jogo: lugar livre de verdade, onde o alcance pega mais pista
-      const alcance = m.stats.alcance === 'infinito' ? null : num(m.stats.alcance);
+      // fazenda não ataca: vai longe da pista, deixando os lugares bons pros outros (como alcance infinito)
+      const alcance = m.stats.alcance === 'infinito' || m.id === FAZENDA_ID ? null : num(m.stats.alcance);
       const tamanho = m.tamanho ?? TAMANHO_PADRAO;
       const quem = { id: m.id, categoria: m.categoria, classe_tamanho: m.classe_tamanho ?? null };
       if (preco !== null) talvezRemover(m, onde, tamanho, alcance, quem, preco);
@@ -1155,6 +1162,8 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
     if (t.tipo !== 'macaco') return false;
     const novo = [...t.cp] as Crosspath; novo[i]++;
     if (!(novo[i] <= 5 && novo[i] <= tierMax(t.id)[i] && crosspathValido(novo))) return false;
+    // o jogo só deixa um tier 5 de cada caminho por macaco na partida
+    if (novo[i] === 5 && torres.some((o) => o !== t && o.tipo === 'macaco' && o.id === t.id && o.cp[i] === 5)) return false;
     // upgrade que deixa o macaco maior no chão (Templo do Sol...): só se não for encostar em outro
     if (t.pos) {
       const depois = tamanhoNoChao({ ...t, cp: novo });
@@ -1356,6 +1365,36 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
       acoes[acoes.length - 1].motivo = `Falta força contra ${contra} da rodada ${pior.rodada}: a defesa aguenta ${fmtX2(alvo)} da vida dela e o ideal é ${fmtX2(alvoAqui)}${alvoAqui > alvoForca ? ' (rodada perigosa e não pode perder vida)' : ''}. Com esta compra vai pra ${fmtX2(depois)}. Entre tudo que dá pra comprar, foi o que dá mais força pelo preço${melhor.tipo === 'colocar' ? ' (macaco novo só ganha de upgrade quando rende bem mais)' : ''}.`;
     }
 
+    // 3b) fazenda: com a defesa já folgada nesta rodada e nas próximas, compra fazenda/upgrade que se paga até o fim
+    if (fazendaLiberada && guard < 999) {
+      for (let k = 0; k < 6; k++) {
+        const defesa = forcaDefesa(ctx, torres);
+        if (faltasCobertura(ctx, torres, gruposJanela).length || !proximas.every((x) => folgaForca(ctx, defesa, x) >= alvoDe(x))) break;
+        const resta = fim - r; // rodadas que ainda pagam (a renda desta entra no fim dela)
+        const antes = rendaFazendas(ctx, torres);
+        let melhor: { t: TorreSim | null; i: number; preco: number; ganho: number } | null = null;
+        const testar = (t: TorreSim | null, i: number, preco: number, depois: TorreSim[]) => {
+          const ganho = rendaFazendas(ctx, depois) - antes;
+          if (ganho <= 0 || !cabe(preco) || ganho * (resta + 1) < preco * FAZENDA_MARGEM) return;
+          if (!melhor || ganho / preco > melhor.ganho / melhor.preco) melhor = { t, i, preco, ganho };
+        };
+        if (qtd(FAZENDA_ID) < limite(FAZENDA_ID)) {
+          const nova: TorreSim = { idx: 0, tipo: 'macaco', id: FAZENDA_ID, cp: [0, 0, 0], celula: null, pos: null, posicao: '', desde: r };
+          testar(null, -1, precoColocar(fazendaM!), [...torres, nova]);
+        }
+        for (const t of torres) if (t.id === FAZENDA_ID) for (let i = 0; i < 3; i++) {
+          if (!podeSubir(t, i)) continue;
+          const cp = [...t.cp] as Crosspath; cp[i]++;
+          testar(t, i, precoSubir(t, i), torres.map((o) => (o === t ? { ...t, cp } : o)));
+        }
+        if (!melhor) break;
+        const { t, i, preco, ganho } = melhor as { t: TorreSim | null; i: number; preco: number; ganho: number };
+        const porque = `As próximas rodadas já estão com folga, então sobra dinheiro pra renda: ${t ? 'este upgrade' : 'esta fazenda'} rende mais ${fmtDinheiro(ganho)} por rodada e se paga em ${Math.ceil(preco / ganho)} rodada(s) (faltam ${resta + 1} até o fim).`;
+        if (t) subir(r, t, i, porque, false);
+        else colocar(r, fazendaM!, porque, false);
+      }
+    }
+
     // 4) checagem da rodada
     const faltas = faltasCobertura(ctx, torres, info.grupos);
     const folga = folgaForca(ctx, forcaDefesa(ctx, torres), info);
@@ -1376,8 +1415,9 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
     // o herói ganha o XP da rodada no fim dela
     // (mapa Intermediário ×1,1, Avançado ×1,2, Expert ×1,3: dados-respostas-chimps.json, pelo wiki)
     if (heroi) heroi.xp = (heroi.xp ?? 0) + xpHeroiRodada(r) * (REGRAS_XP.bonus_mapa[ctx.mapa.dificuldade] ?? 1);
-    linhas.push({ rodada: r, dinheiroInicio: inicio, gasto, dinheiroFim: dinheiro, renda: info.renda, forca: folga, vidaNormal: info.vidaNormal, vidaMoab: info.vidaMoab, status, motivos, ameacas: info.ameacas, nivelHeroi: heroi ? nivelDaTorre(ctx, heroi) : undefined, perigosa: info.perigosa });
-    dinheiro += info.renda;
+    const renda = info.renda + rendaFazendas(ctx, torres);
+    linhas.push({ rodada: r, dinheiroInicio: inicio, gasto, dinheiroFim: dinheiro, renda, forca: folga, vidaNormal: info.vidaNormal, vidaMoab: info.vidaMoab, status, motivos, ameacas: info.ameacas, nivelHeroi: heroi ? nivelDaTorre(ctx, heroi) : undefined, perigosa: info.perigosa });
+    dinheiro += renda;
   }
 
   const vermelhas = linhas.filter((l) => l.status === 'vermelho').length;
@@ -1528,6 +1568,27 @@ function melhorCompraDeForca(
   }
   return melhor;
 }
+
+/* ======================= Fazenda de Bananas ======================= */
+const FAZENDA_ID = 'banana-farm';
+/** Quanto uma fazenda dessa montagem rende por rodada (antes dos buffs das outras fazendas e do Dinheiro Dobrado). */
+function rendaUmaFazenda(cp: Crosspath): number {
+  const f = FAZENDA[cp.join('-')];
+  if (!f) return 0;
+  // banco: guarda as bananas e rende juros; a conta supõe que você coleta a cada rodada (1 rodada de juros)
+  return f.bananas * f.valor * (1 + f.bonus) * (f.banco ? 1 + f.banco.juros : 1) + f.fixo;
+}
+/** Renda de todas as fazendas na rodada: Central de Bananas (×1,25 em todas) e Mercado Central (+10% cada, até 10). */
+function rendaFazendas(ctx: Contexto, torres: TorreSim[]): number {
+  const fz = torres.filter((t) => t.tipo === 'macaco' && t.id === FAZENDA_ID);
+  if (!fz.length) return 0;
+  const central = Math.max(1, ...fz.map((t) => FAZENDA[t.cp.join('-')]?.central ?? 1));
+  const mercados = fz.filter((t) => (FAZENDA[t.cp.join('-')]?.mercado ?? 1) > 1).length;
+  const soma = fz.reduce((s, t) => s + rendaUmaFazenda(t.cp), 0);
+  return Math.round(soma * central * 1.1 ** Math.min(10, mercados) * ctx.multRenda);
+}
+/** Margem: o que a compra da fazenda rende até a última rodada tem que dar 1,5× o preço. */
+const FAZENDA_MARGEM = 1.5;
 
 /* ======================= Mira de cada macaco ======================= */
 // No jogo cada macaco escolhe em quem atirar: Primeiro (o mais perto da saída), Último, Perto e Forte (o mais forte: MOAB, Cerâmica).

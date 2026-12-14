@@ -194,11 +194,24 @@ function obstaculos(nome: string, d: Desafio) {
   return todas.map((t) => t.x);
 }
 {
-  const base: Desafio = { ...desafioPadrao(), mapa: 'midnight-mansion', rodada_inicial: 1, rodada_final: 80 };
+  // só o Pat Fusty de herói (grande: fora dos quadros a Mansão só aceita pequeno e médio) e sem fazenda
+  const base: Desafio = { ...desafioPadrao(), mapa: 'midnight-mansion', rodada_inicial: 1, rodada_final: 80, herois: ['pat-fusty'], herois_favoritos: [], modificadores: { ...desafioPadrao().modificadores, renda_extra: false } };
   const com = obstaculos('Mansão da Meia-Noite, Médio 1-80', base);
-  ok(com.every((x) => x.preco === 250), `preço de remover no Médio = $250 (${[...new Set(com.map((x) => x.preco))].join(', ') || 'sem remoção'})`);
+  ok(com.length > 0 && com.every((x) => x.preco === 250), `preço de remover no Médio = $250 (${[...new Set(com.map((x) => x.preco))].join(', ') || 'sem remoção'})`);
   const caro = obstaculos('Mansão, custo de remover 200%', { ...base, modificadores: { ...base.modificadores, custo_remover_pct: 200 } });
-  ok(caro.every((x) => x.preco === 500), `custo 200% = $500 (${[...new Set(caro.map((x) => x.preco))].join(', ') || 'sem remoção'})`);
+  ok(caro.length > 0 && caro.every((x) => x.preco === 500), `custo 200% = $500 (${[...new Set(caro.map((x) => x.preco))].join(', ') || 'sem remoção'})`);
   const off = obstaculos('Mansão, remover desabilitado', { ...base, modificadores: { ...base.modificadores, custo_remover_pct: null } });
   ok(off.length === 0, `remover desabilitado = nenhuma remoção (${off.length})`);
+}
+
+// 12) Fazenda de Bananas: entra fora do CHIMPS quando sobra folga, e nunca no CHIMPS
+{
+  const r = gerarEstrategias({ ...desafioPadrao(), rodada_final: 80 }, areas('monkey-meadow'));
+  const e = r.estrategias[0];
+  const fz = e.torres.filter((t) => t.id === 'banana-farm');
+  console.log(`• Campo Médio 1-80 com fazenda: ${e.vermelhas} vermelhas · fazendas ${fz.map((t) => t.cp.join('-')).join(', ') || 'nenhuma'} · renda na 80: $${e.rodadas.at(-1)!.renda}`);
+  ok(fz.length > 0, 'compra fazenda quando sobra folga');
+  ok(r.estrategias.every((x) => [0, 1, 2].every((i) => new Set(x.torres.filter((t) => t.tipo === 'macaco' && t.cp[i] === 5).map((t) => t.id)).size === x.torres.filter((t) => t.tipo === 'macaco' && t.cp[i] === 5).length)), 'no máximo um tier 5 de cada caminho por macaco');
+  const ch = gerarEstrategias({ ...desafioParaModo(desafioPadrao(), 'chimps'), mapa: 'logs' }, areas('logs'));
+  ok(ch.estrategias.every((x) => !x.torres.some((t) => t.id === 'banana-farm')), 'CHIMPS: nenhuma fazenda');
 }

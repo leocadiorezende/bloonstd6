@@ -42,6 +42,7 @@ function ondeColocar(a: Acao): string | null {
   if (a.tipo === 'remover') return `Toque no obstáculo ${a.posicao} e pague a remoção. O lugar que ele libera é usado pelo próximo macaco.`;
   const t = a.tipo === 'heroi' ? heroiPorId(a.id) : macacoPorId(a.id);
   if (!a.celula) return `${a.posicao}.`;
+  if (a.id === 'banana-farm') return 'Longe da pista: a fazenda não ataca, então deixa os lugares bons pros macacos que atacam. Colete as bananas antes de elas sumirem.';
   const alc = t?.stats.alcance;
   if (alc === 'infinito') return `Ele alcança o mapa todo: fica longe da pista, deixando os lugares bons pros outros macacos.`;
   const agua = t?.onde_coloca === 'agua' || /água/.test(a.posicao);
