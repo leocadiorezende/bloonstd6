@@ -1,8 +1,21 @@
-# Handoff: onde paramos (13/12/2026)
+# Handoff: onde paramos (14/12/2026)
 
 Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 
-## Visual e celular (13/12/2026, noite) — ainda NÃO publicado no link
+## COMECE AQUI (fim da sessão de 14/12/2026)
+- **Tudo publicado** no link (https://leocadiorezende.github.io/bloonstd6/) e commitado no branch `etapa-2-macacos-baloes` (PR #1 aberto pra `main`). Nada pendente de commit.
+- **Dados do jogo: todas as partes entregues** pelo outro assistente (1 gerais, 2 mapas, 3 macacos/heróis + extra, 4 rodadas + ABR, 5 Conhecimento Símio + poderes, 6 chefões) + `kit-continuacao/como-extrair.txt`. Não há pedido em aberto com ele.
+- **Feito nesta sessão** (detalhes nas seções abaixo): visual/animações/celular; grade de macacos com imagem no mapa; marcar macaco só onde o jogo deixa, com círculo do alcance e arrastar o dedo; rodadas e ABR do jogo; Conhecimento Símio oficial; passo a passo por fase (dinheiro, o que comprar, onde, por quê); "Montar estratégia" no mapa escolhendo o modo; chefões (ficha em Balões + "Evento de Chefão" no Desafio).
+- **PRÓXIMO (o dono escolhe; sugeri nessa ordem):**
+  1. **Fazendas e habilidades na conta** (o que mais falta pra chefão e CHIMPS; hoje o motor nunca compra Fazenda de Bananas e não usa habilidade). Fazenda não entra no CHIMPS (bloqueada).
+  2. **Etapa 5:** posição contando na força, poderes (28 em `BloonsTD6-mapas/dados-conhecimento.json`, campo `poderes`, ainda sem uso), herói subindo de nível (hoje nível 1, ou 3 com Empowered Heroes), velocidade de cada tipo de balão (tempos dos grupos estão em `BloonsTD6-mapas/dados-rodadas.json`).
+  3. **Etapa 6:** `npm run atualizar` usando `BloonsTD6-mapas/kit-continuacao/como-extrair.txt` (+ os aplicadores: `aplicar-dados-gerais`, `montar-areas-mapas`, `aplicar-rodadas`, `aplicar-conhecimento`, `aplicar-chefoes`).
+  4. Menores: IA nunca testada com chave real; heroína Sheriff fora do site (só nível 1 nos arquivos); 168 upgrades sem número no ataque principal (peso 50%); 93 com texto "efeito" pra conferir; bundle > 500 kB.
+- **Limites conhecidos do motor** (já avisados ao dono): estimativa, não física; Apopalypse/Estouralipse indisponível (rodadas sorteadas); chefão: atordoar, roubar buff, imunidade por categoria, escudos/relógio do Phayze, calor/rochas do Blastapopoulos e LargeSpawn do Diamondback ficam fora da conta; rodada de cada tier, dinheiro, vidas e mapa do evento vêm do wiki/tela do evento.
+- **Testes rápidos** (comandos completos em "Como testar"): `npx tsc -p tsconfig.json --noEmit`; motor `scripts/testar-motor.ts`; navegador `ROTEIRO=macacos,galeria,baloes,mapas,colocar,estrategia,chefe,desafio,abr,perguntas`; celular `node scripts/testar-celular.mjs`. Resultado de 14/12: tudo sem erro; motor: padrão 0/0, especificação 0/0, CHIMPS Toras 12 vermelhas, Ravina 6, ABR 4, Blastapopoulos tier 1 0/0, Lych 2 tiers 3 vermelhas.
+- Prints novos: `docs/prints/chefoes-e-modos/` e `docs/prints/celular/`.
+
+## Visual e celular (13/12/2026, noite) — publicado em 13/12
 - Pedido do dono enquanto a Parte 4 não era aplicada: site mais bonito, mais animação, celular sem nada vazando/em cima, e grade de macacos com imagem no mapa (igual ao painel do jogo).
 - Mapa (`DetalheMapa`): o `<select>` virou `src/componentes/GradeTorres.tsx` (cards com imagem e preço, abas Macacos/Heróis, filtro por categoria; celular = 2 linhas que rolam pro lado, computador = 3 colunas). Herói também pode ser marcado (`tipo: 'heroes'` no marcador). Celular: botão "🔍 Ampliar" (mapa a 220% com rolagem pro lado) e legenda das áreas embaixo do mapa.
 - Celular (< 768 px): abas numa barra fixa embaixo (`.barra-abas`), cabeçalho deixa de ser fixo; X das janelas acompanha a rolagem; cabeçalhos dos detalhes (macaco, herói, balão) sem a coluna espremida; preços 2 × 2; filtros rolam pro lado; tabela de cobertura rola pro lado; depois de gerar, a tela desce até as estratégias. `useTelaPequena()` em ui.tsx (< 640 px).
@@ -30,6 +43,7 @@ Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 - `BloonsTD6-mapas/kit-continuacao/como-extrair.txt` chegou (+ programas, encaixes-mapas.json, textos-mapas.json): é pra etapa 6 (`npm run atualizar`). Ainda não usado.
 - Sucateiro: cada balão guardado leva 1 acerto a cada `shredRate` (todos ao mesmo tempo); `shredBloonHits` = quantos acertos até soltar (não multiplica). Mudei `ataquesDoEspecial` (projeteis_por_tiro 1, antes era shredBloonHits): Sucateiro 0-0-1+ ficou mais fraco na conta.
 - Tiros Duplos mais baratos: vale $50 (texto PT do jogo desatualizado). O dados-conhecimento.json tem `obs_texto`; o aplicador usa e escreve a correção no `efeito`. ⚠ verificar do Conhecimento Símio: 0.
+- Depois disso chegou a Parte 6 (chefões), aplicada e publicada (seção "Passo a passo... Evento de Chefão").
 
 ## Partes 4 e 5 aplicadas (13/12/2026, noite) — todas as partes de dados (1 a 5) entregues
 - **Rodadas (Parte 4):** `node scripts/aplicar-rodadas.mjs` (lógica no fim do `scripts/dados-jogo.mjs`: `rodadaDoJogo`, `aplicarRodadasJogo`, `montarRodadasAbr`; o `montar-rodadas.mjs` chama a mesma no fim). `data/rounds.json`: balões, RBE, dinheiro (com centavos) e `duracao_s` do jogo; campo novo `texto` (balões em PT, usado nas Perguntas); `texto_wiki` e `nota` ficam. Mesmo balão em grupos diferentes é somado. **ABR em `data/rounds-abr.json`** (aprovado pelo dono, mesmo formato). `RODADAS_ABR` em dados.ts, `rodadasDoModo()` no simulador; o ABR saiu do `indisponivel` (agora tem `nota`). Perguntas: "rodada 30 abr".
@@ -37,7 +51,7 @@ Leia isto e `docs/especificacao.md`. Só abra outros arquivos quando precisar.
 - **Conhecimento Símio (Parte 5):** `node scripts/aplicar-conhecimento.mjs` (lógica `aplicarConhecimentoJogo` no dados-jogo; o `montar-knowledge.mjs` chama no fim). Nome/texto PT oficiais, `descricao_jogo` (EN), `ordem`, requisitos completos (17 pontos mudaram, ex.: Mais Dinheiro pede 10 pontos), custo, `efeitos_jogo`. Confere o `simulador` (knowledge-extra.json) com os valores do jogo: corrigi Alistamento Militar (33%) e Tiros Duplos mais baratos ($50; o texto do jogo diz 100 → ⚠ verificar, o único que sobrou). Tela: nome PT + EN no Personalizado.
 - **Poderes** (28, no mesmo arquivo da Parte 5): ainda NÃO usados no site; entram na etapa 5 do plano (poderes contando na força).
 - Testes: `scripts/testar-motor.ts` (agora fica no repositório; comando em "Como testar"): RBE do motor = arquivo nas 140 normais e 140 ABR, MOAB r40 Fácil 549,3, padrão 0/0, teste da especificação 0/0, CHIMPS Toras 13 vermelhas, Ravina 1-80 Difícil 6 vermelhas (mesmo resultado do código anterior nesse teste), ABR 3-80 Campo dos Símios 4 vermelhas. Navegador `ROTEIRO=...,abr` sem erro. Rodar os aplicadores duas vezes dá o mesmo arquivo.
-- **PRÓXIMO:** etapa 4 do plano está completa (rodadas por modo, ABR, Reverso usa as normais). Falta só o `como-extrair.txt` do outro assistente (pra etapa 6, `npm run atualizar`). Etapa 5: posição contando na força, poderes, herói subindo de nível, velocidade de cada tipo de balão (o `duracao_s` e os tempos dos grupos estão no arquivo do jogo).
+- Etapa 4 do plano completa (rodadas por modo, ABR, Reverso usa as normais). Próximos passos: ver "COMECE AQUI" no topo.
 
 ## Parte 3 aplicada e publicada (13/12/2026)
 - Extra aplicado e publicado em 13/12: `BloonsTD6-mapas/dados-macacos-extra.json`. `juntarExtra()` no dados-jogo junta antes de tudo: `ataques_corrigidos` substitui os ataques; feras/drones/espírito (`sub_torres`) e ataques especiais entram como ataques a mais; `pode_estourar_com_especiais` (ou o corrigido) substitui o pode_estourar. Ficam de fora da força: Templo (condicional), Silas pros outros, magias do Corvus (mana), zona do Necromante, auras sem recarga. Trituração do Sucateiro = ataque de recarga `shredRate`, perfuração `maxCapacity` (palpite: os balões guardados).
