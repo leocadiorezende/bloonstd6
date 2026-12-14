@@ -1,6 +1,15 @@
 # Histórico (antigo handoff): NÃO leia inteiro
 O resumo atual está em `docs/HANDOFF.md`. Aqui fica o detalhe de cada sessão (mais nova em cima). Procure com grep o assunto que precisar.
 
+## (14/12/2026, noite) CHIMPS começava com $1.300 ✅ (publicado)
+- O dono viu no Campo dos Símios CHIMPS: o plano punha Etienne ($700) + Cospe Tachinha ($280) na rodada 6, e com $650 não dá. Causa: `desafioParaModo` dobrava o dinheiro quando o dono tem Dinheiro Dobrado, sem olhar `chimps` (o resto do CHIMPS já desligava o dobro). Valia pra tela de Mapas, Desafio, guias (`testarEstrategiaComunidade`) e `chimps-todos-mapas.ts`.
+- Conserto: `!m.chimps` na conta do dinheiro inicial + teste no motor ("CHIMPS começa com $650").
+- chimps-mapas.json refeito (541 s): mapas com vermelha na melhor opção 17 → 19; site com vermelha 13 → 15. Guias da comunidade iguais (No Loop 11, Centro 2, Toco 1, Outro Tijolo 4, Campo 0). Melhor do site: Macaquático 28, Sauda + Tachinha 13, Etienne + Tachinha 8, Pat Fusty 8.
+- No Campo CHIMPS agora: rodada 6 = Dardo ($215) + Macaquático ($325), sobra $110.
+
+## (14/12/2026, tarde) Ordem de compra no mapa da estratégia ✅ (publicado)
+- `Marcador` (MapaVisual) ganhou `ordem`, `muda`, `proxima`, `novo`, `fila`. Bolinha amarela = posição na lista "Nesta rodada" (`LinhaAcao` tem o mesmo número). "⏭ rX: cp" nos macacos sem compra (botão "⏭ Esconder próximas"). Tocar = "📋 Melhorias dele, na ordem" (✓ já tem, 👉 nesta rodada). Macaco colocado na rodada: imagem com opacidade 55% e "🆕".
+
 ## (14/12/2026) Copiar minhas partidas + "O que faz" no passo a passo ✅ (publicado)
 - "Suas partidas" ganhou o botão "📋 Copiar minhas partidas" (`BotaoCopiarPartidas` em `Desafio.tsx`, texto de `textoParaCopiar` em `calibrar.ts`): uma linha por partida + JSON completo. Se o navegador não deixar copiar, aparece uma caixa com o texto pra copiar à mão.
 - O "vazou" agora guarda também `torres` (macacos no mapa e crosspath, herói com nível), `ameacas` e `motivos` (campos opcionais no localStorage; as anotações antigas não têm).

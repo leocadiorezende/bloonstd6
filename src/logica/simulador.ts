@@ -120,7 +120,8 @@ export function desafioParaModo(x: Desafio, id: string): Desafio {
   const chefe = id === 'chefe' ? x.chefe ?? { id: 'bloonarius', elite: false, tiers: 5, jogadores: 1 } : x.chefe;
   return {
     ...x, modo: id, chefe, dificuldade: m.dif, rodada_inicial: m.ini, rodada_final: id === 'chefe' ? fimDoEventoChefe(chefe!.tiers) : m.fim, vidas: m.vidas,
-    dinheiro_inicial: m.dinheiro * (x.modificadores.dinheiro_dobro && !m.sem_renda ? 2 : 1),
+    // CHIMPS não deixa usar Dinheiro Dobrado: começa com o dinheiro do modo ($650), mesmo que o dono tenha
+    dinheiro_inicial: m.dinheiro * (x.modificadores.dinheiro_dobro && !m.sem_renda && !m.chimps ? 2 : 1),
     modificadores: { ...x.modificadores, vida_moab_pct: 100, ...(m.chimps ? { monkey_knowledge: 'nenhum' as OpcaoMK, poderes: false, vender: false, renda_extra: false, dinheiro_dobro: false } : {}) },
   };
 }

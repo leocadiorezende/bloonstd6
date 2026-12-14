@@ -23,6 +23,10 @@ ok(['sniper-monkey', 'dartling-gunner', 'mortar-monkey'].every((id) => infinito.
 ok(!!modoPorId('apopalypse').indisponivel, 'Apopalypse indisponível');
 ok(!modoPorId('abr').indisponivel, `ABR disponível (${modoPorId('abr').nota ?? ''})`);
 ok(modoPorId('half-cash').dinheiro === 325, `Half Cash começa com $${modoPorId('half-cash').dinheiro}`);
+{
+  const c = desafioParaModo(desafioPadrao(), 'chimps'); // o dono tem Dinheiro Dobrado, mas o CHIMPS não deixa usar
+  ok(c.dinheiro_inicial === 650 && !c.modificadores.dinheiro_dobro, `CHIMPS começa com $${c.dinheiro_inicial} mesmo com Dinheiro Dobrado (tem que ser $650)`);
+}
 
 // 3) vida de cada rodada calculada pelo motor = RBE do arquivo (normais e ABR)
 const RODADAS_ABR = (dados as unknown as { RODADAS_ABR?: typeof RODADAS }).RODADAS_ABR;

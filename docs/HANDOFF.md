@@ -4,7 +4,8 @@ Regra: este arquivo fica com no máximo ~80 linhas. Ao terminar uma tarefa, troq
 
 ## Estado agora (14/12/2026)
 - Tudo publicado e no branch `etapa-2-macacos-baloes` (PR #1 aberto pra `main`).
-- Última entrega: botão "📋 Copiar minhas partidas" em "Suas partidas" (o "vazou" agora guarda os macacos da rodada) e "O que faz:" em cada compra do passo a passo. Detalhe no topo do historico.md.
+- Última entrega: CONSERTO do CHIMPS, que começava com $1.300 (dobrava pelo Dinheiro Dobrado); agora $650 (`desafioParaModo`, teste no motor). chimps-mapas.json refeito. Antes: ordem de compra no mapa da estratégia (bolinha, "⬆ antes → depois", "⏭ próxima", fila ao tocar, macaco novo transparente), botão "📋 Copiar minhas partidas", "O que faz:" no passo a passo. Detalhe no topo do historico.md.
+- ESPERANDO OK: mapa da estratégia em tela cheia (botão "⛶ Tela cheia" com seletor de rodada embaixo e "✕" pra fechar).
 - ESPERANDO: o dono jogar, anotar "vazou" e colar aqui o texto copiado. Com isso: acertar a rodada 95 e a trava de 6 balões por tiro.
 - Antes (15/12): `dados-comportamentos.json` aplicado (Espírito da Floresta, Ataque Preventivo, Bucaneiro, Totem do Transe). Fora: Templo, Pistoleiro, +1 em BAD do Morteiro.
 - Guias CHIMPS na conta: No Loop 20 → 11 vermelhas; Centro 2, Toco 1, Outro Tijolo 4 (iguais; todos caem na rodada 95). Site: Bucaneiro deixou de ser a melhor em 35 mapas (→ 0). Bloonarius 5 tiers piorou (30 → 49 amarelas, 0 vermelhas).
@@ -32,7 +33,8 @@ Regra: este arquivo fica com no máximo ~80 linhas. Ao terminar uma tarefa, troq
 
 ## Como testar (rodar sempre antes de publicar)
 - Tipos: `npx tsc -p tsconfig.json --noEmit` (se faltar node_modules: `npm ci`).
-- Motor: `npx rolldown scripts/testar-motor.ts --file .wiki-cache/testar-motor.mjs --format esm --platform node && node .wiki-cache/testar-motor.mjs` → nenhum ❌ (hoje 79 ✅).
+- Motor: `npx rolldown scripts/testar-motor.ts --file .wiki-cache/testar-motor.mjs --format esm --platform node && node .wiki-cache/testar-motor.mjs` → nenhum ❌ (hoje 80 ✅).
+- Refazer o CHIMPS dos 89 mapas: `scripts/chimps-todos-mapas.ts` (~9 min). Rodar em primeiro plano (timeout 1800 s): em segundo plano o processo morre quando o comando acaba.
 - Se o Chrome "não abriu": apague `.wiki-cache/chrome-perfil`. Não use `pkill -f "node server..."` (mata o próprio comando).
 - Navegador (servidor e teste no MESMO comando): `(NAO_ABRIR=1 timeout 300 node server/index.js > .wiki-cache/dev.log 2>&1 &) ; sleep 6; CHROME=/inner_container/opt/playwright/chromium-1232/chrome-linux64/chrome ROTEIRO=comunidade,macacos,sheriff,mapas,colocar,estrategia,chefe,desafio,vazou,abr,perguntas timeout 280 node scripts/testar-navegador.mjs` → "ERROS/AVISOS NO CONSOLE: nenhum".
 - Celular: mesmo servidor + `CHROME=... node scripts/testar-celular.mjs` → "erros: nenhum".
