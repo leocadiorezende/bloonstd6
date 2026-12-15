@@ -308,6 +308,34 @@ if (roteiro.includes('vazou')) {
   await foto('16-vazou.png');
   await js(`localStorage.removeItem('btd6:vazamentos'); localStorage.removeItem('btd6:desafio')`);
 }
+if (roteiro.includes('print')) {
+  // "Montar pelo print" com uma IA falsa (sem gastar crédito): 1) não responde → contador e Cancelar; 2) responde → preenche
+  await js(`localStorage.setItem('btd6:ia-chave', 'sk-ant-teste'); localStorage.removeItem('btd6:desafio')`);
+  await passo('recarregar', () => js(`location.reload(), true`));
+  await sleep(3000);
+  await passo('aba desafio', () => clicarTexto('nav button', 'Desafio do Dia'));
+  await passo('pôr um print', () => js(`(async () => {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 40; c.getContext('2d').fillRect(0, 0, 64, 40);
+    const b = await new Promise((ok) => c.toBlob(ok, 'image/png'));
+    const inp = document.querySelector('input[aria-label="Escolher prints"]'); if (!inp) return false;
+    const dt = new DataTransfer(); dt.items.add(new File([b], 'regras.png', { type: 'image/png' })); inp.files = dt.files;
+    inp.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
+  await sleep(800);
+  await js(`window.__fetch = window.__fetch || window.fetch; window.fetch = (u, o) => String(u).includes('anthropic') ? new Promise((_, no) => o?.signal?.addEventListener('abort', () => no(new DOMException('abort', 'AbortError')))) : window.__fetch(u, o)`);
+  await passo('ler com a IA (que trava)', () => clicarTexto('button', 'com a IA'));
+  await sleep(2300);
+  await passo('contador andando', () => js(`[...document.querySelectorAll('button')].map(b => b.textContent).find(t => t.includes('Lendo os prints'))`));
+  await passo('aviso de não sair da tela', () => js(`[...document.querySelectorAll('p')].some(p => p.textContent.startsWith('📱 Fique nesta tela'))`));
+  await passo('cancelar', () => clicarTexto('button', 'Cancelar'));
+  await sleep(400);
+  await passo('mensagem de cancelado', () => js(`document.querySelector('[role="alert"]')?.textContent`));
+  // IA falsa que responde com as regras do Desfile da Festa (Desafio Avançado de 14/12/2026)
+  await js(`window.fetch = (u, o) => String(u).includes('anthropic') ? Promise.resolve(new Response(JSON.stringify({ stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify({ tipo: 'dia', mapa: 'party-parade', dificuldade: 'hard', max_macacos: null, dinheiro_inicial: 20000, vidas: 1, rodada_inicial: 76, rodada_final: 76, macacos: 'todos', herois: 'nenhum', modificadores: { regeneracao_pct: 5 }, regras: { conhecimento_simio: false, poderes: false, vender: false, nenhuma_vida_perdida: true, recompensa_100: false }, pontuacao: 'nenhuma', recorde: null, duvidas: [] }) }] }), { status: 200, headers: { 'content-type': 'application/json' } })) : window.__fetch(u, o)`);
+  await passo('ler de novo (IA responde)', () => clicarTexto('button', 'com a IA'));
+  await sleep(1200);
+  await passo('preencheu', () => js(`[...document.querySelectorAll('.balao-dica li')].map(l => l.textContent).slice(0, 8)`));
+  await js(`window.fetch = window.__fetch; localStorage.removeItem('btd6:ia-chave'); localStorage.removeItem('btd6:desafio')`);
+}
 if (roteiro.includes('abr')) {
   // modo ABR (rodadas alternativas, arquivos do jogo) no Desafio e nas Perguntas
   await passo('aba desafio', () => clicarTexto('nav button', 'Desafio do Dia'));

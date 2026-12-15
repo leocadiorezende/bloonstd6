@@ -76,7 +76,11 @@ function listas() {
 }
 
 /** Manda os prints pra IA e devolve a leitura (ou o erro em português). */
-export async function lerPrints(imagens: ImagemPrint[], dica = ''): Promise<{ leitura?: LeituraPrint; erro?: string }> {
+/** Tempo máximo esperando a IA (5 prints levam uns 30 a 60 s). Passou disso, desiste e avisa. */
+export const LIMITE_LEITURA_S = 120;
+
+/** Manda os prints pra IA e devolve a leitura (ou o erro em português). `parar` = botão Cancelar. */
+export async function lerPrints(imagens: ImagemPrint[], dica = '', parar?: AbortSignal): Promise<{ leitura?: LeituraPrint; erro?: string; cancelado?: boolean }> {
   const chave = chaveSalva();
   if (!chave) return { erro: 'Pra ler prints, cole sua chave da IA em "Configurar IA" (aba Perguntas). Ela fica só neste navegador.' };
   const modelo = modeloSalvo();
@@ -92,13 +96,28 @@ export async function lerPrints(imagens: ImagemPrint[], dica = ''): Promise<{ le
       ],
     }],
   };
+  // desiste sozinho depois do limite, ou quando o dono aperta Cancelar
+  const ctrl = new AbortController();
+  let estourou = false;
+  const relogio = setTimeout(() => { estourou = true; ctrl.abort(); }, LIMITE_LEITURA_S * 1000);
+  const cancelar = () => ctrl.abort();
+  parar?.addEventListener('abort', cancelar);
+  const fim = () => { clearTimeout(relogio); parar?.removeEventListener('abort', cancelar); };
+  const motivo = () => (estourou
+    ? { erro: `A IA demorou mais de ${LIMITE_LEITURA_S / 60} minutos e eu desisti. Tente de novo com menos prints por vez (2 ou 3), ou escolha o modelo Haiku (mais rápido) em "Configurar IA".` }
+    : { cancelado: true });
   let r: Response;
+  let resp: Awaited<ReturnType<typeof lerResposta>>;
   try {
-    r = await fetch(URL_API, { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': chave, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify(corpo) });
+    r = await fetch(URL_API, { method: 'POST', signal: ctrl.signal, headers: { 'content-type': 'application/json', 'x-api-key': chave, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify(corpo) });
+    resp = await lerResposta(r);
   } catch {
-    return { erro: 'Não consegui falar com a IA. Confira a internet.' };
+    fim();
+    if (ctrl.signal.aborted) return motivo();
+    return { erro: 'Não consegui falar com a IA. Confira a internet. Se você saiu desta tela ou bloqueou o celular enquanto ela lia, o celular pode ter cortado a leitura: tente de novo sem sair da tela.' };
   }
-  const resp = await lerResposta(r);
+  fim();
+  if (ctrl.signal.aborted) return motivo();
   if (resp.erro) return { erro: resp.erro };
   const json = (resp.texto ?? '').match(/\{[\s\S]*\}/)?.[0];
   if (!json) return { erro: 'A IA não devolveu as regras no formato certo. Tente de novo (ou mande prints mais nítidos).' };
