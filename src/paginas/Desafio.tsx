@@ -1,5 +1,6 @@
 // Tela DESAFIO DO DIA: formulário, estratégias geradas e simulador rodada a rodada.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { MK, MK_ULTIMO, MK_VERSAO, heroiPorId, macacoPorId, mapaPorId } from '../dados';
 import { Botao, IconeTorre, useTelaPequena, Titulo, useDificuldade } from '../componentes/ui';
 import MapaVisual, { type Marcador } from '../componentes/MapaVisual';
@@ -432,6 +433,7 @@ function Pilula({ cor, children }: { cor: string; children: ReactNode }) {
 
 function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
   const [rodada, setRodada] = useState(d.rodada_inicial);
+  const [telaCheia, setTelaCheia] = useState(false);
   const pequena = useTelaPequena();
   const mapa = mapaPorId(d.mapa)!;
   const linha = e.rodadas.find((x) => x.rodada === rodada);
@@ -501,7 +503,19 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
             <span key={rodada} className="texto-jogo anima-numero text-2xl whitespace-nowrap">Rodada {rodada}</span>
             <input type="range" min={d.rodada_inicial} max={d.rodada_final} value={rodada} onChange={(ev) => setRodada(Number(ev.target.value))} className="h-3 w-full accent-green-500" aria-label="Rodada" />
           </div>
+          <button type="button" onClick={() => {
+            // tela cheia de verdade (esconde as barras do navegador): só com um toque de verdade, senão fica só a camada por cima
+            if (navigator.userActivation?.isActive !== false) document.documentElement.requestFullscreen?.().catch(() => {});
+            setTelaCheia(true);
+          }} className="botao-jogo botao-verde mb-1.5 !px-3 !py-1 text-sm" title="Abre o mapa ocupando a tela toda">⛶ Tela cheia</button>
           <MapaVisual mapa={mapa} marcadores={marcadores} controles />
+          {telaCheia && (
+            <TelaCheiaMapa
+              titulo={e.nome} rodada={rodada} min={d.rodada_inicial} max={d.rodada_final} setRodada={setRodada} fechar={() => setTelaCheia(false)}
+              status={linha?.status} acoes={acoesDaRodada}
+              mapa={<MapaVisual mapa={mapa} marcadores={marcadores} controles />}
+            />
+          )}
           {semCelula.length > 0 && <p className="mt-1 text-xs font-bold">Sem casa na grade: {semCelula.map((t) => `#${t.idx} ${nomeTorre(t.tipo, t.id)} (${t.posicao})`).join(' · ')}</p>}
           <GraficoDinheiro rodadas={e.rodadas} atual={rodada} aoEscolher={setRodada} />
         </div>
@@ -714,5 +728,64 @@ function BotaoCopiarPartidas({ lista }: { lista: ReturnType<typeof useVazamentos
         </div>
       )}
     </div>
+  );
+}
+
+/** Mapa da estratégia na tela toda: rodada em cima (◀ ▶), mapa no meio do tamanho que couber, compras da rodada embaixo. */
+function TelaCheiaMapa({ titulo, rodada, min, max, setRodada, fechar, status, acoes, mapa }: {
+  titulo: string; rodada: number; min: number; max: number; setRodada: (r: number) => void; fechar: () => void;
+  status?: RodadaSim['status']; acoes: Estrategia['acoes']; mapa: ReactNode;
+}) {
+  const [verCompras, setVerCompras] = useState(true);
+  useEffect(() => {
+    const antes = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    // saiu da tela cheia pelo navegador (Esc, botão voltar): fecha também
+    let entrou = false;
+    const saiu = () => { if (document.fullscreenElement) entrou = true; else if (entrou) fechar(); };
+    document.addEventListener('fullscreenchange', saiu);
+    return () => {
+      document.removeEventListener('fullscreenchange', saiu);
+      document.body.style.overflow = antes;
+      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const tecla = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') fechar();
+      if (ev.key === 'ArrowLeft' && rodada > min) setRodada(rodada - 1);
+      if (ev.key === 'ArrowRight' && rodada < max) setRodada(rodada + 1);
+    };
+    window.addEventListener('keydown', tecla);
+    return () => window.removeEventListener('keydown', tecla);
+  }, [rodada]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return createPortal(
+    <div className="fixed inset-0 z-[100] flex flex-col bg-[#0d2244]" role="dialog" aria-modal="true" aria-label="Mapa em tela cheia">
+      <div className="flex flex-wrap items-center gap-2 px-2 py-1.5">
+        <button type="button" className="botao-jogo botao-cinza !px-3 !py-0.5 font-sans text-base disabled:opacity-40" aria-label="Rodada anterior" disabled={rodada <= min} onClick={() => setRodada(rodada - 1)}><span className="font-sans">◀</span></button>
+        <span key={rodada} className="texto-jogo anima-numero flex items-center gap-1.5 text-xl whitespace-nowrap">
+          {status && <span className="inline-block h-3.5 w-3.5 rounded-full border-2 border-black" style={{ background: COR_STATUS[status] }} />}
+          Rodada {rodada}
+        </span>
+        <button type="button" className="botao-jogo botao-verde !px-3 !py-0.5 font-sans text-base disabled:opacity-40" aria-label="Próxima rodada" disabled={rodada >= max} onClick={() => setRodada(rodada + 1)}><span className="font-sans">▶</span></button>
+        <input type="range" min={min} max={max} value={rodada} onChange={(ev) => setRodada(Number(ev.target.value))} className="h-3 min-w-24 flex-1 accent-green-500" aria-label="Rodada" />
+        <span className="texto-jogo-fino hidden max-w-[30%] truncate text-sm md:inline">{titulo}</span>
+        <button type="button" onClick={fechar} className="botao-jogo botao-vermelho !px-3 !py-1 text-sm" aria-label="Fechar tela cheia">X Fechar</button>
+      </div>
+      <div className="rolagem min-h-0 flex-1 overflow-auto px-2 [&>div>div>p]:!text-white/80">
+        {/* o mapa ocupa a largura toda, mas sem passar da altura da tela (a imagem é 1024 × 716) */}
+        <div className="mx-auto" style={{ width: 'min(100%, calc((100dvh - 7.5rem) * 1.43))' }}>{mapa}</div>
+      </div>
+      <div className="px-2 py-1.5">
+        <button type="button" onClick={() => setVerCompras((v) => !v)} className="texto-jogo-fino text-sm underline">{verCompras ? '▾' : '▸'} Nesta rodada ({acoes.length ? `${acoes.length} compra${acoes.length > 1 ? 's' : ''}` : 'nada pra comprar'})</button>
+        {verCompras && acoes.length > 0 && (
+          <div className="rolagem mt-1 max-h-[22dvh] overflow-y-auto rounded-lg bg-black/25 px-2 py-1">
+            {acoes.map((a, i) => <LinhaAcao key={i} a={a} n={i + 1} />)}
+          </div>
+        )}
+      </div>
+    </div>,
+    document.body,
   );
 }

@@ -247,6 +247,17 @@ if (roteiro.includes('desafio')) {
   await passo('tocar no macaco com bolinha', () => js(`(() => { const b = [...document.querySelectorAll('[aria-label^="Ver alcance"]')].find(b => b.querySelector('[title="Ordem de compra nesta rodada"]')); if (!b) return false; b.click(); return b.getAttribute('aria-label'); })()`));
   await sleep(400);
   await passo('fila de melhorias dele', () => js(`[...document.querySelectorAll('.balao-dica li')].map(l => l.textContent).slice(0, 4)`));
+  // mapa em tela cheia: abre, troca de rodada e fecha
+  await passo('abrir tela cheia', () => clicarTexto('button', 'Tela cheia'));
+  await sleep(600);
+  await passo('tela cheia aberta', () => js(`(() => { const t = document.querySelector('[aria-label="Mapa em tela cheia"]'); if (!t) return false; const m = t.querySelector('img'); return { mapa: m ? Math.round(m.getBoundingClientRect().width) + 'x' + Math.round(m.getBoundingClientRect().height) : 'sem imagem', tela: innerWidth + 'x' + innerHeight }; })()`));
+  await passo('próxima rodada na tela cheia', () => js(`(() => { const t = document.querySelector('[aria-label="Mapa em tela cheia"]'); t.querySelector('[aria-label="Próxima rodada"]').click(); return true; })()`));
+  await sleep(300);
+  await passo('rodada mudou', () => js(`document.querySelector('[aria-label="Mapa em tela cheia"] .texto-jogo')?.textContent`));
+  await foto('9c-tela-cheia.png');
+  await passo('fechar tela cheia', () => js(`(() => { document.querySelector('[aria-label="Fechar tela cheia"]').click(); return true; })()`));
+  await sleep(300);
+  await passo('fechou', () => js(`!document.querySelector('[aria-label="Mapa em tela cheia"]')`));
   await js(`document.querySelector('.balao-dica')?.scrollIntoView({ block: 'end' })`);
   await sleep(500);
   await foto('9b-ordem-no-mapa.png');

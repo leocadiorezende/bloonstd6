@@ -5,7 +5,7 @@ Regra: este arquivo fica com no máximo ~80 linhas. Ao terminar uma tarefa, troq
 ## Estado agora (14/12/2026)
 - Tudo publicado e no branch `etapa-2-macacos-baloes` (PR #1 aberto pra `main`).
 - Última entrega: CONSERTO do CHIMPS, que começava com $1.300 (dobrava pelo Dinheiro Dobrado); agora $650 (`desafioParaModo`, teste no motor). chimps-mapas.json refeito. Antes: ordem de compra no mapa da estratégia (bolinha, "⬆ antes → depois", "⏭ próxima", fila ao tocar, macaco novo transparente), botão "📋 Copiar minhas partidas", "O que faz:" no passo a passo. Detalhe no topo do historico.md.
-- ESPERANDO OK: mapa da estratégia em tela cheia (botão "⛶ Tela cheia" com seletor de rodada embaixo e "✕" pra fechar).
+- Feito depois: mapa da estratégia em tela cheia (`TelaCheiaMapa` em `Desafio.tsx`: portal no body, ◀ ▶ + barra de rodada em cima, "Nesta rodada" embaixo, Esc/setas; `requestFullscreen` só no toque do botão).
 - ESPERANDO: o dono jogar, anotar "vazou" e colar aqui o texto copiado. Com isso: acertar a rodada 95 e a trava de 6 balões por tiro.
 - Antes (15/12): `dados-comportamentos.json` aplicado (Espírito da Floresta, Ataque Preventivo, Bucaneiro, Totem do Transe). Fora: Templo, Pistoleiro, +1 em BAD do Morteiro.
 - Guias CHIMPS na conta: No Loop 20 → 11 vermelhas; Centro 2, Toco 1, Outro Tijolo 4 (iguais; todos caem na rodada 95). Site: Bucaneiro deixou de ser a melhor em 35 mapas (→ 0). Bloonarius 5 tiers piorou (30 → 49 amarelas, 0 vermelhas).
