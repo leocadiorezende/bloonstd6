@@ -7,6 +7,7 @@ import { fimDoEventoChefe, type Desafio } from './simulador';
 
 export const API_NK = 'https://data.ninjakiwi.com/btd6';
 const GUARDA = 'btd6:nk-cache';
+const BOA = 'btd6:nk-ultima-boa'; // última busca que veio inteira (fica entre visitas)
 const VALIDADE_MS = 10 * 60 * 1000; // 10 minutos: abrir a tela de novo não pede tudo outra vez
 
 /** Regras de um jogo (desafio, ilha da odisseia, chefão, corrida): mesmo formato em todos. */
@@ -29,7 +30,7 @@ export interface OdisseiaNK {
 }
 export interface CorridaNK { id: string; nome: string; inicio: number; fim: number; jogo: JogoNK | null }
 export interface TerritorioNK { id: string; inicio: number; fim: number }
-export interface EventosNK { buscado: number; diarios: DiarioNK[]; chefes: ChefeNK[]; odisseias: OdisseiaNK[]; corridas: CorridaNK[]; territorios: TerritorioNK[]; falhas: string[] }
+export interface EventosNK { buscado: number; diarios: DiarioNK[]; chefes: ChefeNK[]; odisseias: OdisseiaNK[]; corridas: CorridaNK[]; territorios: TerritorioNK[]; falhas: string[]; /** partes que vieram da última cópia boa (a Ninja Kiwi não respondeu agora) */ daCopia?: { partes: string[]; de: number } }
 
 /* ---------- nomes do jogo → ids do site ---------- */
 const nz = (s: string) => s.toLowerCase().replace(/[^a-z]/g, '');
@@ -55,16 +56,24 @@ const PONTUACAO_NK: Record<string, Desafio['pontuacao']> = { leastcash: 'menos_d
 export const NOME_PONTUACAO_NK: Record<string, string> = { leastcash: 'menos dinheiro', leasttiers: 'menos níveis', gametime: 'menos tempo' };
 
 /* ---------- buscar ---------- */
-async function pegar<T>(url: string): Promise<T> {
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), 20000);
-  try {
-    const r = await fetch(url, { signal: ctrl.signal });
-    if (!r.ok) throw new Error(`código ${r.status}`);
-    const j = (await r.json()) as { success: boolean; error: string | null; body: T };
-    if (!j.success) throw new Error(j.error ?? 'sem dados');
-    return j.body;
-  } finally { clearTimeout(t); }
+// A API às vezes fica sem responder (em testes, 1 a cada 4 pedidos travava 30 s): cada tentativa espera até 8 s e tenta 3 vezes.
+async function pegar<T>(url: string, tentativas = 3): Promise<T> {
+  let erro: unknown;
+  for (let k = 0; k < tentativas; k++) {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 8000);
+    try {
+      const r = await fetch(url, { signal: ctrl.signal });
+      if (!r.ok) throw new Error(`código ${r.status}`);
+      const j = (await r.json()) as { success: boolean; error: string | null; body: T };
+      if (!j.success) throw new Error(j.error ?? 'sem dados');
+      return j.body;
+    } catch (e) {
+      erro = e;
+      if (k + 1 < tentativas) await new Promise((ok) => setTimeout(ok, 600 * (k + 1)));
+    } finally { clearTimeout(t); }
+  }
+  throw erro;
 }
 const talvez = async <T>(url: string): Promise<T | null> => { try { return await pegar<T>(url); } catch { return null; } };
 const DIA_MS = 24 * 3600 * 1000;
@@ -124,8 +133,27 @@ async function buscarEventos_(forcar: boolean): Promise<EventosNK> {
   }));
   const corridas: CorridaNK[] = await Promise.all((corridasL ?? []).filter(vale).sort((a, b) => a.start - b.start).slice(0, 1).map(async (c) => ({ id: c.id, nome: c.name, inicio: c.start, fim: c.end, jogo: await talvez<JogoNK>(c.metadata) })));
   const territorios: TerritorioNK[] = (ctL ?? []).filter(vale).sort((a, b) => a.start - b.start).slice(0, 1).map((c) => ({ id: c.id, inicio: c.start, fim: c.end }));
-  const ev: EventosNK = { buscado: agora, diarios, chefes, odisseias, corridas, territorios, falhas };
-  try { sessionStorage.setItem(GUARDA, JSON.stringify(ev)); } catch { /* cheio */ }
+  let ev: EventosNK = { buscado: agora, diarios, chefes, odisseias, corridas, territorios, falhas };
+  // o que não veio agora: usa a última cópia boa (guardada neste navegador), se ainda não acabou
+  if (falhas.length) {
+    try {
+      const boa = JSON.parse(localStorage.getItem(BOA) || 'null') as EventosNK | null;
+      if (boa) {
+        const usou: string[] = [];
+        const ainda = <X extends { fim?: number; ate?: number }>(l: X[]) => l.filter((x) => (x.fim ?? x.ate ?? 0) > agora);
+        if (!diariosL && ainda(boa.diarios).length) { ev.diarios = ainda(boa.diarios); usou.push('desafios diários'); }
+        if (!chefesL && ainda(boa.chefes).length) { ev.chefes = ainda(boa.chefes); usou.push('chefão'); }
+        if (!odisseiasL && ainda(boa.odisseias).length) { ev.odisseias = ainda(boa.odisseias); usou.push('odisseia'); }
+        if (!corridasL && ainda(boa.corridas).length) { ev.corridas = ainda(boa.corridas); usou.push('corrida'); }
+        if (!ctL && ainda(boa.territorios).length) { ev.territorios = ainda(boa.territorios); usou.push('Território Contestado'); }
+        if (usou.length) ev = { ...ev, falhas: falhas.filter((f) => !usou.includes(f)), daCopia: { partes: usou, de: boa.buscado } };
+      }
+    } catch { /* sem cópia boa */ }
+  }
+  // só guarda (e vira "cópia boa") quando veio tudo: falha não fica guardada
+  if (!falhas.length) {
+    try { sessionStorage.setItem(GUARDA, JSON.stringify(ev)); localStorage.setItem(BOA, JSON.stringify(ev)); } catch { /* cheio */ }
+  }
   return ev;
 }
 

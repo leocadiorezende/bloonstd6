@@ -318,6 +318,13 @@ if (roteiro.includes('jogo')) {
   for (let i = 0; i < 30 && !(cartoes && cartoes.length); i++) { await sleep(1000); cartoes = await js(`[...document.querySelectorAll('.font-jogo')].map(e => e.textContent).filter(t => /Desafio (Diário|Avançado|Coop)|Chefão:|Odisseia:|Corrida:|Território/.test(t))`); }
   await passo('cartões do jogo', () => cartoes);
   await passo('aviso de novidades no topo', () => js(`document.querySelector('[aria-label="Novidades no jogo"]')?.textContent.slice(0, 160) ?? 'sem aviso'`));
+  // Ninja Kiwi fora do ar: o site mostra a última busca boa em vez do erro
+  await js(`window.__fetchNK = window.fetch; window.fetch = (u, o) => String(u).includes('ninjakiwi') ? Promise.reject(new TypeError('Failed to fetch')) : window.__fetchNK(u, o)`);
+  await passo('atualizar com a Ninja Kiwi fora', () => clicarTexto('button', 'Atualizar'));
+  for (let i = 0; i < 25; i++) { await sleep(1000); if (await js(`[...document.querySelectorAll('p')].some(p => p.textContent.includes('não respondeu agora'))`)) break; }
+  await passo('usou a cópia boa', () => js(`[...document.querySelectorAll('p')].map(p => p.textContent).find(t => t.includes('não respondeu agora'))?.slice(0, 200)`));
+  await passo('cartões continuam', () => js(`[...document.querySelectorAll('.font-jogo')].map(e => e.textContent).filter(t => /Desafio (Diário|Avançado)|Chefão:/.test(t)).length`));
+  await js(`window.fetch = window.__fetchNK`);
   await passo('esconder novidades', () => js(`(() => { const b = document.querySelector('[aria-label="Esconder novidades"]'); if (!b) return 'sem aviso'; b.click(); return !!localStorage.getItem('btd6:eventos-vistos'); })()`));
   await passo('prazos', () => js(`[...document.querySelectorAll('div')].map(e => e.textContent).filter(t => /^(⏰ até|🔜 começa)/.test(t)).slice(0, 6)`));
   await passo('ilhas da odisseia', () => js(`[...document.querySelectorAll('li')].map(l => l.textContent).filter(t => t.startsWith('Ilha ')).map(t => t.replace('📥 Montar', '')).slice(0, 5)`));
