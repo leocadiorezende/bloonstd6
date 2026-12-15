@@ -5,7 +5,7 @@ import { MODELO_PADRAO, MODELOS_IA, URL_API, lerResposta } from '../../server/ia
 // mesmas chaves do "Configurar IA" (src/logica/ia.ts); lidas aqui direto pra este arquivo não depender da tela
 const chaveSalva = () => localStorage.getItem('btd6:ia-chave') || '';
 const modeloSalvo = () => localStorage.getItem('btd6:ia-modelo') || MODELO_PADRAO;
-import { desafioParaModo, type Desafio, type Pontuacao } from './simulador';
+import { MODOS, desafioParaModo, type Desafio, type Pontuacao } from './simulador';
 import type { Crosspath } from './torres';
 
 export interface ImagemPrint { nome: string; base64: string; tipo: 'image/jpeg' | 'image/png' }
@@ -31,6 +31,8 @@ export function prepararImagem(arquivo: File): Promise<ImagemPrint> {
 /** O que a IA devolve (JSON). null = não aparece no print / valor padrão. */
 export interface LeituraPrint {
   tipo?: 'dia' | 'territorio' | 'chefe' | 'modo';
+  /** Modo do título (ex.: "Difícil - Esvaziamento" = deflation); null = Padrão. */
+  modo_base?: string | null;
   mapa?: string | null;
   dificuldade?: 'easy' | 'medium' | 'hard' | 'impoppable' | null;
   max_macacos?: number | null;
@@ -58,9 +60,10 @@ Como ler a tela "Regras do Desafio":
 - "Regras": ícone cortado de vermelho = desabilitado (false). "Conhecimento Símio desabilitado" = conhecimento_simio false. "Poderes desabilitados", "Venda desabilitada", "Sem continuações" (continuar false), "Dinheiro dobrado desabilitado" (dinheiro_dobrado false), "Via rápida desabilitada" (via_rapida false), "Sem recompensa na rodada 100" (recompensa_100 false). "Nenhuma vida perdida", "Todos são camuflados", "Todos são regeneradores" = true. "Limite de excelência 4" = limite_excelencia 4.
 - Pontuação (Território Contestado e outros): "Menos dinheiro" = menos_dinheiro, "Menos níveis" = menos_niveis, "Menos tempo" = menos_tempo. "Nenhuma pontuação definida" = recorde null; se tiver número, é o recorde a bater.
 - Mapa de hexágonos ou "Território" no print = tipo "territorio".
+- Título do desafio com o modo depois da dificuldade (ex.: "Desfile da Festa - Difícil - Esvaziamento") = "modo_base": Padrão = null, Esvaziamento = "deflation", Só Primários = "primary-only", Só Militares = "military-only", Reverso = "reverse", Apenas Macacos Mágicos = "magic-only", MOABs de Vida em Dobro = "double-hp-moabs", Metade do Dinheiro = "half-cash", Rodadas Bloons Alternativas = "abr", Inestourável = "impoppable", CHIMPS = "chimps". A dificuldade do título também vale (Fácil = easy, Médio = medium, Difícil = hard).
 Use SÓ os ids das listas abaixo. Se não tiver certeza de algo, deixe null e explique em "duvidas" (em português simples).`;
 
-const FORMATO = `{"tipo":"dia|territorio|chefe|modo","mapa":"id ou null","dificuldade":"easy|medium|hard|impoppable|null","max_macacos":null,"dinheiro_inicial":null,"vidas":null,"rodada_inicial":null,"rodada_final":null,
+const FORMATO = `{"tipo":"dia|territorio|chefe|modo","modo_base":null,"mapa":"id ou null","dificuldade":"easy|medium|hard|impoppable|null","max_macacos":null,"dinheiro_inicial":null,"vidas":null,"rodada_inicial":null,"rodada_final":null,
 "macacos":"todos" ou [{"id":"dart-monkey","tier_max":[5,5,1],"limite":1}],"herois":"todos"|"nenhum"|["id"],
 "modificadores":{"velocidade_baloes_pct":null,"velocidade_moab_pct":null,"regeneracao_pct":null,"recarga_habilidade_pct":null,"vida_baloes_pct":null,"vida_ceramica_pct":null,"vida_moab_pct":null,"custo_remover_pct":null},
 "regras":{"conhecimento_simio":null,"poderes":null,"vender":null,"continuar":null,"dinheiro_dobrado":null,"via_rapida":null,"recompensa_100":null,"nenhuma_vida_perdida":null,"todos_camo":null,"todos_regen":null,"limite_excelencia":null},
@@ -124,6 +127,10 @@ export async function lerPrints(imagens: ImagemPrint[], dica = '', parar?: Abort
   try { return { leitura: JSON.parse(json) as LeituraPrint }; } catch { return { erro: 'A resposta da IA veio quebrada. Tente de novo.' }; }
 }
 
+const NOME_MOD: Record<string, string> = {
+  velocidade_baloes_pct: 'Velocidade dos balões', velocidade_moab_pct: 'Velocidade dos MOABs', regeneracao_pct: 'Velocidade de regeneração',
+  recarga_habilidade_pct: 'Recarga de habilidade', vida_baloes_pct: 'Vida dos balões', vida_ceramica_pct: 'Vida das Cerâmicas', vida_moab_pct: 'Vida dos MOABs',
+};
 const n = (v: unknown, min: number, max: number) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(min, Math.min(max, Math.round(v))) : null);
 
 /** Aplica a leitura no desafio (só o que veio no print) e diz o que mudou, pra o dono conferir. */
@@ -134,8 +141,15 @@ export function aplicarLeitura(d0: Desafio, l: LeituraPrint): { d: Desafio; mudo
   if (tipo === 'chefe') d = desafioParaModo(d, 'chefe');
   else if (tipo !== 'modo') d = { ...desafioParaModo(d, 'desafio'), territorio: tipo === 'territorio' };
   mudou.push({ dia: 'Tipo: Desafio do Dia', territorio: 'Tipo: Território Contestado', chefe: 'Tipo: Evento de Chefão', modo: 'Tipo: partida normal' }[tipo]);
+  if (l.modo_base !== undefined && (tipo === 'dia' || tipo === 'chefe' || tipo === 'territorio')) {
+    const b = l.modo_base ? MODOS.find((m) => m.id === l.modo_base && m.id !== 'desafio' && m.id !== 'chefe') : null;
+    d.regras_modo = b?.id ?? null;
+    mudou.push(`Baseado no modo: ${b ? b.nome_pt ?? b.nome : 'Padrão'}`);
+  }
   if (l.mapa && MAPAS.some((m) => m.id === l.mapa)) { d.mapa = l.mapa; mudou.push(`Mapa: ${MAPAS.find((m) => m.id === l.mapa)!.nome.pt}`); }
   if (l.dificuldade && ['easy', 'medium', 'hard', 'impoppable'].includes(l.dificuldade)) d.dificuldade = l.dificuldade;
+  if (d.regras_modo === 'impoppable') d.dificuldade = 'impoppable'; // Inestourável tem preços próprios (o jogo diz "Difícil")
+  mudou.push(`Dificuldade: ${{ easy: 'Fácil', medium: 'Médio', hard: 'Difícil', impoppable: 'Inestourável' }[d.dificuldade]}`);
   const mm = n(l.max_macacos, 1, 500); if (mm !== null) { d.max_macacos = mm; mudou.push(`Máximo de macacos: ${mm}`); }
   const din = n(l.dinheiro_inicial, 0, 1e8); if (din !== null) { d.dinheiro_inicial = din; mudou.push(`Dinheiro inicial: $${din.toLocaleString('pt-BR')}`); }
   const vid = n(l.vidas, 1, 1e5); if (vid !== null) { d.vidas = vid; mudou.push(`Vidas: ${vid}`); }
@@ -165,7 +179,7 @@ export function aplicarLeitura(d0: Desafio, l: LeituraPrint): { d: Desafio; mudo
   for (const [k, v] of Object.entries(l.modificadores ?? {})) {
     if (k === 'custo_remover_pct') { if (v === 'desabilitado') { md.custo_remover_pct = null; mudou.push('Custo de remover: desabilitado'); } else if (n(v, 1, 1e5) !== null) md.custo_remover_pct = n(v, 1, 1e5); continue; }
     const x = n(v, 1, 1e5);
-    if (x !== null && k in md) { (md as Record<string, unknown>)[k] = x; if (x !== 100) mudou.push(`${k.replace(/_pct$/, '').replace(/_/g, ' ')}: ${x}%`); }
+    if (x !== null && k in md) { (md as Record<string, unknown>)[k] = x; if (x !== 100) mudou.push(`${NOME_MOD[k] ?? k.replace(/_pct$/, '').replace(/_/g, ' ')}: ${x.toLocaleString('pt-BR')}%`); }
   }
   const rg = l.regras ?? {};
   const regra = (v: boolean | undefined, f: (b: boolean) => void, texto: (b: boolean) => string) => { if (typeof v === 'boolean') { f(v); mudou.push(texto(v)); } };
@@ -177,8 +191,9 @@ export function aplicarLeitura(d0: Desafio, l: LeituraPrint): { d: Desafio; mudo
   regra(rg.via_rapida, (b) => { md.via_rapida = b; }, (b) => (b ? 'Via rápida' : 'Via rápida desabilitada'));
   regra(rg.recompensa_100, (b) => { md.sem_recompensa_100 = !b; }, (b) => (b ? 'Recompensa na 100' : 'Sem recompensa na rodada 100'));
   regra(rg.nenhuma_vida_perdida, (b) => { md.nenhuma_vida_perdida = b; }, (b) => (b ? 'Nenhuma vida perdida' : 'Pode perder vidas'));
-  regra(rg.todos_camo, (b) => { md.todos_camo = b; }, (b) => (b ? 'Todos são camuflados' : 'Camo normal'));
-  regra(rg.todos_regen, (b) => { md.todos_regen = b; }, (b) => (b ? 'Todos são regeneradores' : 'Regeneração normal'));
+  // só aparece na lista quando liga (desligado é o normal)
+  if (typeof rg.todos_camo === 'boolean') { md.todos_camo = rg.todos_camo; if (rg.todos_camo) mudou.push('Todos são camuflados'); }
+  if (typeof rg.todos_regen === 'boolean') { md.todos_regen = rg.todos_regen; if (rg.todos_regen) mudou.push('Todos são regeneradores'); }
   const le = n(rg.limite_excelencia, 1, 100); if (le !== null) { md.limite_excelencia = le; mudou.push(`Limite de excelência: ${le}`); }
   if (l.pontuacao && ['nenhuma', 'menos_dinheiro', 'menos_niveis', 'menos_tempo'].includes(l.pontuacao)) { d.pontuacao = l.pontuacao; mudou.push(`Pontuação: ${l.pontuacao.replace('_', ' ')}`); }
   if (l.recorde !== undefined) d.recorde = n(l.recorde, 0, 1e9);

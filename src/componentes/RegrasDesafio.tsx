@@ -115,6 +115,14 @@ export function QuadrosPartida({ d, setD }: { d: Desafio; setD: SetD }) {
           {MODOS.map((m) => <option key={m.id} value={m.id}>{m.nome}</option>)}
         </select>
       </Quadro>
+      {(d.modo === 'desafio' || d.modo === 'chefe') && (
+        <Quadro icone="📜" cor="#c9a0ff" rotulo='Baseado no modo (o título do jogo, ex.: "Difícil - Esvaziamento")' className="min-[420px]:col-span-2">
+          <select value={d.regras_modo ?? ''} onChange={(e) => muda({ regras_modo: e.target.value || null })} className={seletor} aria-label="Baseado no modo">
+            <option value="">Padrão</option>
+            {MODOS.filter((m) => m.id !== 'desafio' && m.id !== 'chefe' && !m.id.endsWith('-standard') && !m.indisponivel).map((m) => <option key={m.id} value={m.id}>{m.nome_pt ?? m.nome}{m.sem_renda ? ' (não ganha dinheiro)' : m.metade ? ' (metade do dinheiro)' : ''}</option>)}
+          </select>
+        </Quadro>
+      )}
       <Quadro icone="🐵" cor="#9fd6ff" rotulo="Máximo de macacos">
         <Passos rotulo="Máximo de macacos" valor={d.max_macacos ?? null} vazio="sem limite" min={1} max={200} passo={passoFixo(1)} mudar={(v) => muda({ max_macacos: v })} />
       </Quadro>

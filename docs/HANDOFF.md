@@ -2,13 +2,14 @@
 Detalhe de cada decisão antiga: `docs/historico.md` (NÃO leia inteiro; procure com grep o assunto que precisar).
 Regra: este arquivo fica com no máximo ~80 linhas. Ao terminar uma tarefa, troque o "Estado agora" e mande o detalhe pro topo do historico.md.
 
-## Estado agora (14/12/2026)
+## Estado agora (15/12/2026, madrugada)
 - Tudo publicado e no branch `etapa-2-macacos-baloes` (PR #1 aberto pra `main`).
-- Última entrega: CONSERTO do CHIMPS, que começava com $1.300 (dobrava pelo Dinheiro Dobrado); agora $650 (`desafioParaModo`, teste no motor). chimps-mapas.json refeito. Antes: ordem de compra no mapa da estratégia (bolinha, "⬆ antes → depois", "⏭ próxima", fila ao tocar, macaco novo transparente), botão "📋 Copiar minhas partidas", "O que faz:" no passo a passo. Detalhe no topo do historico.md.
-- Feito depois: mapa da estratégia em tela cheia (`TelaCheiaMapa` em `Desafio.tsx`: portal no body, ◀ ▶ + barra de rodada em cima, "Nesta rodada" embaixo, Esc/setas; `requestFullscreen` só no toque do botão).
-- "Montar pelo print" travava (o dono mandou 5 prints do Desafio Avançado de 14/12, Desfile da Festa). Causa provável: sem tempo limite, e o iPhone pausa a página se ele sai da tela. Agora: contador de segundos, "✕ Cancelar", desiste em `LIMITE_LEITURA_S` = 120 s, aviso pra não sair da tela (teste `print` no testar-navegador, com IA falsa). Não testei com a IA de verdade (sem chave aqui).
-- Pedido pronto pro outro assistente: `docs/pedido-outro-assistente-regras-modos.md` (regras de cada modo tiradas do código: Dinheiro Dobrado, o que cada modo desliga, dinheiro por balão, bônus de fim de rodada). O dono cola; o arquivo volta como `BloonsTD6-mapas/dados-regras-modos.json`.
-- Falta: o "Montar pelo print" não lê o modo do título ("Difícil - Esvaziamento"); no Desafio do Dia o site ainda conta dinheiro de estourar balão.
+- Última entrega: "🎮 Agora no jogo" no Desafio do Dia (`src/componentes/EventosJogo.tsx` + `src/logica/ninjaKiwi.ts`). Busca na Open Data API da Ninja Kiwi (data.ninjakiwi.com/btd6, CORS libera o github.io e o localhost): Desafio Diário e Avançado de hoje, chefão (Normal/Elite), odisseia (3 dificuldades, 5 ilhas), corrida e Território Contestado, com "até tal dia". "📥 Montar" preenche o formulário com as regras exatas (via `aplicarLeitura`). Guarda 10 min no sessionStorage; "🔄 Atualizar" busca de novo. Coop fica de fora (a API não dá as regras).
+- Esvaziamento etc. no Desafio do Dia: campo `regras_modo` no Desafio + `modoEfetivo(d)` / `modoBase(d)` / `rodadasDe(d)` no simulador (junta sem_renda, metade, moab_pct, chimps, categorias e ABR). Seletor "Baseado no modo" no formulário; o print lê o modo do título (`modo_base`).
+- Dinheiro Dobrado nos jogos puxados: dobra o dinheiro inicial (wiki, `dados-regras-modos.json`), menos com "Sem Dinheiro Dobrado", CHIMPS, chefão e corrida.
+- Recebido do outro assistente: `BloonsTD6-mapas/dados-regras-modos.json` (commit 3014749). Conferido: o dinheiro por estouro das rodadas (rounds.json, do wiki) já inclui as faixas x1/x0,5/x0,2/x0,1/x0,05. Falta conferir: bônus de fim de rodada no CHIMPS (fica no código, pedir print).
+- Teste do motor com o desafio de 14/12 guardado em `scripts/dados-teste/nk-adv303420261214.json` (85 ✅). Teste do navegador `jogo` usa a API de verdade.
+- Antes, no mesmo dia: CHIMPS começava com $1.300 (consertado), ordem de compra no mapa, mapa em tela cheia, "📋 Copiar minhas partidas", "O que faz:", leitura de print com contador/Cancelar/limite de 2 min. Detalhe no historico.md.
 - ESPERANDO: o dono jogar, anotar "vazou" e colar aqui o texto copiado. Com isso: acertar a rodada 95 e a trava de 6 balões por tiro.
 - Antes (15/12): `dados-comportamentos.json` aplicado (Espírito da Floresta, Ataque Preventivo, Bucaneiro, Totem do Transe). Fora: Templo, Pistoleiro, +1 em BAD do Morteiro.
 - Guias CHIMPS na conta: No Loop 20 → 11 vermelhas; Centro 2, Toco 1, Outro Tijolo 4 (iguais; todos caem na rodada 95). Site: Bucaneiro deixou de ser a melhor em 35 mapas (→ 0). Bloonarius 5 tiers piorou (30 → 49 amarelas, 0 vermelhas).

@@ -308,6 +308,27 @@ if (roteiro.includes('vazou')) {
   await foto('16-vazou.png');
   await js(`localStorage.removeItem('btd6:vazamentos'); localStorage.removeItem('btd6:desafio')`);
 }
+if (roteiro.includes('jogo')) {
+  // "🎮 Agora no jogo": busca na Ninja Kiwi de verdade e monta o Desafio Avançado de hoje
+  await js(`sessionStorage.removeItem('btd6:nk-cache'); localStorage.removeItem('btd6:desafio')`);
+  await passo('recarregar', () => js(`location.reload(), true`));
+  await sleep(3000);
+  await passo('aba desafio', () => clicarTexto('nav button', 'Desafio do Dia'));
+  let cartoes = null;
+  for (let i = 0; i < 30 && !(cartoes && cartoes.length); i++) { await sleep(1000); cartoes = await js(`[...document.querySelectorAll('.font-jogo')].map(e => e.textContent).filter(t => /Desafio (Diário|Avançado|Coop)|Chefão:|Odisseia:|Corrida:|Território/.test(t))`); }
+  await passo('cartões do jogo', () => cartoes);
+  await passo('prazos', () => js(`[...document.querySelectorAll('div')].map(e => e.textContent).filter(t => /^(⏰ até|🔜 começa)/.test(t)).slice(0, 6)`));
+  await passo('ilhas da odisseia', () => js(`[...document.querySelectorAll('li')].map(l => l.textContent).filter(t => t.startsWith('Ilha ')).map(t => t.replace('📥 Montar', '')).slice(0, 5)`));
+  await passo('montar o Avançado', () => js(`(() => { const c = [...document.querySelectorAll('.font-jogo')].find(e => e.textContent.includes('Desafio Avançado'))?.closest('.anima-subir'); const b = c && [...c.querySelectorAll('button')].find(b => b.textContent.includes('Montar')); if (!b) return false; b.click(); return true; })()`));
+  await sleep(600);
+  await passo('preencheu', () => js(`[...document.querySelectorAll('.balao-dica li')].map(l => l.textContent).slice(0, 12)`));
+  await foto('19-agora-no-jogo.png');
+  await passo('gerar', () => clicarTexto('button', 'Gerar estratégias'));
+  await sleep(8000);
+  await passo('aviso de onde veio', () => js(`[...document.querySelectorAll('li, p')].map(p => p.textContent).filter(t => t.includes('Regras puxadas do jogo') || t.includes('Baseado no modo')).map(t => t.slice(0, 140))`));
+  await passo('estratégias', () => js(`[...document.querySelectorAll('main > div:not([hidden]) button .texto-jogo')].map(e=>e.textContent).filter(t=>/^\\dº/.test(t))`));
+  await js(`localStorage.removeItem('btd6:desafio')`);
+}
 if (roteiro.includes('print')) {
   // "Montar pelo print" com uma IA falsa (sem gastar crédito): 1) não responde → contador e Cancelar; 2) responde → preenche
   await js(`localStorage.setItem('btd6:ia-chave', 'sk-ant-teste'); localStorage.removeItem('btd6:desafio')`);

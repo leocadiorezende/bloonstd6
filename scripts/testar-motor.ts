@@ -5,6 +5,7 @@ import { MACACOS, RODADAS, mapaPorId } from '../src/dados';
 import * as dados from '../src/dados';
 import { desafioDeTeste, desafioPadrao, desafioParaModo, gerarEstrategias, modoPorId, type Desafio } from '../src/logica/simulador';
 import type { AreasMapa, ArquivoChefes } from '../src/tipos';
+import { desafioDoJogo } from '../src/logica/ninjaKiwi';
 const CHEFES = JSON.parse(fs.readFileSync('data/chefoes.json', 'utf8')) as ArquivoChefes;
 
 const areas = (id: string): AreasMapa | null => {
@@ -289,4 +290,18 @@ import { RODADAS as RODADAS_N } from '../src/dados';
     }).map((l) => `${e.nome} r${l.rodada}`));
     ok(ruins.length === 0, `${n}: toda rodada com Camo tem quem vê Camo (ou fica vermelha)${ruins.length ? ': ' + ruins.slice(0, 6).join(', ') : ''}`);
   }
+}
+
+// Desafio puxado da Ninja Kiwi (Open Data API): Desafio Avançado de 14/12/2026, Desfile da Festa, Difícil - Esvaziamento.
+// Arquivo guardado em scripts/dados-teste (é a resposta da API daquele dia).
+{
+  const jogo = JSON.parse(fs.readFileSync('scripts/dados-teste/nk-adv303420261214.json', 'utf8'));
+  const { d } = desafioDoJogo(desafioPadrao(), jogo, { origem: 'teste' });
+  ok(d.modo === 'desafio' && d.regras_modo === 'deflation' && d.mapa === 'party-parade' && d.dificuldade === 'hard', `Ninja Kiwi: Desfile da Festa, Difícil, baseado no Esvaziamento (${d.mapa}, ${d.dificuldade}, ${d.regras_modo})`);
+  ok(d.dinheiro_inicial === 40000 && d.vidas === 1 && d.rodada_inicial === 76 && d.rodada_final === 76, `Ninja Kiwi: $${d.dinheiro_inicial} (20.000 × Dinheiro Dobrado), ${d.vidas} vida, rodada ${d.rodada_inicial}–${d.rodada_final}`);
+  ok(d.macacos['glue-gunner'].tier_max.join('-') === '3-5-5' && d.herois.length === 0 && d.modificadores.regeneracao_pct === 5, `Ninja Kiwi: Cospe Cola ${d.macacos['glue-gunner'].tier_max.join('-')}, ${d.herois.length} heróis, regeneração ${d.modificadores.regeneracao_pct}%`);
+  ok(d.modificadores.monkey_knowledge === 'nenhum' && !d.modificadores.poderes && !d.modificadores.vender, 'Ninja Kiwi: sem Conhecimento, sem poderes, sem vender');
+  const r = gerarEstrategias(d, areas('party-parade'));
+  const e = r.estrategias[0];
+  ok(!!e && e.rodadas.every((x) => x.renda === 0), `Esvaziamento no Desafio do Dia: não ganha dinheiro (${e ? e.rodadas.map((x) => x.renda).join(', ') : r.erro})`);
 }

@@ -6,6 +6,7 @@ import { Botao, IconeTorre, useTelaPequena, Titulo, useDificuldade } from '../co
 import MapaVisual, { type Marcador } from '../componentes/MapaVisual';
 import PassoAPasso from '../componentes/PassoAPasso';
 import LerPrint from '../componentes/LerPrint';
+import EventosJogo from '../componentes/EventosJogo';
 import comunidadeJson from '../../data/estrategias-comunidade.json';
 import chimpsMapasJson from '../../data/chimps-mapas.json';
 import { Caixa, EscolherTipo, MacacosDisponiveis, Modificadores, PartidaEmAndamento, PontuacaoDesafio, QuadrosPartida, Regras, tipoDo } from '../componentes/RegrasDesafio';
@@ -104,6 +105,7 @@ export default function Desafio() {
         {modo.nota && <p className="mt-2 text-xs font-bold text-amber-800">ℹ {modo.nota}</p>}
         {modo.indisponivel && <p className="mt-2 text-sm font-extrabold text-red-700">⛔ {modo.indisponivel}</p>}
 
+        <div className="mt-3"><EventosJogo d={d} setD={setD} /></div>
         <div className="mt-3"><LerPrint d={d} setD={setD} /></div>
         <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <MacacosDisponiveis d={d} setD={setD} />

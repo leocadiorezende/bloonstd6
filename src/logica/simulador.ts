@@ -45,6 +45,11 @@ export interface Desafio {
   recorde?: number | null;
   /** Relíquias do Território Contestado (texto livre; ainda não entram na conta). */
   reliquias?: string;
+  /** Desafio do Dia / Chefão baseado num modo do jogo (ex.: "Difícil - Esvaziamento" = 'deflation'): valem as regras dele
+   * (Esvaziamento não ganha dinheiro; Metade do Dinheiro ganha metade; ABR usa as rodadas alternativas...). */
+  regras_modo?: string | null;
+  /** De onde vieram as regras (ex.: "Desafio Avançado 3034 · Ninja Kiwi"), pra mostrar nos avisos. */
+  origem?: string | null;
   /** Evento de Chefão (modo "chefe"): qual chefe, normal ou Elite, quantos tiers e quantos jogadores. */
   chefe?: { id: string; elite: boolean; tiers: number; jogadores: number };
   modificadores: {
@@ -91,13 +96,28 @@ export const fimDoEventoChefe = (tiers: number) => 40 + 20 * (tiers - 1) + 19;
 /** Regras da dificuldade escolhida (velocidade dos balões, MOAB da rodada 40 no Fácil), pro Desafio personalizado. */
 const padraoDaDificuldade = (dif: Dificuldade) => MODOS.find((m) => m.id === { easy: 'easy-standard', medium: 'medium-standard', hard: 'hard-standard', impoppable: 'impoppable' }[dif]);
 function regrasDeVelocidade(d: Desafio) {
-  const modo = modoPorId(d.modo);
+  const modo = modoEfetivo(d);
   const base = modo.id === 'desafio' || modo.id === 'chefe' ? padraoDaDificuldade(d.dificuldade) ?? modo : modo;
   return { vel: base.vel ?? 1, moab_rodada: base.moab_rodada ?? {} };
 }
 export const modoPorId = (id: string) => MODOS.find((m) => m.id === id) || MODOS[0];
 /** Lista de rodadas do modo: o ABR tem a dele (data/rounds-abr.json); os outros usam as normais. */
 export const rodadasDoModo = (modoId: string) => (modoId === 'abr' ? RODADAS_ABR : RODADAS);
+/** Modo do jogo em que o Desafio do Dia / Chefão é baseado (null = nenhum ou não é desses). */
+export const modoBase = (d: Desafio): Modo | null => {
+  if (!d.regras_modo || (d.modo !== 'desafio' && d.modo !== 'chefe')) return null;
+  const b = MODOS.find((m) => m.id === d.regras_modo);
+  return b && b.id !== 'desafio' && b.id !== 'chefe' ? b : null;
+};
+/** Regras que valem na conta: as do modo e, no Desafio do Dia / Chefão, também as do modo em que ele é baseado. */
+export function modoEfetivo(d: Desafio): Modo {
+  const m = modoPorId(d.modo);
+  const b = modoBase(d);
+  if (!b) return m;
+  return { ...m, sem_renda: m.sem_renda || b.sem_renda, metade: m.metade || b.metade, moab_pct: b.moab_pct ?? m.moab_pct, chimps: m.chimps || b.chimps, categorias: b.categorias ?? m.categorias };
+}
+/** Rodadas que valem no desafio (ABR direto ou Desafio do Dia baseado no ABR). */
+export const rodadasDe = (d: Desafio) => rodadasDoModo(modoBase(d)?.id === 'abr' ? 'abr' : d.modo);
 
 export function desafioPadrao(): Desafio {
   const macacos: Record<string, ConfigMacaco> = {};
@@ -186,7 +206,7 @@ export function rampaVelocidade(r: number): number {
 
 /* ======================= Conhecimento Símio ativo ======================= */
 export function pontosMKAtivos(d: Desafio): string[] {
-  if (modoPorId(d.modo).chimps) return [];
+  if (modoEfetivo(d).chimps) return [];
   switch (d.modificadores.monkey_knowledge) {
     case 'todos': return MK.map((p) => p.id);
     case 'sem_ultimo_update': return MK.filter((p) => !MK_ULTIMO.pontos_novos.includes(p.id)).map((p) => p.id);
@@ -409,7 +429,7 @@ export interface InfoChefe { tier: number; nome: string; vida: number; tempo: nu
  */
 function vidaBalao(ctx: Contexto, b0: Balao, props: string[], rodada: number, camadas?: Camadas, juntos = 1, mult = 1): { normal: number; moab: number } {
   const md = ctx.d.modificadores;
-  const modo = modoPorId(ctx.d.modo);
+  const modo = modoEfetivo(ctx.d);
   const freeplay = rodada >= FREEPLAY_DESDE;
   // Freeplay: toda Cerâmica vira Supercerâmica
   const b = freeplay && b0.id === 'ceramic' ? balaoPorId('super-ceramic') ?? b0 : b0;
@@ -443,7 +463,7 @@ function vidaBalao(ctx: Contexto, b0: Balao, props: string[], rodada: number, ca
 
 function infoRodadas(ctx: Contexto): Map<number, InfoRodada> {
   const out = new Map<number, InfoRodada>();
-  const lista = rodadasDoModo(ctx.d.modo);
+  const lista = rodadasDe(ctx.d);
   // rodada perigosa: chega uma ameaça que nunca veio antes, ou a vida passa de 1,4× a maior das 3 rodadas anteriores
   const vistas = new Set<string>();
   const ultimas: number[] = [];
@@ -1020,7 +1040,7 @@ interface Variante { id: string; nome: string; descricao: string; foco: string |
 function contexto(d: Desafio, areas: AreasMapa | null, chefes: ArquivoChefes | null): Contexto | string {
   const mapa = mapaPorId(d.mapa);
   if (!mapa) return 'Escolha um mapa.';
-  const modo = modoPorId(d.modo);
+  const modo = modoEfetivo(d);
   if (modo.indisponivel) return modo.indisponivel;
   let chefe: Contexto['chefe'] = null;
   if (modo.id === 'chefe') {
@@ -1118,7 +1138,7 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
   const limite = (id: string) => (cheio() ? 0 : d.macacos[id]?.limite ?? MAX_COPIAS_PADRAO);
   const alvoForca = ctx.objetivo === 'menos_dinheiro' || ctx.objetivo === 'menos_niveis' ? FOLGA_PONTUACAO : FOLGA_FORCA;
   // sem poder perder vida (CHIMPS, 1 vida, "nenhuma vida perdida"): rodada perigosa pede 2× a vida dela
-  const rigoroso = !!modoPorId(d.modo).chimps || d.vidas <= 1 || !!d.modificadores.nenhuma_vida_perdida;
+  const rigoroso = !!modoEfetivo(d).chimps || d.vidas <= 1 || !!d.modificadores.nenhuma_vida_perdida;
   const alvoDe = (x: InfoRodada) => (rigoroso && x.perigosa ? Math.max(alvoForca, FOLGA_PERIGOSA) : alvoForca);
   const qtd = (id: string) => torres.filter((t) => t.tipo === 'macaco' && t.id === id).length;
   const tierMax = (id: string) => d.macacos[id]?.tier_max ?? [5, 5, 5];
@@ -1126,7 +1146,7 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
   // e sem pontuação de menos dinheiro/menos níveis (a fazenda gasta dinheiro e níveis pra render)
   const fazendaM = macacoPorId(FAZENDA_ID);
   const fazendaLiberada = !!fazendaM && !!d.macacos[FAZENDA_ID]?.liberado && d.modificadores.renda_extra !== false && !ctx.semRenda
-    && !modoPorId(d.modo).chimps && !(ctx.categorias && !ctx.categorias.includes(fazendaM.categoria))
+    && !modoEfetivo(d).chimps && !(ctx.categorias && !ctx.categorias.includes(fazendaM.categoria))
     && ctx.objetivo !== 'menos_dinheiro' && ctx.objetivo !== 'menos_niveis' && !v.passos && !v.semComprar;
 
   const ocupados: Ocupado[] = [];
@@ -1529,7 +1549,7 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
     if (status === 'verde' && folga < alvoDe(info)) { status = 'amarelo'; motivos.push(`Pouca folga de força (${fmtX(folga)}, o ideal é ${fmtX2(alvoDe(info))}${alvoDe(info) > alvoForca ? ': rodada perigosa' : ''})`); }
     if (status === 'verde' && gastouSemFolga) { status = 'amarelo'; motivos.push('Teve que gastar quase todo o dinheiro (menos de 15% de reserva)'); }
     // poderes liberados (fora do CHIMPS): sugere um poder pra rodada apertada (nomes do jogo; custam Dinheiro Macaco, não entram na conta)
-    if (status !== 'verde' && d.modificadores.poderes && !modoPorId(d.modo).chimps) {
+    if (status !== 'verde' && d.modificadores.poderes && !modoEfetivo(d).chimps) {
       const camo = faltas.some((f) => f.falta.some((x) => x.startsWith('Camo')));
       const p = camo ? 'Armadilha de Camuflados (tira o Camo dos primeiros balões que passam)'
         : info.vidaMoab > info.vidaNormal ? 'Mina MOAB (explode em 10 MOABs) ou Super Tempestade de Macacos (dano em todos da tela)'
@@ -1861,7 +1881,7 @@ export function gerarEstrategias(d0: Desafio, areas: AreasMapa | null = null, ch
   if (!liberados.length) return { ...base, erro: 'Nenhum macaco liberado pode ser usado (confira a lista, o modo e se o mapa tem água).' };
 
   const rodadas = infoRodadas(ctx);
-  const modo = modoPorId(d.modo);
+  const modo = modoEfetivo(d);
   // partida em andamento com dois macacos iguais com tier 5 no mesmo caminho: o jogo não deixa, deve ser erro de digitação
   const repetidos = a ? [...new Set(a.torres.filter((x) => x.tipo !== 'heroi').flatMap((x, k, l) => [0, 1, 2]
     .filter((i) => x.cp[i] === 5 && l.some((y, j) => j !== k && y.id === x.id && y.tipo !== 'heroi' && y.cp[i] === 5))
@@ -1869,6 +1889,9 @@ export function gerarEstrategias(d0: Desafio, areas: AreasMapa | null = null, ch
   const avisos: string[] = [];
   if (repetidos.length) avisos.push(`Partida em andamento: ${repetidos.join(', ')} aparece com tier 5 no mesmo caminho em dois macacos. O jogo só deixa um tier 5 por caminho de cada macaco: confira o crosspath que você digitou.`);
   if (modo.nota) avisos.push(modo.nota);
+  if (d.origem) avisos.push(`Regras puxadas do jogo: ${d.origem}.`);
+  const mb = modoBase(d);
+  if (mb) avisos.push(`Baseado no modo ${mb.nome_pt ?? mb.nome}: ${[mb.sem_renda && 'não ganha dinheiro nenhum (só o inicial)', mb.metade && 'ganha metade do dinheiro', mb.moab_pct && `MOABs com ${mb.moab_pct}% de vida`, mb.id === 'abr' && 'rodadas alternativas (ABR)', mb.id === 'impoppable' && 'preços do Inestourável', mb.id === 'reverse' && 'os balões entram pelo outro lado (a conta é a mesma)', mb.categorias && `só ${mb.categorias.join(', ')}`, mb.chimps && 'regras do CHIMPS'].filter(Boolean).join('; ') || 'mesmas regras do Padrão'}.`);
   if (ctx.pos) avisos.push(`Posições com as áreas e o tamanho de cada macaco tirados dos arquivos do jogo. Um vermelho leva ${fmtS(ctx.tempo)} pra atravessar a pista nessa dificuldade.`);
   if (ctx.calib > 1) avisos.push(`Ajuste das suas partidas ligado: a força de toda estratégia foi dividida por ${fmtX2(ctx.calib)} (a conta dava esse tanto nas rodadas em que vazou no seu jogo).`);
   if (ctx.pos) avisos.push('O lugar conta na força: um macaco que pega menos pista no alcance do que pegaria no melhor lugar do mapa perde até metade da força (a outra metade fica, porque com fila de balões ele atira enquanto a fila passa). Macaco que alcança o mapa todo não perde nada.');
@@ -1970,7 +1993,7 @@ export function gerarEstrategias(d0: Desafio, areas: AreasMapa | null = null, ch
   }
 
   let xp = 0;
-  for (const r of rodadasDoModo(d.modo)) if (r.rodada >= d.rodada_inicial && r.rodada <= d.rodada_final) xp += r.xp;
+  for (const r of rodadasDe(d)) if (r.rodada >= d.rodada_inicial && r.rodada <= d.rodada_final) xp += r.xp;
   xp = Math.round(xp * (REGRAS_XP.bonus_mapa[ctx.mapa.dificuldade] ?? 1));
   if (a) avisos.unshift(`Partida em andamento: o plano começa na rodada ${d.rodada_inicial} com ${fmtDinheiro(d.dinheiro_inicial)} e os ${a.torres.length} macacos que você já pôs (sem cobrar por eles).${a.torres.some((t) => !t.pos) ? ' Quem está sem lugar marcado foi posto pelo site no melhor lugar livre: a Vila só ajuda quem está no raio dela.' : ''}`);
   return { ...base, estrategias: unicas.slice(0, 3), xpConta: xp, testadas: variantes.length, avisos, soComOQueTem };

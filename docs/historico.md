@@ -1,6 +1,13 @@
 # Histórico (antigo handoff): NÃO leia inteiro
 O resumo atual está em `docs/HANDOFF.md`. Aqui fica o detalhe de cada sessão (mais nova em cima). Procure com grep o assunto que precisar.
 
+## (15/12/2026, madrugada) Eventos do jogo direto da Ninja Kiwi ✅ (publicado)
+- API: `https://data.ninjakiwi.com/btd6` → `/challenges/filter/daily` (lista; `metadata` de cada um tem as regras), `/bosses` (`metadataStandard`/`metadataElite`), `/odyssey` (`metadata_easy|medium|hard` → `maps`), `/races` (`metadata`), `/ct` (só datas; os hexágonos não trazem regras). Coop: a metadata dá erro.
+- Formato das regras (igual em desafio, chefão, ilha e corrida): map, mode (Standard, Deflation, Clicks = CHIMPS, Impoppable, AlternateBloonsRounds, DoubleMoabHealth...), difficulty, startingCash (sem o Dinheiro Dobrado), lives/maxLives, startRound/endRound, maxTowers (0 ou 9999 = sem limite), disableMK/Powers/Selling/DoubleCash, noContinues, `_bloonModifiers` (multiplicadores), `_towers` (max -1 = sem limite, 0 = proibido; pathNNumBlockedTiers = tiers travados; ChosenPrimaryHero = qualquer herói).
+- Nomes do jogo → ids do site: comparando o `nome.en` sem espaços (todos bateram, mapas e macacos).
+- Odisseia: as ilhas não têm `_towers`; usa a lista do barco (`_availableTowers`). Aviso na tela: no jogo você escolhe a tripulação.
+- Chefão: tiers = pelo endRound (140 = 5 tiers); vida/velocidade do chefão (`healthMultipliers.boss`, `bossSpeedMultiplier`) aparecem na lista, mas a conta ainda usa 100%.
+
 ## (14/12/2026, noite) CHIMPS começava com $1.300 ✅ (publicado)
 - O dono viu no Campo dos Símios CHIMPS: o plano punha Etienne ($700) + Cospe Tachinha ($280) na rodada 6, e com $650 não dá. Causa: `desafioParaModo` dobrava o dinheiro quando o dono tem Dinheiro Dobrado, sem olhar `chimps` (o resto do CHIMPS já desligava o dobro). Valia pra tela de Mapas, Desafio, guias (`testarEstrategiaComunidade`) e `chimps-todos-mapas.ts`.
 - Conserto: `!m.chimps` na conta do dinheiro inicial + teste no motor ("CHIMPS começa com $650").
