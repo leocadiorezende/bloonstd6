@@ -9,6 +9,11 @@ import path from 'node:path';
 const rodar = (cmd, cwd = '.') => execSync(cmd, { cwd, stdio: 'inherit' });
 const saida = (cmd, cwd = '.') => execSync(cmd, { cwd, encoding: 'utf8' }).trim();
 
+// eventos do jogo de agora (desafio do dia, chefão, odisseia...) vão junto no site: public/eventos-nk.json
+try {
+  rodar('npx rolldown scripts/buscar-eventos.ts --file .wiki-cache/buscar-eventos.mjs --format esm --platform node --log-level silent');
+  rodar('node .wiki-cache/buscar-eventos.mjs');
+} catch { console.log('Não deu pra buscar os eventos da Ninja Kiwi agora: vai o arquivo de antes.'); }
 rodar('npm run build');
 fs.writeFileSync('dist/.nojekyll', ''); // o GitHub Pages entrega os arquivos como estão
 

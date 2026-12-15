@@ -89,7 +89,7 @@ export default function EventosJogo({ d, setD }: { d: Desafio; setD: SetD }) {
             ))}
           </div>
         )}
-        {ev && <p className="mt-2 text-[11px] font-bold text-black/60">Dados: Ninja Kiwi (Open Data API) · buscado às {new Date(ev.buscado).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}{ev.daCopia ? ` · a Ninja Kiwi não respondeu agora: ${ev.daCopia.partes.join(', ')} ${ev.daCopia.partes.length > 1 ? 'são' : 'é'} da busca de ${new Date(ev.daCopia.de).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}` : ''}{ev.falhas.length ? ` · não veio: ${ev.falhas.join(', ')} (toque em 🔄 Atualizar daqui a pouco)` : ''}. Os horários estão no horário do seu celular.</p>}
+        {ev && <p className="mt-2 text-[11px] font-bold text-black/60">Dados: Ninja Kiwi (Open Data API) · buscado às {new Date(ev.buscado).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}{ev.daCopia ? ` · a Ninja Kiwi não respondeu agora: ${ev.daCopia.partes.join(', ')} ${ev.daCopia.partes.length > 1 ? 'vieram' : 'veio'} da cópia guardada de ${new Date(ev.daCopia.de).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}` : ''}{ev.falhas.length ? ` · não veio: ${ev.falhas.join(', ')} (toque em 🔄 Atualizar daqui a pouco)` : ''}. Os horários estão no horário do seu celular.</p>}
         {d.origem && <p className="mt-1 text-[11px] font-black">Formulário atual: {d.origem}</p>}
       </>}
     </Caixa>

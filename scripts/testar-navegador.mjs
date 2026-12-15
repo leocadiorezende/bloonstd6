@@ -319,7 +319,8 @@ if (roteiro.includes('jogo')) {
   await passo('cartões do jogo', () => cartoes);
   await passo('aviso de novidades no topo', () => js(`document.querySelector('[aria-label="Novidades no jogo"]')?.textContent.slice(0, 160) ?? 'sem aviso'`));
   // Ninja Kiwi fora do ar: o site mostra a última busca boa em vez do erro
-  await js(`window.__fetchNK = window.fetch; window.fetch = (u, o) => String(u).includes('ninjakiwi') ? Promise.reject(new TypeError('Failed to fetch')) : window.__fetchNK(u, o)`);
+  // (sem nada guardado no navegador: tem que vir da cópia que vai junto no site, public/eventos-nk.json)
+  await js(`localStorage.removeItem('btd6:nk-ultima-boa'); window.__fetchNK = window.fetch; window.fetch = (u, o) => String(u).includes('ninjakiwi') ? Promise.reject(new TypeError('Failed to fetch')) : window.__fetchNK(u, o)`);
   await passo('atualizar com a Ninja Kiwi fora', () => clicarTexto('button', 'Atualizar'));
   for (let i = 0; i < 25; i++) { await sleep(1000); if (await js(`[...document.querySelectorAll('p')].some(p => p.textContent.includes('não respondeu agora'))`)) break; }
   await passo('usou a cópia boa', () => js(`[...document.querySelectorAll('p')].map(p => p.textContent).find(t => t.includes('não respondeu agora'))?.slice(0, 200)`));

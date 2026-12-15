@@ -8,6 +8,14 @@ import { fimDoEventoChefe, type Desafio } from './simulador';
 export const API_NK = 'https://data.ninjakiwi.com/btd6';
 const GUARDA = 'btd6:nk-cache';
 const BOA = 'btd6:nk-ultima-boa'; // última busca que veio inteira (fica entre visitas)
+/** Cópia que vai junto no site (public/eventos-nk.json, feita no publicar): funciona mesmo se o navegador não alcança a Ninja Kiwi. */
+async function copiaDoSite(): Promise<EventosNK | null> {
+  try {
+    if (typeof window === 'undefined') return null;
+    const r = await fetch(`${import.meta.env.BASE_URL}eventos-nk.json`, { cache: 'no-cache' });
+    return r.ok ? ((await r.json()) as EventosNK) : null;
+  } catch { return null; }
+}
 const VALIDADE_MS = 10 * 60 * 1000; // 10 minutos: abrir a tela de novo não pede tudo outra vez
 
 /** Regras de um jogo (desafio, ilha da odisseia, chefão, corrida): mesmo formato em todos. */
@@ -134,10 +142,13 @@ async function buscarEventos_(forcar: boolean): Promise<EventosNK> {
   const corridas: CorridaNK[] = await Promise.all((corridasL ?? []).filter(vale).sort((a, b) => a.start - b.start).slice(0, 1).map(async (c) => ({ id: c.id, nome: c.name, inicio: c.start, fim: c.end, jogo: await talvez<JogoNK>(c.metadata) })));
   const territorios: TerritorioNK[] = (ctL ?? []).filter(vale).sort((a, b) => a.start - b.start).slice(0, 1).map((c) => ({ id: c.id, inicio: c.start, fim: c.end }));
   let ev: EventosNK = { buscado: agora, diarios, chefes, odisseias, corridas, territorios, falhas };
-  // o que não veio agora: usa a última cópia boa (guardada neste navegador), se ainda não acabou
+  // o que não veio agora: usa a última cópia boa (deste navegador ou a que vai junto no site), a mais nova
   if (falhas.length) {
     try {
-      const boa = JSON.parse(localStorage.getItem(BOA) || 'null') as EventosNK | null;
+      let boa: EventosNK | null = null;
+      try { boa = JSON.parse(localStorage.getItem(BOA) || 'null') as EventosNK | null; } catch { /* nada guardado */ }
+      const doSite = await copiaDoSite();
+      if (doSite && (!boa || doSite.buscado > boa.buscado)) boa = doSite;
       if (boa) {
         const usou: string[] = [];
         const ainda = <X extends { fim?: number; ate?: number }>(l: X[]) => l.filter((x) => (x.fim ?? x.ate ?? 0) > agora);
