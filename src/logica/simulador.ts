@@ -51,7 +51,7 @@ export interface Desafio {
   /** De onde vieram as regras (ex.: "Desafio Avançado 3034 · Ninja Kiwi"), pra mostrar nos avisos. */
   origem?: string | null;
   /** Evento de Chefão (modo "chefe"): qual chefe, normal ou Elite, quantos tiers e quantos jogadores. */
-  chefe?: { id: string; elite: boolean; tiers: number; jogadores: number };
+  chefe?: { id: string; elite: boolean; tiers: number; jogadores: number; vida_pct?: number; vel_pct?: number }; // vida/vel_pct: regras do evento (Ninja Kiwi), 100 = normal
   modificadores: {
     dinheiro_dobro: boolean;
     monkey_knowledge: OpcaoMK;
@@ -243,7 +243,7 @@ interface Contexto {
   agua: boolean | null; // se dá pra usar macaco de água (as áreas do jogo mandam; senão o maps.json)
   moabRodada: Record<string, number>; // vida do MOAB em rodadas específicas (Fácil: rodada 40 × 0,6667)
   vel: number; // velocidade dos balões na dificuldade
-  chefe: { c: Chefe; tiers: TierChefe[]; n: number; jogadores: number; elite: boolean } | null; // Evento de Chefão
+  chefe: { c: Chefe; tiers: TierChefe[]; n: number; jogadores: number; elite: boolean; vidaMult: number; velMult: number } | null; // Evento de Chefão
 }
 
 function precoBase(ctx: Contexto, m: Macaco, primeiroDoTipo: boolean, primeiroDaCategoria: boolean): number {
@@ -611,11 +611,11 @@ function infoTier(ctx: Contexto, k: number, lista: Rodada[]): InfoChefe {
   const t = ch.tiers[k - 1];
   const de = 40 + 20 * (k - 1), ate = de + 19;
   // tempo pra atravessar: o vermelho leva ctx.tempo; o chefe anda t.velocidade (vermelho = 25), mais as paradas nas caveiras
-  const tempoPista = (ctx.tempo / rampaVelocidade(de)) * ((VELOCIDADE_BALOES.Red || 25) / Math.max(0.01, t.velocidade)) + t.pausa_s;
+  const tempoPista = (ctx.tempo / rampaVelocidade(de)) * ((VELOCIDADE_BALOES.Red || 25) / Math.max(0.01, t.velocidade * ch.velMult)) + t.pausa_s;
   // 20 rodadas sem pausa: cada uma dura até sair o último balão (+5 s pra estourar os últimos)
   const tempoRodadas = lista.filter((r) => r.rodada >= de && r.rodada <= ate).reduce((s, r) => s + (r.duracao_s ?? 30) + 5, 0);
   const tempo = Math.max(1, Math.min(tempoPista, tempoRodadas));
-  let vida = (t.vida + t.armadura) * (1 + ((ch.jogadores - 1) * 20) / 100);
+  let vida = (t.vida + t.armadura) * ch.vidaMult * (1 + ((ch.jogadores - 1) * 20) / 100);
   if (t.cura) vida *= 1 + ((t.cura.pct / 100) * tempo) / t.cura.a_cada_s; // Lych: se cura de tempos em tempos
   let lacaiosNormal = 0, lacaiosMoab = 0;
   for (const s of t.soltos) {
@@ -818,22 +818,68 @@ function faltasCobertura(ctx: Contexto, torres: TorreSim[], grupos: Grupo[]): { 
 }
 
 function forcaDefesa(ctx: Contexto, torres: TorreSim[]): Forca {
-  let f = FORCA_ZERO;
+  return juntarDefesa(ctx, torres, partesDefesa(ctx, torres));
+}
+/** Quanto de longe a torre mexe na força dos outros (buffs e Vila). 0 = não dá buff; Infinity = no mapa todo. */
+function raioDeBuff(ctx: Contexto, c: TorreSim): number {
+  const e = entradaDaTorre((x) => nivelDaTorre(ctx, x), c);
+  let r = 0;
+  for (const b of e?.b ?? []) r = Math.max(r, b.raio > 0 ? b.raio : Infinity);
+  if (c.tipo === 'macaco' && c.id === VILA) r = Math.max(r, raioVila(c.cp));
+  return r;
+}
+/**
+ * Força de cada torre (com buffs e o lugar). Com `base` (o mesmo time antes de uma mudança), só refaz a conta das torres
+ * novas e das que estão no raio de buff de quem mudou (o resto é igual): a busca da melhor compra testa muitas mudanças.
+ */
+function partesDefesa(ctx: Contexto, torres: TorreSim[], base?: { torres: TorreSim[]; partes: Map<TorreSim, Forca> }): Map<TorreSim, Forca> {
   // quem dá buff (o resto não precisa ser olhado em cada macaco) e quem não ataca (Fazenda, Vila sem ataque: força 0)
   const nivelDe = (x: TorreSim) => nivelDaTorre(ctx, x);
   const doadores = torres.filter((v) => entradaDaTorre(nivelDe, v)?.b);
+  let refazer: (t: TorreSim) => boolean = () => true;
+  if (base) {
+    const antes = new Set(base.torres), agora = new Set(torres);
+    const mudou = [...torres.filter((t) => !antes.has(t)), ...base.torres.filter((t) => !agora.has(t))];
+    const alcance: { c: TorreSim; r: number }[] = [];
+    for (const c of mudou) { const r = raioDeBuff(ctx, c); if (r > 0) alcance.push({ c, r }); }
+    // poção do Alquimista: depende de quantos estão no alcance dele; se quem mudou está perto dele, refaz quem ele alcança
+    for (const a of doadores) {
+      if (a.id !== ALQUIMISTA || !antes.has(a)) continue;
+      const r = raioDeBuff(ctx, a);
+      if (mudou.some((c) => perto(a, c, r))) alcance.push({ c: a, r });
+    }
+    refazer = (t) => !antes.has(t) || alcance.some(({ c, r }) => perto(c, t, r));
+  }
+  const out = new Map<TorreSim, Forca>();
   for (const t of torres) {
+    const ja = base?.partes.get(t);
+    if (ja && !refazer(t)) { out.set(t, ja); continue; }
     const e = t.tipo === 'macaco' ? entradaDaTorre(nivelDe, t) : null;
-    if (e && !e.l.length) continue;
+    if (e && !e.l.length) { out.set(t, FORCA_ZERO); continue; }
     const k = fatorPosicao(ctx, t, torres);
     const ft = forcaTorre(ctx, t, torres, doadores);
-    f = somarForca(f, k < 1 ? escalarForca(ft, k) : ft);
+    out.set(t, k < 1 ? escalarForca(ft, k) : ft);
   }
+  return out;
+}
+function juntarDefesa(ctx: Contexto, torres: TorreSim[], partes: Map<TorreSim, Forca>): Forca {
+  let f = FORCA_ZERO;
+  for (const t of torres) { const p = partes.get(t); if (p && p !== FORCA_ZERO) f = somarForca(f, p); }
   if (ctx.calib > 1) f = escalarForca(f, 1 / ctx.calib);
   return comLentidao(f, bonusLentidao(torres.map((t) => lentidaoDaTorre(ctx, t))));
 }
 /** Itens de lentidão/atordoar da torre na montagem (ou nível) dela. */
+const memoLentidao = new WeakMap<TorreSim, { sig: string; v: ReturnType<typeof itensLentidao> }>();
 function lentidaoDaTorre(ctx: Contexto, t: TorreSim) {
+  // guarda até mudar a montagem ou o nível (a conta pede isso a cada compra testada)
+  const sig = `${t.cp.join('')}:${t.paragon ?? 0}:${t.tipo === 'heroi' ? nivelDaTorre(ctx, t) : 0}`;
+  const c = memoLentidao.get(t);
+  if (c && c.sig === sig) return c.v;
+  const v = lentidaoDaTorre_(ctx, t);
+  memoLentidao.set(t, { sig, v });
+  return v;
+}
+function lentidaoDaTorre_(ctx: Contexto, t: TorreSim) {
   return itensLentidao(t.tipo, t.id, chaveLentidao(t.tipo, t.cp, t.tipo === 'heroi' ? nivelDaTorre(ctx, t) : undefined, !!t.paragon));
 }
 /** "Cola #2 0-0-3", "Etienne #1 (nível 7)": como a torre aparece nos avisos da rodada. */
@@ -1029,7 +1075,11 @@ export interface Resultado {
   erro?: string;
   /** Partida em andamento: a mesma defesa sem comprar mais nada. */
   soComOQueTem?: Estrategia;
+  /** Só com `opcoes.parte`: as estratégias que esta parte simulou, com o número da variante (pra juntar na mesma ordem). */
+  parte?: { i: number; e: Estrategia }[];
 }
+/** Pra dividir a conta entre vários Web Workers: `parte` = [esta, de quantas]; `prontas` = juntar o que as partes simularam. */
+export interface OpcoesGerar { parte?: [number, number]; prontas?: { i: number; e: Estrategia }[]; soComOQueTem?: Estrategia }
 
 /** Um passo de estratégia da comunidade: antes da rodada X, coloque/suba o macaco até "ate". */
 export interface PassoGuia { antes_da_rodada: number; tipo: 'macaco' | 'heroi'; id: string; n?: number; ate?: number[]; mira?: string; onde?: string }
@@ -1047,7 +1097,8 @@ function contexto(d: Desafio, areas: AreasMapa | null, chefes: ArquivoChefes | n
     const c = chefes?.chefoes.find((x) => x.id === d.chefe?.id);
     if (!c || !d.chefe) return 'Escolha o chefão.';
     const n = Math.max(1, Math.min(5, d.chefe.tiers));
-    chefe = { c, tiers: d.chefe.elite ? c.elite : c.normal, n, jogadores: Math.max(1, Math.min(4, d.chefe.jogadores || 1)), elite: d.chefe.elite };
+    const pctOk = (x: number | undefined) => (typeof x === 'number' && x >= 5 && x <= 10000 ? x / 100 : 1);
+    chefe = { c, tiers: d.chefe.elite ? c.elite : c.normal, n, jogadores: Math.max(1, Math.min(4, d.chefe.jogadores || 1)), elite: d.chefe.elite, vidaMult: pctOk(d.chefe.vida_pct), velMult: pctOk(d.chefe.vel_pct) };
   }
   if (d.rodada_final < d.rodada_inicial) return 'A rodada final tem que ser maior ou igual à inicial.';
   if (d.rodada_inicial < 1 || d.rodada_final > 140) return 'As rodadas vão de 1 a 140 (depois disso o jogo sorteia as rodadas).';
@@ -1642,7 +1693,8 @@ function melhorCompraDeForca(
   lugarVila: () => [number, number] | null, alvoDe: (x: InfoRodada) => number, orcamento = Infinity, maxPreco = Infinity,
   investido: (t: TorreSim) => number = () => 0,
 ): { tipo: 'colocar' | 'upgrade' | 'paragon'; macaco?: Macaco; torre?: TorreSim; caminho?: number; preco: number } | null {
-  const atual = forcaDefesa(ctx, torres);
+  const partesBase = partesDefesa(ctx, torres);
+  const atual = juntarDefesa(ctx, torres, partesBase);
   // o que as próximas rodadas pedem de cada tipo (o pedaço mais apertado), com a folga que o plano quer
   const precisa = { normal: 0, ceramica: 0, moab: 0 };
   for (const x of proximas) for (const k of ['normal', 'ceramica', 'moab'] as const) precisa[k] = Math.max(precisa[k], x.precisa[k] * alvoDe(x));
@@ -1655,7 +1707,7 @@ function melhorCompraDeForca(
   const menos = (a: Forca, b: Forca): Forca => ({ normal: a.normal - b.normal, ceramica: a.ceramica - b.ceramica, moab: a.moab - b.moab });
   let melhor: { tipo: 'colocar' | 'upgrade' | 'paragon'; macaco?: Macaco; torre?: TorreSim; caminho?: number; preco: number; valor: number } | null = null;
   const pode = (id: string) => !v.foco || v.foco.split('+').includes(id);
-  const delta = (outras: TorreSim[]) => menos(forcaDefesa(ctx, outras), atual);
+  const delta = (outras: TorreSim[]) => menos(juntarDefesa(ctx, outras, partesDefesa(ctx, outras, { torres, partes: partesBase })), atual);
   // Vila: o ganho é o buff nos vizinhos. Conta o pacote até os Tambores da Selva (2-x-x), que é onde o buff aparece.
   const vilaLiberada = liberados.find((m) => m.id === VILA);
   for (const t of torres) {
@@ -1869,7 +1921,7 @@ export function valorPontuacao(p: Pontuacao | undefined, e: Estrategia): number 
 export const fmtPontuacao = (p: Pontuacao | undefined, v: number) => (p === 'menos_dinheiro' ? fmtDinheiro(v) : `${v.toLocaleString('pt-BR')} ${v === 1 ? 'nível' : 'níveis'}`);
 
 /** areas = data/areas/<id>.json do mapa (null se o mapa ainda não tem as áreas do jogo). */
-export function gerarEstrategias(d0: Desafio, areas: AreasMapa | null = null, chefes: ArquivoChefes | null = null): Resultado {
+export function gerarEstrategias(d0: Desafio, areas: AreasMapa | null = null, chefes: ArquivoChefes | null = null, op: OpcoesGerar = {}): Resultado {
   // partida em andamento: o plano começa na rodada em que você está, com o dinheiro e as vidas de agora
   const a = d0.em_andamento?.ativo ? d0.em_andamento : null;
   const d: Desafio = a ? { ...d0, rodada_inicial: Math.max(d0.rodada_inicial, a.rodada), dinheiro_inicial: a.dinheiro, vidas: a.vidas } : d0;
@@ -1904,6 +1956,7 @@ export function gerarEstrategias(d0: Desafio, areas: AreasMapa | null = null, ch
     const ch = ctx.chefe;
     const tiers = Array.from({ length: ch.n }, (_, i) => rodadas.get(40 + 20 * i)?.chefe).filter((x): x is InfoChefe => !!x);
     avisos.push(`${ch.c.nome.pt}${ch.elite ? ' Elite' : ''}${ch.jogadores > 1 ? ` com ${ch.jogadores} jogadores (+${(ch.jogadores - 1) * 20}% de vida)` : ''}: ${tiers.map((t) => `tier ${t.tier} na rodada ${t.de} precisa perder ${Math.round(t.vida).toLocaleString('pt-BR')} de vida em ${fmtS(t.tempo)}`).join('; ')}. O tempo é o menor entre ele atravessar a pista e as 20 rodadas que o jogo dá.`);
+    if (ch.vidaMult !== 1 || ch.velMult !== 1) avisos.push(`Regras deste evento: chefão com ${Math.round(ch.vidaMult * 100)}% de vida e ${Math.round(ch.velMult * 100)}% de velocidade (já na conta).`);
     avisos.push('Na conta do chefão entram: vida, armadura/escudo das caveiras, a cura do Lych e os balões e lacaios que ele solta. Só o dano em MOAB conta contra ele. Rodada de cada tier pelo wiki (não está nos arquivos).');
     const t = ch.tiers[0];
     const fora = [...new Set([...t.passivos.filter((x) => !/imunidades do BAD/.test(x)), ...t.habilidades.flatMap((h) => h.textos).filter((x) => !/^solta|se cura|lápide/.test(x)), ...t.caveiras.flatMap((c) => c.textos).filter((x) => /atordoa|imune a uma categoria|rouba|destrói|reflete|invulnerável$/.test(x))])].slice(0, 5);
@@ -1965,14 +2018,25 @@ export function gerarEstrategias(d0: Desafio, areas: AreasMapa | null = null, ch
     if (atacantes[0]) variantes.push({ id: `heroi-${h.id}-foco-${atacantes[0].m.id}`, nome: `${h.nome.pt} + ${atacantes[0].m.nome.pt}`, descricao: `Herói ${h.nome.pt} e força vinda do ${atacantes[0].m.nome.pt}.`, foco: atacantes[0].m.id, heroi: h.id });
   }
 
-  const todas = variantes.map((v) => simular(ctx, v, rodadas));
-  // partida em andamento: também mostra o que acontece se você não comprar mais nada
-  const soComOQueTem = a ? simular(ctx, { id: 'so-o-que-tem', nome: 'Só com o que você já tem', descricao: 'Sem comprar mais nada daqui pra frente.', foco: null, heroi: null, semComprar: true }, rodadas) : undefined;
-  for (const e of todas) for (const t of e.torres) {
-    t.mira = sugerirMira(t);
-    const a = e.acoes.find((x) => x.torre === t.idx && (x.tipo === 'colocar' || x.tipo === 'heroi'));
-    if (a && t.mira) a.motivo += ` 🎯 Mira: ${t.mira}`;
+  const simularComMira = (v: Variante) => {
+    const e = simular(ctx, v, rodadas);
+    for (const t of e.torres) {
+      t.mira = sugerirMira(t);
+      const ac = e.acoes.find((x) => x.torre === t.idx && (x.tipo === 'colocar' || x.tipo === 'heroi'));
+      if (ac && t.mira) ac.motivo += ` 🎯 Mira: ${t.mira}`;
+    }
+    return e;
+  };
+  const semComprar: Variante = { id: 'so-o-que-tem', nome: 'Só com o que você já tem', descricao: 'Sem comprar mais nada daqui pra frente.', foco: null, heroi: null, semComprar: true };
+  if (op.parte) {
+    // só uma parte das variantes (Web Worker): devolve cru, quem chamou junta tudo com `prontas`
+    const [k, n] = op.parte;
+    const parte = variantes.map((v, i) => ({ v, i })).filter(({ i }) => i % n === k).map(({ v, i }) => ({ i, e: simularComMira(v) }));
+    return { ...base, avisos, parte, testadas: variantes.length, soComOQueTem: a && k === 0 ? simular(ctx, semComprar, rodadas) : undefined };
   }
+  const todas = op.prontas ? [...op.prontas].sort((x, y) => x.i - y.i).map((x) => x.e) : variantes.map(simularComMira);
+  // partida em andamento: também mostra o que acontece se você não comprar mais nada
+  const soComOQueTem = a ? op.soComOQueTem ?? (op.prontas ? undefined : simular(ctx, semComprar, rodadas)) : undefined;
   // ordem: menos rodadas vermelhas; entre as que têm vermelhas, a que chega mais perto (mais força nelas); depois menos amarelas e a mais simples
   const perto = (e: Estrategia) => e.rodadas.filter((x) => x.status === 'vermelho').reduce((s, x) => s + Math.min(1, Number.isFinite(x.forca) ? x.forca : 1), 0);
   const pontos = (e: Estrategia) => valorPontuacao(ctx.objetivo, e) ?? 0;

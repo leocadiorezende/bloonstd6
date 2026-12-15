@@ -305,3 +305,15 @@ import { RODADAS as RODADAS_N } from '../src/dados';
   const e = r.estrategias[0];
   ok(!!e && e.rodadas.every((x) => x.renda === 0), `Esvaziamento no Desafio do Dia: não ganha dinheiro (${e ? e.rodadas.map((x) => x.renda).join(', ') : r.erro})`);
 }
+
+// Chefão puxado da Ninja Kiwi: Bloonarius71 (dez/2026), 110% de vida e 80% de velocidade. A conta tem que usar isso.
+{
+  const jogo = JSON.parse(fs.readFileSync('scripts/dados-teste/nk-chefe-bloonarius71.json', 'utf8'));
+  const { d } = desafioDoJogo(desafioPadrao(), jogo, { tipo: 'chefe', origem: 'teste', chefe: { id: 'bloonarius', elite: false }, semDinheiroDobrado: true });
+  ok(d.modo === 'chefe' && d.chefe?.tiers === 5 && d.chefe.vida_pct === 110 && d.chefe.vel_pct === 80 && d.dinheiro_inicial === 1000, `Ninja Kiwi chefão: ${d.chefe?.tiers} tiers, vida ${d.chefe?.vida_pct}%, velocidade ${d.chefe?.vel_pct}%, $${d.dinheiro_inicial}`);
+  const um = { ...d, chefe: { ...d.chefe!, tiers: 1 }, rodada_final: 59 };
+  const com = gerarEstrategias(um, areas(um.mapa), CHEFES).avisos.find((a) => a.includes('precisa perder')) ?? '';
+  const sem = gerarEstrategias({ ...um, chefe: { ...um.chefe, vida_pct: 100, vel_pct: 100 } }, areas(um.mapa), CHEFES).avisos.find((a) => a.includes('precisa perder')) ?? '';
+  const vida = (t: string) => Number(t.match(/perder ([\d.]+) de vida/)?.[1].replace(/\./g, '') ?? 0);
+  ok(vida(com) > 0 && Math.abs(vida(com) / vida(sem) - 1.1) < 0.01, `Chefão com 110% de vida na conta: ${vida(com)} × ${vida(sem)}`);
+}

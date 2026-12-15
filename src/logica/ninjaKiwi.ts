@@ -170,9 +170,10 @@ export function desafioDoJogo(d0: Desafio, j: JogoNK, opcoes: { tipo?: 'dia' | '
   if (opcoes.tipo === 'chefe' && opcoes.chefe) {
     // tiers pelo número de rodadas (o evento dá 20 rodadas por tier depois da 40)
     const tiers = Math.min(5, Math.max(1, Math.floor((j.endRound - 59) / 20) + 1));
-    d.chefe = { id: opcoes.chefe.id, elite: opcoes.chefe.elite, tiers, jogadores: d.chefe?.jogadores ?? 1 };
+    const vida_pct = pct(b?.healthMultipliers?.boss) ?? 100, vel_pct = pct(b?.bossSpeedMultiplier) ?? 100;
+    d.chefe = { id: opcoes.chefe.id, elite: opcoes.chefe.elite, tiers, jogadores: d.chefe?.jogadores ?? 1, vida_pct, vel_pct };
     d.rodada_final = Math.min(j.endRound, fimDoEventoChefe(tiers));
-    if (b?.healthMultipliers?.boss && b.healthMultipliers.boss !== 1) mudou.push(`Vida do chefão: ${pct(b.healthMultipliers.boss)}% (a conta ainda usa 100%)`);
+    if (vida_pct !== 100) mudou.push(`Vida do chefão: ${vida_pct}%`);
     if (b?.bossSpeedMultiplier && b.bossSpeedMultiplier !== 1) mudou.push(`Velocidade do chefão: ${pct(b.bossSpeedMultiplier)}%`);
   }
   if (j.maxParagons >= 0 && j.maxParagons < 10) mudou.push(`Paragons no máximo: ${j.maxParagons}`);

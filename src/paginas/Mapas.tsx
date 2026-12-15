@@ -5,7 +5,8 @@ import { MACACOS, MAPAS, MAPAS_COM_AREAS, NUMERO_NO_JOGO, RODADAS } from '../dad
 import type { DificuldadeMapa, Mapa } from '../tipos';
 import { Botao, DIFICULDADES, IconeTorre, Modal, NOME_CATEGORIA, Selo, Titulo, useDificuldade, useTelaPequena } from '../componentes/ui';
 import { carregarAreas, useAreas } from '../logica/carregarAreas';
-import { MODOS as MODOS_SIM, desafioPadrao, desafioParaModo, gerarEstrategias, modoPorId, type Desafio as TDesafio, type Resultado } from '../logica/simulador';
+import { MODOS as MODOS_SIM, desafioPadrao, desafioParaModo, modoPorId, type Desafio as TDesafio, type Resultado } from '../logica/simulador';
+import { gerarNoFundo } from '../logica/gerarNoFundo';
 import { Resultados } from './Desafio';
 import { fmtDinheiro } from '../logica/torres';
 import MapaVisual, { lerCelula, type Marcador, type Pegada } from '../componentes/MapaVisual';
@@ -284,7 +285,7 @@ function EstrategiaNoMapa({ mapa }: { mapa: Mapa }) {
     const base = desafioPadrao();
     const d = desafioParaModo({ ...base, mapa: mapa.id, modificadores: { ...base.modificadores, monkey_knowledge: mk } }, modoId);
     setDif(d.dificuldade);
-    carregarAreas(mapa.id).then((areas) => setTimeout(() => { setRes({ r: gerarEstrategias(d, areas), d }); setCalc(false); }, 30));
+    carregarAreas(mapa.id).then((areas) => gerarNoFundo(d, areas, null)).then((r) => { if (r) setRes({ r, d }); setCalc(false); });
   };
   const porDif = (['easy', 'medium', 'hard', 'impoppable'] as const).map((dif) => ({ dif, modos: MODOS_MAPA.filter((m) => m.dif === dif) })).filter((g) => g.modos.length);
   const NOME_DIF_JOGO = { easy: 'Fácil', medium: 'Médio', hard: 'Difícil', impoppable: 'Inestourável' } as const;

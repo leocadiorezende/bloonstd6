@@ -39,7 +39,7 @@ Regra: este arquivo fica com no máximo ~80 linhas. Ao terminar uma tarefa, troq
 - Tipos: `npx tsc -p tsconfig.json --noEmit` (se faltar node_modules: `npm ci`).
 - Motor: `npx rolldown scripts/testar-motor.ts --file .wiki-cache/testar-motor.mjs --format esm --platform node && node .wiki-cache/testar-motor.mjs` → nenhum ❌ (hoje 80 ✅).
 - Refazer o CHIMPS dos 89 mapas: `scripts/chimps-todos-mapas.ts` (~9 min). Rodar em primeiro plano (timeout 1800 s): em segundo plano o processo morre quando o comando acaba.
-- Se o Chrome "não abriu": apague `.wiki-cache/chrome-perfil`. Não use `pkill -f "node server..."` (mata o próprio comando).
+- Se o Chrome "não abriu": apague `.wiki-cache/chrome-perfil` (no teste de celular, `.wiki-cache/chrome-perfil-cel`). Não use `pkill -f "node server..."` (mata o próprio comando).
 - Navegador (servidor e teste no MESMO comando): `(NAO_ABRIR=1 timeout 300 node server/index.js > .wiki-cache/dev.log 2>&1 &) ; sleep 6; CHROME=/inner_container/opt/playwright/chromium-1232/chrome-linux64/chrome ROTEIRO=comunidade,macacos,sheriff,mapas,colocar,estrategia,chefe,desafio,vazou,abr,perguntas timeout 280 node scripts/testar-navegador.mjs` → "ERROS/AVISOS NO CONSOLE: nenhum".
 - Celular: mesmo servidor + `CHROME=... node scripts/testar-celular.mjs` → "erros: nenhum".
 - No link: `URL_SITE=https://leocadiorezende.github.io/bloonstd6/` no testar-navegador.

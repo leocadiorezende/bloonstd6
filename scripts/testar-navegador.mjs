@@ -327,6 +327,21 @@ if (roteiro.includes('jogo')) {
   await sleep(8000);
   await passo('aviso de onde veio', () => js(`[...document.querySelectorAll('li, p')].map(p => p.textContent).filter(t => t.includes('Regras puxadas do jogo') || t.includes('Baseado no modo')).map(t => t.slice(0, 140))`));
   await passo('estratégias', () => js(`[...document.querySelectorAll('main > div:not([hidden]) button .texto-jogo')].map(e=>e.textContent).filter(t=>/^\\dº/.test(t))`));
+  // chefão de agora (5 tiers, o caso mais pesado): monta pelo jogo e mede o tempo (roda nos Web Workers)
+  await js(`window.scrollTo(0, 0)`);
+  await passo('montar chefão normal', () => js(`(() => { const b = [...document.querySelectorAll('button')].find(b => b.textContent.includes('Montar Normal')); if (!b) return false; b.click(); return true; })()`));
+  await sleep(600);
+  await passo('chefão preenchido', () => js(`[...document.querySelectorAll('.balao-dica li')].map(l => l.textContent).filter(t => /chefão|Rodadas|Dinheiro inicial/.test(t))`));
+  const t0 = Date.now();
+  await passo('gerar chefão', () => clicarTexto('button', 'Gerar estratégias'));
+  let est = [];
+  for (let i = 0; i < 200 && !est.length; i++) {
+    await sleep(1000);
+    const novo = await js(`[...document.querySelectorAll('li, p')].some(p => p.textContent.includes('Regras deste evento'))`);
+    if (novo) est = await js(`[...document.querySelectorAll('main > div:not([hidden]) button .texto-jogo')].map(e=>e.textContent).filter(t=>/^\\dº/.test(t))`);
+  }
+  await passo(`chefão calculado em ${Math.round((Date.now() - t0) / 1000)} s`, () => est);
+  await passo('aviso da vida do chefão', () => js(`[...document.querySelectorAll('li, p')].map(p => p.textContent).find(t => t.includes('Regras deste evento'))`));
   await js(`localStorage.removeItem('btd6:desafio')`);
 }
 if (roteiro.includes('print')) {

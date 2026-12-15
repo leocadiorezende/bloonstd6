@@ -7,6 +7,7 @@ import MapaVisual, { type Marcador } from '../componentes/MapaVisual';
 import PassoAPasso from '../componentes/PassoAPasso';
 import LerPrint from '../componentes/LerPrint';
 import EventosJogo from '../componentes/EventosJogo';
+import { gerarNoFundo } from '../logica/gerarNoFundo';
 import comunidadeJson from '../../data/estrategias-comunidade.json';
 import chimpsMapasJson from '../../data/chimps-mapas.json';
 import { Caixa, EscolherTipo, MacacosDisponiveis, Modificadores, PartidaEmAndamento, PontuacaoDesafio, QuadrosPartida, Regras, tipoDo } from '../componentes/RegrasDesafio';
@@ -17,7 +18,7 @@ import { paraPct } from '../logica/areas';
 import { anotarVazamento, apagarVazamento, fatorCalibracao, textoParaCopiar, useVazamentos } from '../logica/calibrar';
 import { fmtDinheiro, type Crosspath } from '../logica/torres';
 import {
-  AVISOS_SIMULADOR, alcanceEBuffs, tamanhoNoChao, testarEstrategiaComunidade, type EstrategiaComunidade, desafioDeTeste, desafioPadrao, desafioParaModo, fimDoEventoChefe, fmtPontuacao, gerarEstrategias, modoPorId, pontosMKAtivos, valorPontuacao, NOME_PONTUACAO,
+  AVISOS_SIMULADOR, alcanceEBuffs, tamanhoNoChao, testarEstrategiaComunidade, type EstrategiaComunidade, desafioDeTeste, desafioPadrao, desafioParaModo, fimDoEventoChefe, fmtPontuacao, modoPorId, pontosMKAtivos, valorPontuacao, NOME_PONTUACAO,
   type Desafio as TDesafio, type Estrategia, type OpcaoMK, type Resultado, type RodadaSim, type Status,
 } from '../logica/simulador';
 
@@ -88,7 +89,7 @@ export default function Desafio() {
     const usado = structuredClone(d);
     // áreas do jogo do mapa (se tiver) e os chefões: os arquivos são baixados só agora
     Promise.all([carregarAreas(usado.mapa), usado.modo === 'chefe' ? carregarChefoes() : Promise.resolve(null)]).then(([areas, chefes]) => {
-      setTimeout(() => { setResultado({ r: gerarEstrategias(usado, areas, chefes), d: usado }); setCalculando(false); }, 30);
+      gerarNoFundo(usado, areas, chefes).then((r) => { if (r) setResultado({ r, d: usado }); setCalculando(false); });
     });
   };
 
@@ -270,7 +271,7 @@ function SecaoChefe({ d, setD }: { d: TDesafio; setD: (f: (x: TDesafio) => TDesa
       <Botao cor="botao-azul" ativo={!ch.elite} className="!px-2 !py-1 text-xs" onClick={() => muda({ elite: false })}>Normal</Botao>
       <Botao cor="botao-vermelho" ativo={ch.elite} className="!px-2 !py-1 text-xs" onClick={() => muda({ elite: true })}>Elite</Botao>
     </>}>
-      <GradeChefoes escolhido={ch.id} elite={ch.elite} aoEscolher={(x) => muda({ id: x.id })} />
+      <GradeChefoes escolhido={ch.id} elite={ch.elite} aoEscolher={(x) => muda({ id: x.id, vida_pct: 100, vel_pct: 100 })} />
       <div className="mt-3 grid grid-cols-2 gap-3">
         <Campo rotulo="Até qual tier">
           <select value={ch.tiers} onChange={(e) => muda({ tiers: Number(e.target.value) })} className={estiloEntrada}>
@@ -282,13 +283,19 @@ function SecaoChefe({ d, setD }: { d: TDesafio; setD: (f: (x: TDesafio) => TDesa
             {[1, 2, 3, 4].map((j) => <option key={j} value={j}>{j === 1 ? 'Sozinho' : `${j} jogadores (+${(j - 1) * 20}% de vida)`}</option>)}
           </select>
         </Campo>
+        <Campo rotulo="Vida do chefão neste evento (%)" dica="Vem do jogo pelo 🎮 Agora no jogo (ex.: 110%). 100 = normal">
+          <input type="number" min={5} max={10000} value={ch.vida_pct ?? 100} onChange={(e) => muda({ vida_pct: Number(e.target.value) || 100 })} className={estiloEntrada} aria-label="Vida do chefão (%)" />
+        </Campo>
+        <Campo rotulo="Velocidade do chefão (%)" dica="Ex.: 80% = anda mais devagar, dá mais tempo pra matar">
+          <input type="number" min={5} max={10000} value={ch.vel_pct ?? 100} onChange={(e) => muda({ vel_pct: Number(e.target.value) || 100 })} className={estiloEntrada} aria-label="Velocidade do chefão (%)" />
+        </Campo>
       </div>
       {c && (
         <div key={`${ch.id}-${ch.elite}`} className="anima-pop mt-3 rounded-xl border-2 border-black/40 bg-white/70 p-2 text-sm font-bold">
           <p><b>{c.nome.pt}{ch.elite ? ' Elite' : ''}</b> · {c.titulo.pt}</p>
           <div className="mt-1 flex flex-wrap gap-1.5">
             {lista.slice(0, ch.tiers).map((t) => (
-              <span key={t.tier} className="rounded-full border-2 border-black/50 bg-purple-100 px-2 py-0.5 text-xs">Tier {t.tier} · rodada {40 + 20 * (t.tier - 1)} · ❤️ {Math.round(t.vida * (1 + (ch.jogadores - 1) * 0.2)).toLocaleString('pt-BR')}</span>
+              <span key={t.tier} className="rounded-full border-2 border-black/50 bg-purple-100 px-2 py-0.5 text-xs">Tier {t.tier} · rodada {40 + 20 * (t.tier - 1)} · ❤️ {Math.round(t.vida * ((ch.vida_pct ?? 100) / 100) * (1 + (ch.jogadores - 1) * 0.2)).toLocaleString('pt-BR')}</span>
             ))}
           </div>
           {lista[0]?.nao_estouram.length ? <p className="mt-1 text-red-700">Não leva dano de {lista[0].nao_estouram.join(', ')}.</p> : null}
