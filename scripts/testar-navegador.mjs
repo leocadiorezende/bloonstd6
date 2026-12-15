@@ -310,13 +310,15 @@ if (roteiro.includes('vazou')) {
 }
 if (roteiro.includes('jogo')) {
   // "🎮 Agora no jogo": busca na Ninja Kiwi de verdade e monta o Desafio Avançado de hoje
-  await js(`sessionStorage.removeItem('btd6:nk-cache'); localStorage.removeItem('btd6:desafio')`);
+  await js(`sessionStorage.removeItem('btd6:nk-cache'); localStorage.removeItem('btd6:desafio'); localStorage.removeItem('btd6:eventos-vistos')`);
   await passo('recarregar', () => js(`location.reload(), true`));
   await sleep(3000);
   await passo('aba desafio', () => clicarTexto('nav button', 'Desafio do Dia'));
   let cartoes = null;
   for (let i = 0; i < 30 && !(cartoes && cartoes.length); i++) { await sleep(1000); cartoes = await js(`[...document.querySelectorAll('.font-jogo')].map(e => e.textContent).filter(t => /Desafio (Diário|Avançado|Coop)|Chefão:|Odisseia:|Corrida:|Território/.test(t))`); }
   await passo('cartões do jogo', () => cartoes);
+  await passo('aviso de novidades no topo', () => js(`document.querySelector('[aria-label="Novidades no jogo"]')?.textContent.slice(0, 160) ?? 'sem aviso'`));
+  await passo('esconder novidades', () => js(`(() => { const b = document.querySelector('[aria-label="Esconder novidades"]'); if (!b) return 'sem aviso'; b.click(); return !!localStorage.getItem('btd6:eventos-vistos'); })()`));
   await passo('prazos', () => js(`[...document.querySelectorAll('div')].map(e => e.textContent).filter(t => /^(⏰ até|🔜 começa)/.test(t)).slice(0, 6)`));
   await passo('ilhas da odisseia', () => js(`[...document.querySelectorAll('li')].map(l => l.textContent).filter(t => t.startsWith('Ilha ')).map(t => t.replace('📥 Montar', '')).slice(0, 5)`));
   await passo('montar o Avançado', () => js(`(() => { const c = [...document.querySelectorAll('.font-jogo')].find(e => e.textContent.includes('Desafio Avançado'))?.closest('.anima-subir'); const b = c && [...c.querySelectorAll('button')].find(b => b.textContent.includes('Montar')); if (!b) return false; b.click(); return true; })()`));

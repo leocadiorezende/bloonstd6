@@ -2,8 +2,11 @@
 Detalhe de cada decisão antiga: `docs/historico.md` (NÃO leia inteiro; procure com grep o assunto que precisar).
 Regra: este arquivo fica com no máximo ~80 linhas. Ao terminar uma tarefa, troque o "Estado agora" e mande o detalhe pro topo do historico.md.
 
-## Estado agora (15/12/2026, madrugada)
+## Estado agora (15/12/2026)
 - Tudo publicado e no branch `etapa-2-macacos-baloes` (PR #1 aberto pra `main`).
+- Última entrega (detalhe no historico.md, 15/12): chefão com vida/velocidade do evento (`chefe.vida_pct`/`vel_pct`); conta em Web Workers (`src/logica/gerarNoFundo.ts` + `motor.worker.ts`, `OpcoesGerar.parte/prontas`) e `partesDefesa` (só refaz quem está no raio de buff de quem mudou; resultado idêntico, conferido por hash); estratégia "Recomendada pelo Bloons Wiki" (`data/recomendados-wiki.json`, gerado por `scripts/aplicar-wiki-recomendados.mjs` pela API do wiki; roda à mão, usa internet); aviso "🆕 Novo no jogo" no topo (`AvisoNovidades.tsx`).
+- Reddit e Steam bloqueiam leitura automática (Reddit: página de bloqueio; Steam: 429). O dono pode colar o texto de um post no chat.
+- Antes (madrugada):
 - Última entrega: "🎮 Agora no jogo" no Desafio do Dia (`src/componentes/EventosJogo.tsx` + `src/logica/ninjaKiwi.ts`). Busca na Open Data API da Ninja Kiwi (data.ninjakiwi.com/btd6, CORS libera o github.io e o localhost): Desafio Diário e Avançado de hoje, chefão (Normal/Elite), odisseia (3 dificuldades, 5 ilhas), corrida e Território Contestado, com "até tal dia". "📥 Montar" preenche o formulário com as regras exatas (via `aplicarLeitura`). Guarda 10 min no sessionStorage; "🔄 Atualizar" busca de novo. Coop fica de fora (a API não dá as regras).
 - Esvaziamento etc. no Desafio do Dia: campo `regras_modo` no Desafio + `modoEfetivo(d)` / `modoBase(d)` / `rodadasDe(d)` no simulador (junta sem_renda, metade, moab_pct, chimps, categorias e ABR). Seletor "Baseado no modo" no formulário; o print lê o modo do título (`modo_base`).
 - Dinheiro Dobrado nos jogos puxados: dobra o dinheiro inicial (wiki, `dados-regras-modos.json`), menos com "Sem Dinheiro Dobrado", CHIMPS, chefão e corrida.

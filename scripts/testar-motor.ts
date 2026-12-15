@@ -202,8 +202,10 @@ function obstaculos(nome: string, d: Desafio) {
   const a = areas(d.mapa)!;
   const r = gerarEstrategias(d, a);
   if (r.erro) { console.log(`❌ ${nome}: ${r.erro}`); return []; }
-  const todas = r.estrategias.flatMap((e) => e.acoes.filter((x) => x.tipo === 'remover').map((x) => ({ e, x })));
-  const e = r.estrategias[0];
+  // todas as estratégias testadas (não só as 3 que aparecem): o teste é do preço e do lugar da remoção
+  const testadas = (gerarEstrategias(d, a, null, { parte: [0, 1] }).parte ?? []).map((x) => x.e);
+  const todas = testadas.flatMap((e) => e.acoes.filter((x) => x.tipo === 'remover').map((x) => ({ e, x })));
+  const e = todas[0]?.e ?? r.estrategias[0];
   const rem = e.acoes.filter((x) => x.tipo === 'remover');
   // os macacos têm que caber no mapa depois das remoções (e só depois delas)
   const pos = criarPosicionador(a, rem.map((x) => x.id));
@@ -213,7 +215,7 @@ function obstaculos(nome: string, d: Desafio) {
     const onde = (m?.onde_coloca || 'terra') as 'terra' | 'agua' | 'ambos';
     return !pos.cabe(onde, m?.tamanho ?? TAMANHO_PADRAO, t.pos[0], t.pos[1], { id: t.id, categoria: (m as { categoria?: string })?.categoria, classe_tamanho: m?.classe_tamanho ?? null });
   });
-  console.log(`• ${nome}: ${e.vermelhas} vermelhas · ${e.torres.length} torres · remove ${rem.length} (${rem.map((x) => `r${x.rodada} ${x.posicao} $${x.preco}`).join('; ') || 'nada'}) · nas 3 estratégias: ${todas.length}`);
+  console.log(`• ${nome}: ${e.vermelhas} vermelhas · ${e.torres.length} torres · remove ${rem.length} (${rem.map((x) => `r${x.rodada} ${x.posicao} $${x.preco}`).join('; ') || 'nada'}) · remoções nas estratégias testadas: ${todas.length}`);
   for (const { x } of todas.slice(0, 2)) console.log(`   🪓 ${x.motivo}`);
   ok(erradas.length === 0, `${nome}: macacos fora de lugar depois das remoções: ${erradas.length}`);
   return todas.map((t) => t.x);

@@ -70,7 +70,15 @@ const talvez = async <T>(url: string): Promise<T | null> => { try { return await
 const DIA_MS = 24 * 3600 * 1000;
 
 /** Busca tudo que está valendo agora (e o próximo de cada, quando a API já mostra). `forcar` = ignora a cópia guardada. */
-export async function buscarEventos(forcar = false): Promise<EventosNK> {
+let buscando: Promise<EventosNK> | null = null;
+export function buscarEventos(forcar = false): Promise<EventosNK> {
+  // duas telas pedindo ao mesmo tempo (aviso do topo e "Agora no jogo"): uma busca só
+  if (buscando && !forcar) return buscando;
+  const p = buscarEventos_(forcar).finally(() => { if (buscando === p) buscando = null; });
+  buscando = p;
+  return p;
+}
+async function buscarEventos_(forcar: boolean): Promise<EventosNK> {
   if (!forcar) {
     try {
       const g = JSON.parse(sessionStorage.getItem(GUARDA) || 'null') as EventosNK | null;

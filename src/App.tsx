@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import AvisoNovidades from './componentes/AvisoNovidades';
 import type { Dificuldade } from './tipos';
 import { BaloesFundo, DIFICULDADES, DificuldadeCtx, ImagensCtx, arquivo, useImagens } from './componentes/ui';
 import { VERSOES } from './dados';
@@ -68,6 +69,7 @@ export default function App() {
               ))}
             </div>
           </header>
+          <AvisoNovidades abrir={() => irPara('desafio')} />
 
           <main className="mt-4 sm:mt-5">
             {/* a tela escondida (display: none) volta com a animação de deslizar, porque o navegador reinicia a animação */}

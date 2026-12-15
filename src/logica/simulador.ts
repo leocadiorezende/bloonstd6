@@ -2,7 +2,7 @@
 // É um PLANEJADOR (dinheiro, cobertura e força estimada), não a física do jogo.
 // Tudo que é estimativa está explicado em AVISOS_SIMULADOR (aparece na tela).
 import type { AreasMapa, ArquivoChefes, Balao, Cap, Categoria, Chefe, Dificuldade, EfeitoMK, Heroi, Macaco, Mapa, Rodada, Tamanho, TierChefe } from '../tipos';
-import { FAZENDA, HEROIS, LENTIDAO, PARAGONS, MACACOS, MK, MK_ULTIMO, MODOS_JOGO, REGRAS_XP, RODADAS, RODADAS_ABR, VELOCIDADE_BALOES, balaoPorId, heroiPorId, macacoPorId, mapaPorId } from '../dados';
+import { FAZENDA, HEROIS, RECOMENDADOS_WIKI, LENTIDAO, PARAGONS, MACACOS, MK, MK_ULTIMO, MODOS_JOGO, REGRAS_XP, RODADAS, RODADAS_ABR, VELOCIDADE_BALOES, balaoPorId, heroiPorId, macacoPorId, mapaPorId } from '../dados';
 import { FORCA_ZERO, LOTE_MAX, PERFURACAO_MAX, PERFURACAO_MAX_MOAB_PISTA, SEM_RECEBER, entradaHeroi, entradaMacaco, entradaParagon, folgaArvore, grauParagon, linhasNoGrau, folgaJanela, juntarBuffs, somarForca, somarLinhas, textoBuff, uptimePocao, type Arvore, type BuffRecebido, type Forca, type Janela, type Recebido } from './forca';
 import { bonusLentidao, chaveLentidao, itensLentidao, resumoLentidao } from './lentidao';
 import { CAPS, capsDe, crosspathValido, exigenciasCompletas, type Crosspath, fmtDinheiro } from './torres';
@@ -1084,7 +1084,7 @@ export interface OpcoesGerar { parte?: [number, number]; prontas?: { i: number; 
 /** Um passo de estratégia da comunidade: antes da rodada X, coloque/suba o macaco até "ate". */
 export interface PassoGuia { antes_da_rodada: number; tipo: 'macaco' | 'heroi'; id: string; n?: number; ate?: number[]; mira?: string; onde?: string }
 export interface EstrategiaComunidade { id: string; nome: string; mapa: string; modo: string; fonte: string; autor: string; versao_jogo: string; resultado_no_jogo: string; passos: PassoGuia[] }
-interface Variante { id: string; nome: string; descricao: string; foco: string | null; heroi: string | null; semComprar?: boolean; passos?: PassoGuia[]; favoritas?: { id: string; cp: Crosspath }[] }
+interface Variante { id: string; nome: string; descricao: string; foco: string | null; heroi: string | null; semComprar?: boolean; passos?: PassoGuia[]; favoritas?: { id: string; cp: Crosspath }[]; /** de onde vêm as montagens (padrão: as favoritas do dono) */ origemFavoritas?: string }
 
 /** Monta o contexto (preços, MK, modo) a partir do formulário. */
 function contexto(d: Desafio, areas: AreasMapa | null, chefes: ArquivoChefes | null): Contexto | string {
@@ -1455,11 +1455,11 @@ function simular(ctx: Contexto, v: Variante, rodadas: Map<number, InfoRodada>): 
       let t = torres.find((x) => x.tipo === 'macaco' && x.id === f.id && x.favorita);
       if (!t) {
         if (qtd(f.id) >= limite(f.id) || !cabe(precoColocar(m))) continue;
-        t = colocar(r, m, `Sua montagem favorita: ${m.nome.pt} ${f.cp.join('-')}. Entra logo e vai subindo até ela.`, false);
+        t = colocar(r, m, v.origemFavoritas ? `${v.origemFavoritas}: ${m.nome.pt} ${f.cp.join('-')}. Entra logo e vai subindo até ela.` : `Sua montagem favorita: ${m.nome.pt} ${f.cp.join('-')}. Entra logo e vai subindo até ela.`, false);
         t.favorita = true;
       }
       for (const i of [0, 1, 2].sort((a, b) => f.cp[b] - f.cp[a])) {
-        while (t.cp[i] < f.cp[i] && podeSubir(t, i) && cabe(precoSubir(t, i))) subir(r, t, i, `Rumo à sua favorita ${m.nome.pt} ${f.cp.join('-')}.`, false);
+        while (t.cp[i] < f.cp[i] && podeSubir(t, i) && cabe(precoSubir(t, i))) subir(r, t, i, v.origemFavoritas ? `Rumo ao ${m.nome.pt} ${f.cp.join('-')} (${v.origemFavoritas.toLowerCase()}).` : `Rumo à sua favorita ${m.nome.pt} ${f.cp.join('-')}.`, false);
       }
     }
     if (v.semComprar) guard = 999; // "só com o que já tenho": não compra nada
@@ -2001,6 +2001,24 @@ export function gerarEstrategias(d0: Desafio, areas: AreasMapa | null = null, ch
   const favs = (d.montagens_favoritas ?? []).filter((f) => liberados.some((m) => m.id === f.id) && f.cp.every((t, i) => t <= (d.macacos[f.id]?.tier_max[i] ?? 5)));
   const heroiFav = (d.herois_favoritos ?? []).find((id) => herois.some((h) => h.id === id)) ?? null;
   if (favs.length) variantes.push({ id: 'favoritas', nome: `Suas favoritas (${favs.map((f) => `${macacoPorId(f.id)!.nome.pt} ${f.cp.join('-')}`).join(', ')}${heroiFav ? ` + ${heroiPorId(heroiFav)!.nome.pt}` : ''})`, descricao: 'Começa com as montagens que você mais usa e completa com o melhor pelo preço.', foco: null, heroi: heroiFav, favoritas: favs });
+  // o que o Bloons Wiki recomenda pra este mapa (uma montagem por macaco, a mais alta; montagem 0-0-0 = só "o macaco", fica de fora)
+  const rec = RECOMENDADOS_WIKI.mapas[d.mapa];
+  if (rec) {
+    const porId = new Map<string, Crosspath>();
+    for (const x of rec.montagens) {
+      const cp = x.cp as Crosspath;
+      if (!cp.some((t) => t > 0) || !crosspathValido(cp) || !liberados.some((m) => m.id === x.id) || cp.some((t, i) => t > (d.macacos[x.id]?.tier_max[i] ?? 5))) continue;
+      const ja = porId.get(x.id);
+      if (!ja || cp.reduce((a, b) => a + b, 0) > ja.reduce((a, b) => a + b, 0)) porId.set(x.id, cp);
+    }
+    const mont = [...porId].slice(0, 4).map(([id, cp]) => ({ id, cp }));
+    const h = rec.herois.find((id) => herois.some((x) => x.id === id)) ?? null;
+    if (mont.length) variantes.push({
+      id: 'wiki', nome: `Recomendada pelo Bloons Wiki (${mont.map((f) => `${macacoPorId(f.id)!.nome.pt} ${f.cp.join('-')}`).join(', ')}${h ? ` + ${heroiPorId(h)!.nome.pt}` : ''})`,
+      descricao: `Os macacos e o herói que a página do mapa no Bloons Wiki recomenda (${rec.pagina}). Completa com o melhor pelo preço.`,
+      foco: null, heroi: h, favoritas: mont, origemFavoritas: 'Recomendado pelo Bloons Wiki',
+    });
+  }
   // duplas dos 3 melhores atacantes (é assim que muita estratégia de CHIMPS funciona: dois macacos fazem a força)
   const top = atacantes.slice(0, 3).map((x) => x.m);
   for (let i = 0; i < top.length; i++) for (let j = i + 1; j < top.length; j++) variantes.push({ id: `dupla-${top[i].id}-${top[j].id}`, nome: `Foco em ${top[i].nome.pt} + ${top[j].nome.pt}`, descricao: `A força vem do ${top[i].nome.pt} e do ${top[j].nome.pt}; os outros entram pra detectar/estourar o que falta.`, foco: `${top[i].id}+${top[j].id}`, heroi: null });

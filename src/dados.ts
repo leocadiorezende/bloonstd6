@@ -13,6 +13,7 @@ import forcaJson from '../data/forca.json';
 import fazendaJson from '../data/fazenda.json';
 import lentidaoJson from '../data/lentidao.json';
 import sheriffJson from '../data/sheriff.json';
+import recomendadosWikiJson from '../data/recomendados-wiki.json';
 import type { ArquivoForca, Balao, Heroi, Macaco, Mapa, PontoMK, Propriedade, Rodada } from './tipos';
 
 /** Linhas de ataque e buffs de cada montagem e de cada nível de herói (arquivos do jogo, scripts/aplicar-forca.mjs). */
@@ -43,6 +44,8 @@ export interface Sheriff {
   fonte: string;
 }
 export const SHERIFF = sheriffJson as unknown as Sheriff;
+/** Heróis e montagens que o Bloons Wiki recomenda em cada mapa (scripts/aplicar-wiki-recomendados.mjs). */
+export const RECOMENDADOS_WIKI = recomendadosWikiJson as unknown as { gerado_em: string; mapas: Record<string, { pagina: string; herois: string[]; montagens: { id: string; cp: [number, number, number] }[] }> };
 
 /** Paragon de cada macaco (pelo id do macaco): nome, preço por dificuldade e frase do jogo. */
 export interface Paragon { nome: { en: string; pt: string | null }; preco: Record<'easy' | 'medium' | 'hard' | 'impoppable', number>; descricao_jogo: string | null }
