@@ -160,6 +160,9 @@ PARTE D — RODAR, NESTA ORDEM
      python3 comportamentos.py dados-comportamentos.json (números dos outros_comportamentos: Druida, Glaives, Totem do Transe,
                                                           Ataque Preventivo, Pistoleiro, Templo, Fênix, Guardacéu, Morteiro, aviões e armas do Bucaneiro;
                                                           pra pedir outro comportamento, acrescentar uma linha na lista ITENS do comportamentos.py)
+     python3 regras_modos.py dados-regras-modos.json     (regras de cada modo: o que desliga, Dinheiro Dobrado, dinheiro por estouro,
+                                                          bônus de fim de rodada, preço/XP de herói, Desafio do Dia, Evento de Chefão;
+                                                          diz em cada item se veio do arquivo, do texto do jogo, do código ou do wiki)
      Todos copiados pra BloonsTD6-mapas/ do repo.
 
 9) PARTE 6 — dados-chefoes.json (dentro de /home/claude/b)
@@ -239,3 +242,5 @@ Parte 5
   conhecimento.py  dados-conhecimento.json (Conhecimento Símio + poderes)
 Parte 6
   chefoes.py ..... dados-chefoes.json (chefões: fichas por tier, caveiras, habilidades, Elite)
+Pedido das regras dos modos (15/12)
+  regras_modos.py  dados-regras-modos.json (Mods/, IncomeSets/, Knowledge/, Towers/, Powers/, Maps/ e textTable.json)
