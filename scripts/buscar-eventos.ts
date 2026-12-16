@@ -14,6 +14,11 @@ for (let k = 0; k < 2 && ev.falhas.length; k++) {
 if (!ev.diarios.length && !ev.chefes.length && !ev.odisseias.length) {
   console.log('A Ninja Kiwi não respondeu: o arquivo antigo fica como está.');
 } else {
+  // só grava se os eventos mudaram (a hora da busca sozinha não conta): sem isso o site seria publicado à toa
+  const semHora = (x: unknown) => JSON.stringify({ ...(x as object), buscado: 0 });
+  let antes: unknown = null;
+  try { antes = JSON.parse(fs.readFileSync('public/eventos-nk.json', 'utf8')); } catch { /* primeira vez */ }
+  if (antes && semHora(antes) === semHora(ev)) { console.log('Eventos iguais aos do site: nada pra atualizar.'); process.exit(0); }
   fs.writeFileSync('public/eventos-nk.json', JSON.stringify(ev) + '\n');
   console.log(`public/eventos-nk.json: ${ev.diarios.length} desafios, ${ev.chefes.length} chefão, ${ev.odisseias.length} odisseia, ${ev.corridas.length} corrida${ev.falhas.length ? ` (não veio: ${ev.falhas.join(', ')})` : ''}`);
 }
