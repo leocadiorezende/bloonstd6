@@ -30,6 +30,11 @@ if (!fs.existsSync(path.join(pasta, '.git'))) {
   }
 }
 
+// a tarefa automática do GitHub (eventos do jogo) também publica: começa da versão mais nova do gh-pages
+if (saida('git ls-remote --heads origin gh-pages') !== '') {
+  rodar('git fetch origin gh-pages', pasta);
+  rodar('git reset -q --hard origin/gh-pages', pasta);
+}
 for (const f of fs.readdirSync(pasta)) if (f !== '.git') fs.rmSync(path.join(pasta, f), { recursive: true, force: true });
 fs.cpSync('dist', pasta, { recursive: true });
 
