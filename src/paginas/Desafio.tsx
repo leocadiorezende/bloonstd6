@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { MK, MK_ULTIMO, MK_VERSAO, heroiPorId, macacoPorId, mapaPorId } from '../dados';
-import { Botao, IconeTorre, useTelaPequena, Titulo, useDificuldade } from '../componentes/ui';
+import { BotoesJanelas, Botao, Dobra, IconeTorre, TituloJanela, idJanela, useAberta, useTelaPequena, Titulo, useDificuldade } from '../componentes/ui';
 import MapaVisual, { type Marcador } from '../componentes/MapaVisual';
 import PassoAPasso from '../componentes/PassoAPasso';
 import LerPrint from '../componentes/LerPrint';
@@ -46,14 +46,16 @@ const NOMES_AMEACA: Record<string, string> = {
 const nomeAmeaca = (a: string) => NOMES_AMEACA[a] ?? a.replace(/^chefe_(\d+)$/, 'Chefão tier $1');
 const NOME_ARVORE: Record<string, string> = { Primary: 'Primário', Military: 'Militar', Magic: 'Mágico', Support: 'Suporte', Heroes: 'Heróis', Powers: 'Poderes' };
 
-function Secao({ titulo, children, extra }: { titulo: string; children: ReactNode; extra?: ReactNode }) {
+function Secao({ titulo, children, extra, abertaNoCelular = false }: { titulo: string; children: ReactNode; extra?: ReactNode; abertaNoCelular?: boolean }) {
+  const id = idJanela(titulo);
+  const [aberta, mudar] = useAberta(id, abertaNoCelular);
   return (
-    <section className="painel-madeira anima-pop mt-3 p-3 sm:p-4">
-      <div className="mb-3 flex flex-wrap items-center gap-2">
-        <h3 className="texto-jogo text-xl sm:text-2xl">{titulo}</h3>
-        <div className="ml-auto flex flex-wrap gap-2">{extra}</div>
+    <section data-janela={id} className="painel-madeira anima-pop mt-3 p-3 sm:p-4">
+      <div className={`flex flex-wrap items-center gap-2 ${aberta ? 'mb-3' : ''}`}>
+        <h3 className="texto-jogo text-xl sm:text-2xl"><TituloJanela aberta={aberta} mudar={mudar}>{titulo}</TituloJanela></h3>
+        {aberta && <div className="ml-auto flex flex-wrap gap-2">{extra}</div>}
       </div>
-      {children}
+      {aberta && children}
     </section>
   );
 }
@@ -105,12 +107,16 @@ export default function Desafio() {
         </div>
         {modo.nota && <p className="mt-2 text-xs font-bold text-amber-800">ℹ {modo.nota}</p>}
         {modo.indisponivel && <p className="mt-2 text-sm font-extrabold text-red-700">⛔ {modo.indisponivel}</p>}
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-bold text-white [text-shadow:0_1px_0_#000]">
+          <span>Toque no título de cada janela pra abrir ou fechar.</span>
+          <BotoesJanelas className="ml-auto" />
+        </div>
 
         <div className="mt-3"><EventosJogo d={d} setD={setD} /></div>
         <div className="mt-3"><LerPrint d={d} setD={setD} /></div>
         <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <MacacosDisponiveis d={d} setD={setD} />
-          <Caixa titulo="🎯 Partida"><QuadrosPartida d={d} setD={setD} /></Caixa>
+          <Caixa titulo="🎯 Partida" abertaNoCelular><QuadrosPartida d={d} setD={setD} /></Caixa>
         </div>
 
         {d.modo === 'chefe' && <SecaoChefe d={d} setD={setD} />}
@@ -143,6 +149,18 @@ export default function Desafio() {
   );
 }
 
+/** Avisos da conta: no celular começam fechados (são muitos). */
+function AvisosResultado({ avisos }: { avisos: string[] }) {
+  const [aberta, mudar] = useAberta('avisos-da-conta');
+  if (!avisos.length) return null;
+  return (
+    <div data-janela="avisos-da-conta" className="mb-1">
+      <TituloJanela aberta={aberta} mudar={mudar} className="font-black text-amber-800">⚠ Avisos da conta ({avisos.length})</TituloJanela>
+      {aberta && avisos.map((a) => <p key={a} className="font-bold text-amber-800">⚠ {a}</p>)}
+    </div>
+  );
+}
+
 /* ---------- Estratégias que já venceram no jogo (guias da comunidade) ---------- */
 const COMUNIDADE_JSON = comunidadeJson as unknown as { estrategias: EstrategiaComunidade[]; moldes: Omit<EstrategiaComunidade, 'mapa'>[] };
 const COMUNIDADE = COMUNIDADE_JSON.estrategias;
@@ -166,6 +184,7 @@ const textoNota = (n: NotaMapa | undefined | null) => (!n ? '' : n.vermelhas ? `
 function EstrategiasComunidade({ d, setD, aoTestar }: { d: TDesafio; setD: (f: (x: TDesafio) => TDesafio) => void; aoTestar: (d: TDesafio, r: Resultado) => void }) {
   const [testando, setTestando] = useState<string | null>(null);
   const [verTodos, setVerTodos] = useState(false);
+  const [abertaCom, mudarCom] = useAberta('comunidade');
   const testar = (est: EstrategiaComunidade, chave = est.id) => {
     setTestando(chave);
     carregarAreas(est.mapa).then((areas) => setTimeout(() => { const { d: d2, r } = testarEstrategiaComunidade(est, areas); aoTestar(d2, r); setTestando(null); }, 30));
@@ -189,8 +208,9 @@ function EstrategiasComunidade({ d, setD, aoTestar }: { d: TDesafio; setD: (f: (
     </div>
   );
   return (
-    <section className="painel anima-pop my-4 p-3 sm:p-4">
-      <h3 className="texto-jogo text-xl sm:text-2xl">📚 Estratégias da comunidade</h3>
+    <section data-janela="comunidade" className="painel anima-pop my-4 p-3 sm:p-4">
+      <h3 className="texto-jogo text-xl sm:text-2xl"><TituloJanela aberta={abertaCom} mudar={mudarCom}>📚 Estratégias da comunidade</TituloJanela></h3>
+      {abertaCom && <>
       <p className="mt-1 text-sm font-semibold">Guias que jogadores usaram e venceram no jogo, passo a passo. "Ver passo a passo" segue o guia e mostra o que a conta do site acha. Quando o guia venceu e a conta mostra rodada vermelha, quem erra é a conta do site, não o guia.</p>
 
       {doMapa.length > 0 ? (
@@ -249,6 +269,7 @@ function EstrategiasComunidade({ d, setD, aoTestar }: { d: TDesafio; setD: (f: (
           <div className="mt-2 grid gap-2 md:grid-cols-2">{guias.filter((g) => g.mapa !== d.mapa).map((est) => <Cartao key={est.id} est={est} />)}</div>
         </details>
       )}
+      </>}
     </section>
   );
 }
@@ -267,7 +288,7 @@ function SecaoChefe({ d, setD }: { d: TDesafio; setD: (f: (x: TDesafio) => TDesa
   const c = dados?.chefoes.find((x) => x.id === ch.id);
   const lista = c ? (ch.elite ? c.elite : c.normal) : [];
   return (
-    <Secao titulo="👑 Chefão" extra={<>
+    <Secao titulo="👑 Chefão" abertaNoCelular extra={<>
       <Botao cor="botao-azul" ativo={!ch.elite} className="!px-2 !py-1 text-xs" onClick={() => muda({ elite: false })}>Normal</Botao>
       <Botao cor="botao-vermelho" ativo={ch.elite} className="!px-2 !py-1 text-xs" onClick={() => muda({ elite: true })}>Elite</Botao>
     </>}>
@@ -373,7 +394,7 @@ export function Resultados({ r, d }: { r: Resultado; d: TDesafio }) {
 
       {(
         <div className="painel mb-4 p-3 text-sm">
-          {r.avisos.map((a) => <p key={a} className="font-bold text-amber-800">⚠ {a}</p>)}
+          <AvisosResultado avisos={r.avisos} />
           <button type="button" onClick={() => setVerAvisos(!verAvisos)} className="font-extrabold text-sky-800 underline">{verAvisos ? '▾' : '▸'} Como a conta é feita (é estimativa, não garantia)</button>
           {verAvisos && <ul className="mt-1 list-disc pl-5 font-semibold">{AVISOS_SIMULADOR.map((a) => <li key={a}>{a}</li>)}</ul>}
         </div>
@@ -541,7 +562,7 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
         </div>
       </div>
 
-      <h4 className="texto-jogo mt-5 mb-2 text-2xl">📜 Linha do tempo</h4>
+      <Dobra id="linha-do-tempo" titulo="📜 Linha do tempo" className="mt-5">
       <div className="rolagem max-h-[520px] overflow-y-auto rounded-xl border-2 border-black/30 bg-white/50 p-2">
         {porRodada.map(([r, acs]) => {
           const l = e.rodadas.find((x) => x.rodada === r)!;
@@ -556,8 +577,9 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
           );
         })}
       </div>
+      </Dobra>
 
-      <h4 className="texto-jogo mt-5 mb-2 text-2xl">🛡 Cobertura rodada a rodada</h4>
+      <Dobra id="cobertura" titulo="🛡 Cobertura rodada a rodada" className="mt-5">
       {pequena ? (
         <div className="rolagem max-h-[520px] space-y-1.5 overflow-y-auto pr-1">
           {e.rodadas.map((x) => (
@@ -595,6 +617,7 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
         </table>
       </div>
       )}
+      </Dobra>
     </div>
   );
 }

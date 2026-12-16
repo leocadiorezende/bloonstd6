@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useSyncExternalStore, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import listaImagens from 'virtual:imagens';
 import type { Categoria, ComVerificar, Dificuldade, Preco } from '../tipos';
@@ -233,3 +233,62 @@ export function BaloesFundo() {
 /* Valor que pode faltar */
 export const mostra = (v: unknown, sufixo = '') =>
   v === null || v === undefined || v === '' ? '—' : v === 'infinito' ? '∞' : `${typeof v === 'number' ? v.toLocaleString('pt-BR') : v}${sufixo}`;
+
+/* ---------- Janelas que abrem e fecham (lembra a escolha neste navegador) ---------- */
+// No celular as janelas menos usadas começam fechadas; no computador, abertas. "Fechar tudo"/"Abrir tudo" avisa todas.
+const JANELAS = 'btd6:janelas';
+const EVENTO_JANELAS = 'btd6:janelas-todas';
+const lerJanelas = (): Record<string, boolean> => { try { return JSON.parse(localStorage.getItem(JANELAS) || '{}'); } catch { return {}; } };
+/** id estável a partir do título (tira números e contagens, ex.: "Macacos disponíveis (25 liberados)"). */
+export const idJanela = (titulo: string) => titulo.replace(/\([^)]*\)/g, '').replace(/[^\p{L}\s]/gu, '').trim().toLowerCase().replace(/\s+/g, '-');
+export function useAberta(id: string, abertaNoCelular = false): [boolean, (v: boolean) => void] {
+  const pequena = useTelaPequena();
+  const [salvas, setSalvas] = useState(lerJanelas);
+  useEffect(() => {
+    const f = () => setSalvas(lerJanelas());
+    window.addEventListener(EVENTO_JANELAS, f);
+    return () => window.removeEventListener(EVENTO_JANELAS, f);
+  }, []);
+  const aberta = salvas[id] ?? (pequena ? abertaNoCelular : true);
+  const mudar = (v: boolean) => {
+    const x = { ...lerJanelas(), [id]: v };
+    localStorage.setItem(JANELAS, JSON.stringify(x));
+    setSalvas(x);
+  };
+  return [aberta, mudar];
+}
+/** Abre ou fecha todas as janelas da tela (as que estão na página agora). */
+export function todasJanelas(abrir: boolean) {
+  const x = lerJanelas();
+  document.querySelectorAll<HTMLElement>('[data-janela]').forEach((el) => { x[el.dataset.janela!] = abrir; });
+  localStorage.setItem(JANELAS, JSON.stringify(x));
+  window.dispatchEvent(new Event(EVENTO_JANELAS));
+}
+/** Título que abre e fecha: seta ▾/▸ + texto. */
+export function TituloJanela({ aberta, mudar, children, className = '' }: { aberta: boolean; mudar: (v: boolean) => void; children: ReactNode; className?: string }) {
+  return (
+    <button type="button" onClick={() => mudar(!aberta)} aria-expanded={aberta} className={`flex min-w-0 items-center gap-1.5 text-left ${className}`} title={aberta ? 'Fechar' : 'Abrir'}>
+      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 border-black bg-yellow-300 font-sans text-base font-black leading-none text-black [text-shadow:none]" aria-hidden>{aberta ? '−' : '+'}</span>
+      <span className="min-w-0">{children}</span>
+    </button>
+  );
+}
+/** Pedaço que abre e fecha dentro de uma tela (título h4 + conteúdo). */
+export function Dobra({ id, titulo, abertaNoCelular = false, children, className = '' }: { id: string; titulo: ReactNode; abertaNoCelular?: boolean; children: ReactNode; className?: string }) {
+  const [aberta, mudar] = useAberta(id, abertaNoCelular);
+  return (
+    <div data-janela={id} className={className}>
+      <TituloJanela aberta={aberta} mudar={mudar} className="texto-jogo mb-2 text-xl sm:text-2xl">{titulo}</TituloJanela>
+      {aberta && children}
+    </div>
+  );
+}
+/** Botões "Fechar tudo / Abrir tudo". */
+export function BotoesJanelas({ className = '' }: { className?: string }) {
+  return (
+    <div className={`flex gap-1.5 ${className}`}>
+      <button type="button" className="botao-jogo botao-cinza !px-2 !py-1 text-xs" onClick={() => todasJanelas(false)}>− Fechar tudo</button>
+      <button type="button" className="botao-jogo botao-cinza !px-2 !py-1 text-xs" onClick={() => todasJanelas(true)}>+ Abrir tudo</button>
+    </div>
+  );
+}

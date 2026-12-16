@@ -4,7 +4,7 @@
 import { useState, type ReactNode } from 'react';
 import type { Categoria, Dificuldade } from '../tipos';
 import { HEROIS, MACACOS, MAPAS, MAPAS_COM_AREAS, mapaPorId } from '../dados';
-import { CardTorre, COR_CATEGORIA, DIFICULDADES, IconeTorre, Modal, NOME_CATEGORIA, arquivo, classeCategoria, useTelaPequena } from './ui';
+import { CardTorre, COR_CATEGORIA, DIFICULDADES, IconeTorre, Modal, NOME_CATEGORIA, TituloJanela, arquivo, classeCategoria, idJanela, useAberta, useTelaPequena } from './ui';
 import { IconeUpgrade } from './ImagensUpgrade';
 import { crosspathValido, fmtDinheiro, type Crosspath } from '../logica/torres';
 import { MAX_COPIAS_PADRAO, MODOS, NOME_PONTUACAO, desafioParaModo, modoPorId, type Desafio, type Pontuacao, type TorreEmJogo } from '../logica/simulador';
@@ -15,14 +15,17 @@ const CATEGORIAS: Categoria[] = ['Primary', 'Military', 'Magic', 'Support'];
 const NOME_CAMINHO = ['Cima', 'Meio', 'Baixo'];
 
 /* ---------- Caixa azul escura com título (como "Macacos disponíveis:" e "Modificadores") ---------- */
-export function Caixa({ titulo, children, extra, className = '' }: { titulo: string; children: ReactNode; extra?: ReactNode; className?: string }) {
+// toca no título pra abrir/fechar (no celular, as menos usadas começam fechadas; `abertaNoCelular` = começa aberta)
+export function Caixa({ titulo, children, extra, className = '', abertaNoCelular = false, id }: { titulo: string; children: ReactNode; extra?: ReactNode; className?: string; abertaNoCelular?: boolean; id?: string }) {
+  const chave = id ?? idJanela(titulo);
+  const [aberta, mudar] = useAberta(chave, abertaNoCelular);
   return (
-    <section className={`painel-madeira anima-pop p-2.5 sm:p-3 ${className}`}>
-      <div className="mb-2 flex flex-wrap items-center gap-2">
-        <h3 className="texto-jogo text-lg sm:text-xl">{titulo}</h3>
-        {extra && <div className="ml-auto flex flex-wrap items-center gap-1.5">{extra}</div>}
+    <section data-janela={chave} className={`painel-madeira anima-pop p-2.5 sm:p-3 ${className}`}>
+      <div className={`flex flex-wrap items-center gap-2 ${aberta ? 'mb-2' : ''}`}>
+        <h3 className="texto-jogo min-w-0 text-lg sm:text-xl"><TituloJanela aberta={aberta} mudar={mudar}>{titulo}</TituloJanela></h3>
+        {aberta && extra && <div className="ml-auto flex flex-wrap items-center gap-1.5">{extra}</div>}
       </div>
-      {children}
+      {aberta && children}
     </section>
   );
 }

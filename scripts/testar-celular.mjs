@@ -147,7 +147,15 @@ if (so.includes('chefe')) {
   await sleep(1500); await vazando('desafio chefão'); await foto('13-desafio-chefe.jpg', true);
 }
 if (quer('desafio')) {
+  await js(`localStorage.removeItem('btd6:janelas')`);
   await aba('Desafio'); await foto('08-desafio.jpg', true); await vazando('desafio');
+  // janelas: no celular as menos usadas começam fechadas; "Abrir tudo" / "Fechar tudo" mexem em todas
+  const contar = () => js(`(() => { const j = [...document.querySelectorAll('main > div:not([hidden]) [data-janela]')]; return { total: j.length, abertas: j.filter(e => e.querySelector('[aria-expanded="true"]')).length, altura: document.documentElement.scrollHeight }; })()`);
+  console.log('janelas no começo:', JSON.stringify(await contar()));
+  await clicarTexto('button', 'Abrir tudo'); await sleep(500); console.log('depois de abrir tudo:', JSON.stringify(await contar()));
+  await clicarTexto('button', 'Fechar tudo'); await sleep(500); console.log('depois de fechar tudo:', JSON.stringify(await contar()));
+  await foto('08b-desafio-fechado.jpg', true);
+  await js(`localStorage.removeItem('btd6:janelas')`); await js(`location.reload()`); await sleep(3000); await aba('Desafio'); await sleep(500);
   await clicarTexto('button', 'Desafio de teste'); await sleep(300);
   await clicarTexto('button', 'Gerar estratégias'); await sleep(9000);
   await foto('09-resultado.jpg', true); await vazando('resultado');

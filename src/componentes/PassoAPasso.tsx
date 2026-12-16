@@ -4,19 +4,21 @@ import { macacoPorId } from '../dados';
 import { COMO_ESCOLHE, dividirEmFases, nomeMarco, type Fase } from '../logica/fases';
 import type { Desafio, Estrategia } from '../logica/simulador';
 import { fmtDinheiro } from '../logica/torres';
-import { IconeTorre } from './ui';
+import { IconeTorre, TituloJanela, useAberta } from './ui';
 
 export default function PassoAPasso({ e, d, rodada, irPara }: { e: Estrategia; d: Desafio; rodada: number; irPara: (r: number) => void }) {
   const fases = useMemo(() => dividirEmFases(e, d), [e, d]);
   const [verComo, setVerComo] = useState(false);
+  const [aberta, mudar] = useAberta('passo-a-passo', true);
   const atual = fases.findIndex((f) => rodada >= f.de && rodada <= f.ate);
   const abrir = (i: number) => { const f = fases[i]; if (f) irPara(f.passos.length ? f.passos[f.passos.length - 1].acao.rodada : f.de); };
   if (!fases.length) return null;
+  if (!aberta) return <div data-janela="passo-a-passo" className="mb-4"><h4 className="texto-jogo text-2xl"><TituloJanela aberta={aberta} mudar={mudar}>📖 Passo a passo</TituloJanela></h4></div>;
 
   return (
-    <div className="mb-4">
+    <div data-janela="passo-a-passo" className="mb-4">
       <div className="mb-2 flex flex-wrap items-center gap-2">
-        <h4 className="texto-jogo text-2xl">📖 Passo a passo</h4>
+        <h4 className="texto-jogo text-2xl"><TituloJanela aberta={aberta} mudar={mudar}>📖 Passo a passo</TituloJanela></h4>
         <button type="button" onClick={() => setVerComo((v) => !v)} className="text-sm font-extrabold text-sky-800 underline">{verComo ? '▾' : '▸'} Como o site escolhe quem colocar e quem upar</button>
       </div>
       {verComo && (
