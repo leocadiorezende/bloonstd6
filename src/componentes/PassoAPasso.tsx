@@ -4,7 +4,7 @@ import { macacoPorId } from '../dados';
 import { COMO_ESCOLHE, dividirEmFases, nomeMarco, type Fase } from '../logica/fases';
 import type { Desafio, Estrategia } from '../logica/simulador';
 import { fmtDinheiro } from '../logica/torres';
-import { IconeTorre, TituloJanela, useAberta } from './ui';
+import { IconeTorre, TituloJanela, useAberta, useTelaPequena } from './ui';
 
 export default function PassoAPasso({ e, d, rodada, irPara }: { e: Estrategia; d: Desafio; rodada: number; irPara: (r: number) => void }) {
   const fases = useMemo(() => dividirEmFases(e, d), [e, d]);
@@ -81,9 +81,7 @@ function CartaoFase({ f, irPara }: { f: Fase; irPara: (r: number) => void }) {
                   <span className="block font-extrabold leading-snug">{p.texto}</span>
                 </span>
               </button>
-              {p.faz && <p className="mt-1 pl-9 text-sm font-semibold leading-snug"><b>O que faz:</b> {p.faz}</p>}
-              <p className="mt-1 pl-9 text-sm font-semibold leading-snug"><b>Por quê:</b> {p.porque}</p>
-              {p.onde && <p className="mt-0.5 pl-9 text-sm font-semibold leading-snug"><b>Onde:</b> {p.onde}</p>}
+              <Detalhes p={p} />
               {p.acao.semFolga && <p className="mt-0.5 pl-9 text-xs font-black text-amber-800">⚠ Sobra pouco dinheiro depois dessa compra ({fmtDinheiro(p.acao.dinheiroDepois)}).</p>}
             </li>
           );
@@ -102,6 +100,19 @@ function CartaoFase({ f, irPara }: { f: Fase; irPara: (r: number) => void }) {
       {!f.vermelhas.length && !f.amarelas.length && <p className="mt-2 text-sm font-extrabold text-white [text-shadow:0_1px_0_#000]">✓ Todas as rodadas desta fase com folga.</p>}
     </div>
   );
+}
+
+/** O que faz / por quê / onde: no celular fica atrás do botão "ℹ Detalhes" (é muito texto). */
+function Detalhes({ p }: { p: Fase['passos'][number] }) {
+  const pequena = useTelaPequena();
+  const [ver, setVer] = useState(false);
+  if (pequena && !ver) return <button type="button" onClick={() => setVer(true)} className="mt-1 ml-9 rounded-full border-2 border-sky-800 bg-sky-100 px-2 py-0.5 text-xs font-black text-sky-900 [text-shadow:none]">ℹ Detalhes (o que faz, por quê, onde)</button>;
+  return <>
+    {p.faz && <p className="mt-1 pl-9 text-sm font-semibold leading-snug"><b>O que faz:</b> {p.faz}</p>}
+    <p className="mt-1 pl-9 text-sm font-semibold leading-snug"><b>Por quê:</b> {p.porque}</p>
+    {p.onde && <p className="mt-0.5 pl-9 text-sm font-semibold leading-snug"><b>Onde:</b> {p.onde}</p>}
+    {pequena && <button type="button" onClick={() => setVer(false)} className="mt-1 ml-9 rounded-full border-2 border-sky-800 bg-sky-100 px-2 py-0.5 text-xs font-black text-sky-900 [text-shadow:none]">esconder detalhes</button>}
+  </>;
 }
 
 const NOME_AMEACA: Record<string, string> = {

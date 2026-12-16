@@ -332,6 +332,8 @@ if (roteiro.includes('jogo')) {
   await passo('montar o Avançado (ou o Diário)', () => js(`(() => { const t = [...document.querySelectorAll('.font-jogo')]; const c = (t.find(e => e.textContent.includes('Desafio Avançado')) ?? t.find(e => e.textContent.includes('Desafio Diário')))?.closest('.anima-subir'); const b = c && [...c.querySelectorAll('button')].find(b => b.textContent.includes('Montar')); if (!b) return false; b.click(); return true; })()`));
   await sleep(600);
   await passo('preencheu', () => js(`[...document.querySelectorAll('.balao-dica li')].map(l => l.textContent).slice(0, 12)`));
+  for (let i = 0; i < 40; i++) { await sleep(1000); if (await js(`[...document.querySelectorAll('li, p')].some(p => p.textContent.includes('Regras puxadas do jogo'))`)) break; }
+  await passo('Montar já gerou as estratégias', () => js(`[...document.querySelectorAll('li, p')].some(p => p.textContent.includes('Regras puxadas do jogo'))`));
   await foto('19-agora-no-jogo.png');
   await passo('gerar', () => clicarTexto('button', 'Gerar estratégias'));
   await sleep(8000);
@@ -343,11 +345,11 @@ if (roteiro.includes('jogo')) {
   await sleep(600);
   await passo('chefão preenchido', () => js(`[...document.querySelectorAll('.balao-dica li')].map(l => l.textContent).filter(t => /chefão|Rodadas|Dinheiro inicial/.test(t))`));
   const t0 = Date.now();
-  await passo('gerar chefão', () => clicarTexto('button', 'Gerar estratégias'));
+  await passo('chefão já calculando (o Montar gera sozinho)', () => js(`[...document.querySelectorAll('button')].some(b => b.textContent.includes('Calculando'))`));
   let est = [];
   for (let i = 0; i < 200 && !est.length; i++) {
     await sleep(1000);
-    const novo = await js(`[...document.querySelectorAll('li, p')].some(p => p.textContent.includes('Regras deste evento'))`);
+    const novo = await js(`[...document.querySelectorAll('li, p')].some(p => p.textContent.includes('Regras puxadas do jogo: Evento de Chefão'))`);
     if (novo) est = await js(`[...document.querySelectorAll('main > div:not([hidden]) button .texto-jogo')].map(e=>e.textContent).filter(t=>/^\\dº/.test(t))`);
   }
   await passo(`chefão calculado em ${Math.round((Date.now() - t0) / 1000)} s`, () => est);

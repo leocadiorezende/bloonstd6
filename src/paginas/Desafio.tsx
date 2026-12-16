@@ -85,10 +85,10 @@ export default function Desafio() {
   const mudaMod = (p: Partial<TDesafio['modificadores']>) => setD((x) => ({ ...x, modificadores: { ...x.modificadores, ...p } }));
   const modo = modoPorId(d.modo);
 
-  const gerar = () => {
+  const gerar = (pronto?: TDesafio) => {
     setCalculando(true);
-    setDif(d.dificuldade); // o resto do site passa a mostrar os preços dessa dificuldade
-    const usado = structuredClone(d);
+    const usado = structuredClone(pronto ?? d);
+    setDif(usado.dificuldade); // o resto do site passa a mostrar os preços dessa dificuldade
     // áreas do jogo do mapa (se tiver) e os chefões: os arquivos são baixados só agora
     Promise.all([carregarAreas(usado.mapa), usado.modo === 'chefe' ? carregarChefoes() : Promise.resolve(null)]).then(([areas, chefes]) => {
       gerarNoFundo(usado, areas, chefes).then((r) => { if (r) setResultado({ r, d: usado }); setCalculando(false); });
@@ -112,7 +112,7 @@ export default function Desafio() {
           <BotoesJanelas className="ml-auto" />
         </div>
 
-        <div className="mt-3"><EventosJogo d={d} setD={setD} /></div>
+        <div className="mt-3"><EventosJogo d={d} setD={setD} aoMontar={(novo) => gerar(novo)} /></div>
         <div className="mt-3"><LerPrint d={d} setD={setD} /></div>
         <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <MacacosDisponiveis d={d} setD={setD} />
@@ -133,7 +133,7 @@ export default function Desafio() {
       </div>
 
       <div className="my-5 flex justify-center">
-        <button type="button" onClick={gerar} disabled={calculando} className={`botao-jogo botao-verde w-full max-w-md px-8 py-3 text-2xl sm:w-auto`}>
+        <button type="button" onClick={() => gerar()} disabled={calculando} className={`botao-jogo botao-verde w-full max-w-md px-8 py-3 text-2xl sm:w-auto`}>
           {calculando ? <><span className="anima-girar">🎯</span> Calculando...</> : '🎯 Gerar estratégias'}
         </button>
       </div>
@@ -464,6 +464,7 @@ function Pilula({ cor, children }: { cor: string; children: ReactNode }) {
 function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
   const [rodada, setRodada] = useState(d.rodada_inicial);
   const [telaCheia, setTelaCheia] = useState(false);
+  const [verNesta, mudarNesta] = useAberta('nesta-rodada', true);
   const pequena = useTelaPequena();
   const mapa = mapaPorId(d.mapa)!;
   const linha = e.rodadas.find((x) => x.rodada === rodada);
@@ -547,7 +548,7 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
             />
           )}
           {semCelula.length > 0 && <p className="mt-1 text-xs font-bold">Sem casa na grade: {semCelula.map((t) => `#${t.idx} ${nomeTorre(t.tipo, t.id)} (${t.posicao})`).join(' · ')}</p>}
-          <GraficoDinheiro rodadas={e.rodadas} atual={rodada} aoEscolher={setRodada} />
+          <Dobra id="grafico-dinheiro" titulo="💰 Dinheiro rodada a rodada" className="mt-3"><GraficoDinheiro rodadas={e.rodadas} atual={rodada} aoEscolher={setRodada} /></Dobra>
         </div>
         <div>
           {linha && <CartaoRodada key={linha.rodada} l={linha} aoVazar={() => anotarVazamento({
@@ -555,9 +556,9 @@ function DetalheEstrategia({ e, d }: { e: Estrategia; d: TDesafio }) {
             torres: naRodada.map((t) => (t.tipo === 'heroi' ? `${nomeTorre(t.tipo, t.id)} nv ${linha.nivelHeroi ?? 1}` : `#${t.idx} ${nomeTorre(t.tipo, t.id)} ${t.paragon ? `Paragon g${t.paragon}` : t.cp.join('-')}`)).join('; '),
             ameacas: linha.ameacas, motivos: linha.motivos,
           })} />}
-          <div className="painel-madeira mt-3 p-3">
-            <div className="texto-jogo mb-1 text-lg">Nesta rodada</div>
-            {acoesDaRodada.length ? acoesDaRodada.map((a, i) => <LinhaAcao key={i} a={a} n={i + 1} />) : <p className="texto-jogo-fino text-sm">Nada pra comprar: guarde o dinheiro.</p>}
+          <div data-janela="nesta-rodada" className="painel-madeira mt-3 p-3">
+            <div className="texto-jogo mb-1 text-lg"><TituloJanela aberta={verNesta} mudar={mudarNesta}>Nesta rodada ({acoesDaRodada.length ? `${acoesDaRodada.length} compra${acoesDaRodada.length > 1 ? 's' : ''}` : 'nada'})</TituloJanela></div>
+            {verNesta && (acoesDaRodada.length ? acoesDaRodada.map((a, i) => <LinhaAcao key={`${rodada}-${i}`} a={a} n={i + 1} />) : <p className="texto-jogo-fino text-sm">Nada pra comprar: guarde o dinheiro.</p>)}
           </div>
         </div>
       </div>
@@ -651,6 +652,9 @@ function CartaoRodada({ l, aoVazar }: { l: RodadaSim; aoVazar?: () => void }) {
 }
 
 function LinhaAcao({ a, claro = false, n }: { a: Estrategia['acoes'][number]; claro?: boolean; n?: number }) {
+  // no celular o "por quê" fica escondido atrás do botão ℹ (é muito texto)
+  const pequena = useTelaPequena();
+  const [ver, setVer] = useState(false);
   const nome = nomeTorre(a.tipo === 'heroi' ? 'heroi' : 'macaco', a.id);
   const texto = a.tipo === 'remover' ? `Remover o obstáculo ${a.posicao}`
     : a.tipo === 'paragon' ? `Comprar o Paragon ${a.nomeUpgrade} (grau ${a.tier}): vira o ${nome} #${a.torre}`
@@ -666,7 +670,9 @@ function LinhaAcao({ a, claro = false, n }: { a: Estrategia['acoes'][number]; cl
       <div className="min-w-0 flex-1">
         <span className="font-extrabold">{texto}</span> <span className="font-black">· {fmtDinheiro(a.preco)}</span>
         {a.semFolga && <span className="ml-1 rounded bg-yellow-300 px-1 text-[10px] font-black text-black [text-shadow:none]">pouca reserva</span>}
-        <div className={`text-[11px] ${claro ? 'text-black/60' : ''}`}>{a.motivo} · sobra {fmtDinheiro(a.dinheiroDepois)}</div>
+        {pequena && !ver
+          ? <button type="button" onClick={() => setVer(true)} className={`block text-[11px] font-black underline ${claro ? 'text-sky-800' : 'text-yellow-200'}`}>ℹ Por quê · sobra {fmtDinheiro(a.dinheiroDepois)}</button>
+          : <div className={`text-[11px] ${claro ? 'text-black/60' : ''}`}>{a.motivo} · sobra {fmtDinheiro(a.dinheiroDepois)}{pequena && <button type="button" onClick={() => setVer(false)} className="ml-1 font-black underline">esconder</button>}</div>}
       </div>
     </div>
   );

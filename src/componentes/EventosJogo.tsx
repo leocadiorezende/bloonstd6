@@ -14,7 +14,7 @@ const NOME_TIPO: Record<string, string> = { Standard: '📅 Desafio Diário', Ad
 const NOME_DIF: Record<string, string> = { easy: 'Fácil', medium: 'Médio', hard: 'Difícil' };
 const nomeChefe = (id: string) => id.charAt(0).toUpperCase() + id.slice(1);
 
-export default function EventosJogo({ d, setD }: { d: Desafio; setD: SetD }) {
+export default function EventosJogo({ d, setD, aoMontar }: { d: Desafio; setD: SetD; aoMontar?: (d: Desafio) => void }) {
   const [ev, setEv] = useState<EventosNK | null>(null);
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
@@ -34,6 +34,7 @@ export default function EventosJogo({ d, setD }: { d: Desafio; setD: SetD }) {
     if (pontuacao && pontuacao !== 'nenhuma') { novo.pontuacao = pontuacao; mudou.push(`Pontuação: ${pontuacao.replace('_', ' ')}`); }
     setD(() => novo);
     setMontado({ titulo, mudou, antes });
+    aoMontar?.(novo); // já calcula as estratégias e leva até elas
   };
 
   return (
@@ -46,7 +47,7 @@ export default function EventosJogo({ d, setD }: { d: Desafio; setD: SetD }) {
         {erro && <p role="alert" className="mt-2 rounded-xl border-2 border-red-800 bg-red-100 px-3 py-1.5 text-sm font-extrabold text-red-800">🚫 {erro}</p>}
         {montado && (
           <div className="balao-dica anima-pop mt-2 p-3 text-sm">
-            <p className="font-black">✅ {montado.titulo}: preenchi assim (regras do jogo).</p>
+            <p className="font-black">✅ {montado.titulo}: preenchi assim (regras do jogo){aoMontar ? ' e já estou montando as estratégias, lá embaixo' : ''}.</p>
             <ul className="mt-1 list-disc pl-5 font-semibold">{montado.mudou.map((m) => <li key={m}>{m}</li>)}</ul>
             <div className="mt-2 flex gap-2">
               <button type="button" className="botao-jogo botao-cinza !py-1 text-xs" onClick={() => { setD(() => montado.antes); setMontado(null); }}>↩ Desfazer</button>
