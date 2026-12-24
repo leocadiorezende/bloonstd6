@@ -7584,6 +7584,7 @@
         "projetil": {
          "id": "Projectile",
          "perfuracao": 1,
+         "dura_s": 0.05,
          "dano": 0,
          "acerta_camo": false,
          "sub_projeteis": [
@@ -7593,6 +7594,7 @@
            "projetil": {
             "id": "AoeProjectile",
             "perfuracao": 20,
+            "dura_s": 0.05,
             "dano": 2,
             "tipo_dano": "Sharp",
             "nao_estoura": [
@@ -7630,6 +7632,7 @@
           "projetil": {
            "id": "TransformedProjectile",
            "perfuracao": 1,
+           "dura_s": 0.05,
            "dano": 0,
            "acerta_camo": true,
            "sub_projeteis": [
@@ -7639,6 +7642,7 @@
              "projetil": {
               "id": "TransformedAoeProjectile",
               "perfuracao": 20,
+              "dura_s": 0.05,
               "dano": 20,
               "tipo_dano": "Normal",
               "nao_estoura": [],
@@ -7824,6 +7828,7 @@
         "projetil": {
          "id": "Projectile",
          "perfuracao": 1,
+         "dura_s": 0.05,
          "dano": 0,
          "acerta_camo": false,
          "sub_projeteis": [
@@ -7833,6 +7838,7 @@
            "projetil": {
             "id": "AOE",
             "perfuracao": 5,
+            "dura_s": 0.05,
             "dano": 1,
             "tipo_dano": "Normal",
             "nao_estoura": [],
@@ -7934,6 +7940,9 @@
         "projetil": {
          "id": "BaseProjectile",
          "perfuracao": 9999999,
+         "dura_s": 9999999,
+         "dura_rodadas": 9999999,
+         "velocidade": 24,
          "bonus": [
           {
            "contra": [
@@ -8427,9 +8436,22 @@
        {
         "recarga_s": 0.05,
         "projeteis_por_tiro": 1,
+        "emissao": {
+         "tipo": "LineProjectileEmission",
+         "displayLength": 86.8324,
+         "displayLifetime": 0.07,
+         "effectAtEndRate": 0.07,
+         "lengthSpeed": 0,
+         "lengthPerFrame": 0,
+         "maxCollisionEffects": 0,
+         "emitFromTargetLength": 0,
+         "useTargetAsEndPoint": true,
+         "ignoreBlockers": true
+        },
         "projetil": {
          "id": "Projectile",
          "perfuracao": 8,
+         "dura_s": 0.05,
          "dano": 3,
          "tipo_dano": "Normal",
          "nao_estoura": [],
@@ -8447,9 +8469,22 @@
        {
         "recarga_s": 0.05,
         "projeteis_por_tiro": 1,
+        "emissao": {
+         "tipo": "LineProjectileEmission",
+         "displayLength": 86.8324,
+         "displayLifetime": 0.07,
+         "effectAtEndRate": 0.07,
+         "lengthSpeed": 0,
+         "lengthPerFrame": 0,
+         "maxCollisionEffects": 0,
+         "emitFromTargetLength": 0,
+         "useTargetAsEndPoint": true,
+         "ignoreBlockers": true
+        },
         "projetil": {
          "id": "Projectile",
          "perfuracao": 8,
+         "dura_s": 0.05,
          "dano": 3,
          "tipo_dano": "Normal",
          "nao_estoura": [],
@@ -8467,9 +8502,22 @@
        {
         "recarga_s": 0.05,
         "projeteis_por_tiro": 1,
+        "emissao": {
+         "tipo": "LineProjectileEmission",
+         "displayLength": 86.8324,
+         "displayLifetime": 0.07,
+         "effectAtEndRate": 0.07,
+         "lengthSpeed": 0,
+         "lengthPerFrame": 0,
+         "maxCollisionEffects": 0,
+         "emitFromTargetLength": 0,
+         "useTargetAsEndPoint": true,
+         "ignoreBlockers": true
+        },
         "projetil": {
          "id": "Projectile",
          "perfuracao": 8,
+         "dura_s": 0.05,
          "dano": 3,
          "tipo_dano": "Normal",
          "nao_estoura": [],
@@ -8487,9 +8535,22 @@
        {
         "recarga_s": 0.05,
         "projeteis_por_tiro": 1,
+        "emissao": {
+         "tipo": "LineProjectileEmission",
+         "displayLength": 86.8324,
+         "displayLifetime": 0.07,
+         "effectAtEndRate": 0.07,
+         "lengthSpeed": 0,
+         "lengthPerFrame": 0,
+         "maxCollisionEffects": 0,
+         "emitFromTargetLength": 0,
+         "useTargetAsEndPoint": true,
+         "ignoreBlockers": true
+        },
         "projetil": {
          "id": "Projectile",
          "perfuracao": 8,
+         "dura_s": 0.05,
          "dano": 3,
          "tipo_dano": "Normal",
          "nao_estoura": [],
@@ -8507,9 +8568,22 @@
        {
         "recarga_s": 0.05,
         "projeteis_por_tiro": 1,
+        "emissao": {
+         "tipo": "LineProjectileEmission",
+         "displayLength": 86.8324,
+         "displayLifetime": 0.07,
+         "effectAtEndRate": 0.07,
+         "lengthSpeed": 0,
+         "lengthPerFrame": 0,
+         "maxCollisionEffects": 0,
+         "emitFromTargetLength": 0,
+         "useTargetAsEndPoint": true,
+         "ignoreBlockers": true
+        },
         "projetil": {
          "id": "Projectile",
          "perfuracao": 8,
+         "dura_s": 0.05,
          "dano": 3,
          "tipo_dano": "Normal",
          "nao_estoura": [],
@@ -8582,6 +8656,7 @@
         "projetil": {
          "id": "Collidable",
          "perfuracao": 9999999,
+         "dura_s": 0.1,
          "dano": 9999999,
          "tipo_dano": "Normal",
          "nao_estoura": [],
@@ -8614,6 +8689,8 @@
           "projetil": {
            "id": "Projectile",
            "perfuracao": 1,
+           "dura_s": 0.7,
+           "dura_rodadas": 9999999,
            "dano": 0,
            "acerta_camo": true,
            "sub_projeteis": [
@@ -8623,6 +8700,7 @@
              "projetil": {
               "id": "Explosion",
               "perfuracao": 5000,
+              "dura_s": 0.05,
               "dano": 0,
               "acerta_camo": true,
               "efeitos": [
@@ -8724,6 +8802,7 @@
         "projetil": {
          "id": "Pulse",
          "perfuracao": 120,
+         "dura_s": 0.05,
          "bonus": [
           {
            "contra": [
@@ -8830,6 +8909,7 @@
           "projetil": {
            "id": "Explosion",
            "perfuracao": 9999999,
+           "dura_s": 0.1,
            "dano": 2000,
            "tipo_dano": "Normal",
            "nao_estoura": [],
@@ -8918,6 +8998,7 @@
         "projetil": {
          "id": "Projectile",
          "perfuracao": 500,
+         "dura_s": 1.5,
          "dano": 20,
          "tipo_dano": "Normal",
          "nao_estoura": [],
