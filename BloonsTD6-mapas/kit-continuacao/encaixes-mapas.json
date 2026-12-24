@@ -1,0 +1,1111 @@
+{
+ "-ouch": {
+  "texname": "ouchTextureTerrain",
+  "texsize": 4096,
+  "fit_src": "padrao",
+  "fit_final": [
+   10.896669487953186,
+   2079.8476441383364,
+   -10.460948187828066,
+   2614.106294631958
+  ]
+ },
+ "adorastemple": {
+  "texname": "AdorasTempleTerrainTexture",
+  "texsize": 2048,
+  "obj": "AdorasTempleTerrain",
+  "fit_src": "malha",
+  "fit_final": [
+   5.504141166682656,
+   1041.6652694225381,
+   -2.601324418794965,
+   640.9434831878098
+  ],
+  "fit_manual": [
+   10.905,
+   2040.8,
+   -10.582,
+   2554.5
+  ],
+  "sem_textura": true
+ },
+ "alpinerun": {
+  "texname": "AlpineRunTerrainTexture",
+  "texsize": 4096,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.28325024287722,
+   2043.932424655507,
+   -8.927669967530402,
+   2653.5864191322516
+  ]
+ },
+ "ancientportal": {
+  "texname": "AncientPortalTerrainTexture",
+  "texsize": 4096,
+  "obj": "HalfSizeTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.852815695223473,
+   1990.989745694947,
+   -10.639200276454613,
+   1244.594460203838
+  ]
+ },
+ "anotherbrick": {
+  "texname": "AnotherBrickTerrainTexture",
+  "texsize": 4096,
+  "obj": "AnotherBrickTerrain",
+  "fit_src": "malha",
+  "fit_final": [
+   10.816274948662695,
+   1998.7978010962443,
+   -10.332812769530968,
+   2595.854092449328
+  ]
+ },
+ "ascent": {
+  "texname": "AscentTerrain",
+  "texsize": 2048,
+  "fit_src": "padrao",
+  "fit_final": [
+   11.02008105707538,
+   1037.227311155709,
+   -10.565571145542176,
+   1547.0649098916745
+  ],
+  "fit_manual": [
+   10.905,
+   2040.8,
+   -10.582,
+   2554.5
+  ],
+  "sem_textura": true
+ },
+ "balance": {
+  "texname": "BalanceTerrainTexture",
+  "texsize": 2048,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   5.3119114077017535,
+   1022.3064450590846,
+   -4.461399953029764,
+   1317.6488130143866
+  ]
+ },
+ "bazaar": {
+  "texname": "BazaarTerrainTexture",
+  "texsize": 4096,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.969749169349665,
+   2101.511557865143,
+   -10.575862462043755,
+   2521.8106622695923
+  ]
+ },
+ "bloodypuddles": {
+  "texname": "BloodyPuddlesTerrainTexture",
+  "texsize": 4096,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.366697782156619,
+   2034.9381239411332,
+   -8.768161366278836,
+   2731.1271769842397
+  ]
+ },
+ "bloonariusprime": {
+  "texname": "BloonariusPrimeTerrainTexture",
+  "texsize": 2048,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   5.400359900620664,
+   1016.9607519184616,
+   -5.177750898929639,
+   1221.2040400575524
+  ],
+  "fit_manual": [
+   5.3227,
+   1021.14,
+   -4.8771,
+   1258.49
+  ]
+ },
+ "candyfalls": {
+  "texname": "CandyFallsTerrainDiffuse",
+  "texsize": 2048,
+  "fit_src": "padrao",
+  "fit_final": [
+   5.329190363444868,
+   1087.033687546746,
+   -2.473123154082903,
+   681.9272365336365
+  ],
+  "fit_manual": [
+   5.6669,
+   1024.49,
+   -3.7106,
+   522.01
+  ]
+ },
+ "cargo": {
+  "texname": "CargoTerrainTexture",
+  "texsize": 2048,
+  "obj": "CargoTerrain",
+  "fit_src": "malha",
+  "fit_final": [
+   5.4653152857023795,
+   1047.4122830100619,
+   -5.19755272778474,
+   1301.8396190688347
+  ]
+ },
+ "carved": {
+  "texname": "CarvedTerrainTexture",
+  "texsize": 2048,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   5.3938720852877395,
+   1017.2441731720182,
+   -4.614617683863518,
+   1341.2023691366153
+  ]
+ },
+ "castlerevenge": {
+  "texname": "CastleRevengeScrollingTerrain",
+  "texsize": 2048,
+  "fit_src": "padrao",
+  "fit_final": [
+   10.984597204744183,
+   1017.2050526764792,
+   -10.488164630772754,
+   1524.8346322246362
+  ]
+ },
+ "chutes": {
+  "texname": "ChutesTerrainTexture",
+  "texsize": 4096,
+  "obj": "ChutesTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.863626564354718,
+   1978.172363766931,
+   -10.640139305457957,
+   2633.3636040913625
+  ]
+ },
+ "cornfield": {
+  "texname": "CornfieldTerrainTexture",
+  "texsize": 4096,
+  "obj": "CornfieldTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.860109106236745,
+   2038.8905513156394,
+   -10.441482128592492,
+   2626.2421421438885
+  ]
+ },
+ "coveredgarden": {
+  "texname": "CoveredGardenTerrainTexture",
+  "texsize": 2048,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   5.427104331246634,
+   1020.5657934314687,
+   -5.111266085842251,
+   1337.496557034988
+  ]
+ },
+ "cracked": {
+  "texname": "CrackedTerrainTexture",
+  "texsize": 4096,
+  "obj": "CrackedTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.8892041702861,
+   2030.546049404857,
+   -10.659148319922704,
+   2596.3876405307674
+  ]
+ },
+ "cubism": {
+  "texname": "CubismTerrainTexture",
+  "texsize": 4096,
+  "obj": "CubismTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.936532875075931,
+   2034.3192123800513,
+   -10.545951407000427,
+   2632.8108020201325
+  ],
+  "fit_manual": [
+   11.184,
+   2040.46,
+   -10.187,
+   2731.5
+  ]
+ },
+ "darkcastle": {
+  "texname": "DarkCastleTerrainTexture",
+  "texsize": 2048,
+  "obj": "DarkCastleTerrain",
+  "fit_src": "malha",
+  "fit_final": [
+   5.44118580791835,
+   1023.3322573647072,
+   -4.481577102405298,
+   1316.8939539258226
+  ]
+ },
+ "darkdungeons": {
+  "texname": "DarkDungeonsTerrainTexture",
+  "texsize": 4096,
+  "obj": "StandardTerrain",
+  "fit_src": "malha",
+  "fit_final": [
+   10.84011405675571,
+   2038.5757842479293,
+   -8.986734048086557,
+   2660.0553079997812
+  ]
+ },
+ "darkpath": {
+  "texname": "DarkPathTerrainTexture",
+  "texsize": 4096,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.897545116075463,
+   2044.3677257371523,
+   -10.44509001859818,
+   2612.45639906374
+  ]
+ },
+ "downstream": {
+  "texname": "DownstreamTerrainTexture",
+  "texsize": 4096,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.88234369403741,
+   2053.161075032604,
+   -10.540685106791326,
+   2620.1186841299896
+  ]
+ },
+ "enchantedglade": {
+  "texname": "EnchantedGladeTerrainTexture",
+  "texsize": 2048,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   5.531719061136245,
+   1063.5971037387849,
+   -5.275070771932603,
+   1294.8974112272263
+  ]
+ },
+ "encrypted": {
+  "texname": "EncryptedTerrainTexture",
+  "texsize": 4096,
+  "obj": "Terrain",
+  "fit_src": "malha",
+  "fit_final": [
+   11.01336473136473,
+   2041.5808089314467,
+   -10.59603359244344,
+   2616.0710141683912
+  ]
+ },
+ "endoftheroad": {
+  "texname": "EndOfTheRoadTerrainTexture",
+  "texsize": 4096,
+  "obj": "EndoftheRoadTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.845231872498788,
+   2028.9872732216218,
+   -10.193505219103246,
+   2644.9049210944654
+  ]
+ },
+ "erosion": {
+  "texname": "ErosionTerrainIceTexture",
+  "texsize": 2048,
+  "fit_src": "padrao",
+  "fit_final": [
+   5.2508978729744005,
+   1066.275907836337,
+   -5.158921376383841,
+   1333.5649367551214
+  ]
+ },
+ "firingrange": {
+  "texname": "FiringRangeTerrainTexture",
+  "texsize": 4096,
+  "obj": "FiringRangeTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.891241310006317,
+   2055.141001131279,
+   -10.63953942638765,
+   2581.9451743469936
+  ]
+ },
+ "floodedvalley": {
+  "texname": "FloodedValleyTerrain1",
+  "texsize": 2048,
+  "fit_src": "padrao",
+  "fit_final": [
+   10.926570239053106,
+   1060.2211277801543,
+   -10.412862905061806,
+   1576.6651575216092
+  ]
+ },
+ "fourcircles": {
+  "texname": "FourCirclesTextureTerrain",
+  "texsize": 4096,
+  "fit_src": "padrao",
+  "fit_final": [
+   10.888124973310948,
+   2044.5494512952314,
+   -10.017368434119174,
+   2642.8058824349887
+  ]
+ },
+ "frozenover": {
+  "texname": "FrozenOverTerrainTexture",
+  "texsize": 4096,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.760368800709928,
+   2014.829752471568,
+   -10.46783223258305,
+   2538.20557778904
+  ]
+ },
+ "geared": {
+  "texname": null,
+  "texsize": 4096,
+  "fit_src": "padrao",
+  "fit_final": [
+   10.905,
+   2040.8,
+   -10.582,
+   2554.5
+  ],
+  "sem_textura": true
+ },
+ "glacialtrail": {
+  "texname": "GlacialTrailTerrainTexture",
+  "texsize": 2048,
+  "obj": "GlacialTrailGround",
+  "fit_src": "malha",
+  "fit_final": [
+   5.428853378889669,
+   979.1091787523015,
+   -5.221331993596471,
+   1310.7670521871405
+  ]
+ },
+ "haunted": {
+  "texname": "HauntedTerrainTexture",
+  "texsize": 2048,
+  "obj": "HauntedTerrain",
+  "fit_src": "malha",
+  "fit_final": [
+   5.501920590698719,
+   999.9631642639637,
+   -5.292382093131542,
+   1237.3159269094467
+  ]
+ },
+ "hedge": {
+  "texname": "HedgeTerrainTexture",
+  "texsize": 4096,
+  "obj": "HedgeTerrain",
+  "fit_src": "malha",
+  "fit_final": [
+   10.83889852538239,
+   2050.194204752468,
+   -9.863719616754938,
+   2656.140934785267
+  ]
+ },
+ "highfinance": {
+  "texname": "HighFinanceTerrainTexture",
+  "texsize": 4096,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.815217031849468,
+   2070.128698872728,
+   -10.446522651214567,
+   2613.2092418861175
+  ]
+ },
+ "infernal": {
+  "texname": null,
+  "texsize": 4096,
+  "fit_src": "padrao",
+  "fit_final": [
+   10.905,
+   2040.8,
+   -10.582,
+   2554.5
+  ],
+  "sem_textura": true
+ },
+ "intheloop": {
+  "texname": "InTheLoopMapTerrainTexture",
+  "texsize": 4096,
+  "obj": "InTheLoopTerrain",
+  "fit_src": "malha"
+ },
+ "kartsndarts": {
+  "texname": "KartsNDartsTerrainTexture",
+  "texsize": 4096,
+  "obj": "KartsNDartsOverpass",
+  "fit_src": "malha",
+  "fit_final": [
+   10.600438226347523,
+   2039.6384920208302,
+   -9.751479347091733,
+   2664.573966021063
+  ]
+ },
+ "lastresort": {
+  "texname": "LastResortTerrainTexture",
+  "texsize": 2048,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   5.461030925952066,
+   997.4111337718111,
+   -5.29161854088518,
+   1259.3317683459927
+  ]
+ },
+ "logs": {
+  "texname": "LogsTerrainTexture",
+  "texsize": 4096,
+  "obj": "LogsTerrain",
+  "fit_src": "malha",
+  "fit_final": [
+   10.87097671130746,
+   2036.3096860443761,
+   -9.764481239416586,
+   2764.769766014316
+  ]
+ },
+ "lostcrevasse": {
+  "texname": "LostCrevasseTerrainTexture",
+  "texsize": 4096,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   11.054188931382022,
+   2059.0121192941388,
+   -10.538846564776524,
+   2553.0442180863365
+  ]
+ },
+ "lotusisland": {
+  "texname": "LotusIslandsTerrainTexture",
+  "texsize": 4096,
+  "obj": "LotusIslandTerrain",
+  "fit_src": "malha",
+  "fit_final": [
+   10.635515087712768,
+   2037.3651857883679,
+   -8.940522539432433,
+   2695.1212355861244
+  ]
+ },
+ "luminouscove": {
+  "texname": "LuminousCoveHalfTerrainTexture",
+  "texsize": 2048,
+  "obj": "HalfSizeTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   5.383235160782528,
+   1056.8791640484574,
+   -5.086537424558578,
+   704.0563486744279
+  ],
+  "fit_manual": [
+   4.9252,
+   1019.18,
+   -4.6119,
+   537.73
+  ]
+ },
+ "mesa": {
+  "texname": "MesaTerrainTexture",
+  "texsize": 2048,
+  "obj": "Upper",
+  "fit_src": "malha",
+  "fit_final": [
+   5.368629609342223,
+   1026.1087623612007,
+   -4.5162365122896135,
+   1358.825802702031
+  ]
+ },
+ "middleoftheroad": {
+  "texname": "MiddleOfTheRoadTerrainTexture",
+  "texsize": 2048,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   5.4102248330168425,
+   1020.4559948396468,
+   -5.119782892881014,
+   1329.3640999251925
+  ]
+ },
+ "midnightmansion": {
+  "texname": "MidnightMansionTerrainTexture",
+  "texsize": 2048,
+  "obj": "MidnightMansionTerrain",
+  "fit_src": "malha",
+  "fit_final": [
+   10.908416628170817,
+   1025.2027466128347,
+   -10.479615457382927,
+   1523.9026141221693
+  ]
+ },
+ "moonlanding": {
+  "texname": "MoonTerrainTexture",
+  "texsize": 1024,
+  "obj": "MoonLandingTerrain",
+  "fit_src": "malha",
+  "fit_final": [
+   5.717066371521362,
+   536.9803825804979,
+   -5.2358641494982265,
+   757.539230524372
+  ],
+  "fit_manual": [
+   7.634,
+   1537.3,
+   -8.6608,
+   1698.78
+  ]
+ },
+ "muddypuddles": {
+  "texname": "MuddyPuddlesTerrainTexture",
+  "texsize": 4096,
+  "obj": "MuddyPuddlesTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.86484153506975,
+   2040.144167614325,
+   -9.62120395441491,
+   2654.4810266789527
+  ]
+ },
+ "mushroomgrotto": {
+  "texname": "MushroomGrottoTerrainTexture",
+  "texsize": 2048,
+  "obj": "Terrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   5.421514650457868,
+   957.4967794517296,
+   -5.153905497487401,
+   1334.896638378448
+  ]
+ },
+ "offthecoast": {
+  "texname": "OffTheCoastTerrainTexture",
+  "texsize": 4096,
+  "obj": "OffTheCoastTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.649516696351796,
+   2048.1563582301887,
+   -10.616785972653457,
+   2630.554165957772
+  ]
+ },
+ "onetwotree": {
+  "texname": "OneTwoTreeTerrainTexture",
+  "texsize": 4096,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.833239964308426,
+   2029.4433086068198,
+   -10.241367017857195,
+   2604.48490581595
+  ]
+ },
+ "parkpath": {
+  "texname": "ParkPathTerrainTexture",
+  "texsize": 4096,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.619326600645277,
+   2039.514604969078,
+   -10.582664425149058,
+   2629.571471763718
+  ]
+ },
+ "partyparade": {
+  "texname": "PartyParadeTerrainTexture",
+  "texsize": 4096,
+  "obj": "Terrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.902015913878568,
+   2041.6234804961828,
+   -10.605402314516722,
+   2551.702916268725
+  ]
+ },
+ "patspond": {
+  "texname": "PatsPondTerrainTexture",
+  "texsize": 2048,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   5.490979984279273,
+   1039.9013567297948,
+   -5.185294821917433,
+   1292.5545323641493
+  ]
+ },
+ "peninsula": {
+  "texname": null,
+  "texsize": 4096,
+  "fit_src": "padrao",
+  "fit_final": [
+   10.905,
+   2040.8,
+   -10.582,
+   2554.5
+  ],
+  "sem_textura": true
+ },
+ "polyphemus": {
+  "texname": "PolyphemusTerrainTexture",
+  "texsize": 4096,
+  "obj": "PolyphemusTerrain",
+  "fit_src": "malha",
+  "fit_final": [
+   10.852337140080454,
+   2040.9133120357797,
+   -8.988203238970828,
+   2561.1973556810212
+  ]
+ },
+ "quad": {
+  "texname": "QuadTerrainTexture",
+  "texsize": 2048,
+  "obj": "QuadTerrain",
+  "fit_src": "malha",
+  "fit_final": [
+   11.007085706271752,
+   994.5850505462698,
+   -10.43649783143176,
+   1536.8369457391318
+  ]
+ },
+ "quarry": {
+  "texname": "QuarryTerrainTexture",
+  "texsize": 2048,
+  "obj": "QuarryCrackDinoHead",
+  "fit_src": "malha",
+  "fit_final": [
+   11.048614197845708,
+   1083.4573761133113,
+   -10.410923898691518,
+   1522.2702825004096
+  ],
+  "fit_manual": [
+   10.905,
+   2040.8,
+   -10.582,
+   2554.5
+  ],
+  "sem_textura": true
+ },
+ "quietstreet": {
+  "texname": "QuietStreetTerrain",
+  "texsize": 2048,
+  "fit_src": "padrao",
+  "fit_final": [
+   5.484144102451605,
+   960.8756397627003,
+   -5.163153711784382,
+   1254.5084943405461
+  ]
+ },
+ "rake": {
+  "texname": "RakeTerrainTexture",
+  "texsize": 4096,
+  "obj": "CrackedTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.869032575679753,
+   2059.9456560375593,
+   -10.73660360566441,
+   2632.098506339037
+  ]
+ },
+ "ravine": {
+  "texname": "RavineTerrainTexture",
+  "texsize": 2048,
+  "obj": "Land",
+  "fit_src": "malha",
+  "fit_final": [
+   5.478917406023216,
+   983.7732789898098,
+   -5.294262320586031,
+   1300.1311072318704
+  ]
+ },
+ "resort": {
+  "texname": "ResortTerrainTexture",
+  "texsize": 2048,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   5.409663799742248,
+   1020.5040582067436,
+   -5.204620467165009,
+   1298.8122714449478
+  ]
+ },
+ "sanctuary": {
+  "texname": null,
+  "texsize": 4096,
+  "fit_src": "padrao",
+  "fit_final": [
+   10.905,
+   2040.8,
+   -10.582,
+   2554.5
+  ],
+  "sem_textura": true
+ },
+ "scrapyard": {
+  "texname": "ScrapyardTerrainTexture",
+  "texsize": 2048,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   5.449681978122354,
+   1019.165458539019,
+   -5.239682685273344,
+   1218.573513651023
+  ]
+ },
+ "scrapyardderby": {
+  "texname": "ScrapyardDerbyTerrainTexture",
+  "texsize": 2048,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   5.560274943860483,
+   1064.4691310956484,
+   -5.429867506843423,
+   1345.7991070665512
+  ]
+ },
+ "shipcapture": {
+  "texname": "ShipCaptureTerrain",
+  "texsize": 2048,
+  "fit_src": "padrao",
+  "fit_final": [
+   5.388652319927203,
+   1005.7127904799695,
+   -5.27383717249761,
+   1237.7646369904917
+  ]
+ },
+ "skates": {
+  "texname": "SkatesTerrainTexture",
+  "texsize": 2048,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   5.499177779811644,
+   978.1894702573288,
+   -5.231403943917448,
+   1334.131756682213
+  ]
+ },
+ "skulltweak": {
+  "texname": "SkullPeakTerrainTexture",
+  "texsize": 4096,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao"
+ },
+ "spapits": {
+  "texname": "SpaPitsTerrainTexture",
+  "texsize": 4096,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.733854404317924,
+   2031.500365257943,
+   -8.953978562753264,
+   2551.656653428628
+  ]
+ },
+ "spiceislands": {
+  "texname": "SpiceIslandsTerrainTexture",
+  "texsize": 4096,
+  "obj": "SpiceIslandsTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.929722846472648,
+   2038.9969652532095,
+   -10.073140406590896,
+   2649.0752511394107
+  ]
+ },
+ "spillway": {
+  "texname": "SpillwayTerrainDiffuse",
+  "texsize": 2048,
+  "fit_src": "padrao",
+  "fit_final": [
+   11.036711668757315,
+   1017.37485272058,
+   -10.542757795928763,
+   1540.0910986235644
+  ]
+ },
+ "springspring": {
+  "texname": null,
+  "texsize": 4096,
+  "fit_src": "padrao",
+  "fit_final": [
+   10.905,
+   2040.8,
+   -10.582,
+   2554.5
+  ],
+  "sem_textura": true
+ },
+ "streambed": {
+  "texname": "StreambedTerrainTexture",
+  "texsize": 2048,
+  "obj": "StreambedTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   5.4143073832311615,
+   1020.1057588229039,
+   -4.905759595311661,
+   1315.9544026023336
+  ]
+ },
+ "sulfursprings": {
+  "texname": null,
+  "texsize": 4096,
+  "fit_src": "padrao",
+  "fit_final": [
+   10.905,
+   2040.8,
+   -10.582,
+   2554.5
+  ],
+  "sem_textura": true
+ },
+ "sunkencolumns": {
+  "texname": "SunkenColumnsTerrainTexture",
+  "texsize": 2048,
+  "obj": "SunkenColumnsTerrain",
+  "fit_src": "malha",
+  "fit_final": [
+   5.234658916597245,
+   1014.1861989920433,
+   -5.37223308560659,
+   1354.3960824559156
+  ]
+ },
+ "sunsetgulch": {
+  "texname": "SunsetGulchTerrainTexture",
+  "texsize": 4096,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   11.008562017720093,
+   2024.3732623489357,
+   -10.698724555613234,
+   2492.436679385405
+  ]
+ },
+ "thecabin": {
+  "texname": "TheCabinTerrainTexture",
+  "texsize": 2048,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   5.469309390058044,
+   1020.2691907791207,
+   -5.3237794152187545,
+   1351.168882943694
+  ]
+ },
+ "threeminesaround": {
+  "texname": "ThreeMinesAroundTerrainTexture",
+  "texsize": 2048,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   5.5241442355294055,
+   1018.4286967533476,
+   -5.2541185739842025,
+   1281.4555951719994
+  ]
+ },
+ "tinkerton": {
+  "texname": "TinkertonHalfTerrainTexture",
+  "texsize": 4096,
+  "obj": "HalfSizeTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.949947072488143,
+   2045.3162145418,
+   -5.254630922164886,
+   1333.6175492664333
+  ],
+  "fit_manual": [
+   10.952,
+   2064.6,
+   -7.32,
+   1024
+  ]
+ },
+ "towncentre": {
+  "texname": "TownCentreTerrainTexture",
+  "texsize": 4096,
+  "obj": "Terrain",
+  "fit_src": "malha",
+  "fit_final": [
+   10.233998624320968,
+   2065.904814705358,
+   -9.933150905431763,
+   2598.6160662935044
+  ],
+  "fit_manual": [
+   10.10986848196955,
+   2172.810337796834,
+   -9.973751191773346,
+   2477.6250641782417
+  ]
+ },
+ "treestump": {
+  "texname": "TreeStumpTerrainTexture",
+  "texsize": 4096,
+  "obj": "TreeStumpTerrain",
+  "fit_src": "malha",
+  "fit_final": [
+   10.93996695227559,
+   2244.168226401529,
+   -10.351956202526136,
+   2572.252337936079
+  ]
+ },
+ "trickytracks": {
+  "texname": "TrickyTracksTerrainTexture",
+  "texsize": 2048,
+  "obj": "TrickyTracksTerrain",
+  "fit_src": "malha",
+  "fit_final": [
+   5.469770426886514,
+   1007.8101513808491,
+   -4.843972557008263,
+   1332.0699303031377
+  ]
+ },
+ "tutorial": {
+  "texname": "MonkeyMeadowTerrainTexture",
+  "texsize": 4096,
+  "obj": "MonkeYMeadowTerrain",
+  "fit_src": "padrao"
+ },
+ "underground": {
+  "texname": "UndergroundTerrainTexture",
+  "texsize": 4096,
+  "obj": "UndergroundTerrain",
+  "fit_src": "malha",
+  "fit_final": [
+   10.90965477880499,
+   2041.5584540862787,
+   -9.769339450709136,
+   2766.129698517976
+  ]
+ },
+ "waterpark": {
+  "texname": "WaterparkTerrainTexture",
+  "texsize": 2048,
+  "obj": "WaterParkTerrain",
+  "fit_src": "malha",
+  "fit_final": [
+   5.438883552614499,
+   1022.7175551503296,
+   -5.023129220748167,
+   1333.3641363919105
+  ]
+ },
+ "winterpark": {
+  "texname": "WinterParkTerrainTexture",
+  "texsize": 2048,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   5.291131132466254,
+   1070.6412473777077,
+   -5.23168929673522,
+   1342.5368840302108
+  ],
+  "fit_manual": [
+   5.261576127526502,
+   1019.1731772599393,
+   -4.49887327041025,
+   1337.6346327814063
+  ]
+ },
+ "workshop": {
+  "texname": "WorkshopTerrainTexture",
+  "texsize": 4096,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   10.633363630308121,
+   2037.6440404754157,
+   -10.335166162651502,
+   2678.298999568797
+  ]
+ },
+ "xfactor": {
+  "texname": "XFactorTerrainTexture",
+  "texsize": 2048,
+  "obj": "StandardTerrain",
+  "fit_src": "padrao",
+  "fit_final": [
+   5.442828343718774,
+   1023.6587597999546,
+   -5.1608939790922195,
+   1283.8728255448773
+  ]
+ }
+}

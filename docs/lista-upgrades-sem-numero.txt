@@ -1,0 +1,264 @@
+Upgrades em que o site NÃO tem o número do ataque principal (o motor chuta 50%): 168
+Dart Monkey 0-4-0 Super Monkey Fan Club
+Dart Monkey 0-5-0 Plasma Monkey Fan Club
+Dart Monkey 0-0-1 Long Range Darts
+Dart Monkey 0-0-2 Enhanced Eyesight
+Boomerang Monkey 0-4-0 Turbo Charge
+Boomerang Monkey 0-0-1 Long Range Rangs
+Boomerang Monkey 0-0-4 MOAB Press
+Bomb Shooter 4-0-0 Bloon Impact
+Bomb Shooter 0-3-0 MOAB Mauler
+Bomb Shooter 0-4-0 MOAB Assassin
+Bomb Shooter 0-5-0 MOAB Eliminator
+Bomb Shooter 0-0-1 Extra Range
+Tack Shooter 0-1-0 Long Range Tacks
+Ice Monkey 1-0-0 Permafrost
+Ice Monkey 2-0-0 Cold Snap
+Ice Monkey 3-0-0 Ice Shards
+Ice Monkey 4-0-0 Embrittlement
+Ice Monkey 0-3-0 Arctic Wind
+Ice Monkey 0-4-0 Snowstorm
+Ice Monkey 0-0-1 Larger Radius
+Ice Monkey 0-0-2 Re-Freeze
+Ice Monkey 0-0-5 Icicle Impale
+Glue Gunner 2-0-0 Corrosive Glue
+Glue Gunner 0-4-0 Glue Strike
+Glue Gunner 0-5-0 Glue Storm
+Glue Gunner 0-0-1 Stickier Glue
+Glue Gunner 0-0-2 Stronger Glue
+Glue Gunner 0-0-4 Relentless Glue
+Desperado 1-0-0 Quickdraw
+Desperado 2-0-0 Standoff
+Desperado 0-1-0 Eagle Eye
+Desperado 0-2-0 Bullseye
+Desperado 0-4-0 Bounty Hunter
+Desperado 0-0-1 Wanderer
+Desperado 0-0-2 Nomad
+Sniper Monkey 0-1-0 Night Vision Goggles
+Sniper Monkey 0-3-0 Bouncing Bullet
+Monkey Sub 1-0-0 Longer Range
+Monkey Sub 2-0-0 Advanced Intel
+Monkey Sub 3-0-0 Submerge and Support
+Monkey Sub 0-2-0 Heat-tipped Darts
+Monkey Sub 0-4-0 First Strike Capability
+Monkey Buccaneer 4-0-0 Aircraft Carrier
+Monkey Buccaneer 0-1-0 Grape Shot
+Monkey Buccaneer 0-2-0 Hot Shot
+Monkey Buccaneer 0-0-2 Crow's Nest
+Monkey Buccaneer 0-0-3 Merchantman
+Monkey Ace 3-0-0 Fighter Plane
+Monkey Ace 0-1-0 Exploding Pineapple
+Monkey Ace 0-2-0 Spy Plane
+Monkey Ace 0-0-2 Centered Path
+Monkey Ace 0-0-3 Neva-Miss Targeting
+Heli Pilot 1-0-0 Quad Darts
+Heli Pilot 2-0-0 Pursuit
+Heli Pilot 0-1-0 Bigger Jets
+Heli Pilot 0-2-0 IFR
+Heli Pilot 0-3-0 Downdraft
+Heli Pilot 0-5-0 Special Poperations
+Heli Pilot 0-0-1 Faster Darts
+Heli Pilot 0-0-3 MOAB Shove
+Mortar Monkey 3-0-0 Shell Shock
+Mortar Monkey 0-0-1 Increased Accuracy
+Mortar Monkey 0-0-2 Burny Stuff
+Mortar Monkey 0-0-3 Signal Flare
+Mortar Monkey 0-0-4 Shattering Shells
+Mortar Monkey 0-0-5 Blooncineration
+Dartling Gunner 1-0-0 Focused Firing
+Dartling Gunner 2-0-0 Laser Shock
+Dartling Gunner 0-1-0 Advanced Targeting
+Dartling Gunner 0-0-1 Faster Swivel
+Dartling Gunner 0-0-4 Bloon Area Denial System
+Wizard Monkey 1-0-0 Guided Magic
+Wizard Monkey 0-1-0 Fireball
+Wizard Monkey 0-2-0 Wall of Fire
+Wizard Monkey 0-0-2 Monkey Sense
+Wizard Monkey 0-0-3 Shimmer
+Wizard Monkey 0-0-4 Necromancer: Unpopped Army
+Super Monkey 0-0-1 Knockback
+Super Monkey 0-0-2 Ultravision
+Ninja Monkey 0-1-0 Distraction
+Ninja Monkey 0-2-0 Counter-Espionage
+Ninja Monkey 0-3-0 Shinobi Tactics
+Ninja Monkey 0-4-0 Bloon Sabotage
+Ninja Monkey 0-5-0 Grand Saboteur
+Ninja Monkey 0-0-1 Seeking Shuriken
+Ninja Monkey 0-0-2 Caltrops
+Ninja Monkey 0-0-4 Sticky Bomb
+Alchemist 2-0-0 Acidic Mixture Dip
+Alchemist 3-0-0 Berserker Brew
+Alchemist 4-0-0 Stronger Stimulant
+Alchemist 5-0-0 Permanent Brew
+Alchemist 0-1-0 Stronger Acid
+Alchemist 0-2-0 Perishing Potions
+Alchemist 0-3-0 Unstable Concoction
+Alchemist 0-4-0 Transforming Tonic
+Alchemist 0-5-0 Total Transformation
+Alchemist 0-0-2 Acid Pool
+Alchemist 0-0-3 Lead To Gold
+Alchemist 0-0-4 Rubber to Gold
+Alchemist 0-0-5 Bloon Master Alchemist
+Druid 2-0-0 Heart of Thunder
+Druid 3-0-0 Druid of the Storm
+Druid 4-0-0 Ball Lightning
+Druid 5-0-0 Monarch of Storms
+Druid 0-2-0 Heart of Oak
+Druid 0-3-0 Druid of the Jungle
+Druid 0-4-0 Jungle's Bounty
+Druid 0-0-1 Druidic Reach
+Druid 0-0-2 Heart of Vengeance
+Druid 0-0-3 Druid of Wrath
+Druid 0-0-4 Poplust
+Mermonkey 0-2-0 Tidal Chill
+Mermonkey 0-0-1 Echosense Precision
+Mermonkey 0-0-2 Echosense Network
+Mermonkey 0-0-4 Symphonic Resonance
+Skywarden 1-0-0 Aerial Attunement
+Skywarden 2-0-0 Zephyr Sense
+Skywarden 0-1-0 Storm's Pulse
+Skywarden 0-2-0 Thundering Arc
+Skywarden 0-4-0 Thunder's Decree
+Skywarden 0-0-2 Icebore
+Banana Farm 1-0-0 Increased Production
+Banana Farm 2-0-0 Greater Production
+Banana Farm 3-0-0 Banana Plantation
+Banana Farm 4-0-0 Banana Research Facility
+Banana Farm 5-0-0 Banana Central
+Banana Farm 0-1-0 Long Life Bananas
+Banana Farm 0-2-0 Valuable Bananas
+Banana Farm 0-3-0 Monkey Bank
+Banana Farm 0-4-0 IMF Loan
+Banana Farm 0-5-0 Monkey-Nomics
+Banana Farm 0-0-1 EZ Collect
+Banana Farm 0-0-2 Banana Salvage
+Banana Farm 0-0-3 Marketplace
+Banana Farm 0-0-4 Central Market
+Banana Farm 0-0-5 Monkey Wall Street
+Spike Factory 2-0-0 White Hot Spikes
+Spike Factory 0-3-0 MOAB SHREDR
+Spike Factory 0-4-0 Spike Storm
+Spike Factory 0-0-1 Long Reach
+Spike Factory 0-0-2 Smart Spikes
+Spike Factory 0-0-3 Long Life Spikes
+Monkey Village 1-0-0 Bigger Radius
+Monkey Village 2-0-0 Jungle Drums
+Monkey Village 3-0-0 Primary Training
+Monkey Village 4-0-0 Primary Mentoring
+Monkey Village 0-2-0 Radar Scanner
+Monkey Village 0-3-0 Monkey Intelligence Bureau
+Monkey Village 0-4-0 Call To Arms
+Monkey Village 0-5-0 Homeland Defense
+Monkey Village 0-0-1 Monkey Business
+Monkey Village 0-0-2 Monkey Commerce
+Monkey Village 0-0-3 Monkey Town
+Monkey Village 0-0-4 Monkey City
+Monkey Village 0-0-5 Monkeyopolis
+Engineer Monkey 1-0-0 Sentry Gun
+Engineer Monkey 2-0-0 Faster Engineering
+Engineer Monkey 4-0-0 Sentry Expert
+Engineer Monkey 0-1-0 Larger Service Area
+Engineer Monkey 0-2-0 Deconstruction
+Engineer Monkey 0-3-0 Cleansing Foam
+Engineer Monkey 0-0-2 Pin
+Engineer Monkey 0-0-4 Bloon Trap
+Engineer Monkey 0-0-5 XXXL Trap
+Bloonscrapper 1-0-0 Suckier
+Bloonscrapper 2-0-0 Heavy Duty Suction
+Bloonscrapper 0-1-0 Wider Maw
+Bloonscrapper 0-0-1 Long Range Suck
+
+Upgrades com texto de efeito pra conferir: 93
+Dart Monkey 5-0-0 Ultra-Juggernaut
+Dart Monkey 0-4-0 Super Monkey Fan Club
+Dart Monkey 0-0-3 Crossbow
+Dart Monkey 0-0-4 Sharp Shooter
+Dart Monkey 0-0-5 Crossbow Master
+Boomerang Monkey 5-0-0 Glaive Lord
+Boomerang Monkey 0-2-0 Faster Rangs
+Boomerang Monkey 0-0-5 MOAB Domination
+Bomb Shooter 1-0-0 Bigger Bombs
+Bomb Shooter 0-0-3 Cluster Bombs
+Bomb Shooter 0-0-5 Bomb Blitz
+Tack Shooter 3-0-0 Hot Shots
+Tack Shooter 0-0-4 Overdrive
+Ice Monkey 3-0-0 Ice Shards
+Ice Monkey 5-0-0 Super Brittle
+Ice Monkey 0-0-3 Cryo Cannon
+Ice Monkey 0-0-4 Icicles
+Glue Gunner 0-0-5 Super Glue
+Desperado 0-3-0 Deadeye
+Desperado 0-4-0 Bounty Hunter
+Desperado 0-0-3 Enforcer
+Sniper Monkey 3-0-0 Deadly Precision
+Sniper Monkey 5-0-0 Cripple MOAB
+Sniper Monkey 0-3-0 Bouncing Bullet
+Sniper Monkey 0-4-0 Supply Drop
+Sniper Monkey 0-5-0 Elite Sniper
+Monkey Sub 3-0-0 Submerge and Support
+Monkey Sub 4-0-0 Bloontonium Reactor
+Monkey Sub 0-0-1 Twin Guns
+Monkey Sub 0-0-2 Airburst Darts
+Monkey Sub 0-0-3 Triple Guns
+Monkey Sub 0-0-4 Armor Piercing Darts
+Monkey Sub 0-0-5 Sub Commander
+Monkey Buccaneer 2-0-0 Double Shot
+Monkey Buccaneer 3-0-0 Destroyer
+Monkey Buccaneer 5-0-0 Carrier Flagship
+Monkey Buccaneer 0-1-0 Grape Shot
+Monkey Buccaneer 0-3-0 Cannon Ship
+Monkey Buccaneer 0-4-0 Monkey Pirates
+Monkey Buccaneer 0-5-0 Pirate Lord
+Monkey Ace 0-4-0 Ground Zero
+Monkey Ace 0-0-4 Spectre
+Heli Pilot 1-0-0 Quad Darts
+Heli Pilot 2-0-0 Pursuit
+Heli Pilot 5-0-0 Apache Prime
+Heli Pilot 0-2-0 IFR
+Heli Pilot 0-0-4 Comanche Defense
+Heli Pilot 0-0-5 Comanche Commander
+Mortar Monkey 4-0-0 The Big One
+Mortar Monkey 0-1-0 Faster Reload
+Mortar Monkey 0-4-0 Artillery Battery
+Dartling Gunner 5-0-0 Ray of Doom
+Dartling Gunner 0-3-0 Hydra Rocket Pods
+Dartling Gunner 0-4-0 Rocket Storm
+Dartling Gunner 0-5-0 M.A.D
+Dartling Gunner 0-0-3 Buckshot
+Dartling Gunner 0-0-4 Bloon Area Denial System
+Dartling Gunner 0-0-5 Bloon Exclusion Zone
+Wizard Monkey 1-0-0 Guided Magic
+Wizard Monkey 5-0-0 Archmage
+Wizard Monkey 0-2-0 Wall of Fire
+Wizard Monkey 0-5-0 Wizard Lord Phoenix
+Super Monkey 0-4-0 Tech Terror
+Super Monkey 0-5-0 The Anti-Bloon
+Super Monkey 0-0-1 Knockback
+Super Monkey 0-0-5 Legend of the Night
+Druid 0-0-2 Heart of Vengeance
+Druid 0-0-5 Avatar of Wrath
+Mermonkey 1-0-0 Trident Efficiency
+Mermonkey 2-0-0 Trident Swiftness
+Mermonkey 3-0-0 Abyss Dweller
+Mermonkey 5-0-0 Lord of the Abyss
+Mermonkey 0-1-0 Sharper Prongs
+Mermonkey 0-5-0 Popseidon
+Skywarden 0-0-4 Frozen Verdict
+Spike Factory 4-0-0 Spiked Mines
+Spike Factory 5-0-0 Super Mines
+Monkey Village 5-0-0 Primary Expertise
+Engineer Monkey 0-5-0 Ultraboost
+Beast Handler 3-0-0 Great White
+Beast Handler 4-0-0 Orca
+Beast Handler 5-0-0 Megalodon
+Beast Handler 0-2-0 Adasaurus
+Beast Handler 0-3-0 Velociraptor
+Beast Handler 0-4-0 Tyrannosaurus Rex
+Beast Handler 0-5-0 Giganotosaurus
+Bloonscrapper 1-0-0 Suckier
+Bloonscrapper 2-0-0 Heavy Duty Suction
+Bloonscrapper 0-1-0 Wider Maw
+Bloonscrapper 0-3-0 Scrap Chomper
+Bloonscrapper 0-5-0 Molten Maw
+Bloonscrapper 0-0-1 Long Range Suck
+Bloonscrapper 0-0-3 All-Terrain Vac

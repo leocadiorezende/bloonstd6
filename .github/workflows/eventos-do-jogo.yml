@@ -1,0 +1,34 @@
+# Busca os eventos do jogo na Ninja Kiwi (desafio do dia, chefão, odisseia, corrida) e publica o site sozinho.
+# Roda a cada 4 horas e também pelo botão "Run workflow" na aba Actions do GitHub.
+# Só publica quando algum evento mudou (scripts/buscar-eventos.ts não grava se está tudo igual).
+name: Eventos do jogo
+
+on:
+  schedule:
+    - cron: '20 */4 * * *' # 00:20, 04:20, 08:20... (horário de Londres, UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write # pra enviar o site pro branch gh-pages
+
+concurrency:
+  group: publicar-site
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Quem assina o envio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+      - name: Buscar eventos e publicar
+        run: node scripts/publicar.mjs

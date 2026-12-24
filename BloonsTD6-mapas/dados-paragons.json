@@ -1,0 +1,6027 @@
+{
+ "versao_jogo": "58.2.12456",
+ "como_ler": {
+  "origem": "Towers/<Macaco>/<Macaco>-Paragon.json (zip 1) pros ataques no grau 1; paragonDegreeData.json (zip 2) pras regras de grau. Versão 58.2.12456.",
+  "grau_1": "Estado completo do Paragon no grau 1, no mesmo formato do dados-macacos.json (alcance, ataques, habilidades, sub_torres...). Os bônus contra Chefão/MOAB aparecem em \"bonus\" de cada projétil.",
+  "torres_extras_dos_paragons": "Unidades que alguns Paragons criam (aviões do Navarca, sentinelas do Mestre Construtor) e o Totem de Poder.",
+  "preco": "preco_base = Médio; por dificuldade com 0,85 / 1 / 1,08 / 1,2096, arredondado pra 5.",
+  "regras_de_grau": "Valores do arquivo paragonDegreeData.json, sem interpretação: powerDegreeRequirements = poder mínimo de cada grau (índice 0 = grau 1, até o grau 100); maxPowerFromMoneySpent / moneySpentOverX = poder do dinheiro gasto (o wiki explica como 1 de poder a cada preço_do_paragon/20.000 gastos nos macacos sacrificados), maxPowerFromPops / popsOverX = 1 de poder a cada 180 estouros (ou dano) dos sacrificados, cashEarnedContributionModifier = dinheiro gerado conta 4x menos que estouro, maxPowerFromTier5Count / tier5TowersMultByX = 6.000 de poder por tier 5 sacrificado além dos 3 obrigatórios (máx. 50.000), maxPowerFromNonTier5Count / nonTier5TowersMultByX = upgrades não-tier-5 (100 por upgrade; o limite neste arquivo é 0), paidContributionPenalty = dinheiro colocado direto no controle deslizante rende 5% menos, MaxInvestment = limite do controle deslizante. Totem de Poder do Geraldo: 2.000 de poder cada (wiki; não está neste arquivo).",
+  "crescimento_por_grau": "Também do arquivo: damagePercentPerDegree 1 / damageIncreasePerDegree 1 / damageIncreaseForDegrees 10, piercePercentPerDegree 1 / pierceIncreasePerDegree 0,1, attackCooldownReductionX 50, bonusBossDamagePercent 0,25 a cada bonusBossDamagePerDegrees 20 graus. A conta exata (como esses números viram dano, perfuração e recarga em cada grau) fica no código; pelo wiki: +1 de dano a cada 10 graus, perfuração +1% e +0,1 por grau, recarga cai com a raiz do grau, e +25% de dano em Chefão a cada 20 graus.",
+  "chimps": "Os arquivos não marcam se Paragon vale no CHIMPS (a regra ChimpsModModel fica no código). O que está nos arquivos do CHIMPS: Fazenda de Bananas travada, sem vender, sem Conhecimento Símio, sem continuar, 1 vida, começa na 6 e vai até a 100."
+ },
+ "regras_de_grau": {
+  "powerDegreeRequirements": [
+   0,
+   2000,
+   2324,
+   2666,
+   3027,
+   3408,
+   3808,
+   4228,
+   4669,
+   5131,
+   5615,
+   6121,
+   6650,
+   7203,
+   7779,
+   8379,
+   9004,
+   9654,
+   10330,
+   11032,
+   11761,
+   12518,
+   13302,
+   14114,
+   14955,
+   15825,
+   16725,
+   17655,
+   18616,
+   19609,
+   20633,
+   21689,
+   22778,
+   23900,
+   25056,
+   26246,
+   27471,
+   28732,
+   30028,
+   31360,
+   32729,
+   34135,
+   35579,
+   37061,
+   38582,
+   40143,
+   41743,
+   43383,
+   45064,
+   46786,
+   48550,
+   50356,
+   52205,
+   54098,
+   56034,
+   58014,
+   60039,
+   62109,
+   64225,
+   66387,
+   68596,
+   70853,
+   73157,
+   75509,
+   77910,
+   80360,
+   82860,
+   85410,
+   88011,
+   90664,
+   93368,
+   96124,
+   98933,
+   101795,
+   104711,
+   107681,
+   110706,
+   113787,
+   116923,
+   120115,
+   123364,
+   126670,
+   130034,
+   133456,
+   136937,
+   140478,
+   144078,
+   147738,
+   151459,
+   155241,
+   159085,
+   162991,
+   166960,
+   170993,
+   175089,
+   179249,
+   183474,
+   187764,
+   192120,
+   200000
+  ],
+  "attackCooldownReductionX": 50.0,
+  "piercePercentPerDegree": 1.0,
+  "pierceIncreasePerDegree": 0.1,
+  "damagePercentPerDegree": 1.0,
+  "damageIncreasePerDegree": 1.0,
+  "damageIncreaseForDegrees": 10.0,
+  "degreeCount": 100,
+  "maxPowerFromPops": 125000,
+  "maxPowerFromMoneySpent": 80000,
+  "maxPowerFromNonTier5Count": 0,
+  "maxPowerFromTier5Count": 50000,
+  "popsOverX": 180.0,
+  "moneySpentOverX": 20000.0,
+  "nonTier5TowersMultByX": 100.0,
+  "tier5TowersMultByX": 6000.0,
+  "bonusBossDamagePercent": 0.25,
+  "bonusBossDamagePerDegrees": 20,
+  "cashEarnedContributionModifier": 4.0,
+  "paidContributionPenalty": 0.05,
+  "MaxInvestment": 200000
+ },
+ "paragons": [
+  {
+   "macaco": "BombShooter",
+   "id_upgrade": "BombShooter Paragon",
+   "nome": {
+    "pt": "Abrigo de Mísseis de Obliteração Balística",
+    "en": "Ballistic Obliteration Missile Bunker"
+   },
+   "descricao": {
+    "pt": "Explosões em agrupamento, explosões anti-MOAB, explosões que atordoam Bloons, explosões de recuo. AMOB tem de tudo!",
+    "en": "Cluster explosions, anti-MOAB explosions, Bloon stunning explosions, knockback explosions. BOMB has it all!"
+   },
+   "preco_base": 650000,
+   "preco_por_dificuldade": {
+    "facil": 552500,
+    "medio": 650000,
+    "dificil": 702000,
+    "impoppable": 786240
+   },
+   "grau_1": {
+    "alcance": 68,
+    "tamanho_no_chao": {
+     "formato": "circulo",
+     "raio": 7
+    },
+    "pode_estourar": {
+     "camo": false,
+     "chumbo": true,
+     "preto": true,
+     "branco": true,
+     "roxo": true,
+     "congelado": true,
+     "moab": true
+    },
+    "ataques": [
+     {
+      "nome": "ParagonAttack_ParagonAttack",
+      "alcance": 68,
+      "mira_camo": false,
+      "atravessa_paredes": false,
+      "armas": [
+       {
+        "recarga_s": 4.3,
+        "projeteis_por_tiro": 1,
+        "emissao": {
+         "tipo": "EmissionWithOffsets",
+         "projectileCount": 1,
+         "randomRotationCone": 0,
+         "rotateProjectileWithTower": true,
+         "spreadProjectilesAcrossMarkers": true
+        },
+        "projetil": {
+         "id": "Recursive",
+         "perfuracao": 1,
+         "velocidade": 150,
+         "dura_s": 0.72,
+         "dano": 0,
+         "acerta_camo": false,
+         "sub_projeteis": [
+          {
+           "quando": "quando o projétil acaba",
+           "quantidade": 1,
+           "projetil": {
+            "id": "Explosion",
+            "perfuracao": 80,
+            "dura_s": 0.05,
+            "bonus": [
+             {
+              "contra": [
+               "MOABs (dirigíveis)"
+              ],
+              "soma": 2500,
+              "multiplica": 1
+             },
+             {
+              "contra": [
+               "Chefões"
+              ],
+              "soma": 3500,
+              "multiplica": 1
+             }
+            ],
+            "dano": 250,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": false,
+            "efeitos": [
+             {
+              "efeito": "atordoa (para o balão)",
+              "dura_s": 3,
+              "camadas": 9999999
+             }
+            ]
+           }
+          },
+          {
+           "quando": "quando o projétil acaba",
+           "quantidade": 8,
+           "projetil": {
+            "id": "Cluster",
+            "perfuracao": 9999999,
+            "dano": 0,
+            "acerta_camo": false,
+            "sub_projeteis": [
+             {
+              "quando": "quando o projétil acaba",
+              "quantidade": 1,
+              "projetil": {
+               "id": "Explosion",
+               "perfuracao": 8,
+               "dura_s": 0.05,
+               "bonus": [
+                {
+                 "contra": [
+                  "MOABs (dirigíveis)"
+                 ],
+                 "soma": 1000,
+                 "multiplica": 1
+                },
+                {
+                 "contra": [
+                  "Chefões"
+                 ],
+                 "soma": 1250,
+                 "multiplica": 1
+                }
+               ],
+               "dano": 100,
+               "tipo_dano": "Normal",
+               "nao_estoura": [],
+               "acerta_camo": false,
+               "efeitos": [
+                {
+                 "efeito": "atordoa (para o balão)",
+                 "dura_s": 3,
+                 "camadas": 9999999
+                }
+               ]
+              }
+             },
+             {
+              "quando": "quando o projétil acaba",
+              "quantidade": 8,
+              "projetil": {
+               "id": "SecondCluster",
+               "perfuracao": 9999999,
+               "dano": 0,
+               "acerta_camo": false,
+               "sub_projeteis": [
+                {
+                 "quando": "quando o projétil acaba",
+                 "quantidade": 1,
+                 "projetil": {
+                  "id": "Explosion",
+                  "perfuracao": 8,
+                  "dura_s": 0.05,
+                  "bonus": [
+                   {
+                    "contra": [
+                     "MOABs (dirigíveis)"
+                    ],
+                    "soma": 500,
+                    "multiplica": 1
+                   },
+                   {
+                    "contra": [
+                     "Chefões"
+                    ],
+                    "soma": 600,
+                    "multiplica": 1
+                   }
+                  ],
+                  "dano": 50,
+                  "tipo_dano": "Normal",
+                  "nao_estoura": [],
+                  "acerta_camo": false
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "habilidades": [
+     {
+      "nome": {
+       "pt": "Blitz de Bombas",
+       "en": "Bomb Blitz"
+      },
+      "recarga_s": 120,
+      "passiva": true
+     },
+     {
+      "nome": {
+       "pt": null,
+       "en": "Indomitable Surface-to-Air Ballistic Missile"
+      },
+      "recarga_s": 30,
+      "passiva": false,
+      "ataques": [
+       {
+        "nome": "Attack",
+        "alcance": 9999999,
+        "mira_camo": false,
+        "atravessa_paredes": true,
+        "armas": [
+         {
+          "recarga_s": 99999,
+          "projeteis_por_tiro": 1,
+          "projetil": {
+           "id": "Projectile",
+           "perfuracao": 9999999,
+           "velocidade": 100,
+           "dura_s": 9,
+           "dano": 0,
+           "tipo_dano": "Normal",
+           "nao_estoura": [],
+           "acerta_camo": false,
+           "sub_projeteis": [
+            {
+             "quando": "quando o projétil some",
+             "quantidade": 1,
+             "projetil": {
+              "id": "ExplosionFinal",
+              "perfuracao": 40,
+              "dura_s": 0.1,
+              "dano": 200000,
+              "tipo_dano": "Normal",
+              "nao_estoura": [],
+              "acerta_camo": false,
+              "efeitos": [
+               {
+                "efeito": "atordoa (para o balão)",
+                "dura_s": 5,
+                "camadas": 9999999
+               }
+              ]
+             }
+            },
+            {
+             "quando": "de tempos em tempos",
+             "quantidade": 1,
+             "projetil": {
+              "id": "ExplosionPeriodic",
+              "perfuracao": 60,
+              "dura_s": 0.1,
+              "bonus": [
+               {
+                "contra": [
+                 "MOABs (dirigíveis)"
+                ],
+                "soma": 9500,
+                "multiplica": 1
+               }
+              ],
+              "dano": 500,
+              "tipo_dano": "Normal",
+              "nao_estoura": [],
+              "acerta_camo": false
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "outros_comportamentos": [
+     "ParagonAssetSwap"
+    ]
+   },
+   "arquivo": "Towers/BombShooter/BombShooter-Paragon.json"
+  },
+  {
+   "macaco": "BoomerangMonkey",
+   "id_upgrade": "BoomerangMonkey Paragon",
+   "nome": {
+    "pt": "Glaive Dominus",
+    "en": "Glaive Dominus"
+   },
+   "descricao": {
+    "pt": "Os Bloons olharão minhas glaives e conhecerão o medo.",
+    "en": "The Bloons will look upon my Glaives, and they will know fear."
+   },
+   "preco_base": 375000,
+   "preco_por_dificuldade": {
+    "facil": 318750,
+    "medio": 375000,
+    "dificil": 405000,
+    "impoppable": 453600
+   },
+   "grau_1": {
+    "alcance": 60,
+    "tamanho_no_chao": {
+     "formato": "circulo",
+     "raio": 7
+    },
+    "pode_estourar": {
+     "camo": true,
+     "chumbo": true,
+     "preto": true,
+     "branco": true,
+     "roxo": true,
+     "congelado": true,
+     "moab": true
+    },
+    "ataques": [
+     {
+      "nome": "Attack",
+      "alcance": 60,
+      "mira_camo": true,
+      "atravessa_paredes": false,
+      "armas": [
+       {
+        "recarga_s": 0.04,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 60,
+         "velocidade": 300,
+         "dura_s": 2,
+         "bonus": [
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 50,
+           "multiplica": 1
+          }
+         ],
+         "dano": 25,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true,
+         "sub_projeteis": [
+          {
+           "quando": "quando o projétil acaba",
+           "quantidade": 1,
+           "projetil": {
+            "id": "MoabDot",
+            "perfuracao": 1,
+            "dura_s": 0.05,
+            "dano": 0,
+            "acerta_camo": true,
+            "efeitos": [
+             {
+              "efeito": "dano contínuo",
+              "dano": 750,
+              "a_cada_s": 1,
+              "dura_s": 15.1,
+              "nao_estoura": [],
+              "id": "Dot:BoomerangMoabRicochet"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "extras": [
+         "FlipFollowPath"
+        ]
+       }
+      ]
+     },
+     {
+      "nome": "OrbitAttack",
+      "alcance": 9999999,
+      "mira_camo": true,
+      "atravessa_paredes": false,
+      "armas": [
+       {
+        "recarga_s": 0.1,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "OrbitingGlaive",
+         "perfuracao": 200,
+         "dura_s": 0.05,
+         "bonus": [
+          {
+           "contra": [
+            "Cerâmica"
+           ],
+           "soma": 20,
+           "multiplica": 1
+          },
+          {
+           "contra": [
+            "MOABs (dirigíveis)"
+           ],
+           "soma": 20,
+           "multiplica": 1
+          },
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 150,
+           "multiplica": 1
+          }
+         ],
+         "dano": 42,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true
+        }
+       }
+      ]
+     },
+     {
+      "nome": "MOABPressAttack",
+      "alcance": 100,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "so_mira": [
+       "MOABs (dirigíveis)"
+      ],
+      "armas": [
+       {
+        "recarga_s": 3,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 300,
+         "bonus": [
+          {
+           "contra": [
+            "MOABs (dirigíveis)"
+           ],
+           "soma": 19,
+           "multiplica": 1
+          }
+         ],
+         "dano": 1,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true,
+         "sub_projeteis": [
+          {
+           "quando": "quando o projétil acaba",
+           "quantidade": 1,
+           "projetil": {
+            "id": "Explosion",
+            "perfuracao": 20,
+            "bonus": [
+             {
+              "contra": [
+               "Chefões"
+              ],
+              "soma": 4000,
+              "multiplica": 1
+             }
+            ],
+            "dura_s": 0.1,
+            "dano": 2500,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true,
+            "efeitos": [
+             {
+              "efeito": "dano contínuo",
+              "dano": 500,
+              "a_cada_s": 1,
+              "dura_s": 4,
+              "nao_estoura": [],
+              "id": "Fire:Dot"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "habilidades": [
+     {
+      "nome": {
+       "pt": null,
+       "en": "Overcharge"
+      },
+      "recarga_s": 45,
+      "passiva": false
+     }
+    ],
+    "suporte": [
+     {
+      "buff": "velocidade de ataque",
+      "recarga_vira_x": 0.9,
+      "global": true,
+      "id": "BoomerangMonkeyParagonRate"
+     },
+     {
+      "buff": "velocidade de ataque",
+      "recarga_vira_x": 0.9,
+      "global": true,
+      "id": "BoomerangMonkeyParagonRate"
+     }
+    ],
+    "outros_comportamentos": [
+     "Orbit",
+     "ParagonAssetSwap"
+    ]
+   },
+   "arquivo": "Towers/BoomerangMonkey/BoomerangMonkey-Paragon.json"
+  },
+  {
+   "macaco": "DartMonkey",
+   "id_upgrade": "DartMonkey Paragon",
+   "nome": {
+    "pt": "Mestre Apex do Plasma",
+    "en": "Apex Plasma Master"
+   },
+   "descricao": {
+    "pt": "Encha a área com imensas bolas de plasma destruidoras de Bloons. Não deixe nada pra trás...",
+    "en": "Fill the area with Bloon shredding plasma juggernaut balls, leaving nothing behind..."
+   },
+   "preco_base": 150000,
+   "preco_por_dificuldade": {
+    "facil": 127500,
+    "medio": 150000,
+    "dificil": 162000,
+    "impoppable": 181440
+   },
+   "grau_1": {
+    "alcance": 85,
+    "tamanho_no_chao": {
+     "formato": "circulo",
+     "raio": 6
+    },
+    "pode_estourar": {
+     "camo": true,
+     "chumbo": true,
+     "preto": true,
+     "branco": true,
+     "roxo": true,
+     "congelado": true,
+     "moab": true
+    },
+    "ataques": [
+     {
+      "nome": "Attack",
+      "alcance": 85,
+      "mira_camo": true,
+      "atravessa_paredes": false,
+      "armas": [
+       {
+        "recarga_s": 0.5,
+        "projeteis_por_tiro": 3,
+        "emissao": {
+         "tipo": "ParallelEmission",
+         "spreadLength": 16,
+         "yOffset": 0,
+         "count": 3,
+         "offsetStart": -16
+        },
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 210,
+         "velocidade": 450,
+         "dura_s": 1,
+         "bonus": [
+          {
+           "contra": [
+            "Cerâmica"
+           ],
+           "soma": 75,
+           "multiplica": 1
+          },
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 60,
+           "multiplica": 1
+          }
+         ],
+         "dano": 25,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true,
+         "sub_projeteis": [
+          {
+           "quando": "quando o projétil acaba",
+           "quantidade": 6,
+           "projetil": {
+            "id": "JuggernautProjectile",
+            "perfuracao": 200,
+            "velocidade": 450,
+            "dura_s": 1,
+            "bonus": [
+             {
+              "contra": [
+               "Cerâmica"
+              ],
+              "soma": 90,
+              "multiplica": 1
+             },
+             {
+              "contra": [
+               "Chefões"
+              ],
+              "soma": 60,
+              "multiplica": 1
+             }
+            ],
+            "dano": 25,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true
+           }
+          },
+          {
+           "quando": "quando o projétil acaba",
+           "quantidade": 6,
+           "projetil": {
+            "id": "JuggernautProjectile",
+            "perfuracao": 200,
+            "velocidade": 450,
+            "dura_s": 1,
+            "bonus": [
+             {
+              "contra": [
+               "Cerâmica"
+              ],
+              "soma": 90,
+              "multiplica": 1
+             },
+             {
+              "contra": [
+               "Chefões"
+              ],
+              "soma": 60,
+              "multiplica": 1
+             }
+            ],
+            "dano": 25,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "outros_comportamentos": [
+     "ChurchillBaseRotation"
+    ]
+   },
+   "arquivo": "Towers/DartMonkey/DartMonkey-Paragon.json"
+  },
+  {
+   "macaco": "Druid",
+   "id_upgrade": "Druid Paragon",
+   "nome": {
+    "pt": "Raiz de toda a Natureza",
+    "en": "Root of all Nature"
+   },
+   "descricao": {
+    "pt": "Da qual toda a vida se ramifica.",
+    "en": "That from which all life branches."
+   },
+   "preco_base": 475000,
+   "preco_por_dificuldade": {
+    "facil": 403750,
+    "medio": 475000,
+    "dificil": 513000,
+    "impoppable": 574560
+   },
+   "grau_1": {
+    "alcance": 50,
+    "tamanho_no_chao": {
+     "formato": "circulo",
+     "raio": 7
+    },
+    "pode_estourar": {
+     "camo": true,
+     "chumbo": true,
+     "preto": true,
+     "branco": true,
+     "roxo": true,
+     "congelado": true,
+     "moab": true
+    },
+    "ataques": [
+     {
+      "nome": "Attack",
+      "alcance": 50,
+      "mira_camo": true,
+      "atravessa_paredes": false,
+      "armas": [
+       {
+        "recarga_s": 0.5,
+        "projeteis_por_tiro": 7,
+        "emissao": {
+         "tipo": "ArcEmission",
+         "angle": 0,
+         "offsetStart": 0,
+         "offset": 0,
+         "sliceSize": 0,
+         "count": 7
+        },
+        "projetil": {
+         "id": "BaseProjectile",
+         "perfuracao": 3,
+         "velocidade": 300,
+         "dura_s": 0.6667,
+         "bonus": [
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 130,
+           "multiplica": 1
+          },
+          {
+           "contra": [
+            "Regenerante"
+           ],
+           "soma": 70,
+           "multiplica": 1
+          }
+         ],
+         "dano": 70,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true
+        },
+        "extras": [
+         "Offset"
+        ]
+       }
+      ]
+     },
+     {
+      "nome": "Spawner",
+      "alcance": 150,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "solta_na_pista": true,
+      "armas": [
+       {
+        "recarga_s": 10,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 1,
+         "dura_s": 5,
+         "dano": 0,
+         "acerta_camo": true,
+         "efeitos": [
+          {
+           "efeito": "cria torre",
+           "torre": "Tree",
+           "alcance": 40,
+           "dura_s": 60,
+           "dura_rodadas": null,
+           "ataques": [
+            {
+             "nome": "Attack",
+             "alcance": 40,
+             "mira_camo": true,
+             "atravessa_paredes": false,
+             "armas": [
+              {
+               "recarga_s": 18,
+               "projeteis_por_tiro": 1,
+               "projetil": {
+                "id": "Projectile",
+                "perfuracao": 20,
+                "bonus": [
+                 {
+                  "contra": [
+                   "Chefões"
+                  ],
+                  "soma": 80,
+                  "multiplica": 1
+                 }
+                ],
+                "velocidade": 35,
+                "dura_s": 2.8571,
+                "dano": 20,
+                "tipo_dano": "Normal",
+                "nao_estoura": [],
+                "acerta_camo": true,
+                "efeitos": [
+                 {
+                  "efeito": "sopra pra trás",
+                  "distancia_min": 50,
+                  "distancia_max": 150,
+                  "chance": 1
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "habilidades": [
+     {
+      "nome": {
+       "pt": "Dom da Selva",
+       "en": "Jungle's Bounty"
+      },
+      "recarga_s": 0,
+      "passiva": true
+     },
+     {
+      "nome": {
+       "pt": null,
+       "en": "Primordial Wrath"
+      },
+      "recarga_s": 9,
+      "passiva": false
+     }
+    ],
+    "outros_comportamentos": [
+     "AddBehaviorToBloonInZone",
+     "IncreaseAttackSpeedWhileAttacking",
+     "ObynBuff",
+     "ParagonAssetSwapPerDegree",
+     "SpiritOfTheForest"
+    ]
+   },
+   "arquivo": "Towers/Druid/Druid-Paragon.json"
+  },
+  {
+   "macaco": "EngineerMonkey",
+   "id_upgrade": "EngineerMonkey Paragon",
+   "nome": {
+    "pt": "Mestre Construtor",
+    "en": "Master Builder"
+   },
+   "descricao": {
+    "pt": "Engenharia de macaco desenvolvida com perfeição. Pode dar Overclock em outras Excelências e cria três Mega Sentinelas que podem construir suas próprias sentinelas.",
+    "en": "Monkey engineering developed to perfection. Can Overclock other Paragons, and creates three Mega Sentries that can build their own sentries."
+   },
+   "preco_base": 600000,
+   "preco_por_dificuldade": {
+    "facil": 510000,
+    "medio": 600000,
+    "dificil": 648000,
+    "impoppable": 725760
+   },
+   "grau_1": {
+    "alcance": 60,
+    "tamanho_no_chao": {
+     "formato": "circulo",
+     "raio": 7
+    },
+    "pode_estourar": {
+     "camo": true,
+     "chumbo": true,
+     "preto": true,
+     "branco": true,
+     "roxo": true,
+     "congelado": true,
+     "moab": true
+    },
+    "ataques": [
+     {
+      "nome": "AttackNailgunR",
+      "alcance": 60,
+      "mira_camo": true,
+      "atravessa_paredes": false,
+      "armas": [
+       {
+        "recarga_s": 2,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 15,
+         "velocidade": 375,
+         "dura_s": 0.1867,
+         "bonus": [
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 100,
+           "multiplica": 1
+          }
+         ],
+         "dano": 300,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true,
+         "efeitos": [
+          {
+           "efeito": "atordoa (para o balão)",
+           "dura_s": 5,
+           "camadas": 0
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "nome": "AttackNailgunBackR",
+      "alcance": 60,
+      "mira_camo": true,
+      "atravessa_paredes": false,
+      "armas": [
+       {
+        "recarga_s": 2,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 15,
+         "velocidade": 375,
+         "dura_s": 0.1867,
+         "bonus": [
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 100,
+           "multiplica": 1
+          }
+         ],
+         "dano": 300,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true,
+         "efeitos": [
+          {
+           "efeito": "atordoa (para o balão)",
+           "dura_s": 5,
+           "camadas": 0
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "nome": "AttackNailgunBackL",
+      "alcance": 60,
+      "mira_camo": true,
+      "atravessa_paredes": false,
+      "armas": [
+       {
+        "recarga_s": 2,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 15,
+         "velocidade": 375,
+         "dura_s": 0.1867,
+         "bonus": [
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 100,
+           "multiplica": 1
+          }
+         ],
+         "dano": 300,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true,
+         "efeitos": [
+          {
+           "efeito": "atordoa (para o balão)",
+           "dura_s": 5,
+           "camadas": 0
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "habilidades": [
+     {
+      "nome": {
+       "pt": null,
+       "en": "SentryParagonSpawner"
+      },
+      "recarga_s": 20,
+      "passiva": false,
+      "ataques": [
+       {
+        "nome": "Spawner",
+        "alcance": 60,
+        "mira_camo": true,
+        "atravessa_paredes": true,
+        "armas": [
+         {
+          "recarga_s": 99999,
+          "projeteis_por_tiro": 1,
+          "projetil": {
+           "id": "Projectile",
+           "perfuracao": 1,
+           "dura_s": 5,
+           "dano": 0,
+           "acerta_camo": true
+          },
+          "extras": [
+           "CreateSequencedTypedTowerCurrentIndex"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "nome": {
+       "pt": null,
+       "en": "Paragon Overclock"
+      },
+      "recarga_s": 60,
+      "passiva": false
+     }
+    ],
+    "outros_comportamentos": [
+     "RoundBasedAttackSpeed"
+    ]
+   },
+   "arquivo": "Towers/EngineerMonkey/EngineerMonkey-Paragon.json"
+  },
+  {
+   "macaco": "IceMonkey",
+   "id_upgrade": "IceMonkey Paragon",
+   "nome": {
+    "pt": "Arauto do Gelo Eterno",
+    "en": "Herald of Everfrost"
+   },
+   "descricao": {
+    "pt": "À medida que o gelo eterno desce e o frio reina supremo, até os Bloons mais fortes ficam à mercê de seu aperto congelante.",
+    "en": "As the eternal frost descends and cold reigns supreme, even the baddest of Bloons are helpless against its icy grasp."
+   },
+   "preco_base": 300000,
+   "preco_por_dificuldade": {
+    "facil": 255000,
+    "medio": 300000,
+    "dificil": 324000,
+    "impoppable": 362880
+   },
+   "grau_1": {
+    "alcance": 46,
+    "tamanho_no_chao": {
+     "formato": "circulo",
+     "raio": 6
+    },
+    "pode_estourar": {
+     "camo": true,
+     "chumbo": true,
+     "preto": true,
+     "branco": true,
+     "roxo": true,
+     "congelado": true,
+     "moab": true
+    },
+    "ataques": [
+     {
+      "nome": "Attack",
+      "alcance": 46,
+      "mira_camo": true,
+      "atravessa_paredes": false,
+      "armas": [
+       {
+        "recarga_s": 4,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "BaseProjectile",
+         "perfuracao": 9999999,
+         "dura_s": 0.05,
+         "dano": 0,
+         "acerta_camo": true,
+         "sub_projeteis": [
+          {
+           "quando": "quando o projétil acaba",
+           "quantidade": 1,
+           "projetil": {
+            "id": "BeamHitProjectile",
+            "perfuracao": 500,
+            "bonus": [
+             {
+              "contra": [
+               "Chefões"
+              ],
+              "soma": 6000,
+              "multiplica": 1
+             }
+            ],
+            "dura_s": 0.05,
+            "dano": 600,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true,
+            "efeitos": [
+             {
+              "efeito": "marca/efeito no balão",
+              "id": "Icicles",
+              "dura_s": 1.5
+             },
+             {
+              "efeito": "congela",
+              "dura_s": 10,
+              "camadas": 6,
+              "congela_moab": true
+             },
+             {
+              "efeito": "dano extra (Freeze)",
+              "dano": 600,
+              "nao_estoura": []
+             }
+            ]
+           }
+          },
+          {
+           "quando": "quando o projétil acaba",
+           "quantidade": 1,
+           "projetil": {
+            "id": "ShardSpawnerSpawner",
+            "perfuracao": 9999999,
+            "velocidade": 150,
+            "dura_s": 4,
+            "dano": 0,
+            "acerta_camo": true,
+            "sub_projeteis": [
+             {
+              "quando": "de tempos em tempos",
+              "quantidade": 1,
+              "projetil": {
+               "id": "ShardSpawner",
+               "perfuracao": 9999999,
+               "dura_s": 0.5,
+               "dano": 0,
+               "acerta_camo": true,
+               "sub_projeteis": [
+                {
+                 "quando": "quando o projétil some",
+                 "quantidade": 6,
+                 "projetil": {
+                  "id": "Shard",
+                  "perfuracao": 25,
+                  "bonus": [
+                   {
+                    "contra": [
+                     "MOABs (dirigíveis)"
+                    ],
+                    "soma": 50,
+                    "multiplica": 1
+                   },
+                   {
+                    "contra": [
+                     "Chefões"
+                    ],
+                    "soma": 125,
+                    "multiplica": 1
+                   }
+                  ],
+                  "dano": 25,
+                  "tipo_dano": "Normal",
+                  "nao_estoura": [],
+                  "acerta_camo": true
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "projeteis_extras": [
+         {
+          "origem": "AlternateProjectile",
+          "projetil": {
+           "id": "SnowstormProjectile",
+           "perfuracao": 9999999,
+           "dura_s": 0.05,
+           "bonus": [
+            {
+             "contra_estado": [
+              "Freeze"
+             ],
+             "soma": 200,
+             "multiplica": 1
+            }
+           ],
+           "dano": 10,
+           "tipo_dano": "Normal",
+           "nao_estoura": [],
+           "acerta_camo": true,
+           "efeitos": [
+            {
+             "efeito": "congela",
+             "dura_s": 10,
+             "camadas": 8,
+             "congela_moab": true
+            },
+            {
+             "efeito": "dano extra (Freeze)",
+             "dano": 10,
+             "nao_estoura": []
+            },
+            {
+             "efeito": "deixa lento",
+             "velocidade_vira": 1,
+             "dura_s": 9999999,
+             "camadas": 6,
+             "id": "Permafrost:Normal"
+            },
+            {
+             "efeito": "lentidão diferente em",
+             "contra": "MOABs (dirigíveis)",
+             "multiplicador": 0.75,
+             "dura_s": null
+            },
+            {
+             "efeito": "lentidão diferente em",
+             "contra": "MOABs (dirigíveis)",
+             "multiplicador": 0.5,
+             "dura_s": null
+            },
+            {
+             "efeito": "marca/efeito no balão",
+             "id": "IceParagon:ColdDamage",
+             "dura_s": 10
+            },
+            {
+             "efeito": "remove propriedade",
+             "remove": [
+              "cleanseCamo",
+              "cleanseRegen"
+             ]
+            },
+            {
+             "efeito": "marca/efeito no balão",
+             "id": "IceParagon:RemoveLead",
+             "dura_s": 9999999
+            }
+           ]
+          }
+         }
+        ],
+        "extras": [
+         "AlternateProjectile"
+        ]
+       }
+      ]
+     }
+    ],
+    "habilidades": [
+     {
+      "nome": {
+       "pt": null,
+       "en": "Eclipse of Fimbulwinter"
+      },
+      "recarga_s": 90,
+      "passiva": false
+     }
+    ],
+    "ataques_especiais": [
+     {
+      "origem": "aura no alcance do macaco",
+      "projetil": {
+       "id": "BaseProjectile",
+       "perfuracao": 40,
+       "dura_s": 0.05,
+       "bonus": [
+        {
+         "contra": [
+          "Cerâmica"
+         ],
+         "soma": 5,
+         "multiplica": 1
+        }
+       ],
+       "dano": 5,
+       "tipo_dano": "Normal",
+       "nao_estoura": [],
+       "acerta_camo": true,
+       "efeitos": [
+        {
+         "efeito": "deixa lento",
+         "velocidade_vira": 1,
+         "dura_s": 9999999,
+         "camadas": 6,
+         "id": "Permafrost:Normal"
+        },
+        {
+         "efeito": "marca/efeito no balão",
+         "id": "Ice:Regular:Shards",
+         "dura_s": 1.5
+        },
+        {
+         "efeito": "congela",
+         "dura_s": 1.5,
+         "camadas": 6,
+         "congela_moab": false
+        },
+        {
+         "efeito": "dano extra (Freeze)",
+         "dano": 5,
+         "nao_estoura": []
+        },
+        {
+         "efeito": "remove propriedade",
+         "remove": [
+          "cleanseCamo",
+          "cleanseRegen"
+         ]
+        },
+        {
+         "efeito": "lentidão diferente em",
+         "contra": "MOABs (dirigíveis)",
+         "multiplicador": 0.5,
+         "dura_s": null
+        },
+        {
+         "efeito": "lentidão diferente em",
+         "contra": "MOABs (dirigíveis)",
+         "multiplicador": 0.75,
+         "dura_s": null
+        }
+       ]
+      },
+      "valores_do_comportamento": {
+       "baseTowerRange": 46,
+       "displayRadius": 20
+      }
+     }
+    ],
+    "pode_estourar_com_especiais": {
+     "camo": true,
+     "chumbo": true,
+     "preto": true,
+     "branco": true,
+     "roxo": true,
+     "congelado": true,
+     "moab": true
+    },
+    "outros_comportamentos": [
+     "FreezeNearbyWater",
+     "LinkProjectileRadiusToTowerRange",
+     "SlowBloonsZone"
+    ]
+   },
+   "arquivo": "Towers/IceMonkey/IceMonkey-Paragon.json"
+  },
+  {
+   "macaco": "MonkeyAce",
+   "id_upgrade": "MonkeyAce Paragon",
+   "nome": {
+    "pt": "Sombrioplano Golias",
+    "en": "Goliath Doomship"
+   },
+   "descricao": {
+    "pt": "Uma sombra voadora de escuridão significa obliteração de Bloons.",
+    "en": "A flying shadow of darkness spells Bloon obliteration."
+   },
+   "preco_base": 900000,
+   "preco_por_dificuldade": {
+    "facil": 765000,
+    "medio": 900000,
+    "dificil": 972000,
+    "impoppable": 1088640
+   },
+   "grau_1": {
+    "alcance": 22,
+    "tamanho_no_chao": {
+     "formato": "retangulo",
+     "largura_x": 28,
+     "largura_z": 18
+    },
+    "pode_estourar": {
+     "camo": true,
+     "chumbo": true,
+     "preto": true,
+     "branco": true,
+     "roxo": true,
+     "congelado": true,
+     "moab": true
+    },
+    "ataques": [
+     {
+      "nome": "Attack",
+      "alcance": 22,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "de_aeronave": true,
+      "armas": [
+       {
+        "recarga_s": 0.66,
+        "projeteis_por_tiro": 12,
+        "emissao": {
+         "tipo": "ArcEmission",
+         "angle": 360,
+         "offsetStart": 0,
+         "offset": 0,
+         "sliceSize": 0,
+         "count": 12
+        },
+        "projetil": {
+         "id": "MainProjectile",
+         "perfuracao": 35,
+         "velocidade": 150,
+         "dura_s": 3,
+         "bonus": [
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 200,
+           "multiplica": 1
+          }
+         ],
+         "dano": 200,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true,
+         "sub_projeteis": [
+          {
+           "quando": "quando o projétil acaba",
+           "quantidade": 1,
+           "projetil": {
+            "id": "Projectile",
+            "perfuracao": 1,
+            "dura_s": 0.05,
+            "bonus": [
+             {
+              "contra": [
+               "Chefões"
+              ],
+              "soma": 300,
+              "multiplica": 1
+             }
+            ],
+            "dano": 300,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true
+           }
+          }
+         ]
+        },
+        "extras": [
+         "FireFromAirUnit"
+        ]
+       }
+      ]
+     },
+     {
+      "nome": "Attack-Seeking",
+      "alcance": 22,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "so_mira": [
+       "MOABs (dirigíveis)"
+      ],
+      "de_aeronave": true,
+      "armas": [
+       {
+        "recarga_s": 0.66,
+        "projeteis_por_tiro": 8,
+        "emissao": {
+         "tipo": "ArcEmission",
+         "angle": 360,
+         "offsetStart": 0,
+         "offset": 22.5,
+         "sliceSize": 0,
+         "count": 8
+        },
+        "projetil": {
+         "id": "MainProjectile",
+         "perfuracao": 1,
+         "velocidade": 150,
+         "dura_s": 3,
+         "bonus": [
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 200,
+           "multiplica": 1
+          }
+         ],
+         "dano": 200,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true,
+         "sub_projeteis": [
+          {
+           "quando": "quando o projétil acaba",
+           "quantidade": 1,
+           "projetil": {
+            "id": "Projectile",
+            "perfuracao": 35,
+            "dura_s": 3.5,
+            "bonus": [
+             {
+              "contra": [
+               "Chefões"
+              ],
+              "soma": 300,
+              "multiplica": 1
+             }
+            ],
+            "dano": 300,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true
+           }
+          }
+         ]
+        },
+        "extras": [
+         "FireFromAirUnit"
+        ]
+       }
+      ]
+     },
+     {
+      "nome": "Attack-RedTippedDarts",
+      "alcance": 9999999,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "de_aeronave": true,
+      "armas": [
+       {
+        "recarga_s": 0.11,
+        "projeteis_por_tiro": 2,
+        "emissao": {
+         "tipo": "ParallelEmission",
+         "spreadLength": 3,
+         "yOffset": 1,
+         "count": 2,
+         "offsetStart": -1.5
+        },
+        "projetil": {
+         "id": "RedTippedDart",
+         "perfuracao": 50,
+         "velocidade": 350,
+         "dura_s": 1.2857,
+         "bonus": [
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 150,
+           "multiplica": 1
+          }
+         ],
+         "dano": 150,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true
+        },
+        "extras": [
+         "FireFromAirUnit"
+        ]
+       }
+      ]
+     }
+    ],
+    "habilidades": [
+     {
+      "nome": {
+       "pt": null,
+       "en": "Carpet Bomb"
+      },
+      "recarga_s": 60,
+      "passiva": false
+     }
+    ],
+    "outros_comportamentos": [
+     "AirUnit"
+    ]
+   },
+   "arquivo": "Towers/MonkeyAce/MonkeyAce-Paragon.json"
+  },
+  {
+   "macaco": "MonkeyBuccaneer",
+   "id_upgrade": "MonkeyBuccaneer Paragon",
+   "nome": {
+    "pt": "Navarco dos Mares",
+    "en": "Navarch of the Seas"
+   },
+   "descricao": {
+    "pt": "A coisa mais incrível que já flutuou sobre a água.",
+    "en": "The greatest thing ever to float on water."
+   },
+   "preco_base": 550000,
+   "preco_por_dificuldade": {
+    "facil": 467500,
+    "medio": 550000,
+    "dificil": 594000,
+    "impoppable": 665280
+   },
+   "grau_1": {
+    "alcance": 60,
+    "tamanho_no_chao": {
+     "formato": "circulo",
+     "raio": 8
+    },
+    "pode_estourar": {
+     "camo": true,
+     "chumbo": true,
+     "preto": true,
+     "branco": true,
+     "roxo": true,
+     "congelado": true,
+     "moab": true
+    },
+    "ataques": [
+     {
+      "nome": "TurretRight1",
+      "alcance": 60,
+      "mira_camo": true,
+      "atravessa_paredes": false,
+      "armas": [
+       {
+        "recarga_s": 0.25,
+        "projeteis_por_tiro": 3,
+        "emissao": {
+         "tipo": "ParallelEmission",
+         "spreadLength": 6,
+         "yOffset": 0,
+         "count": 3,
+         "offsetStart": -6
+        },
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 1,
+         "velocidade": 200,
+         "dura_s": 0.7,
+         "dano": 0,
+         "acerta_camo": true,
+         "sub_projeteis": [
+          {
+           "quando": "ao acertar um balão",
+           "quantidade": 1,
+           "projetil": {
+            "id": "Explosion",
+            "perfuracao": 28,
+            "dura_s": 0.05,
+            "bonus": [
+             {
+              "contra": [
+               "MOABs (dirigíveis)"
+              ],
+              "soma": 60,
+              "multiplica": 1
+             },
+             {
+              "contra": [
+               "Chefões"
+              ],
+              "soma": 80,
+              "multiplica": 1
+             }
+            ],
+            "dano": 60,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true
+           }
+          }
+         ]
+        }
+       },
+       {
+        "recarga_s": 0.25,
+        "projeteis_por_tiro": 6,
+        "emissao": {
+         "tipo": "ArcEmission",
+         "angle": 90,
+         "offsetStart": 0,
+         "offset": 0,
+         "sliceSize": 0,
+         "count": 6
+        },
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 10,
+         "velocidade": 200,
+         "dura_s": 0.6,
+         "bonus": [
+          {
+           "contra": [
+            "MOABs (dirigíveis)"
+           ],
+           "soma": 30,
+           "multiplica": 1
+          },
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 30,
+           "multiplica": 1
+          }
+         ],
+         "dano": 25,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true
+        }
+       }
+      ]
+     },
+     {
+      "nome": "TurretRight2",
+      "alcance": 60,
+      "mira_camo": true,
+      "atravessa_paredes": false,
+      "armas": [
+       {
+        "recarga_s": 0.25,
+        "projeteis_por_tiro": 3,
+        "emissao": {
+         "tipo": "ParallelEmission",
+         "spreadLength": 6,
+         "yOffset": 0,
+         "count": 3,
+         "offsetStart": -6
+        },
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 1,
+         "velocidade": 200,
+         "dura_s": 0.7,
+         "dano": 0,
+         "acerta_camo": true,
+         "sub_projeteis": [
+          {
+           "quando": "ao acertar um balão",
+           "quantidade": 1,
+           "projetil": {
+            "id": "Explosion",
+            "perfuracao": 28,
+            "dura_s": 0.05,
+            "bonus": [
+             {
+              "contra": [
+               "MOABs (dirigíveis)"
+              ],
+              "soma": 60,
+              "multiplica": 1
+             },
+             {
+              "contra": [
+               "Chefões"
+              ],
+              "soma": 80,
+              "multiplica": 1
+             }
+            ],
+            "dano": 60,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true
+           }
+          }
+         ]
+        }
+       },
+       {
+        "recarga_s": 0.25,
+        "projeteis_por_tiro": 6,
+        "emissao": {
+         "tipo": "ArcEmission",
+         "angle": 90,
+         "offsetStart": 0,
+         "offset": 0,
+         "sliceSize": 0,
+         "count": 6
+        },
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 10,
+         "velocidade": 200,
+         "dura_s": 0.6,
+         "bonus": [
+          {
+           "contra": [
+            "MOABs (dirigíveis)"
+           ],
+           "soma": 30,
+           "multiplica": 1
+          },
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 30,
+           "multiplica": 1
+          }
+         ],
+         "dano": 25,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true
+        }
+       }
+      ]
+     },
+     {
+      "nome": "TurretRight3",
+      "alcance": 60,
+      "mira_camo": true,
+      "atravessa_paredes": false,
+      "armas": [
+       {
+        "recarga_s": 0.25,
+        "projeteis_por_tiro": 3,
+        "emissao": {
+         "tipo": "ParallelEmission",
+         "spreadLength": 6,
+         "yOffset": 0,
+         "count": 3,
+         "offsetStart": -6
+        },
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 1,
+         "velocidade": 200,
+         "dura_s": 0.7,
+         "dano": 0,
+         "acerta_camo": true,
+         "sub_projeteis": [
+          {
+           "quando": "ao acertar um balão",
+           "quantidade": 1,
+           "projetil": {
+            "id": "Explosion",
+            "perfuracao": 28,
+            "dura_s": 0.05,
+            "bonus": [
+             {
+              "contra": [
+               "MOABs (dirigíveis)"
+              ],
+              "soma": 60,
+              "multiplica": 1
+             },
+             {
+              "contra": [
+               "Chefões"
+              ],
+              "soma": 80,
+              "multiplica": 1
+             }
+            ],
+            "dano": 60,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true
+           }
+          }
+         ]
+        }
+       },
+       {
+        "recarga_s": 0.25,
+        "projeteis_por_tiro": 6,
+        "emissao": {
+         "tipo": "ArcEmission",
+         "angle": 90,
+         "offsetStart": 0,
+         "offset": 0,
+         "sliceSize": 0,
+         "count": 6
+        },
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 10,
+         "velocidade": 200,
+         "dura_s": 0.6,
+         "bonus": [
+          {
+           "contra": [
+            "MOABs (dirigíveis)"
+           ],
+           "soma": 30,
+           "multiplica": 1
+          },
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 30,
+           "multiplica": 1
+          }
+         ],
+         "dano": 25,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true
+        }
+       }
+      ]
+     },
+     {
+      "nome": "TurretLeft1",
+      "alcance": 60,
+      "mira_camo": true,
+      "atravessa_paredes": false,
+      "armas": [
+       {
+        "recarga_s": 0.25,
+        "projeteis_por_tiro": 3,
+        "emissao": {
+         "tipo": "ParallelEmission",
+         "spreadLength": 6,
+         "yOffset": 0,
+         "count": 3,
+         "offsetStart": -6
+        },
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 1,
+         "velocidade": 200,
+         "dura_s": 0.7,
+         "dano": 0,
+         "acerta_camo": true,
+         "sub_projeteis": [
+          {
+           "quando": "ao acertar um balão",
+           "quantidade": 1,
+           "projetil": {
+            "id": "Explosion",
+            "perfuracao": 28,
+            "dura_s": 0.05,
+            "bonus": [
+             {
+              "contra": [
+               "MOABs (dirigíveis)"
+              ],
+              "soma": 60,
+              "multiplica": 1
+             },
+             {
+              "contra": [
+               "Chefões"
+              ],
+              "soma": 80,
+              "multiplica": 1
+             }
+            ],
+            "dano": 60,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true
+           }
+          }
+         ]
+        }
+       },
+       {
+        "recarga_s": 0.25,
+        "projeteis_por_tiro": 6,
+        "emissao": {
+         "tipo": "ArcEmission",
+         "angle": 90,
+         "offsetStart": 0,
+         "offset": 0,
+         "sliceSize": 0,
+         "count": 6
+        },
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 10,
+         "velocidade": 200,
+         "dura_s": 0.6,
+         "bonus": [
+          {
+           "contra": [
+            "MOABs (dirigíveis)"
+           ],
+           "soma": 30,
+           "multiplica": 1
+          },
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 30,
+           "multiplica": 1
+          }
+         ],
+         "dano": 25,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true
+        }
+       }
+      ]
+     },
+     {
+      "nome": "TurretLeft2",
+      "alcance": 60,
+      "mira_camo": true,
+      "atravessa_paredes": false,
+      "armas": [
+       {
+        "recarga_s": 0.25,
+        "projeteis_por_tiro": 3,
+        "emissao": {
+         "tipo": "ParallelEmission",
+         "spreadLength": 6,
+         "yOffset": 0,
+         "count": 3,
+         "offsetStart": -6
+        },
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 1,
+         "velocidade": 200,
+         "dura_s": 0.7,
+         "dano": 0,
+         "acerta_camo": true,
+         "sub_projeteis": [
+          {
+           "quando": "ao acertar um balão",
+           "quantidade": 1,
+           "projetil": {
+            "id": "Explosion",
+            "perfuracao": 28,
+            "dura_s": 0.05,
+            "bonus": [
+             {
+              "contra": [
+               "MOABs (dirigíveis)"
+              ],
+              "soma": 60,
+              "multiplica": 1
+             },
+             {
+              "contra": [
+               "Chefões"
+              ],
+              "soma": 80,
+              "multiplica": 1
+             }
+            ],
+            "dano": 60,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true
+           }
+          }
+         ]
+        }
+       },
+       {
+        "recarga_s": 0.25,
+        "projeteis_por_tiro": 6,
+        "emissao": {
+         "tipo": "ArcEmission",
+         "angle": 90,
+         "offsetStart": 0,
+         "offset": 0,
+         "sliceSize": 0,
+         "count": 6
+        },
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 10,
+         "velocidade": 200,
+         "dura_s": 0.6,
+         "bonus": [
+          {
+           "contra": [
+            "MOABs (dirigíveis)"
+           ],
+           "soma": 30,
+           "multiplica": 1
+          },
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 30,
+           "multiplica": 1
+          }
+         ],
+         "dano": 25,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true
+        }
+       }
+      ]
+     },
+     {
+      "nome": "TurretLeft3",
+      "alcance": 60,
+      "mira_camo": true,
+      "atravessa_paredes": false,
+      "armas": [
+       {
+        "recarga_s": 0.25,
+        "projeteis_por_tiro": 3,
+        "emissao": {
+         "tipo": "ParallelEmission",
+         "spreadLength": 6,
+         "yOffset": 0,
+         "count": 3,
+         "offsetStart": -6
+        },
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 1,
+         "velocidade": 200,
+         "dura_s": 0.7,
+         "dano": 0,
+         "acerta_camo": true,
+         "sub_projeteis": [
+          {
+           "quando": "ao acertar um balão",
+           "quantidade": 1,
+           "projetil": {
+            "id": "Explosion",
+            "perfuracao": 28,
+            "dura_s": 0.05,
+            "bonus": [
+             {
+              "contra": [
+               "MOABs (dirigíveis)"
+              ],
+              "soma": 60,
+              "multiplica": 1
+             },
+             {
+              "contra": [
+               "Chefões"
+              ],
+              "soma": 80,
+              "multiplica": 1
+             }
+            ],
+            "dano": 60,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true
+           }
+          }
+         ]
+        }
+       },
+       {
+        "recarga_s": 0.25,
+        "projeteis_por_tiro": 6,
+        "emissao": {
+         "tipo": "ArcEmission",
+         "angle": 90,
+         "offsetStart": 0,
+         "offset": 0,
+         "sliceSize": 0,
+         "count": 6
+        },
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 10,
+         "velocidade": 200,
+         "dura_s": 0.6,
+         "bonus": [
+          {
+           "contra": [
+            "MOABs (dirigíveis)"
+           ],
+           "soma": 30,
+           "multiplica": 1
+          },
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 30,
+           "multiplica": 1
+          }
+         ],
+         "dano": 25,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true
+        }
+       }
+      ]
+     },
+     {
+      "nome": "Plane Spawner",
+      "alcance": 0,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "armas": [
+       {
+        "recarga_s": 1.25,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 0,
+         "velocidade": 0,
+         "dura_s": "NaN",
+         "dano": 0,
+         "acerta_camo": true,
+         "efeitos": [
+          {
+           "efeito": "cria torre",
+           "torre": "BuccaneerParagonPlane",
+           "alcance": 200,
+           "dura_s": 9999999,
+           "dura_rodadas": null,
+           "ataques": [
+            {
+             "nome": "Attack",
+             "alcance": 9999999,
+             "mira_camo": true,
+             "atravessa_paredes": true,
+             "armas": [
+              {
+               "recarga_s": 0.18,
+               "projeteis_por_tiro": 1,
+               "projetil": {
+                "id": "Projectile",
+                "perfuracao": 17,
+                "velocidade": 600,
+                "dura_s": 0.7333,
+                "bonus": [
+                 {
+                  "contra": [
+                   "Chefões"
+                  ],
+                  "soma": 44,
+                  "multiplica": 1
+                 }
+                ],
+                "dano": 44,
+                "tipo_dano": "Normal",
+                "nao_estoura": [],
+                "acerta_camo": true
+               },
+               "extras": [
+                "FireFromAirUnit"
+               ]
+              }
+             ]
+            },
+            {
+             "nome": "Attack Radial",
+             "alcance": 9999999,
+             "mira_camo": true,
+             "atravessa_paredes": true,
+             "so_mira": [
+              "MOABs (dirigíveis)"
+             ],
+             "armas": [
+              {
+               "recarga_s": 1.8,
+               "projeteis_por_tiro": 4,
+               "emissao": {
+                "tipo": "ArcEmission",
+                "angle": 360,
+                "offsetStart": 0,
+                "offset": 0,
+                "sliceSize": 0,
+                "count": 4
+               },
+               "projetil": {
+                "id": "Projectile",
+                "perfuracao": 1,
+                "velocidade": 25,
+                "dura_s": 24,
+                "dano": 0,
+                "acerta_camo": true,
+                "so_acerta": [
+                 "MOABs (dirigíveis)"
+                ],
+                "sub_projeteis": [
+                 {
+                  "quando": "ao acertar um balão",
+                  "quantidade": 1,
+                  "projetil": {
+                   "id": "Explosion",
+                   "perfuracao": 10,
+                   "dura_s": 0.05,
+                   "bonus": [
+                    {
+                     "contra": [
+                      "Chefões"
+                     ],
+                     "soma": 200,
+                     "multiplica": 1
+                    }
+                   ],
+                   "dano": 200,
+                   "tipo_dano": "Normal",
+                   "nao_estoura": [],
+                   "acerta_camo": true,
+                   "so_acerta": [
+                    "MOABs (dirigíveis)"
+                   ]
+                  }
+                 }
+                ]
+               },
+               "extras": [
+                "FireFromAirUnit"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "nome": "Grapple1",
+      "alcance": 9999999,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "nao_mira": [
+       "Chefões"
+      ],
+      "armas": [
+       {
+        "recarga_s": 0.06,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 9999999,
+         "dano": 0,
+         "acerta_camo": true
+        }
+       }
+      ]
+     },
+     {
+      "nome": "Grapple2",
+      "alcance": 9999999,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "nao_mira": [
+       "Chefões"
+      ],
+      "armas": [
+       {
+        "recarga_s": 0.06,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 9999999,
+         "dano": 0,
+         "acerta_camo": true
+        }
+       }
+      ]
+     },
+     {
+      "nome": "Grapple3",
+      "alcance": 9999999,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "nao_mira": [
+       "Chefões"
+      ],
+      "armas": [
+       {
+        "recarga_s": 0.06,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 9999999,
+         "dano": 0,
+         "acerta_camo": true
+        }
+       }
+      ]
+     },
+     {
+      "nome": "Grapple4",
+      "alcance": 9999999,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "nao_mira": [
+       "Chefões"
+      ],
+      "armas": [
+       {
+        "recarga_s": 0.06,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 9999999,
+         "dano": 0,
+         "acerta_camo": true
+        }
+       }
+      ]
+     },
+     {
+      "nome": "Grapple5",
+      "alcance": 9999999,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "nao_mira": [
+       "Chefões"
+      ],
+      "armas": [
+       {
+        "recarga_s": 0.06,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 9999999,
+         "dano": 0,
+         "acerta_camo": true
+        }
+       }
+      ]
+     },
+     {
+      "nome": "Grapple6",
+      "alcance": 9999999,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "nao_mira": [
+       "Chefões"
+      ],
+      "armas": [
+       {
+        "recarga_s": 0.06,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 9999999,
+         "dano": 0,
+         "acerta_camo": true
+        }
+       }
+      ]
+     },
+     {
+      "nome": "Grapple7",
+      "alcance": 9999999,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "nao_mira": [
+       "Chefões"
+      ],
+      "armas": [
+       {
+        "recarga_s": 0.06,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 9999999,
+         "dano": 0,
+         "acerta_camo": true
+        }
+       }
+      ]
+     },
+     {
+      "nome": "Grapple8",
+      "alcance": 9999999,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "nao_mira": [
+       "Chefões"
+      ],
+      "armas": [
+       {
+        "recarga_s": 0.06,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 9999999,
+         "dano": 0,
+         "acerta_camo": true
+        }
+       }
+      ]
+     },
+     {
+      "nome": "Grapple9",
+      "alcance": 9999999,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "nao_mira": [
+       "Chefões"
+      ],
+      "armas": [
+       {
+        "recarga_s": 0.06,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 9999999,
+         "dano": 0,
+         "acerta_camo": true
+        }
+       }
+      ]
+     },
+     {
+      "nome": "Grapple10",
+      "alcance": 9999999,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "nao_mira": [
+       "Chefões"
+      ],
+      "armas": [
+       {
+        "recarga_s": 0.06,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 9999999,
+         "dano": 0,
+         "acerta_camo": true
+        }
+       }
+      ]
+     }
+    ],
+    "habilidades": [
+     {
+      "nome": {
+       "pt": null,
+       "en": "Large BAD Harpoon"
+      },
+      "recarga_s": 30,
+      "passiva": false,
+      "ataques": [
+       {
+        "nome": "Grapple",
+        "alcance": 9999999,
+        "mira_camo": true,
+        "atravessa_paredes": true,
+        "nao_mira": [
+         "Chefões"
+        ],
+        "armas": [
+         {
+          "recarga_s": 99999,
+          "projeteis_por_tiro": 1,
+          "projetil": {
+           "id": "Projectile",
+           "perfuracao": 9999999,
+           "dano": 0,
+           "acerta_camo": true
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "renda": [
+     {
+      "renda": "dinheiro por rodada",
+      "valor": 3200,
+      "multiplicador_bonus": 0
+     }
+    ],
+    "outros_comportamentos": [
+     "AddMakeshiftArea",
+     "CashbackZone",
+     "FlagshipAttackSpeedIncrease",
+     "MultiHookManager",
+     "TradeEmpireBuff"
+    ]
+   },
+   "arquivo": "Towers/MonkeyBuccaneer/MonkeyBuccaneer-Paragon.json"
+  },
+  {
+   "macaco": "MonkeySub",
+   "id_upgrade": "MonkeySub Paragon",
+   "nome": {
+    "pt": "Núcleo de Cerco Naútico",
+    "en": "Nautic Siege Core"
+   },
+   "descricao": {
+    "pt": "Alcance, poder e sinergias incomensuráveis com outras torres de macaco e heróis colocam os Bloons em maus lençóis.",
+    "en": "Unfathomable range, power, and synergies with other Monkey Towers and Heroes put all Bloons under assault."
+   },
+   "preco_base": 400000,
+   "preco_por_dificuldade": {
+    "facil": 340000,
+    "medio": 400000,
+    "dificil": 432000,
+    "impoppable": 483840
+   },
+   "grau_1": {
+    "alcance": 52,
+    "tamanho_no_chao": {
+     "formato": "circulo",
+     "raio": 7
+    },
+    "pode_estourar": {
+     "camo": true,
+     "chumbo": true,
+     "preto": true,
+     "branco": true,
+     "roxo": true,
+     "congelado": true,
+     "moab": true
+    },
+    "ataques": [
+     {
+      "nome": "Attack",
+      "alcance": 52,
+      "mira_camo": true,
+      "atravessa_paredes": false,
+      "armas": [
+       {
+        "recarga_s": 0.15,
+        "projeteis_por_tiro": 1,
+        "emissao": {
+         "tipo": "EmissionWithOffsets",
+         "projectileCount": 1,
+         "randomRotationCone": 0,
+         "rotateProjectileWithTower": true,
+         "spreadProjectilesAcrossMarkers": true
+        },
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 1,
+         "velocidade": 170,
+         "dura_s": 2.9412,
+         "bonus": [
+          {
+           "contra": [
+            "MOABs (dirigíveis)"
+           ],
+           "soma": 160,
+           "multiplica": 1
+          },
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 200,
+           "multiplica": 1
+          }
+         ],
+         "dano": 40,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true,
+         "sub_projeteis": [
+          {
+           "quando": "quando o projétil acaba",
+           "quantidade": 3,
+           "projetil": {
+            "id": "AirburstSplit",
+            "perfuracao": 9,
+            "velocidade": 340,
+            "dura_s": 0.2794,
+            "bonus": [
+             {
+              "contra": [
+               "MOABs (dirigíveis)"
+              ],
+              "soma": 80,
+              "multiplica": 1
+             },
+             {
+              "contra": [
+               "Chefões"
+              ],
+              "soma": 100,
+              "multiplica": 1
+             }
+            ],
+            "dano": 40,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true
+           }
+          },
+          {
+           "quando": "quando o projétil some",
+           "quantidade": 3,
+           "projetil": {
+            "id": "AirburstSplit",
+            "perfuracao": 9,
+            "velocidade": 340,
+            "dura_s": 0.2794,
+            "bonus": [
+             {
+              "contra": [
+               "MOABs (dirigíveis)"
+              ],
+              "soma": 80,
+              "multiplica": 1
+             },
+             {
+              "contra": [
+               "Chefões"
+              ],
+              "soma": 100,
+              "multiplica": 1
+             }
+            ],
+            "dano": 40,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "nome": "SubmergedAttack_SubmergeAttack",
+      "alcance": 2000,
+      "mira_camo": true,
+      "atravessa_paredes": false,
+      "armas": [
+       {
+        "recarga_s": 0.28,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Pulse",
+         "perfuracao": 1000,
+         "dura_s": 0.1,
+         "bonus": [
+          {
+           "contra": [
+            "Cerâmica"
+           ],
+           "soma": 250,
+           "multiplica": 1
+          },
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 250,
+           "multiplica": 1
+          }
+         ],
+         "dano": 250,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true,
+         "nao_acerta": [
+          "ReactorDamageParagon"
+         ],
+         "efeitos": [
+          {
+           "efeito": "remove propriedade",
+           "remove": [
+            "cleanseCamo",
+            "cleanseRegen"
+           ]
+          }
+         ]
+        },
+        "extras": [
+         "WeaponRateMin"
+        ]
+       }
+      ]
+     }
+    ],
+    "habilidades": [
+     {
+      "nome": {
+       "pt": "Golpe final",
+       "en": "Final Strike"
+      },
+      "recarga_s": 240,
+      "passiva": false
+     }
+    ],
+    "ataques_especiais": [
+     {
+      "origem": "submerso / submergeAttackModel",
+      "ataque": {
+       "nome": "SubmergedAttack_SubmergeAttack",
+       "alcance": 2000,
+       "mira_camo": true,
+       "atravessa_paredes": false,
+       "armas": [
+        {
+         "recarga_s": 0.28,
+         "projeteis_por_tiro": 1,
+         "projetil": {
+          "id": "Pulse",
+          "perfuracao": 1000,
+          "dura_s": 0.1,
+          "bonus": [
+           {
+            "contra": [
+             "Cerâmica"
+            ],
+            "soma": 250,
+            "multiplica": 1
+           },
+           {
+            "contra": [
+             "Chefões"
+            ],
+            "soma": 250,
+            "multiplica": 1
+           }
+          ],
+          "dano": 250,
+          "tipo_dano": "Normal",
+          "nao_estoura": [],
+          "acerta_camo": true,
+          "nao_acerta": [
+           "ReactorDamageParagon"
+          ],
+          "efeitos": [
+           {
+            "efeito": "remove propriedade",
+            "remove": [
+             "cleanseCamo",
+             "cleanseRegen"
+            ]
+           }
+          ]
+         },
+         "extras": [
+          "WeaponRateMin"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "origem": "aura no alcance do macaco",
+      "projetil": {
+       "id": "Pulse",
+       "perfuracao": 1000,
+       "dura_s": 0.1,
+       "dano": 0,
+       "acerta_camo": true,
+       "efeitos": [
+        {
+         "efeito": "remove propriedade",
+         "remove": [
+          "cleanseCamo"
+         ]
+        }
+       ]
+      },
+      "valores_do_comportamento": {
+       "baseTowerRange": 52,
+       "displayRadius": 50
+      }
+     },
+     {
+      "origem": "aura no alcance do macaco",
+      "projetil": {
+       "id": "Pulse",
+       "perfuracao": 1000,
+       "dura_s": 0.1,
+       "bonus": [
+        {
+         "contra": [
+          "Cerâmica"
+         ],
+         "soma": 250,
+         "multiplica": 1
+        },
+        {
+         "contra": [
+          "Chefões"
+         ],
+         "soma": 250,
+         "multiplica": 1
+        }
+       ],
+       "dano": 250,
+       "tipo_dano": "Normal",
+       "nao_estoura": [],
+       "acerta_camo": true,
+       "nao_acerta": [
+        "ReactorDamageParagon"
+       ],
+       "efeitos": [
+        {
+         "efeito": "remove propriedade",
+         "remove": [
+          "cleanseCamo",
+          "cleanseRegen"
+         ]
+        }
+       ]
+      },
+      "valores_do_comportamento": {
+       "baseTowerRange": 52,
+       "displayRadius": 50
+      }
+     },
+     {
+      "origem": "PreEmptiveStrikeLauncher",
+      "projetil": {
+       "id": "PreEmptiveStrikeProjectile",
+       "perfuracao": 1,
+       "dura_s": 0.6,
+       "dano": 0,
+       "acerta_camo": true,
+       "sub_projeteis": [
+        {
+         "quando": "quando o projétil some",
+         "quantidade": 1,
+         "projetil": {
+          "id": "TargetDamage",
+          "perfuracao": 1,
+          "dura_s": 0.1,
+          "bonus": [
+           {
+            "contra": [
+             "Cerâmica"
+            ],
+            "soma": 1000,
+            "multiplica": 1
+           },
+           {
+            "contra": [
+             "Chefões"
+            ],
+            "soma": 20000,
+            "multiplica": 1
+           }
+          ],
+          "dano": 1000,
+          "tipo_dano": "Normal",
+          "nao_estoura": [],
+          "acerta_camo": true,
+          "sub_projeteis": [
+           {
+            "quando": "quando o projétil some",
+            "quantidade": 1,
+            "projetil": {
+             "id": "Explosion",
+             "perfuracao": 10,
+             "dura_s": 0.1,
+             "dano": 350,
+             "tipo_dano": "Normal",
+             "nao_estoura": [],
+             "acerta_camo": true
+            }
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "valores_do_comportamento": {
+       "throwOffsetX": 8.5,
+       "throwOffsetY": 12,
+       "throwOffsetZ": 37,
+       "throwOffsetSecondX": -8.5,
+       "throwOffsetSecondY": 12,
+       "throwOffsetSecondZ": 37,
+       "animationState": 11,
+       "animationStateSecond": 12
+      }
+     }
+    ],
+    "pode_estourar_com_especiais": {
+     "camo": true,
+     "chumbo": true,
+     "preto": true,
+     "branco": true,
+     "roxo": true,
+     "congelado": true,
+     "moab": true
+    },
+    "outros_comportamentos": [
+     "LinkProjectileRadiusToTowerRange",
+     "MonkeySubParagonSupport",
+     "PreEmptiveStrikeLauncher",
+     "Submerge"
+    ]
+   },
+   "arquivo": "Towers/MonkeySub/MonkeySub-Paragon.json"
+  },
+  {
+   "macaco": "NinjaMonkey",
+   "id_upgrade": "NinjaMonkey Paragon",
+   "nome": {
+    "pt": "Sombra Ascendida",
+    "en": "Ascended Shadow"
+   },
+   "descricao": {
+    "pt": "O pacote de assassino completo para lidar com qualquer ameaça Bloon.",
+    "en": "The complete assassin package for dealing with any Bloon threat."
+   },
+   "preco_base": 500000,
+   "preco_por_dificuldade": {
+    "facil": 425000,
+    "medio": 500000,
+    "dificil": 540000,
+    "impoppable": 604800
+   },
+   "grau_1": {
+    "alcance": 70,
+    "tamanho_no_chao": {
+     "formato": "circulo",
+     "raio": 6
+    },
+    "pode_estourar": {
+     "camo": true,
+     "chumbo": true,
+     "preto": true,
+     "branco": true,
+     "roxo": true,
+     "congelado": true,
+     "moab": true
+    },
+    "ataques": [
+     {
+      "nome": "Attack",
+      "alcance": 70,
+      "mira_camo": true,
+      "atravessa_paredes": false,
+      "armas": [
+       {
+        "recarga_s": 0.217,
+        "projeteis_por_tiro": 8,
+        "emissao": {
+         "tipo": "ArcEmission",
+         "angle": 72,
+         "offsetStart": 0,
+         "offset": 0,
+         "sliceSize": 0,
+         "count": 8
+        },
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 4,
+         "velocidade": 300,
+         "dura_s": 0.62,
+         "bonus": [
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 32,
+           "multiplica": 1
+          },
+          {
+           "contra": [
+            "Camo"
+           ],
+           "soma": 16,
+           "multiplica": 1
+          },
+          {
+           "contra_estado": [
+            "Stun"
+           ],
+           "soma": 64,
+           "multiplica": 1
+          },
+          {
+           "contra_estado": [
+            "ParagonSticky",
+            "StickyBomb"
+           ],
+           "soma": 64,
+           "multiplica": 1
+          }
+         ],
+         "dano": 32,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true,
+         "efeitos": [
+          {
+           "efeito": "sopra pra trás",
+           "distancia_min": 100,
+           "distancia_max": 150,
+           "chance": 0.15
+          }
+         ]
+        },
+        "extras": [
+         "RandomAngleOffset"
+        ]
+       }
+      ]
+     },
+     {
+      "nome": "FlashBombAttack",
+      "alcance": 70,
+      "mira_camo": true,
+      "atravessa_paredes": false,
+      "armas": [
+       {
+        "recarga_s": 1.5,
+        "projeteis_por_tiro": 5,
+        "emissao": {
+         "tipo": "ArcEmission",
+         "angle": 60,
+         "offsetStart": 0,
+         "offset": 0,
+         "sliceSize": 0,
+         "count": 5
+        },
+        "projetil": {
+         "id": "FlashBomb",
+         "perfuracao": 1,
+         "velocidade": 300,
+         "dura_s": 0.57,
+         "dano": 0,
+         "acerta_camo": true,
+         "sub_projeteis": [
+          {
+           "quando": "ao acertar um balão",
+           "quantidade": 1,
+           "projetil": {
+            "id": "Explosion",
+            "perfuracao": 40,
+            "dura_s": 0.1,
+            "bonus": [
+             {
+              "contra": [
+               "Chefões"
+              ],
+              "soma": 96,
+              "multiplica": 1
+             },
+             {
+              "contra": [
+               "Camo"
+              ],
+              "soma": 48,
+              "multiplica": 1
+             }
+            ],
+            "dano": 96,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true,
+            "efeitos": [
+             {
+              "efeito": "atordoa (para o balão)",
+              "dura_s": 3,
+              "camadas": 2
+             },
+             {
+              "efeito": "lentidão diferente em",
+              "contra": "MOABs (dirigíveis)",
+              "multiplicador": 1,
+              "dura_s": 1
+             },
+             {
+              "efeito": "sopra pra trás",
+              "distancia_min": 100,
+              "distancia_max": 150,
+              "chance": 0.15
+             }
+            ]
+           }
+          },
+          {
+           "quando": "ao acertar um balão",
+           "quantidade": 3,
+           "projetil": {
+            "id": "Shurikens",
+            "perfuracao": 10,
+            "velocidade": 300,
+            "dura_s": 0.62,
+            "bonus": [
+             {
+              "contra": [
+               "Chefões"
+              ],
+              "soma": 80,
+              "multiplica": 1
+             },
+             {
+              "contra": [
+               "Camo"
+              ],
+              "soma": 40,
+              "multiplica": 1
+             }
+            ],
+            "dano": 80,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true,
+            "efeitos": [
+             {
+              "efeito": "sopra pra trás",
+              "distancia_min": 100,
+              "distancia_max": 150,
+              "chance": 0.15
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "nome": "SabotageAttack",
+      "alcance": 999,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "armas": [
+       {
+        "recarga_s": 1,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "SabotageProjectile",
+         "perfuracao": 9999999,
+         "dura_s": 1,
+         "dura_rodadas": 9999999,
+         "dura_conta_tempo_da_rodada": true,
+         "dano": 0,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true,
+         "nao_acerta": [
+          "Chefões"
+         ],
+         "efeitos": [
+          {
+           "efeito": "deixa lento",
+           "velocidade_vira": 0.5,
+           "dura_s": 9999999,
+           "camadas": 9999999,
+           "id": "Sabotage"
+          },
+          {
+           "efeito": "lentidão diferente em",
+           "contra": "BAD",
+           "multiplicador": 1,
+           "dura_s": null
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "nome": "StickyBombAttack",
+      "alcance": 9999999,
+      "mira_camo": true,
+      "atravessa_paredes": false,
+      "so_mira": [
+       "MOABs (dirigíveis)"
+      ],
+      "armas": [
+       {
+        "recarga_s": 8,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "StickyBombProjectile",
+         "perfuracao": 1,
+         "velocidade": 600,
+         "dura_s": 0.5,
+         "dano": 0,
+         "acerta_camo": true,
+         "so_acerta": [
+          "MOABs (dirigíveis)"
+         ],
+         "efeitos": [
+          {
+           "efeito": "dano contínuo",
+           "dano": 50000,
+           "a_cada_s": 2.95,
+           "dura_s": 3,
+           "nao_estoura": [],
+           "id": "ParagonSticky"
+          },
+          {
+           "efeito": "marca/efeito no balão",
+           "id": "ParagonStickySplash",
+           "dura_s": 3
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "suporte": [
+     {
+      "buff": "detecção de Camo",
+      "global": true,
+      "id": "NinjaParagonVisibility"
+     },
+     {
+      "buff": "detecção de Camo",
+      "global": true,
+      "id": "NinjaVisibilityParagon"
+     },
+     {
+      "buff": "alcance",
+      "multiplicador_extra": 0,
+      "soma": 10,
+      "global": true,
+      "id": "RangeSupport"
+     }
+    ],
+    "outros_comportamentos": [
+     "ParagonAssetSwap",
+     "SupportShinobiTactics"
+    ]
+   },
+   "arquivo": "Towers/NinjaMonkey/NinjaMonkey-Paragon.json"
+  },
+  {
+   "macaco": "SniperMonkey",
+   "id_upgrade": "SniperMonkey Paragon",
+   "nome": {
+    "pt": "Macaco S.P.I.D.E.R.",
+    "en": "S.P.I.D.E.R. Monkey"
+   },
+   "descricao": {
+    "pt": "Simia ex umbris",
+    "en": "Simia ex umbris"
+   },
+   "preco_base": 800000,
+   "preco_por_dificuldade": {
+    "facil": 680000,
+    "medio": 800000,
+    "dificil": 864000,
+    "impoppable": 967680
+   },
+   "grau_1": {
+    "alcance": 20,
+    "tamanho_no_chao": {
+     "formato": "circulo",
+     "raio": 6
+    },
+    "pode_estourar": {
+     "camo": true,
+     "chumbo": true,
+     "preto": true,
+     "branco": true,
+     "roxo": true,
+     "congelado": true,
+     "moab": true
+    },
+    "ataques": [
+     {
+      "nome": "Attack_SniperParagonAttack",
+      "alcance": 9999999,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "armas": [
+       {
+        "recarga_s": 7.5,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 2,
+         "dura_s": 2,
+         "bonus": [
+          {
+           "contra": [
+            "MOABs (dirigíveis)"
+           ],
+           "soma": 24000,
+           "multiplica": 1
+          },
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 500,
+           "multiplica": 1
+          }
+         ],
+         "dano": 500,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true,
+         "sub_projeteis": [
+          {
+           "quando": "ao causar dano (estilhaços)",
+           "quantidade": 6,
+           "projetil": {
+            "id": "Shrapnel",
+            "perfuracao": 1,
+            "bonus": [
+             {
+              "contra": [
+               "MOABs (dirigíveis)"
+              ],
+              "soma": 135,
+              "multiplica": 1
+             }
+            ],
+            "dano": 5,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true,
+            "sub_projeteis": [
+             {
+              "quando": "ao acertar um balão",
+              "quantidade": 1,
+              "projetil": {
+               "id": "Explosion",
+               "perfuracao": 10,
+               "dura_s": 1,
+               "dano": 500,
+               "tipo_dano": "Normal",
+               "nao_estoura": [],
+               "acerta_camo": true,
+               "efeitos": [
+                {
+                 "efeito": "atordoa (para o balão)",
+                 "dura_s": 3,
+                 "camadas": 1
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "extras": [
+         "LeakDangerAttackSpeed"
+        ]
+       }
+      ]
+     },
+     {
+      "nome": "SupplyDrop",
+      "alcance": 9999999,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "solta_na_pista": true,
+      "armas": [
+       {
+        "recarga_s": 2.1,
+        "projeteis_por_tiro": 10,
+        "emissao": {
+         "tipo": "EmissionOverTime",
+         "count": 10,
+         "timeBetween": 0.5,
+         "initialFireDelay": 2
+        },
+        "projetil": {
+         "id": "Crate",
+         "perfuracao": 9999999,
+         "dura_s": 5,
+         "dura_rodadas": 9999999,
+         "dano": 0,
+         "acerta_camo": true,
+         "sub_projeteis": [
+          {
+           "quando": "quando o projétil acaba",
+           "quantidade": 10,
+           "projetil": {
+            "id": "Collectable",
+            "perfuracao": 9999999,
+            "dura_s": 15,
+            "dura_rodadas": 9999999,
+            "dano": 0,
+            "acerta_camo": true,
+            "efeitos": [
+             {
+              "efeito": "dá dinheiro",
+              "min": 200,
+              "max": 200
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "extras": [
+         "Offset",
+         "EmissionsPerRoundFilter"
+        ]
+       }
+      ]
+     }
+    ],
+    "habilidades": [
+     {
+      "nome": {
+       "pt": null,
+       "en": "SniperParaogonAmmoSwap"
+      },
+      "recarga_s": 90,
+      "passiva": false,
+      "usos_por_jogo": -1,
+      "ataques": [
+       {
+        "nome": "Attack",
+        "alcance": 32,
+        "mira_camo": true,
+        "atravessa_paredes": true,
+        "solta_na_pista": true,
+        "armas": [
+         {
+          "recarga_s": 99999,
+          "projeteis_por_tiro": 1,
+          "projetil": {
+           "id": "Plane",
+           "perfuracao": 9999999,
+           "dura_s": 3,
+           "dura_rodadas": 9999999,
+           "dano": 0,
+           "acerta_camo": true,
+           "sub_projeteis": [
+            {
+             "quando": "quando o projétil acaba",
+             "quantidade": 1,
+             "projetil": {
+              "id": "Collectable",
+              "perfuracao": 9999999,
+              "dura_s": 6,
+              "dura_rodadas": 9999999,
+              "dano": 0,
+              "acerta_camo": true
+             }
+            }
+           ]
+          },
+          "extras": [
+           "Offset"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "nome": {
+       "pt": null,
+       "en": "SingleOut"
+      },
+      "recarga_s": 180,
+      "passiva": false,
+      "usos_por_jogo": -1,
+      "ataques": [
+       {
+        "nome": "SingleOutAttack",
+        "alcance": 9999999,
+        "mira_camo": true,
+        "atravessa_paredes": true,
+        "armas": [
+         {
+          "recarga_s": 0.1,
+          "projeteis_por_tiro": 1,
+          "emissao": {
+           "tipo": "LineProjectileEmission",
+           "displayLength": 86.2293,
+           "displayLifetime": 0.4,
+           "effectAtEndRate": 0.4,
+           "lengthSpeed": 0,
+           "lengthPerFrame": 0,
+           "maxCollisionEffects": 0,
+           "emitFromTargetLength": 30,
+           "useTargetAsEndPoint": true,
+           "ignoreBlockers": true,
+           "dontUseTowerPosition": true,
+           "useTowerRotation": true
+          },
+          "projetil": {
+           "id": "SingleOutProjectile",
+           "perfuracao": 9999999,
+           "dura_s": 0.5,
+           "dano": 0,
+           "acerta_camo": true
+          },
+          "extras": [
+           "SniperParagonAbilityWeaponBehavior"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "nome": {
+       "pt": null,
+       "en": "Retaliation"
+      },
+      "recarga_s": 10,
+      "passiva": true,
+      "dura_s": 7
+     }
+    ],
+    "outros_comportamentos": [
+     "ParagonAssetSwap",
+     "SniperAmmoSwapTowerBehavior"
+    ]
+   },
+   "arquivo": "Towers/SniperMonkey/SniperMonkey-Paragon.json"
+  },
+  {
+   "macaco": "SpikeFactory",
+   "id_upgrade": "SpikeFactory Paragon",
+   "nome": {
+    "pt": "Fábrica de Munições Megamassivas",
+    "en": "Mega Massive Munitions Factory"
+   },
+   "descricao": {
+    "pt": "Uma fábrica de espinhos explosivos para aniquilação de Bloons.",
+    "en": "A factory of explosive spike Bloon annihilation."
+   },
+   "preco_base": 750000,
+   "preco_por_dificuldade": {
+    "facil": 637500,
+    "medio": 750000,
+    "dificil": 810000,
+    "impoppable": 907200
+   },
+   "grau_1": {
+    "alcance": 42,
+    "tamanho_no_chao": {
+     "formato": "circulo",
+     "raio": 8
+    },
+    "pode_estourar": {
+     "camo": true,
+     "chumbo": true,
+     "preto": true,
+     "branco": true,
+     "roxo": true,
+     "congelado": true,
+     "moab": true
+    },
+    "ataques": [
+     {
+      "nome": "Attack",
+      "alcance": 42,
+      "mira_camo": false,
+      "atravessa_paredes": true,
+      "solta_na_pista": true,
+      "armas": [
+       {
+        "recarga_s": 11,
+        "projeteis_por_tiro": 1,
+        "emissao": {
+         "tipo": "SingleEmmisionTowardsTarget",
+         "offset": 0
+        },
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 50,
+         "dura_s": 300,
+         "dura_rodadas": 4,
+         "dura_conta_tempo_da_rodada": true,
+         "bonus": [
+          {
+           "contra": [
+            "MOABs (dirigíveis)"
+           ],
+           "soma": 480,
+           "multiplica": 1
+          }
+         ],
+         "dano": 100,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true,
+         "sub_projeteis": [
+          {
+           "quando": "CreateProjectilesOnTrackOnExhaustFraction",
+           "quantidade": 1,
+           "projetil": {
+            "id": "MiniSpike",
+            "perfuracao": 10,
+            "bonus": [
+             {
+              "contra": [
+               "MOABs (dirigíveis)"
+              ],
+              "soma": 200,
+              "multiplica": 1
+             }
+            ],
+            "dano": 40,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true
+           }
+          },
+          {
+           "quando": "quando o projétil some",
+           "quantidade": 1,
+           "projetil": {
+            "id": "SmallExplosion",
+            "perfuracao": 30,
+            "dura_s": 0.1,
+            "bonus": [
+             {
+              "contra": [
+               "Ceramic"
+              ],
+              "soma": 240,
+              "multiplica": 1
+             },
+             {
+              "contra": [
+               "Fortificado"
+              ],
+              "soma": 240,
+              "multiplica": 1
+             }
+            ],
+            "dano": 120,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true
+           }
+          },
+          {
+           "quando": "quando a perfuração acaba",
+           "quantidade": 1,
+           "projetil": {
+            "id": "SmallExplosion",
+            "perfuracao": 30,
+            "dura_s": 0.1,
+            "bonus": [
+             {
+              "contra": [
+               "Ceramic"
+              ],
+              "soma": 240,
+              "multiplica": 1
+             },
+             {
+              "contra": [
+               "Fortificado"
+              ],
+              "soma": 240,
+              "multiplica": 1
+             }
+            ],
+            "dano": 120,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true
+           }
+          }
+         ]
+        },
+        "extras": [
+         "RandomRotationWeaponBehavior"
+        ]
+       }
+      ]
+     }
+    ],
+    "habilidades": [
+     {
+      "nome": {
+       "pt": null,
+       "en": "Controlled Burst"
+      },
+      "recarga_s": 15,
+      "passiva": false,
+      "dura_s": 15
+     },
+     {
+      "nome": {
+       "pt": null,
+       "en": "Spikeageddon"
+      },
+      "recarga_s": 75,
+      "passiva": false
+     }
+    ],
+    "outros_comportamentos": [
+     "SpikeParagonDamageZone"
+    ]
+   },
+   "arquivo": "Towers/SpikeFactory/SpikeFactory-Paragon.json"
+  },
+  {
+   "macaco": "TackShooter",
+   "id_upgrade": "TackShooter Paragon",
+   "nome": {
+    "pt": "Calvário de Aço e Chamas",
+    "en": "Crucible of Steel and Flame"
+   },
+   "descricao": {
+    "pt": "Lâminas giratórias de imolação de Bloons!",
+    "en": "Spinning blades of Bloon immolation!"
+   },
+   "preco_base": 200000,
+   "preco_por_dificuldade": {
+    "facil": 170000,
+    "medio": 200000,
+    "dificil": 216000,
+    "impoppable": 241920
+   },
+   "grau_1": {
+    "alcance": 42.32,
+    "tamanho_no_chao": {
+     "formato": "circulo",
+     "raio": 6
+    },
+    "pode_estourar": {
+     "camo": false,
+     "chumbo": true,
+     "preto": true,
+     "branco": true,
+     "roxo": true,
+     "congelado": true,
+     "moab": true
+    },
+    "ataques": [
+     {
+      "nome": "Attack",
+      "alcance": 999,
+      "mira_camo": false,
+      "atravessa_paredes": true,
+      "armas": [
+       {
+        "recarga_s": 0.0325,
+        "projeteis_por_tiro": 2,
+        "emissao": {
+         "tipo": "ArcEmission",
+         "angle": 180,
+         "offsetStart": 0,
+         "offset": 0,
+         "sliceSize": 0,
+         "count": 2
+        },
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 5,
+         "velocidade": 140,
+         "dura_s": 0.25,
+         "bonus": [
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 30,
+           "multiplica": 1
+          }
+         ],
+         "dano": 20,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": false,
+         "sub_projeteis": [
+          {
+           "quando": "quando o projétil acaba",
+           "quantidade": 8,
+           "projetil": {
+            "id": "SubProjectile",
+            "perfuracao": 3,
+            "velocidade": 120,
+            "dura_s": 0.15,
+            "bonus": [
+             {
+              "contra": [
+               "Chefões"
+              ],
+              "soma": 20,
+              "multiplica": 1
+             }
+            ],
+            "dano": 10,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": false
+           }
+          }
+         ]
+        },
+        "extras": [
+         "Spin"
+        ]
+       },
+       {
+        "recarga_s": 0.0325,
+        "projeteis_por_tiro": 2,
+        "emissao": {
+         "tipo": "ArcEmission",
+         "angle": 180,
+         "offsetStart": 0,
+         "offset": 0,
+         "sliceSize": 0,
+         "count": 2
+        },
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 5,
+         "velocidade": 140,
+         "dura_s": 0.25,
+         "bonus": [
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 30,
+           "multiplica": 1
+          }
+         ],
+         "dano": 20,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": false,
+         "sub_projeteis": [
+          {
+           "quando": "quando o projétil acaba",
+           "quantidade": 8,
+           "projetil": {
+            "id": "SubProjectile",
+            "perfuracao": 3,
+            "velocidade": 120,
+            "dura_s": 0.15,
+            "bonus": [
+             {
+              "contra": [
+               "Chefões"
+              ],
+              "soma": 20,
+              "multiplica": 1
+             }
+            ],
+            "dano": 10,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": false
+           }
+          }
+         ]
+        },
+        "extras": [
+         "Spin"
+        ]
+       }
+      ]
+     }
+    ],
+    "habilidades": [
+     {
+      "nome": {
+       "pt": null,
+       "en": "Eruption"
+      },
+      "recarga_s": 20,
+      "passiva": false,
+      "dura_s": 9.05,
+      "ataques": [
+       {
+        "nome": "Attack",
+        "alcance": 999,
+        "mira_camo": true,
+        "atravessa_paredes": true,
+        "armas": [
+         {
+          "recarga_s": 1,
+          "projeteis_por_tiro": 1,
+          "projetil": {
+           "id": "Projectile",
+           "perfuracao": 80,
+           "bonus": [
+            {
+             "contra": [
+              "Chefões"
+             ],
+             "soma": 250,
+             "multiplica": 1
+            }
+           ],
+           "dura_s": 0.1,
+           "dano": 250,
+           "tipo_dano": "Normal",
+           "nao_estoura": [],
+           "acerta_camo": false
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "nome": {
+       "pt": null,
+       "en": "Meteor Impact"
+      },
+      "recarga_s": 60,
+      "passiva": false,
+      "ataques": [
+       {
+        "nome": "Attack",
+        "alcance": 9999999,
+        "mira_camo": false,
+        "atravessa_paredes": true,
+        "armas": [
+         {
+          "recarga_s": 99999,
+          "projeteis_por_tiro": 1,
+          "projetil": {
+           "id": "Projectile",
+           "perfuracao": 1,
+           "dura_s": 0.6,
+           "dano": 0,
+           "acerta_camo": false,
+           "sub_projeteis": [
+            {
+             "quando": "quando o projétil some",
+             "quantidade": 1,
+             "projetil": {
+              "id": "Explosion",
+              "perfuracao": 500,
+              "dura_s": 0.05,
+              "dano": 60000,
+              "tipo_dano": "Normal",
+              "nao_estoura": [],
+              "acerta_camo": false,
+              "sub_projeteis": [
+               {
+                "quando": "quando o projétil acaba",
+                "quantidade": 32,
+                "projetil": {
+                 "id": "HomingProjectile",
+                 "perfuracao": 2,
+                 "velocidade": 40,
+                 "dura_s": 50,
+                 "dano": 900,
+                 "tipo_dano": "Normal",
+                 "nao_estoura": [],
+                 "acerta_camo": false
+                }
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "outros_comportamentos": [
+     "ParagonAssetSwap"
+    ]
+   },
+   "arquivo": "Towers/TackShooter/TackShooter-Paragon.json"
+  },
+  {
+   "macaco": "WizardMonkey",
+   "id_upgrade": "WizardMonkey Paragon",
+   "nome": {
+    "pt": "Magus Perfectus",
+    "en": "Magus Perfectus"
+   },
+   "descricao": {
+    "pt": "Apenas o Mago mais perfeito pode canalizar poderes antigos do além.",
+    "en": "Only the most perfect Wizard can channel the ancient powers of the beyond."
+   },
+   "preco_base": 800000,
+   "preco_por_dificuldade": {
+    "facil": 680000,
+    "medio": 800000,
+    "dificil": 864000,
+    "impoppable": 967680
+   },
+   "grau_1": {
+    "alcance": 80,
+    "tamanho_no_chao": {
+     "formato": "circulo",
+     "raio": 7
+    },
+    "pode_estourar": {
+     "camo": true,
+     "chumbo": true,
+     "preto": true,
+     "branco": true,
+     "roxo": true,
+     "congelado": true,
+     "moab": true
+    },
+    "ataques": [
+     {
+      "nome": "Attack Arcane Spike",
+      "alcance": 80,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "armas": [
+       {
+        "recarga_s": 0.275,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 25,
+         "velocidade": 200,
+         "dura_s": 1.4,
+         "bonus": [
+          {
+           "contra": [
+            "MOABs (dirigíveis)"
+           ],
+           "soma": 300,
+           "multiplica": 1
+          },
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 150,
+           "multiplica": 1
+          }
+         ],
+         "dano": 100,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true,
+         "sub_projeteis": [
+          {
+           "quando": "SpawnZombieOnBloonDestroyed (zombieProjectile)",
+           "quantidade": 1,
+           "projetil": {
+            "id": "ZombieBloonProjectile",
+            "perfuracao": 50,
+            "bonus": [
+             {
+              "contra": [
+               "Chefões"
+              ],
+              "soma": 150,
+              "multiplica": 1
+             }
+            ],
+            "anda_pela_pista": {
+             "velocidade": 25,
+             "dura_s": 16,
+             "contra_mao": true
+            },
+            "dano": 150,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": true
+           }
+          }
+         ]
+        },
+        "extras": [
+         "MagusPerfectusGraveyard"
+        ]
+       }
+      ]
+     },
+     {
+      "nome": "Attack Draining Beam",
+      "alcance": 120,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "armas": [
+       {
+        "recarga_s": 0.05,
+        "projeteis_por_tiro": 1,
+        "emissao": {
+         "tipo": "LineProjectileEmission",
+         "displayLength": 86.8324,
+         "displayLifetime": 0.07,
+         "effectAtEndRate": 0.07,
+         "lengthSpeed": 0,
+         "lengthPerFrame": 0,
+         "maxCollisionEffects": 0,
+         "emitFromTargetLength": 0,
+         "useTargetAsEndPoint": true,
+         "ignoreBlockers": true,
+         "dontUseTowerPosition": true
+        },
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 1,
+         "dura_s": 0.05,
+         "dano": 100,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true
+        },
+        "extras": [
+         "WeaponRateMin",
+         "MagusPerfectusGraveyard"
+        ]
+       }
+      ]
+     },
+     {
+      "nome": "Attack Flamethrower",
+      "alcance": 80,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "armas": [
+       {
+        "recarga_s": 0.1,
+        "projeteis_por_tiro": 2,
+        "emissao": {
+         "tipo": "ParallelEmission",
+         "spreadLength": 5,
+         "yOffset": 0,
+         "count": 2,
+         "offsetStart": -2.5
+        },
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 100,
+         "velocidade": 200,
+         "dura_s": 1.4,
+         "bonus": [
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 800,
+           "multiplica": 1
+          }
+         ],
+         "dano": 500,
+         "tipo_dano": "Normal",
+         "nao_estoura": [],
+         "acerta_camo": true
+        }
+       }
+      ]
+     },
+     {
+      "nome": "Attack Walls of Fire",
+      "alcance": 80,
+      "mira_camo": true,
+      "atravessa_paredes": true,
+      "armas": [
+       {
+        "recarga_s": 6.5,
+        "projeteis_por_tiro": 1,
+        "projetil": {
+         "id": "Projectile",
+         "perfuracao": 9999999,
+         "velocidade": 200,
+         "dura_s": 1,
+         "dano": 0,
+         "acerta_camo": true,
+         "sub_projeteis": [
+          {
+           "quando": "quando a perfuração acaba",
+           "quantidade": 1,
+           "projetil": {
+            "id": "GroundProjectile",
+            "perfuracao": 60,
+            "dura_s": 9,
+            "dano": 25,
+            "tipo_dano": "Normal",
+            "nao_estoura": [],
+            "acerta_camo": false
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "habilidades": [
+     {
+      "nome": {
+       "pt": null,
+       "en": "Arcane Metamorphosis"
+      },
+      "recarga_s": 90,
+      "passiva": false
+     },
+     {
+      "nome": {
+       "pt": null,
+       "en": "Phoenix Rebirth"
+      },
+      "recarga_s": 40,
+      "passiva": false,
+      "ataques": [
+       {
+        "nome": "Attack Dark Firebomb Breath",
+        "alcance": 9999999,
+        "mira_camo": true,
+        "atravessa_paredes": true,
+        "armas": [
+         {
+          "recarga_s": 0.2,
+          "projeteis_por_tiro": 1,
+          "projetil": {
+           "id": "Projectile",
+           "perfuracao": 100,
+           "velocidade": 350,
+           "dura_s": 1.1429,
+           "bonus": [
+            {
+             "contra": [
+              "Chefões"
+             ],
+             "soma": 50,
+             "multiplica": 1
+            }
+           ],
+           "dano": 200,
+           "tipo_dano": "Normal",
+           "nao_estoura": [],
+           "acerta_camo": true
+          },
+          "extras": [
+           "MagusPerfectusGraveyard"
+          ]
+         }
+        ]
+       },
+       {
+        "nome": "Attack Dark Flaming Balls",
+        "alcance": 9999999,
+        "mira_camo": true,
+        "atravessa_paredes": false,
+        "armas": [
+         {
+          "recarga_s": 2,
+          "projeteis_por_tiro": 8,
+          "emissao": {
+           "tipo": "ArcEmission",
+           "angle": 360,
+           "offsetStart": 0,
+           "offset": 0,
+           "sliceSize": 0,
+           "count": 8
+          },
+          "projetil": {
+           "id": "Projectile",
+           "perfuracao": 100,
+           "velocidade": 85,
+           "dura_s": 3.8235,
+           "bonus": [
+            {
+             "contra": [
+              "Chefões"
+             ],
+             "soma": 400,
+             "multiplica": 1
+            }
+           ],
+           "dano": 400,
+           "tipo_dano": "Normal",
+           "nao_estoura": [],
+           "acerta_camo": true
+          },
+          "projeteis_extras": [
+           {
+            "origem": "AlternateProjectile",
+            "projetil": {
+             "id": "Projectile",
+             "perfuracao": 100,
+             "velocidade": 85,
+             "dura_s": 3.8235,
+             "bonus": [
+              {
+               "contra": [
+                "Chefões"
+               ],
+               "soma": 400,
+               "multiplica": 1
+              }
+             ],
+             "dano": 400,
+             "tipo_dano": "Normal",
+             "nao_estoura": [],
+             "acerta_camo": true
+            }
+           }
+          ],
+          "extras": [
+           "AlternateProjectile"
+          ]
+         }
+        ]
+       },
+       {
+        "nome": "Attack Dark Firebomb Breath",
+        "alcance": 9999999,
+        "mira_camo": true,
+        "atravessa_paredes": true,
+        "armas": [
+         {
+          "recarga_s": 0.2,
+          "projeteis_por_tiro": 1,
+          "projetil": {
+           "id": "Projectile",
+           "perfuracao": 100,
+           "velocidade": 350,
+           "dura_s": 1.1429,
+           "bonus": [
+            {
+             "contra": [
+              "Chefões"
+             ],
+             "soma": 50,
+             "multiplica": 1
+            }
+           ],
+           "dano": 200,
+           "tipo_dano": "Normal",
+           "nao_estoura": [],
+           "acerta_camo": true
+          },
+          "extras": [
+           "MagusPerfectusGraveyard"
+          ]
+         }
+        ]
+       },
+       {
+        "nome": "Attack Dark Flaming Balls",
+        "alcance": 9999999,
+        "mira_camo": true,
+        "atravessa_paredes": false,
+        "armas": [
+         {
+          "recarga_s": 2,
+          "projeteis_por_tiro": 8,
+          "emissao": {
+           "tipo": "ArcEmission",
+           "angle": 360,
+           "offsetStart": 0,
+           "offset": 0,
+           "sliceSize": 0,
+           "count": 8
+          },
+          "projetil": {
+           "id": "Projectile",
+           "perfuracao": 100,
+           "velocidade": 85,
+           "dura_s": 3.8235,
+           "bonus": [
+            {
+             "contra": [
+              "Chefões"
+             ],
+             "soma": 400,
+             "multiplica": 1
+            }
+           ],
+           "dano": 400,
+           "tipo_dano": "Normal",
+           "nao_estoura": [],
+           "acerta_camo": true
+          },
+          "projeteis_extras": [
+           {
+            "origem": "AlternateProjectile",
+            "projetil": {
+             "id": "Projectile",
+             "perfuracao": 100,
+             "velocidade": 85,
+             "dura_s": 3.8235,
+             "bonus": [
+              {
+               "contra": [
+                "Chefões"
+               ],
+               "soma": 400,
+               "multiplica": 1
+              }
+             ],
+             "dano": 400,
+             "tipo_dano": "Normal",
+             "nao_estoura": [],
+             "acerta_camo": true
+            }
+           }
+          ],
+          "extras": [
+           "AlternateProjectile"
+          ]
+         }
+        ]
+       },
+       {
+        "nome": "Attack Dark Firebomb Breath",
+        "alcance": 9999999,
+        "mira_camo": true,
+        "atravessa_paredes": true,
+        "armas": [
+         {
+          "recarga_s": 0.2,
+          "projeteis_por_tiro": 1,
+          "projetil": {
+           "id": "Projectile",
+           "perfuracao": 100,
+           "velocidade": 350,
+           "dura_s": 1.1429,
+           "bonus": [
+            {
+             "contra": [
+              "Chefões"
+             ],
+             "soma": 50,
+             "multiplica": 1
+            }
+           ],
+           "dano": 200,
+           "tipo_dano": "Normal",
+           "nao_estoura": [],
+           "acerta_camo": true
+          },
+          "extras": [
+           "MagusPerfectusGraveyard"
+          ]
+         }
+        ]
+       },
+       {
+        "nome": "Attack Dark Flaming Balls",
+        "alcance": 9999999,
+        "mira_camo": true,
+        "atravessa_paredes": false,
+        "armas": [
+         {
+          "recarga_s": 2,
+          "projeteis_por_tiro": 8,
+          "emissao": {
+           "tipo": "ArcEmission",
+           "angle": 360,
+           "offsetStart": 0,
+           "offset": 0,
+           "sliceSize": 0,
+           "count": 8
+          },
+          "projetil": {
+           "id": "Projectile",
+           "perfuracao": 100,
+           "velocidade": 85,
+           "dura_s": 3.8235,
+           "bonus": [
+            {
+             "contra": [
+              "Chefões"
+             ],
+             "soma": 400,
+             "multiplica": 1
+            }
+           ],
+           "dano": 400,
+           "tipo_dano": "Normal",
+           "nao_estoura": [],
+           "acerta_camo": true
+          },
+          "projeteis_extras": [
+           {
+            "origem": "AlternateProjectile",
+            "projetil": {
+             "id": "Projectile",
+             "perfuracao": 100,
+             "velocidade": 85,
+             "dura_s": 3.8235,
+             "bonus": [
+              {
+               "contra": [
+                "Chefões"
+               ],
+               "soma": 400,
+               "multiplica": 1
+              }
+             ],
+             "dano": 400,
+             "tipo_dano": "Normal",
+             "nao_estoura": [],
+             "acerta_camo": true
+            }
+           }
+          ],
+          "extras": [
+           "AlternateProjectile"
+          ]
+         }
+        ]
+       },
+       {
+        "nome": "Attack Dark Firebomb Breath",
+        "alcance": 9999999,
+        "mira_camo": true,
+        "atravessa_paredes": true,
+        "armas": [
+         {
+          "recarga_s": 0.2,
+          "projeteis_por_tiro": 1,
+          "projetil": {
+           "id": "Projectile",
+           "perfuracao": 100,
+           "velocidade": 350,
+           "dura_s": 1.1429,
+           "bonus": [
+            {
+             "contra": [
+              "Chefões"
+             ],
+             "soma": 50,
+             "multiplica": 1
+            }
+           ],
+           "dano": 200,
+           "tipo_dano": "Normal",
+           "nao_estoura": [],
+           "acerta_camo": true
+          },
+          "extras": [
+           "MagusPerfectusGraveyard"
+          ]
+         }
+        ]
+       },
+       {
+        "nome": "Attack Dark Flaming Balls",
+        "alcance": 9999999,
+        "mira_camo": true,
+        "atravessa_paredes": false,
+        "armas": [
+         {
+          "recarga_s": 2,
+          "projeteis_por_tiro": 8,
+          "emissao": {
+           "tipo": "ArcEmission",
+           "angle": 360,
+           "offsetStart": 0,
+           "offset": 0,
+           "sliceSize": 0,
+           "count": 8
+          },
+          "projetil": {
+           "id": "Projectile",
+           "perfuracao": 100,
+           "velocidade": 85,
+           "dura_s": 3.8235,
+           "bonus": [
+            {
+             "contra": [
+              "Chefões"
+             ],
+             "soma": 400,
+             "multiplica": 1
+            }
+           ],
+           "dano": 400,
+           "tipo_dano": "Normal",
+           "nao_estoura": [],
+           "acerta_camo": true
+          },
+          "projeteis_extras": [
+           {
+            "origem": "AlternateProjectile",
+            "projetil": {
+             "id": "Projectile",
+             "perfuracao": 100,
+             "velocidade": 85,
+             "dura_s": 3.8235,
+             "bonus": [
+              {
+               "contra": [
+                "Chefões"
+               ],
+               "soma": 400,
+               "multiplica": 1
+              }
+             ],
+             "dano": 400,
+             "tipo_dano": "Normal",
+             "nao_estoura": [],
+             "acerta_camo": true
+            }
+           }
+          ],
+          "extras": [
+           "AlternateProjectile"
+          ]
+         }
+        ]
+       },
+       {
+        "nome": "Attack Dark Firebomb Breath",
+        "alcance": 9999999,
+        "mira_camo": true,
+        "atravessa_paredes": true,
+        "armas": [
+         {
+          "recarga_s": 0.2,
+          "projeteis_por_tiro": 1,
+          "projetil": {
+           "id": "Projectile",
+           "perfuracao": 100,
+           "velocidade": 350,
+           "dura_s": 1.1429,
+           "bonus": [
+            {
+             "contra": [
+              "Chefões"
+             ],
+             "soma": 50,
+             "multiplica": 1
+            }
+           ],
+           "dano": 200,
+           "tipo_dano": "Normal",
+           "nao_estoura": [],
+           "acerta_camo": true
+          },
+          "extras": [
+           "MagusPerfectusGraveyard"
+          ]
+         }
+        ]
+       },
+       {
+        "nome": "Attack Dark Flaming Balls",
+        "alcance": 9999999,
+        "mira_camo": true,
+        "atravessa_paredes": false,
+        "armas": [
+         {
+          "recarga_s": 2,
+          "projeteis_por_tiro": 8,
+          "emissao": {
+           "tipo": "ArcEmission",
+           "angle": 360,
+           "offsetStart": 0,
+           "offset": 0,
+           "sliceSize": 0,
+           "count": 8
+          },
+          "projetil": {
+           "id": "Projectile",
+           "perfuracao": 100,
+           "velocidade": 85,
+           "dura_s": 3.8235,
+           "bonus": [
+            {
+             "contra": [
+              "Chefões"
+             ],
+             "soma": 400,
+             "multiplica": 1
+            }
+           ],
+           "dano": 400,
+           "tipo_dano": "Normal",
+           "nao_estoura": [],
+           "acerta_camo": true
+          },
+          "projeteis_extras": [
+           {
+            "origem": "AlternateProjectile",
+            "projetil": {
+             "id": "Projectile",
+             "perfuracao": 100,
+             "velocidade": 85,
+             "dura_s": 3.8235,
+             "bonus": [
+              {
+               "contra": [
+                "Chefões"
+               ],
+               "soma": 400,
+               "multiplica": 1
+              }
+             ],
+             "dano": 400,
+             "tipo_dano": "Normal",
+             "nao_estoura": [],
+             "acerta_camo": true
+            }
+           }
+          ],
+          "extras": [
+           "AlternateProjectile"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "outros_comportamentos": [
+     "MagusPerfectusGraveyardStateManager"
+    ]
+   },
+   "arquivo": "Towers/WizardMonkey/WizardMonkey-Paragon.json"
+  }
+ ],
+ "torres_extras_dos_paragons": {
+  "BuccaneerParagonPlane": {
+   "alcance": 200,
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 6
+   },
+   "pode_estourar": {
+    "camo": true,
+    "chumbo": true,
+    "preto": true,
+    "branco": true,
+    "roxo": true,
+    "congelado": true,
+    "moab": true
+   },
+   "ataques": [
+    {
+     "nome": "Attack",
+     "alcance": 9999999,
+     "mira_camo": true,
+     "atravessa_paredes": true,
+     "armas": [
+      {
+       "recarga_s": 0.18,
+       "projeteis_por_tiro": 1,
+       "projetil": {
+        "id": "Projectile",
+        "perfuracao": 17,
+        "velocidade": 600,
+        "dura_s": 0.7333,
+        "bonus": [
+         {
+          "contra": [
+           "Chefões"
+          ],
+          "soma": 44,
+          "multiplica": 1
+         }
+        ],
+        "dano": 44,
+        "tipo_dano": "Normal",
+        "nao_estoura": [],
+        "acerta_camo": true
+       },
+       "extras": [
+        "FireFromAirUnit"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Attack Radial",
+     "alcance": 9999999,
+     "mira_camo": true,
+     "atravessa_paredes": true,
+     "so_mira": [
+      "MOABs (dirigíveis)"
+     ],
+     "armas": [
+      {
+       "recarga_s": 1.8,
+       "projeteis_por_tiro": 4,
+       "emissao": {
+        "tipo": "ArcEmission",
+        "angle": 360,
+        "offsetStart": 0,
+        "offset": 0,
+        "sliceSize": 0,
+        "count": 4
+       },
+       "projetil": {
+        "id": "Projectile",
+        "perfuracao": 1,
+        "velocidade": 25,
+        "dura_s": 24,
+        "dano": 0,
+        "acerta_camo": true,
+        "so_acerta": [
+         "MOABs (dirigíveis)"
+        ],
+        "sub_projeteis": [
+         {
+          "quando": "ao acertar um balão",
+          "quantidade": 1,
+          "projetil": {
+           "id": "Explosion",
+           "perfuracao": 10,
+           "dura_s": 0.05,
+           "bonus": [
+            {
+             "contra": [
+              "Chefões"
+             ],
+             "soma": 200,
+             "multiplica": 1
+            }
+           ],
+           "dano": 200,
+           "tipo_dano": "Normal",
+           "nao_estoura": [],
+           "acerta_camo": true,
+           "so_acerta": [
+            "MOABs (dirigíveis)"
+           ]
+          }
+         }
+        ]
+       },
+       "extras": [
+        "FireFromAirUnit"
+       ]
+      }
+     ]
+    }
+   ],
+   "outros_comportamentos": [
+    "AirUnit",
+    "CreditPopsToParentTower",
+    "IgnoreAllMutatorsTower",
+    "IgnoreTowersBlocker"
+   ]
+  },
+  "SentryParagon": {
+   "alcance": 50,
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 4
+   },
+   "pode_estourar": {
+    "camo": false,
+    "chumbo": true,
+    "preto": true,
+    "branco": true,
+    "roxo": false,
+    "congelado": true,
+    "moab": true
+   },
+   "ataques": [
+    {
+     "nome": "Attack",
+     "alcance": 50,
+     "mira_camo": false,
+     "atravessa_paredes": false,
+     "armas": [
+      {
+       "recarga_s": 0.06,
+       "projeteis_por_tiro": 1,
+       "projetil": {
+        "id": "Projectile",
+        "perfuracao": 10,
+        "velocidade": 280,
+        "dura_s": 0.6,
+        "dano": 3,
+        "tipo_dano": "Plasma",
+        "nao_estoura": [
+         "roxo",
+         "vidro"
+        ],
+        "acerta_camo": false
+       }
+      }
+     ]
+    }
+   ],
+   "ataques_especiais": [
+    {
+     "origem": "CreateProjectileOnTowerDestroy",
+     "projetil": {
+      "id": "BeforeExplosion",
+      "perfuracao": 1,
+      "dura_s": 2,
+      "dura_conta_tempo_da_rodada": true,
+      "dano": 0,
+      "acerta_camo": true,
+      "sub_projeteis": [
+       {
+        "quando": "quando o projétil some",
+        "quantidade": 1,
+        "projetil": {
+         "id": "ExplosionOnDestroy",
+         "perfuracao": 75,
+         "dura_s": 0.1,
+         "dano": 100,
+         "tipo_dano": "Plasma",
+         "nao_estoura": [
+          "roxo",
+          "vidro"
+         ],
+         "acerta_camo": false
+        }
+       }
+      ]
+     }
+    },
+    {
+     "origem": "aura no alcance do macaco",
+     "projetil": {
+      "id": "ExplosionOnDestroy",
+      "perfuracao": 75,
+      "dura_s": 0.1,
+      "dano": 100,
+      "tipo_dano": "Plasma",
+      "nao_estoura": [
+       "roxo",
+       "vidro"
+      ],
+      "acerta_camo": false
+     },
+     "valores_do_comportamento": {
+      "baseTowerRange": 50,
+      "displayRadius": 50
+     }
+    }
+   ],
+   "pode_estourar_com_especiais": {
+    "camo": true,
+    "chumbo": true,
+    "preto": true,
+    "branco": true,
+    "roxo": false,
+    "congelado": true,
+    "moab": true
+   },
+   "outros_comportamentos": [
+    "CreateProjectileOnTowerDestroy",
+    "CreditPopsToParentTower",
+    "LinkProjectileRadiusToTowerRange"
+   ]
+  },
+  "SentryParagonBlue": {
+   "alcance": 70,
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 4
+   },
+   "pode_estourar": {
+    "camo": true,
+    "chumbo": true,
+    "preto": true,
+    "branco": true,
+    "roxo": true,
+    "congelado": true,
+    "moab": true
+   },
+   "ataques": [
+    {
+     "nome": "Attack",
+     "alcance": 70,
+     "mira_camo": true,
+     "atravessa_paredes": false,
+     "armas": [
+      {
+       "recarga_s": 0.5,
+       "projeteis_por_tiro": 1,
+       "projetil": {
+        "id": "Projectile",
+        "perfuracao": 20,
+        "velocidade": 350,
+        "dura_s": 1.1429,
+        "bonus": [
+         {
+          "contra": [
+           "MOABs (dirigíveis)"
+          ],
+          "soma": 750,
+          "multiplica": 1
+         }
+        ],
+        "dano": 0,
+        "tipo_dano": "Normal",
+        "nao_estoura": [],
+        "acerta_camo": true,
+        "sub_projeteis": [
+         {
+          "quando": "quando a perfuração acaba",
+          "quantidade": 1,
+          "projetil": {
+           "id": "Blast",
+           "perfuracao": 20,
+           "dura_s": 0.05,
+           "dano": 3,
+           "tipo_dano": "Normal",
+           "nao_estoura": [],
+           "acerta_camo": true
+          }
+         },
+         {
+          "quando": "ao bater num obstáculo",
+          "quantidade": 1,
+          "projetil": {
+           "id": "Blast",
+           "perfuracao": 20,
+           "dura_s": 0.05,
+           "dano": 3,
+           "tipo_dano": "Normal",
+           "nao_estoura": [],
+           "acerta_camo": true
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nome": "Spawner",
+     "alcance": 40,
+     "mira_camo": true,
+     "atravessa_paredes": true,
+     "solta_na_pista": true,
+     "armas": [
+      {
+       "recarga_s": 6,
+       "projeteis_por_tiro": 1,
+       "projetil": {
+        "id": "Projectile",
+        "perfuracao": 1,
+        "dura_s": 5,
+        "dano": 0,
+        "acerta_camo": true,
+        "efeitos": [
+         {
+          "efeito": "cria torre",
+          "torre": "SentryParagonChild",
+          "alcance": 50,
+          "dura_s": 19,
+          "dura_rodadas": null,
+          "ataques": [
+           {
+            "nome": "Attack",
+            "alcance": 50,
+            "mira_camo": true,
+            "atravessa_paredes": false,
+            "armas": [
+             {
+              "recarga_s": 0.06,
+              "projeteis_por_tiro": 1,
+              "projetil": {
+               "id": "Projectile",
+               "perfuracao": 5,
+               "velocidade": 280,
+               "dura_s": 0.6,
+               "bonus": [
+                {
+                 "contra": [
+                  "MOABs (dirigíveis)"
+                 ],
+                 "soma": 2,
+                 "multiplica": 1
+                },
+                {
+                 "contra": [
+                  "Chefões"
+                 ],
+                 "soma": 4,
+                 "multiplica": 1
+                }
+               ],
+               "dano": 4,
+               "tipo_dano": "Plasma",
+               "nao_estoura": [
+                "roxo",
+                "vidro"
+               ],
+               "acerta_camo": true
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "extras": [
+        "WeaponRateMin"
+       ]
+      }
+     ]
+    }
+   ],
+   "ataques_especiais": [
+    {
+     "origem": "CreateProjectileOnTowerDestroy",
+     "projetil": {
+      "id": "BeforeExplosion",
+      "perfuracao": 1,
+      "dura_s": 2,
+      "dura_conta_tempo_da_rodada": true,
+      "dano": 0,
+      "acerta_camo": true,
+      "sub_projeteis": [
+       {
+        "quando": "quando o projétil some",
+        "quantidade": 1,
+        "projetil": {
+         "id": "ExplosionOnDestroy",
+         "perfuracao": 50,
+         "dura_s": 0.1,
+         "bonus": [
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 40000,
+           "multiplica": 1
+          }
+         ],
+         "dano": 30000,
+         "tipo_dano": "Plasma",
+         "nao_estoura": [
+          "roxo",
+          "vidro"
+         ],
+         "acerta_camo": true
+        }
+       }
+      ]
+     }
+    },
+    {
+     "origem": "aura no alcance do macaco",
+     "projetil": {
+      "id": "ExplosionOnDestroy",
+      "perfuracao": 50,
+      "dura_s": 0.1,
+      "bonus": [
+       {
+        "contra": [
+         "Chefões"
+        ],
+        "soma": 40000,
+        "multiplica": 1
+       }
+      ],
+      "dano": 30000,
+      "tipo_dano": "Plasma",
+      "nao_estoura": [
+       "roxo",
+       "vidro"
+      ],
+      "acerta_camo": true
+     },
+     "valores_do_comportamento": {
+      "baseTowerRange": 70,
+      "displayRadius": 70
+     }
+    }
+   ],
+   "pode_estourar_com_especiais": {
+    "camo": true,
+    "chumbo": true,
+    "preto": true,
+    "branco": true,
+    "roxo": true,
+    "congelado": true,
+    "moab": true
+   },
+   "outros_comportamentos": [
+    "CreateProjectileOnTowerDestroy",
+    "CreditPopsToParentTower",
+    "IgnoreAllMutatorsTower",
+    "LinkProjectileRadiusToTowerRange"
+   ]
+  },
+  "SentryParagonGreen": {
+   "alcance": 70,
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 4
+   },
+   "pode_estourar": {
+    "camo": true,
+    "chumbo": true,
+    "preto": true,
+    "branco": true,
+    "roxo": false,
+    "congelado": true,
+    "moab": true
+   },
+   "ataques": [
+    {
+     "nome": "Attack",
+     "alcance": 9999999,
+     "mira_camo": true,
+     "atravessa_paredes": false,
+     "solta_na_pista": true,
+     "armas": [
+      {
+       "recarga_s": 0.2,
+       "projeteis_por_tiro": 1,
+       "emissao": {
+        "tipo": "LineProjectileEmission",
+        "displayLength": 0,
+        "displayLifetime": 0,
+        "effectAtEndRate": 0,
+        "lengthSpeed": 360,
+        "lengthPerFrame": 6,
+        "maxCollisionEffects": 0,
+        "emitFromTargetLength": 0,
+        "useTargetAsEndPoint": true,
+        "dontUseTowerPosition": true,
+        "useLengthSpeed": true,
+        "endProjectileSharesPierce": true,
+        "projectileAtEndModel": "(projétil, ver sub_projeteis/projeteis_extras)"
+       },
+       "projetil": {
+        "id": "Projectile",
+        "perfuracao": 10,
+        "dura_s": 0.05,
+        "bonus": [
+         {
+          "contra": [
+           "Chefões"
+          ],
+          "soma": 30,
+          "multiplica": 1
+         }
+        ],
+        "dano": 20,
+        "tipo_dano": "Plasma",
+        "nao_estoura": [
+         "roxo",
+         "vidro"
+        ],
+        "acerta_camo": true
+       },
+       "projeteis_extras": [
+        {
+         "origem": "LineProjectileEmission.projectileAtEndModel",
+         "projetil": {
+          "id": "ProjectileAtEnd",
+          "perfuracao": 10,
+          "dura_s": 0.06,
+          "bonus": [
+           {
+            "contra": [
+             "Chefões"
+            ],
+            "soma": 250,
+            "multiplica": 1
+           }
+          ],
+          "dano": 100,
+          "tipo_dano": "Plasma",
+          "nao_estoura": [
+           "roxo",
+           "vidro"
+          ],
+          "acerta_camo": true
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Spawner",
+     "alcance": 40,
+     "mira_camo": true,
+     "atravessa_paredes": true,
+     "solta_na_pista": true,
+     "armas": [
+      {
+       "recarga_s": 6,
+       "projeteis_por_tiro": 1,
+       "projetil": {
+        "id": "Projectile",
+        "perfuracao": 1,
+        "dura_s": 5,
+        "dano": 0,
+        "acerta_camo": true,
+        "efeitos": [
+         {
+          "efeito": "cria torre",
+          "torre": "SentryParagonChild",
+          "alcance": 50,
+          "dura_s": 19,
+          "dura_rodadas": null,
+          "ataques": [
+           {
+            "nome": "Attack",
+            "alcance": 50,
+            "mira_camo": true,
+            "atravessa_paredes": false,
+            "armas": [
+             {
+              "recarga_s": 0.06,
+              "projeteis_por_tiro": 1,
+              "projetil": {
+               "id": "Projectile",
+               "perfuracao": 5,
+               "velocidade": 280,
+               "dura_s": 0.6,
+               "bonus": [
+                {
+                 "contra": [
+                  "MOABs (dirigíveis)"
+                 ],
+                 "soma": 2,
+                 "multiplica": 1
+                },
+                {
+                 "contra": [
+                  "Chefões"
+                 ],
+                 "soma": 4,
+                 "multiplica": 1
+                }
+               ],
+               "dano": 4,
+               "tipo_dano": "Plasma",
+               "nao_estoura": [
+                "roxo",
+                "vidro"
+               ],
+               "acerta_camo": true
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "extras": [
+        "WeaponRateMin"
+       ]
+      }
+     ]
+    }
+   ],
+   "ataques_especiais": [
+    {
+     "origem": "CreateProjectileOnTowerDestroy",
+     "projetil": {
+      "id": "BeforeExplosion",
+      "perfuracao": 1,
+      "dura_s": 2,
+      "dura_conta_tempo_da_rodada": true,
+      "dano": 0,
+      "acerta_camo": true,
+      "sub_projeteis": [
+       {
+        "quando": "quando o projétil some",
+        "quantidade": 1,
+        "projetil": {
+         "id": "ExplosionOnDestroy",
+         "perfuracao": 50,
+         "dura_s": 0.1,
+         "bonus": [
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 40000,
+           "multiplica": 1
+          }
+         ],
+         "dano": 30000,
+         "tipo_dano": "Plasma",
+         "nao_estoura": [
+          "roxo",
+          "vidro"
+         ],
+         "acerta_camo": true
+        }
+       }
+      ]
+     }
+    },
+    {
+     "origem": "aura no alcance do macaco",
+     "projetil": {
+      "id": "ExplosionOnDestroy",
+      "perfuracao": 50,
+      "dura_s": 0.1,
+      "bonus": [
+       {
+        "contra": [
+         "Chefões"
+        ],
+        "soma": 40000,
+        "multiplica": 1
+       }
+      ],
+      "dano": 30000,
+      "tipo_dano": "Plasma",
+      "nao_estoura": [
+       "roxo",
+       "vidro"
+      ],
+      "acerta_camo": true
+     },
+     "valores_do_comportamento": {
+      "baseTowerRange": 70,
+      "displayRadius": 70
+     }
+    }
+   ],
+   "pode_estourar_com_especiais": {
+    "camo": true,
+    "chumbo": true,
+    "preto": true,
+    "branco": true,
+    "roxo": false,
+    "congelado": true,
+    "moab": true
+   },
+   "outros_comportamentos": [
+    "CreateProjectileOnTowerDestroy",
+    "CreditPopsToParentTower",
+    "IgnoreAllMutatorsTower",
+    "LinkProjectileRadiusToTowerRange"
+   ]
+  },
+  "SentryParagonRed": {
+   "alcance": 70,
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 4
+   },
+   "pode_estourar": {
+    "camo": true,
+    "chumbo": true,
+    "preto": true,
+    "branco": true,
+    "roxo": false,
+    "congelado": true,
+    "moab": true
+   },
+   "ataques": [
+    {
+     "nome": "Attack",
+     "alcance": 70,
+     "mira_camo": true,
+     "atravessa_paredes": false,
+     "armas": [
+      {
+       "recarga_s": 0.05,
+       "projeteis_por_tiro": 4,
+       "emissao": {
+        "tipo": "RandomArcEmission",
+        "randomAngle": 0,
+        "startOffset": 0,
+        "angle": 30,
+        "offsetStart": 0,
+        "offset": 0,
+        "sliceSize": 0,
+        "count": 4
+       },
+       "projetil": {
+        "id": "Projectile",
+        "perfuracao": 10,
+        "velocidade": 150,
+        "dura_s": 1,
+        "dano": 5,
+        "tipo_dano": "Plasma",
+        "nao_estoura": [
+         "roxo",
+         "vidro"
+        ],
+        "acerta_camo": true
+       }
+      }
+     ]
+    },
+    {
+     "nome": "Spawner",
+     "alcance": 40,
+     "mira_camo": true,
+     "atravessa_paredes": true,
+     "solta_na_pista": true,
+     "armas": [
+      {
+       "recarga_s": 6,
+       "projeteis_por_tiro": 1,
+       "projetil": {
+        "id": "Projectile",
+        "perfuracao": 1,
+        "dura_s": 5,
+        "dano": 0,
+        "acerta_camo": true,
+        "efeitos": [
+         {
+          "efeito": "cria torre",
+          "torre": "SentryParagonChild",
+          "alcance": 50,
+          "dura_s": 19,
+          "dura_rodadas": null,
+          "ataques": [
+           {
+            "nome": "Attack",
+            "alcance": 50,
+            "mira_camo": true,
+            "atravessa_paredes": false,
+            "armas": [
+             {
+              "recarga_s": 0.06,
+              "projeteis_por_tiro": 1,
+              "projetil": {
+               "id": "Projectile",
+               "perfuracao": 5,
+               "velocidade": 280,
+               "dura_s": 0.6,
+               "bonus": [
+                {
+                 "contra": [
+                  "MOABs (dirigíveis)"
+                 ],
+                 "soma": 2,
+                 "multiplica": 1
+                },
+                {
+                 "contra": [
+                  "Chefões"
+                 ],
+                 "soma": 4,
+                 "multiplica": 1
+                }
+               ],
+               "dano": 4,
+               "tipo_dano": "Plasma",
+               "nao_estoura": [
+                "roxo",
+                "vidro"
+               ],
+               "acerta_camo": true
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "extras": [
+        "WeaponRateMin"
+       ]
+      }
+     ]
+    }
+   ],
+   "ataques_especiais": [
+    {
+     "origem": "CreateProjectileOnTowerDestroy",
+     "projetil": {
+      "id": "BeforeExplosion",
+      "perfuracao": 1,
+      "dura_s": 2,
+      "dura_conta_tempo_da_rodada": true,
+      "dano": 0,
+      "acerta_camo": true,
+      "sub_projeteis": [
+       {
+        "quando": "quando o projétil some",
+        "quantidade": 1,
+        "projetil": {
+         "id": "ExplosionOnDestroy",
+         "perfuracao": 50,
+         "dura_s": 0.1,
+         "bonus": [
+          {
+           "contra": [
+            "Chefões"
+           ],
+           "soma": 40000,
+           "multiplica": 1
+          }
+         ],
+         "dano": 30000,
+         "tipo_dano": "Plasma",
+         "nao_estoura": [
+          "roxo",
+          "vidro"
+         ],
+         "acerta_camo": true
+        }
+       }
+      ]
+     }
+    },
+    {
+     "origem": "aura no alcance do macaco",
+     "projetil": {
+      "id": "ExplosionOnDestroy",
+      "perfuracao": 50,
+      "dura_s": 0.1,
+      "bonus": [
+       {
+        "contra": [
+         "Chefões"
+        ],
+        "soma": 40000,
+        "multiplica": 1
+       }
+      ],
+      "dano": 30000,
+      "tipo_dano": "Plasma",
+      "nao_estoura": [
+       "roxo",
+       "vidro"
+      ],
+      "acerta_camo": true
+     },
+     "valores_do_comportamento": {
+      "baseTowerRange": 70,
+      "displayRadius": 70
+     }
+    }
+   ],
+   "pode_estourar_com_especiais": {
+    "camo": true,
+    "chumbo": true,
+    "preto": true,
+    "branco": true,
+    "roxo": false,
+    "congelado": true,
+    "moab": true
+   },
+   "outros_comportamentos": [
+    "CreateProjectileOnTowerDestroy",
+    "CreditPopsToParentTower",
+    "IgnoreAllMutatorsTower",
+    "LinkProjectileRadiusToTowerRange"
+   ]
+  },
+  "SentryParagonChild": {
+   "alcance": 50,
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 4
+   },
+   "pode_estourar": {
+    "camo": true,
+    "chumbo": true,
+    "preto": true,
+    "branco": true,
+    "roxo": false,
+    "congelado": true,
+    "moab": true
+   },
+   "ataques": [
+    {
+     "nome": "Attack",
+     "alcance": 50,
+     "mira_camo": true,
+     "atravessa_paredes": false,
+     "armas": [
+      {
+       "recarga_s": 0.06,
+       "projeteis_por_tiro": 1,
+       "projetil": {
+        "id": "Projectile",
+        "perfuracao": 5,
+        "velocidade": 280,
+        "dura_s": 0.6,
+        "bonus": [
+         {
+          "contra": [
+           "MOABs (dirigíveis)"
+          ],
+          "soma": 2,
+          "multiplica": 1
+         },
+         {
+          "contra": [
+           "Chefões"
+          ],
+          "soma": 4,
+          "multiplica": 1
+         }
+        ],
+        "dano": 4,
+        "tipo_dano": "Plasma",
+        "nao_estoura": [
+         "roxo",
+         "vidro"
+        ],
+        "acerta_camo": true
+       }
+      }
+     ]
+    }
+   ],
+   "ataques_especiais": [
+    {
+     "origem": "CreateProjectileOnTowerDestroy",
+     "projetil": {
+      "id": "BeforeExplosion",
+      "perfuracao": 1,
+      "dura_s": 2,
+      "dura_conta_tempo_da_rodada": true,
+      "dano": 0,
+      "acerta_camo": true,
+      "sub_projeteis": [
+       {
+        "quando": "quando o projétil some",
+        "quantidade": 1,
+        "projetil": {
+         "id": "ExplosionOnDestroy",
+         "perfuracao": 50,
+         "dura_s": 0.1,
+         "dano": 100,
+         "tipo_dano": "Plasma",
+         "nao_estoura": [
+          "roxo",
+          "vidro"
+         ],
+         "acerta_camo": true
+        }
+       }
+      ]
+     }
+    },
+    {
+     "origem": "aura no alcance do macaco",
+     "projetil": {
+      "id": "ExplosionOnDestroy",
+      "perfuracao": 50,
+      "dura_s": 0.1,
+      "dano": 100,
+      "tipo_dano": "Plasma",
+      "nao_estoura": [
+       "roxo",
+       "vidro"
+      ],
+      "acerta_camo": true
+     },
+     "valores_do_comportamento": {
+      "baseTowerRange": 50,
+      "displayRadius": 50
+     }
+    }
+   ],
+   "pode_estourar_com_especiais": {
+    "camo": true,
+    "chumbo": true,
+    "preto": true,
+    "branco": true,
+    "roxo": false,
+    "congelado": true,
+    "moab": true
+   },
+   "outros_comportamentos": [
+    "CreateProjectileOnTowerDestroy",
+    "CreditPopsToParentTower",
+    "IgnoreAllMutatorsTower",
+    "LinkProjectileRadiusToTowerRange"
+   ]
+  },
+  "ParagonPowerTotemTower": {
+   "alcance": 32,
+   "tamanho_no_chao": {
+    "formato": "circulo",
+    "raio": 3
+   },
+   "pode_estourar": {
+    "camo": false,
+    "chumbo": false,
+    "preto": false,
+    "branco": false,
+    "roxo": false,
+    "congelado": false,
+    "moab": false
+   },
+   "ataques": [],
+   "outros_comportamentos": [
+    "ParagonSacrificeBonus",
+    "SupportStackCounter"
+   ]
+  }
+ }
+}

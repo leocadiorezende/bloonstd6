@@ -1,0 +1,3819 @@
+{
+ "versao_jogo": "58.2.12456",
+ "como_ler": {
+  "o_que_e": "Respostas pequenas do pedido do CHIMPS: leitura dos campos (item 4), XP de herói (item 6), mira (item 8) e regras do CHIMPS que estão nos arquivos."
+ },
+ "leitura_dos_campos": {
+  "bonus": "Vem de DamageModifierForTagModel: \"soma\" (damageAddative) é dano A MAIS por acerto quando o balão acertado tem aquela tag; \"multiplica\" multiplica o dano por acerto nesse caso. Só vale pro balão que tem a tag (ex.: \"MOABs\" vale pra MOAB, BFB, ZOMG, DDT e BAD; os filhos que saem dele só ganham o bônus se também tiverem a tag — Cerâmica que sai de um MOAB não ganha bônus de MOAB). \"contra_estado\": [\"Stun\"] (DamageModifierForBloonStateModel) = bônus contra balão que está atordoado naquele momento. A ordem exata entre soma e multiplica fica no código.",
+  "dano_continuo": "DamageOverTimeModel: o balão leva \"dano\" a cada \"a_cada_s\" segundos enquanto o efeito dura (\"dura_s\" = lifespan do efeito no balão). Bomba Grudenta do Mestre Bombardeiro: dano 3000, a_cada_s 2,95, dura_s 3 = dá pra encaixar só 1 tique dentro dos 3 s, ou seja, 3000 de dano UMA vez, 2,95 s depois de grudar (é a explosão da bomba). Se o arquivo tiver um dura_s bem maior que a_cada_s, aí são vários tiques.",
+  "filtro_de_moab": "O filtro ESTAVA INVERTIDO no meu programa e foi corrigido. No jogo, FilterMoabModel com flip=false quer dizer \"só MOAB\" (Bomba Grudenta, Concoção Instável do Alquimista, ataques MOAB do Bumerangue 5-x-x etc.) e flip=true quer dizer \"não acerta MOAB\" (Vento Ártico e Nevasca do Gelo). Também estava invertido o FilterWithTagModel/FilterWithTagsModel: inclusive=true quer dizer \"NÃO acerta esses\" (ex.: gancho do Pirata não pega ZOMG/BAD) e inclusive=false quer dizer \"SÓ acerta esses\" (ex.: Chumbo pra Ouro do Alquimista só em Chumbo; minas do Brickell só em MOAB). O dados-macacos.json e o dados-macacos-extra.json foram gerados de novo com isso certo: confira nao_mira/so_mira/nao_acerta/so_acerta e pode_estourar."
+ },
+ "xp": {
+  "xp_por_rodada": {
+   "nos_arquivos": false,
+   "formula_wiki": "20r+20 até a rodada 20; 40r-380 da 21 à 50; 90r-2880 da 51 em diante (é o mesmo valor do campo xp_wiki do dados-rodadas.json).",
+   "mapa": "x1,1 Intermediário, x1,2 Avançado, x1,3 Expert (wiki).",
+   "jogo_livre": "Pelo wiki, o XP do herói segue igual; o XP do jogador/torre cai no Jogo Livre.",
+   "varios_herois": "Com mais de um herói (cooperativo), o XP da rodada é dividido entre eles (wiki)."
+  },
+  "curva_de_cada_heroi": {
+   "nos_arquivos": true,
+   "obs": "O XP de cada nível já está no dados-macacos.json (xp_deste_nivel, xp_total). curva_xp_vs_quincy = XP total até o nível 20 dividido pelo do Quincy (1 = sobe mais rápido).",
+   "herois": [
+    {
+     "id": "AdmiralBrickell",
+     "nome": {
+      "pt": "Almirante Brickell",
+      "en": "Admiral Brickell"
+     },
+     "xp_total_nivel_20": 304329,
+     "curva_xp_vs_quincy": 1.425
+    },
+    {
+     "id": "Adora",
+     "nome": {
+      "pt": "Adora",
+      "en": "Adora"
+     },
+     "xp_total_nivel_20": 365190,
+     "curva_xp_vs_quincy": 1.71
+    },
+    {
+     "id": "Benjamin",
+     "nome": {
+      "pt": "Benjamin",
+      "en": "Benjamin"
+     },
+     "xp_total_nivel_20": 320340,
+     "curva_xp_vs_quincy": 1.5
+    },
+    {
+     "id": "CaptainChurchill",
+     "nome": {
+      "pt": "Capitão Churchill",
+      "en": "Captain Churchill"
+     },
+     "xp_total_nivel_20": 365190,
+     "curva_xp_vs_quincy": 1.71
+    },
+    {
+     "id": "Corvus",
+     "nome": {
+      "pt": "Corvus",
+      "en": "Corvus"
+     },
+     "xp_total_nivel_20": 304329,
+     "curva_xp_vs_quincy": 1.425
+    },
+    {
+     "id": "DanDMonke",
+     "nome": {
+      "pt": "Dan D'Monke",
+      "en": "Dan D'Monke"
+     },
+     "xp_total_nivel_20": 304329,
+     "curva_xp_vs_quincy": 1.425
+    },
+    {
+     "id": "Etienne",
+     "nome": {
+      "pt": "Etienne",
+      "en": "Etienne"
+     },
+     "xp_total_nivel_20": 213560,
+     "curva_xp_vs_quincy": 1.0
+    },
+    {
+     "id": "Ezili",
+     "nome": {
+      "pt": "Ezili",
+      "en": "Ezili"
+     },
+     "xp_total_nivel_20": 304329,
+     "curva_xp_vs_quincy": 1.425
+    },
+    {
+     "id": "Geraldo",
+     "nome": {
+      "pt": "Geraldo",
+      "en": "Geraldo"
+     },
+     "xp_total_nivel_20": 213560,
+     "curva_xp_vs_quincy": 1.0
+    },
+    {
+     "id": "Gwendolin",
+     "nome": {
+      "pt": "Gwendolin",
+      "en": "Gwendolin"
+     },
+     "xp_total_nivel_20": 213560,
+     "curva_xp_vs_quincy": 1.0
+    },
+    {
+     "id": "ObynGreenfoot",
+     "nome": {
+      "pt": "Obyn Greenfoot",
+      "en": "Obyn Greenfoot"
+     },
+     "xp_total_nivel_20": 213560,
+     "curva_xp_vs_quincy": 1.0
+    },
+    {
+     "id": "PatFusty",
+     "nome": {
+      "pt": "Pat Fusty",
+      "en": "Pat Fusty"
+     },
+     "xp_total_nivel_20": 304329,
+     "curva_xp_vs_quincy": 1.425
+    },
+    {
+     "id": "Psi",
+     "nome": {
+      "pt": "Psi",
+      "en": "Psi"
+     },
+     "xp_total_nivel_20": 320340,
+     "curva_xp_vs_quincy": 1.5
+    },
+    {
+     "id": "Quincy",
+     "nome": {
+      "pt": "Quincy",
+      "en": "Quincy"
+     },
+     "xp_total_nivel_20": 213560,
+     "curva_xp_vs_quincy": 1.0
+    },
+    {
+     "id": "Rosalia",
+     "nome": {
+      "pt": "Rosalia",
+      "en": "Rosalia"
+     },
+     "xp_total_nivel_20": 304329,
+     "curva_xp_vs_quincy": 1.425
+    },
+    {
+     "id": "Sauda",
+     "nome": {
+      "pt": "Sauda",
+      "en": "Sauda"
+     },
+     "xp_total_nivel_20": 304329,
+     "curva_xp_vs_quincy": 1.425
+    },
+    {
+     "id": "Sheriff",
+     "nome": {
+      "pt": "Sheriff",
+      "en": "Sheriff"
+     },
+     "xp_total_nivel_20": null,
+     "curva_xp_vs_quincy": null
+    },
+    {
+     "id": "Silas",
+     "nome": {
+      "pt": "Silas",
+      "en": "Silas"
+     },
+     "xp_total_nivel_20": 320340,
+     "curva_xp_vs_quincy": 1.5
+    },
+    {
+     "id": "StrikerJones",
+     "nome": {
+      "pt": "Striker Jones",
+      "en": "Striker Jones"
+     },
+     "xp_total_nivel_20": 213560,
+     "curva_xp_vs_quincy": 1.0
+    }
+   ]
+  },
+  "sheriff": "Os arquivos exportados só têm o nível 1 do Sheriff (Towers/Sheriff/Sheriff.json; não existem Sheriff 2..20 nem textos). Não dá pra mandar os níveis 2 a 20: não estão nos arquivos."
+ },
+ "mira": {
+  "como_ler": "targetTypes de cada montagem/nível. padrao_provavel = a primeira da lista (o jogo começa nela; a regra fica no código). As especiais aparecem com o nome interno (ex.: FollowTouch, LockInPlace, PatrolPoints do Helicóptero; Circle, FigureEight, FigureInfinite, Wingmonkey do Ás; TargetSelectedPoint do Morteiro; Track da Usina).",
+  "macacos": [
+   {
+    "id": "AdmiralBrickell",
+    "nome": {
+     "pt": "Almirante Brickell",
+     "en": "Admiral Brickell"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "nivel 1",
+       "nivel 2",
+       "nivel 3",
+       "nivel 4",
+       "nivel 5",
+       "nivel 6",
+       "nivel 7",
+       "nivel 8",
+       "nivel 9",
+       "nivel 10",
+       "nivel 11",
+       "nivel 12",
+       "nivel 13",
+       "nivel 14",
+       "nivel 15",
+       "nivel 16",
+       "nivel 17",
+       "nivel 18",
+       "nivel 19",
+       "nivel 20"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "Adora",
+    "nome": {
+     "pt": "Adora",
+     "en": "Adora"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "nivel 1",
+       "nivel 2",
+       "nivel 3",
+       "nivel 4",
+       "nivel 5",
+       "nivel 6",
+       "nivel 7",
+       "nivel 8",
+       "nivel 9",
+       "nivel 10",
+       "nivel 11",
+       "nivel 12",
+       "nivel 13",
+       "nivel 14",
+       "nivel 15",
+       "nivel 16",
+       "nivel 17",
+       "nivel 18",
+       "nivel 19",
+       "nivel 20"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "Alchemist",
+    "nome": {
+     "pt": "Alquimista",
+     "en": "Alchemist"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0",
+       "TransformedBaseMonkey",
+       "TransformedMonkey",
+       "TransformedMonkeyV2"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "BananaFarm",
+    "nome": {
+     "pt": "Fazenda",
+     "en": "Banana Farm"
+    },
+    "opcoes": [
+     {
+      "miras": [],
+      "miras_pt": [],
+      "padrao_provavel": null,
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "BeastHandler",
+    "nome": {
+     "pt": "Domador de Feras",
+     "en": "Beast Handler"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "Benjamin",
+    "nome": {
+     "pt": "Benjamin",
+     "en": "Benjamin"
+    },
+    "opcoes": [
+     {
+      "miras": [],
+      "miras_pt": [],
+      "padrao_provavel": null,
+      "montagens": [
+       "nivel 1",
+       "nivel 2",
+       "nivel 3",
+       "nivel 4",
+       "nivel 5",
+       "nivel 6",
+       "nivel 7",
+       "nivel 8",
+       "nivel 9",
+       "nivel 10",
+       "nivel 11",
+       "nivel 12",
+       "nivel 13",
+       "nivel 14",
+       "nivel 15",
+       "nivel 16",
+       "nivel 17",
+       "nivel 18",
+       "nivel 19",
+       "nivel 20"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "Bloonscrapper",
+    "nome": {
+     "pt": "Sucateiro de balões",
+     "en": "Bloonscrapper"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0"
+      ]
+     },
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "PatrolPoints",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Patrulhar pontos",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "BombShooter",
+    "nome": {
+     "pt": "Bombardeiro",
+     "en": "Bomb Shooter"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0",
+       "Paragon"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "BoomerangMonkey",
+    "nome": {
+     "pt": "Macaco Bumerangue",
+     "en": "Boomerang Monkey"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0",
+       "Paragon"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "CaptainChurchill",
+    "nome": {
+     "pt": "Capitão Churchill",
+     "en": "Captain Churchill"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "nivel 1",
+       "nivel 2",
+       "nivel 3",
+       "nivel 4",
+       "nivel 5",
+       "nivel 6",
+       "nivel 7",
+       "nivel 8",
+       "nivel 9",
+       "nivel 10",
+       "nivel 11",
+       "nivel 12",
+       "nivel 13",
+       "nivel 14",
+       "nivel 15",
+       "nivel 16",
+       "nivel 17",
+       "nivel 18",
+       "nivel 19",
+       "nivel 20"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "Corvus",
+    "nome": {
+     "pt": "Corvus",
+     "en": "Corvus"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "nivel 1",
+       "nivel 2",
+       "nivel 3",
+       "nivel 4",
+       "nivel 5",
+       "nivel 6",
+       "nivel 7",
+       "nivel 8",
+       "nivel 9",
+       "nivel 10",
+       "nivel 11",
+       "nivel 12",
+       "nivel 13",
+       "nivel 14",
+       "nivel 15",
+       "nivel 16",
+       "nivel 17",
+       "nivel 18",
+       "nivel 19",
+       "nivel 20"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "DanDMonke",
+    "nome": {
+     "pt": "Dan D'Monke",
+     "en": "Dan D'Monke"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "nivel 1",
+       "nivel 2",
+       "nivel 3",
+       "nivel 4",
+       "nivel 5",
+       "nivel 6",
+       "nivel 7",
+       "nivel 8",
+       "nivel 9",
+       "nivel 10",
+       "nivel 11",
+       "nivel 12",
+       "nivel 13",
+       "nivel 14",
+       "nivel 15",
+       "nivel 16",
+       "nivel 17",
+       "nivel 18",
+       "nivel 19",
+       "nivel 20",
+       "MasquedMacaque",
+       "MasquedMacaque 10",
+       "MasquedMacaque 11",
+       "MasquedMacaque 12",
+       "MasquedMacaque 13",
+       "MasquedMacaque 14",
+       "MasquedMacaque 15",
+       "MasquedMacaque 16",
+       "MasquedMacaque 17",
+       "MasquedMacaque 18",
+       "MasquedMacaque 19",
+       "MasquedMacaque 2",
+       "MasquedMacaque 20",
+       "MasquedMacaque 3",
+       "MasquedMacaque 4",
+       "MasquedMacaque 5",
+       "MasquedMacaque 6",
+       "MasquedMacaque 7",
+       "MasquedMacaque 8",
+       "MasquedMacaque 9"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "DartMonkey",
+    "nome": {
+     "pt": "Macaco Dardo",
+     "en": "Dart Monkey"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0",
+       "Paragon"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "DartlingGunner",
+    "nome": {
+     "pt": "Arma de Dardos",
+     "en": "Dartling Gunner"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "Normal",
+       "Locked"
+      ],
+      "miras_pt": [
+       "Normal",
+       "Locked"
+      ],
+      "padrao_provavel": "Normal",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0"
+      ]
+     },
+     {
+      "miras": [
+       "Normal",
+       "Locked",
+       "TargetIndependant"
+      ],
+      "miras_pt": [
+       "Normal",
+       "Locked",
+       "TargetIndependant"
+      ],
+      "padrao_provavel": "Normal",
+      "montagens": [
+       "0-0-4",
+       "0-0-5",
+       "0-1-4",
+       "0-1-5",
+       "0-2-4",
+       "0-2-5",
+       "1-0-4",
+       "1-0-5",
+       "2-0-4",
+       "2-0-5"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "Desperado",
+    "nome": {
+     "pt": "Pistoleiro",
+     "en": "Desperado"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "Druid",
+    "nome": {
+     "pt": "Druida",
+     "en": "Druid"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0",
+       "Paragon"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "EngineerMonkey",
+    "nome": {
+     "pt": "Macaco Engenheiro",
+     "en": "Engineer Monkey"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0",
+       "Paragon"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "Etienne",
+    "nome": {
+     "pt": "Etienne",
+     "en": "Etienne"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First"
+      ],
+      "miras_pt": [
+       "Primeiro"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "nivel 1",
+       "nivel 2",
+       "nivel 3",
+       "nivel 4",
+       "nivel 5",
+       "nivel 6"
+      ]
+     },
+     {
+      "miras": [
+       "First",
+       "DivideAndConquer"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "DivideAndConquer"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "nivel 7",
+       "nivel 8",
+       "nivel 9",
+       "nivel 10"
+      ]
+     },
+     {
+      "miras": [
+       "First",
+       "DivideAndConquer",
+       "ZoneDefense"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "DivideAndConquer",
+       "ZoneDefense"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "nivel 11",
+       "nivel 12",
+       "nivel 13",
+       "nivel 14",
+       "nivel 15",
+       "nivel 16",
+       "nivel 17",
+       "nivel 18",
+       "nivel 19",
+       "nivel 20"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "Ezili",
+    "nome": {
+     "pt": "Ezili",
+     "en": "Ezili"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "nivel 1",
+       "nivel 2",
+       "nivel 3",
+       "nivel 4",
+       "nivel 5",
+       "nivel 6",
+       "nivel 7",
+       "nivel 8",
+       "nivel 9",
+       "nivel 10",
+       "nivel 11",
+       "nivel 12",
+       "nivel 13",
+       "nivel 14",
+       "nivel 15",
+       "nivel 16",
+       "nivel 17",
+       "nivel 18",
+       "nivel 19",
+       "nivel 20"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "Geraldo",
+    "nome": {
+     "pt": "Geraldo",
+     "en": "Geraldo"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "nivel 1",
+       "nivel 2",
+       "nivel 3",
+       "nivel 4",
+       "nivel 5",
+       "nivel 6",
+       "nivel 7",
+       "nivel 8",
+       "nivel 9",
+       "nivel 10",
+       "nivel 11",
+       "nivel 12",
+       "nivel 13",
+       "nivel 14",
+       "nivel 15",
+       "nivel 16",
+       "nivel 17",
+       "nivel 18",
+       "nivel 19",
+       "nivel 20"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "GlueGunner",
+    "nome": {
+     "pt": "Cospe Cola",
+     "en": "Glue Gunner"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0"
+      ]
+     },
+     {
+      "miras": [
+       "First",
+       "Close",
+       "Last",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Perto",
+       "Último",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-5-0"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "Gwendolin",
+    "nome": {
+     "pt": "Gwendolin",
+     "en": "Gwendolin"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "nivel 1",
+       "nivel 2",
+       "nivel 3",
+       "nivel 4",
+       "nivel 5",
+       "nivel 6",
+       "nivel 7",
+       "nivel 8",
+       "nivel 9",
+       "nivel 10",
+       "nivel 11",
+       "nivel 12",
+       "nivel 13",
+       "nivel 14",
+       "nivel 15",
+       "nivel 16",
+       "nivel 17",
+       "nivel 18",
+       "nivel 19",
+       "nivel 20"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "HeliPilot",
+    "nome": {
+     "pt": "Helicóptero",
+     "en": "Heli Pilot"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "FollowTouch",
+       "LockInPlace",
+       "PatrolPoints"
+      ],
+      "miras_pt": [
+       "Seguir o dedo/mouse",
+       "Travar no lugar",
+       "Patrulhar pontos"
+      ],
+      "padrao_provavel": "FollowTouch",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0"
+      ]
+     },
+     {
+      "miras": [
+       "FollowTouch",
+       "LockInPlace",
+       "PatrolPoints",
+       "Pursuit"
+      ],
+      "miras_pt": [
+       "Seguir o dedo/mouse",
+       "Travar no lugar",
+       "Patrulhar pontos",
+       "Perseguir"
+      ],
+      "padrao_provavel": "FollowTouch",
+      "montagens": [
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0",
+       "ComancheDefenceHeli"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "IceMonkey",
+    "nome": {
+     "pt": "Macaco de Gelo",
+     "en": "Ice Monkey"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "Close"
+      ],
+      "miras_pt": [
+       "Perto"
+      ],
+      "padrao_provavel": "Close",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0"
+      ]
+     },
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "Paragon"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "Mermonkey",
+    "nome": {
+     "pt": "Macaquático",
+     "en": "Mermonkey"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "MonkeyAce",
+    "nome": {
+     "pt": "Macaco Ás",
+     "en": "Monkey Ace"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "Circle",
+       "FigureInfinite",
+       "FigureEight"
+      ],
+      "miras_pt": [
+       "Circular",
+       "Infinito",
+       "Oito"
+      ],
+      "padrao_provavel": "Circle",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-1-0",
+       "0-1-1",
+       "0-2-0",
+       "0-2-1",
+       "0-3-0",
+       "0-3-1",
+       "0-4-0",
+       "0-4-1",
+       "0-5-0",
+       "0-5-1",
+       "1-0-0",
+       "1-0-1",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-1-0",
+       "5-2-0"
+      ]
+     },
+     {
+      "miras": [
+       "Circle",
+       "FigureInfinite",
+       "FigureEight",
+       "Centered"
+      ],
+      "miras_pt": [
+       "Circular",
+       "Infinito",
+       "Oito",
+       "Centralizado"
+      ],
+      "padrao_provavel": "Circle",
+      "montagens": [
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-2",
+       "0-4-2",
+       "0-5-2",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "3-0-2",
+       "4-0-2",
+       "5-0-2",
+       "Paragon"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "MonkeyBuccaneer",
+    "nome": {
+     "pt": "Macaco Bucaneiro",
+     "en": "Monkey Buccaneer"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0",
+       "Paragon"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "MonkeySub",
+    "nome": {
+     "pt": "Macaco Sub",
+     "en": "Monkey Sub"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0"
+      ]
+     },
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong",
+       "Submerge"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte",
+       "Submerge"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0",
+       "Paragon"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "MonkeyVillage",
+    "nome": {
+     "pt": "Vila Macaco",
+     "en": "Monkey Village"
+    },
+    "opcoes": [
+     {
+      "miras": [],
+      "miras_pt": [],
+      "padrao_provavel": null,
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0"
+      ]
+     },
+     {
+      "miras": [
+       "Last",
+       "Close",
+       "Strong",
+       "First"
+      ],
+      "miras_pt": [
+       "Último",
+       "Perto",
+       "Forte",
+       "Primeiro"
+      ],
+      "padrao_provavel": "Last",
+      "montagens": [
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "MortarMonkey",
+    "nome": {
+     "pt": "Macaco Morteiro",
+     "en": "Mortar Monkey"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "TargetSelectedPoint"
+      ],
+      "miras_pt": [
+       "Ponto escolhido"
+      ],
+      "padrao_provavel": "TargetSelectedPoint",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "NinjaMonkey",
+    "nome": {
+     "pt": "Macaco Ninja",
+     "en": "Ninja Monkey"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0",
+       "Paragon"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ObynGreenfoot",
+    "nome": {
+     "pt": "Obyn Greenfoot",
+     "en": "Obyn Greenfoot"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "nivel 1",
+       "nivel 2",
+       "nivel 3",
+       "nivel 4",
+       "nivel 5",
+       "nivel 6",
+       "nivel 7",
+       "nivel 8",
+       "nivel 9",
+       "nivel 10",
+       "nivel 11",
+       "nivel 12",
+       "nivel 13",
+       "nivel 14",
+       "nivel 15",
+       "nivel 16",
+       "nivel 17",
+       "nivel 18",
+       "nivel 19",
+       "nivel 20"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "PatFusty",
+    "nome": {
+     "pt": "Pat Fusty",
+     "en": "Pat Fusty"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "nivel 1",
+       "nivel 2",
+       "nivel 3",
+       "nivel 4",
+       "nivel 5",
+       "nivel 6",
+       "nivel 7",
+       "nivel 8",
+       "nivel 9",
+       "nivel 10",
+       "nivel 11",
+       "nivel 12",
+       "nivel 13",
+       "nivel 14",
+       "nivel 15",
+       "nivel 16",
+       "nivel 17",
+       "nivel 18",
+       "nivel 19",
+       "nivel 20"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "Psi",
+    "nome": {
+     "pt": "Psi",
+     "en": "Psi"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "nivel 1",
+       "nivel 2",
+       "nivel 3",
+       "nivel 4",
+       "nivel 5",
+       "nivel 6",
+       "nivel 7",
+       "nivel 8",
+       "nivel 9",
+       "nivel 10",
+       "nivel 11",
+       "nivel 12",
+       "nivel 13",
+       "nivel 14",
+       "nivel 15",
+       "nivel 16",
+       "nivel 17",
+       "nivel 18",
+       "nivel 19",
+       "nivel 20"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "Quincy",
+    "nome": {
+     "pt": "Quincy",
+     "en": "Quincy"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "nivel 1",
+       "nivel 2",
+       "nivel 3",
+       "nivel 4",
+       "nivel 5",
+       "nivel 6",
+       "nivel 7",
+       "nivel 8",
+       "nivel 9",
+       "nivel 10",
+       "nivel 11",
+       "nivel 12",
+       "nivel 13",
+       "nivel 14",
+       "nivel 15",
+       "nivel 16",
+       "nivel 17",
+       "nivel 18",
+       "nivel 19",
+       "nivel 20"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "Rosalia",
+    "nome": {
+     "pt": "Rosalia",
+     "en": "Rosalia"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "nivel 1",
+       "nivel 2",
+       "nivel 3",
+       "nivel 4",
+       "nivel 5",
+       "nivel 6",
+       "nivel 7",
+       "nivel 8",
+       "nivel 9",
+       "nivel 10",
+       "nivel 11",
+       "nivel 12",
+       "nivel 13",
+       "nivel 14",
+       "nivel 15",
+       "nivel 16",
+       "nivel 17",
+       "nivel 18",
+       "nivel 19",
+       "nivel 20"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "Sauda",
+    "nome": {
+     "pt": "Sauda",
+     "en": "Sauda"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "nivel 1",
+       "nivel 2",
+       "nivel 3",
+       "nivel 4",
+       "nivel 5",
+       "nivel 6",
+       "nivel 7",
+       "nivel 8",
+       "nivel 9",
+       "nivel 10",
+       "nivel 11",
+       "nivel 12",
+       "nivel 13",
+       "nivel 14",
+       "nivel 15",
+       "nivel 16",
+       "nivel 17",
+       "nivel 18",
+       "nivel 19",
+       "nivel 20"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "Sheriff",
+    "nome": {
+     "pt": "Sheriff",
+     "en": "Sheriff"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "nivel 1"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "Silas",
+    "nome": {
+     "pt": "Silas",
+     "en": "Silas"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "nivel 1",
+       "nivel 2",
+       "nivel 3",
+       "nivel 4",
+       "nivel 5",
+       "nivel 6",
+       "nivel 7",
+       "nivel 8",
+       "nivel 9",
+       "nivel 10",
+       "nivel 11",
+       "nivel 12",
+       "nivel 13",
+       "nivel 14",
+       "nivel 15",
+       "nivel 16",
+       "nivel 17",
+       "nivel 18",
+       "nivel 19",
+       "nivel 20"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "Skywarden",
+    "nome": {
+     "pt": "Guardacéu",
+     "en": "Skywarden"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0"
+      ]
+     },
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "TargetSelectedPoint",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Ponto escolhido",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-2-0",
+       "4-2-0",
+       "5-2-0"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "SniperMonkey",
+    "nome": {
+     "pt": "Macaco Atirador",
+     "en": "Sniper Monkey"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0",
+       "Paragon"
+      ]
+     },
+     {
+      "miras": [
+       "Elite",
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Elite",
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "Elite",
+      "montagens": [
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-5-0",
+       "2-5-0"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "SpikeFactory",
+    "nome": {
+     "pt": "Usina de Espinhos",
+     "en": "Spike Factory"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "Track"
+      ],
+      "miras_pt": [
+       "Pista"
+      ],
+      "padrao_provavel": "Track",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-1-0",
+       "0-1-1",
+       "0-2-0",
+       "0-2-1",
+       "0-3-0",
+       "0-3-1",
+       "0-4-0",
+       "0-4-1",
+       "0-5-0",
+       "0-5-1",
+       "1-0-0",
+       "1-0-1",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-1-0",
+       "5-2-0"
+      ]
+     },
+     {
+      "miras": [
+       "Track",
+       "CloseTrack",
+       "SmartTrack",
+       "TargetSelectedPoint",
+       "AutoTrack"
+      ],
+      "miras_pt": [
+       "Pista",
+       "CloseTrack",
+       "SmartTrack",
+       "Ponto escolhido",
+       "AutoTrack"
+      ],
+      "padrao_provavel": "Track",
+      "montagens": [
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-2",
+       "0-4-2",
+       "0-5-2",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "3-0-2",
+       "4-0-2",
+       "5-0-2",
+       "Paragon"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "StrikerJones",
+    "nome": {
+     "pt": "Striker Jones",
+     "en": "Striker Jones"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "nivel 1",
+       "nivel 2",
+       "nivel 3",
+       "nivel 4",
+       "nivel 5",
+       "nivel 6",
+       "nivel 7",
+       "nivel 8",
+       "nivel 9",
+       "nivel 10",
+       "nivel 11",
+       "nivel 12",
+       "nivel 13",
+       "nivel 14",
+       "nivel 15",
+       "nivel 16",
+       "nivel 17",
+       "nivel 18",
+       "nivel 19",
+       "nivel 20"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "SuperMonkey",
+    "nome": {
+     "pt": "Super Macaco",
+     "en": "Super Monkey"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "TackShooter",
+    "nome": {
+     "pt": "Cospe Tachinha",
+     "en": "Tack Shooter"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "Close"
+      ],
+      "miras_pt": [
+       "Perto"
+      ],
+      "padrao_provavel": "Close",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0"
+      ]
+     },
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0",
+       "Paragon"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "WizardMonkey",
+    "nome": {
+     "pt": "Macaco Mago",
+     "en": "Wizard Monkey"
+    },
+    "opcoes": [
+     {
+      "miras": [
+       "First",
+       "Last",
+       "Close",
+       "Strong"
+      ],
+      "miras_pt": [
+       "Primeiro",
+       "Último",
+       "Perto",
+       "Forte"
+      ],
+      "padrao_provavel": "First",
+      "montagens": [
+       "0-0-0",
+       "0-0-1",
+       "0-0-2",
+       "0-0-3",
+       "0-0-4",
+       "0-0-5",
+       "0-1-0",
+       "0-1-1",
+       "0-1-2",
+       "0-1-3",
+       "0-1-4",
+       "0-1-5",
+       "0-2-0",
+       "0-2-1",
+       "0-2-2",
+       "0-2-3",
+       "0-2-4",
+       "0-2-5",
+       "0-3-0",
+       "0-3-1",
+       "0-3-2",
+       "0-4-0",
+       "0-4-1",
+       "0-4-2",
+       "0-5-0",
+       "0-5-1",
+       "0-5-2",
+       "1-0-0",
+       "1-0-1",
+       "1-0-2",
+       "1-0-3",
+       "1-0-4",
+       "1-0-5",
+       "1-1-0",
+       "1-2-0",
+       "1-3-0",
+       "1-4-0",
+       "1-5-0",
+       "2-0-0",
+       "2-0-1",
+       "2-0-2",
+       "2-0-3",
+       "2-0-4",
+       "2-0-5",
+       "2-1-0",
+       "2-2-0",
+       "2-3-0",
+       "2-4-0",
+       "2-5-0",
+       "3-0-0",
+       "3-0-1",
+       "3-0-2",
+       "3-1-0",
+       "3-2-0",
+       "4-0-0",
+       "4-0-1",
+       "4-0-2",
+       "4-1-0",
+       "4-2-0",
+       "5-0-0",
+       "5-0-1",
+       "5-0-2",
+       "5-1-0",
+       "5-2-0",
+       "Paragon"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "chimps_nos_arquivos": {
+  "obs": "Mods/Clicks.json = CHIMPS (soma com as regras do Difícil). O que NÃO está aqui (renda que o CHIMPS desliga, se Paragon e habilidades de dinheiro valem) fica na regra ChimpsModModel, que é código.",
+  "chimps": [
+   {
+    "regra": "LockTowerMod",
+    "towerToLock": "BananaFarm"
+   },
+   {
+    "regra": "StartingRoundMod",
+    "round": 6
+   },
+   {
+    "regra": "MaxHealthMod",
+    "multiplier": 1.0,
+    "addition": 0.0,
+    "set": 1.0
+   },
+   {
+    "regra": "SellMultiplierMod",
+    "multiplier": 0.0,
+    "addition": 0.0
+   },
+   {
+    "regra": "ChimpsMod"
+   },
+   {
+    "regra": "DisableSellTowerMod"
+   },
+   {
+    "regra": "DisableContinueMod"
+   },
+   {
+    "regra": "DisableMonkeyKnowledgeMod"
+   },
+   {
+    "regra": "EndRoundMod",
+    "round": 100
+   },
+   {
+    "regra": "MonkeyMoneyMod",
+    "changeBase": 0.0,
+    "multiplier": 1.5
+   }
+  ],
+  "dificil": [
+   {
+    "regra": "StartingCashMod",
+    "changeBase": 650.0,
+    "addition": 0.0,
+    "multiplier": 0.0
+   },
+   {
+    "regra": "StartingHealthMod",
+    "multiplier": 0.0,
+    "addition": 100.0
+   },
+   {
+    "regra": "SellMultiplierMod",
+    "multiplier": 0.0,
+    "addition": 0.7
+   },
+   {
+    "regra": "GlobalCostMod",
+    "multiplier": 1.08
+   },
+   {
+    "regra": "GlobalSpeedMod",
+    "multiplier": 1.25,
+    "addition": 0.0
+   },
+   {
+    "regra": "BonusCashPerRoundMod",
+    "roundMultiple": 1.0,
+    "baseCash": 100.0
+   },
+   {
+    "regra": "StartingRoundMod",
+    "round": 3
+   },
+   {
+    "regra": "EndRoundMod",
+    "round": 80
+   },
+   {
+    "regra": "MonkeyMoneyMod",
+    "changeBase": 200.0,
+    "multiplier": 1.0
+   }
+  ],
+  "impoppable": [
+   {
+    "regra": "StartingRoundMod",
+    "round": 6
+   },
+   {
+    "regra": "MaxHealthMod",
+    "multiplier": 1.0,
+    "addition": 0.0,
+    "set": 1.0
+   },
+   {
+    "regra": "GlobalCostMod",
+    "multiplier": 1.12
+   },
+   {
+    "regra": "EndRoundMod",
+    "round": 100
+   },
+   {
+    "regra": "MonkeyMoneyMod",
+    "changeBase": 0.0,
+    "multiplier": 1.5
+   },
+   {
+    "regra": "RemoveManaShieldMod"
+   },
+   {
+    "regra": "Impoppable"
+   }
+  ]
+ }
+}

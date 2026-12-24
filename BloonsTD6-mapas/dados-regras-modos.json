@@ -1,0 +1,2820 @@
+{
+ "versao_jogo": "58.2.12456",
+ "como_ler": {
+  "origem": "Tirado dos arquivos do jogo (versão 58.2.12456, exportação do Mod Helper): Mods/ (regras de cada dificuldade e modo), IncomeSets/ (dinheiro por estouro), Towers/ e Powers/ (fontes de renda), Knowledge/, Maps/ e textTable.json (textos do jogo em PT). Gerado pelo kit-continuacao/regras_modos.py.",
+  "como_o_modo_e_montado": "Cada modo = arquivo da dificuldade + arquivo do modo (lista em arquivos_do_jogo_usados), igual ao dados-gerais.json. Inestourável e CHIMPS somam as regras do Difícil.",
+  "fonte": "\"arquivo (Mods/X)\" = o número está no arquivo do jogo. \"texto do jogo\" = frase oficial do jogo (textTable.json), que diz O QUE acontece mas não traz número. \"fica no código\" = não está nos arquivos: o jogo faz isso no programa (ex.: ChimpsModModel, ImpoppableModel e DeflationModel são só marcadores, sem nenhum número). \"wiki\" = não está nos arquivos; veio do bloonswiki e está marcado como tal.",
+  "modificadores": "Lista crua de cada arquivo de modo, com o_que_faz em português. É a base de tudo; as \"regras\" de cada modo são um resumo disso.",
+  "cuidado_chimps": "O dados-gerais.json soma só os arquivos e por isso mostra no CHIMPS bônus \"100 + rodada\" e preço x1,08. O arquivo Clicks não tem regra de preço nem de bônus: o que o CHIMPS desliga além disso fica no código (ChimpsModModel). Ver regras do chimps aqui."
+ },
+ "modos": [
+  {
+   "dificuldade": "facil",
+   "modo": "padrao",
+   "nome_pt": "Padrão",
+   "arquivos_do_jogo_usados": [
+    "Easy"
+   ],
+   "texto_do_jogo": {
+    "dificuldade": "No Fácil os macacos custam menos que o normal os Bloons se movem um pouco mais lentos e você tem 200 vidas. Vencer a rodada 40 no Fácil te dá uma medalha de bronze na pista.",
+    "modo": null
+   },
+   "regras": {
+    "conhecimento_simio": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "poderes": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga poderes"
+    },
+    "vender": {
+     "ligado": true,
+     "devolve": 0.7,
+     "fonte": "arquivo (Mods/Easy): SellMultiplierModModel"
+    },
+    "continuar": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "bonus_fim_de_rodada": {
+     "valor": "100 + rodada",
+     "fonte": "arquivo (Mods/Easy): BonusCashPerRoundModModel"
+    },
+    "dinheiro_de_estouro": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "renda_fazenda_e_vila": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "multiplicador_preco": {
+     "valor": 0.85,
+     "fonte": "Easy: GlobalCostModModel 0.85"
+    }
+   },
+   "modificadores": {
+    "Easy": [
+     {
+      "tipo": "StartingCashModModel",
+      "valores": {
+       "changeBase": 650.0,
+       "addition": 0.0,
+       "multiplier": 0.0
+      },
+      "o_que_faz": "dinheiro inicial = 650"
+     },
+     {
+      "tipo": "StartingHealthModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 200.0
+      },
+      "o_que_faz": "vidas iniciais = 200"
+     },
+     {
+      "tipo": "SellMultiplierModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 0.7
+      },
+      "o_que_faz": "vender devolve 0.7 do que gastou"
+     },
+     {
+      "tipo": "GlobalCostModModel",
+      "valores": {
+       "multiplier": 0.85
+      },
+      "o_que_faz": "preço de tudo x0.85 (um multiplicador só, global; não existe um separado pra herói)"
+     },
+     {
+      "tipo": "BonusCashPerRoundModModel",
+      "valores": {
+       "roundMultiple": 1.0,
+       "baseCash": 100.0
+      },
+      "o_que_faz": "bônus de fim de rodada = 100 + 1 x número da rodada"
+     },
+     {
+      "tipo": "EndRoundModModel",
+      "valores": {
+       "round": 40
+      },
+      "o_que_faz": "vence na rodada 40"
+     },
+     {
+      "tipo": "SetHealthForBloonModModel",
+      "valores": {
+       "round": 40,
+       "bloonId": "Moab",
+       "healthMultiplier": 0.6666667,
+       "gameMode": ""
+      },
+      "o_que_faz": "Moab da rodada 40 com vida x0.6667"
+     },
+     {
+      "tipo": "MonkeyMoneyModModel",
+      "valores": {
+       "changeBase": 75.0,
+       "multiplier": 1.0
+      },
+      "o_que_faz": "Dinheiro de Macaco da vitória: base 75, x1"
+     }
+    ]
+   }
+  },
+  {
+   "dificuldade": "facil",
+   "modo": "so_primarios",
+   "nome_pt": "Só Primários",
+   "arquivos_do_jogo_usados": [
+    "Easy",
+    "PrimaryOnly"
+   ],
+   "texto_do_jogo": {
+    "dificuldade": "No Fácil os macacos custam menos que o normal os Bloons se movem um pouco mais lentos e você tem 200 vidas. Vencer a rodada 40 no Fácil te dá uma medalha de bronze na pista.",
+    "modo": null
+   },
+   "regras": {
+    "conhecimento_simio": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "poderes": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga poderes"
+    },
+    "vender": {
+     "ligado": true,
+     "devolve": 0.7,
+     "fonte": "arquivo (Mods/Easy): SellMultiplierModModel"
+    },
+    "continuar": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "bonus_fim_de_rodada": {
+     "valor": "100 + rodada",
+     "fonte": "arquivo (Mods/Easy): BonusCashPerRoundModModel"
+    },
+    "dinheiro_de_estouro": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "renda_fazenda_e_vila": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "categorias_bloqueadas": [
+     "militar",
+     "magico",
+     "suporte"
+    ],
+    "multiplicador_preco": {
+     "valor": 0.85,
+     "fonte": "Easy: GlobalCostModModel 0.85"
+    }
+   },
+   "modificadores": {
+    "Easy": [
+     {
+      "tipo": "StartingCashModModel",
+      "valores": {
+       "changeBase": 650.0,
+       "addition": 0.0,
+       "multiplier": 0.0
+      },
+      "o_que_faz": "dinheiro inicial = 650"
+     },
+     {
+      "tipo": "StartingHealthModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 200.0
+      },
+      "o_que_faz": "vidas iniciais = 200"
+     },
+     {
+      "tipo": "SellMultiplierModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 0.7
+      },
+      "o_que_faz": "vender devolve 0.7 do que gastou"
+     },
+     {
+      "tipo": "GlobalCostModModel",
+      "valores": {
+       "multiplier": 0.85
+      },
+      "o_que_faz": "preço de tudo x0.85 (um multiplicador só, global; não existe um separado pra herói)"
+     },
+     {
+      "tipo": "BonusCashPerRoundModModel",
+      "valores": {
+       "roundMultiple": 1.0,
+       "baseCash": 100.0
+      },
+      "o_que_faz": "bônus de fim de rodada = 100 + 1 x número da rodada"
+     },
+     {
+      "tipo": "EndRoundModModel",
+      "valores": {
+       "round": 40
+      },
+      "o_que_faz": "vence na rodada 40"
+     },
+     {
+      "tipo": "SetHealthForBloonModModel",
+      "valores": {
+       "round": 40,
+       "bloonId": "Moab",
+       "healthMultiplier": 0.6666667,
+       "gameMode": ""
+      },
+      "o_que_faz": "Moab da rodada 40 com vida x0.6667"
+     },
+     {
+      "tipo": "MonkeyMoneyModModel",
+      "valores": {
+       "changeBase": 75.0,
+       "multiplier": 1.0
+      },
+      "o_que_faz": "Dinheiro de Macaco da vitória: base 75, x1"
+     }
+    ],
+    "PrimaryOnly": [
+     {
+      "tipo": "LockTowerSetModModel",
+      "valores": {
+       "towerSetToLock": 2
+      },
+      "o_que_faz": "bloqueia categoria militar"
+     },
+     {
+      "tipo": "LockTowerSetModModel",
+      "valores": {
+       "towerSetToLock": 4
+      },
+      "o_que_faz": "bloqueia categoria magico"
+     },
+     {
+      "tipo": "LockTowerSetModModel",
+      "valores": {
+       "towerSetToLock": 8
+      },
+      "o_que_faz": "bloqueia categoria suporte"
+     }
+    ]
+   }
+  },
+  {
+   "dificuldade": "facil",
+   "modo": "deflacao",
+   "nome_pt": "Esvaziamento",
+   "arquivos_do_jogo_usados": [
+    "Easy",
+    "Deflation"
+   ],
+   "texto_do_jogo": {
+    "dificuldade": "No Fácil os macacos custam menos que o normal os Bloons se movem um pouco mais lentos e você tem 200 vidas. Vencer a rodada 40 no Fácil te dá uma medalha de bronze na pista.",
+    "modo": "Você começa na rodada {0} com {1} de dinheiro, mas não poderá ganhar mais."
+   },
+   "regras": {
+    "conhecimento_simio": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "poderes": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga poderes"
+    },
+    "vender": {
+     "ligado": true,
+     "devolve": 0.7,
+     "fonte": "arquivo (Mods/Easy): SellMultiplierModModel"
+    },
+    "continuar": {
+     "ligado": false,
+     "fonte": "arquivo (Mods/Deflation): DisableContinueModModel"
+    },
+    "bonus_fim_de_rodada": {
+     "valor": 0,
+     "fonte": "arquivo (Mods/Deflation): ModifyAllCashModModel x0 (todo dinheiro ganho x0)"
+    },
+    "dinheiro_de_estouro": {
+     "multiplicador": 0,
+     "fonte": "arquivo (Mods/Deflation): ModifyAllCashModModel x0 (todo dinheiro ganho x0)"
+    },
+    "renda_fazenda_e_vila": {
+     "multiplicador": 0,
+     "fonte": "arquivo (Mods/Deflation): ModifyAllCashModModel x0 (todo dinheiro ganho x0); e a Fazenda está bloqueada (LockTowerModModel BananaFarm)"
+    },
+    "bloqueados": [
+     "BananaFarm"
+    ],
+    "multiplicador_preco": {
+     "valor": 0.85,
+     "fonte": "Easy: GlobalCostModModel 0.85"
+    }
+   },
+   "modificadores": {
+    "Easy": [
+     {
+      "tipo": "StartingCashModModel",
+      "valores": {
+       "changeBase": 650.0,
+       "addition": 0.0,
+       "multiplier": 0.0
+      },
+      "o_que_faz": "dinheiro inicial = 650"
+     },
+     {
+      "tipo": "StartingHealthModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 200.0
+      },
+      "o_que_faz": "vidas iniciais = 200"
+     },
+     {
+      "tipo": "SellMultiplierModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 0.7
+      },
+      "o_que_faz": "vender devolve 0.7 do que gastou"
+     },
+     {
+      "tipo": "GlobalCostModModel",
+      "valores": {
+       "multiplier": 0.85
+      },
+      "o_que_faz": "preço de tudo x0.85 (um multiplicador só, global; não existe um separado pra herói)"
+     },
+     {
+      "tipo": "BonusCashPerRoundModModel",
+      "valores": {
+       "roundMultiple": 1.0,
+       "baseCash": 100.0
+      },
+      "o_que_faz": "bônus de fim de rodada = 100 + 1 x número da rodada"
+     },
+     {
+      "tipo": "EndRoundModModel",
+      "valores": {
+       "round": 40
+      },
+      "o_que_faz": "vence na rodada 40"
+     },
+     {
+      "tipo": "SetHealthForBloonModModel",
+      "valores": {
+       "round": 40,
+       "bloonId": "Moab",
+       "healthMultiplier": 0.6666667,
+       "gameMode": ""
+      },
+      "o_que_faz": "Moab da rodada 40 com vida x0.6667"
+     },
+     {
+      "tipo": "MonkeyMoneyModModel",
+      "valores": {
+       "changeBase": 75.0,
+       "multiplier": 1.0
+      },
+      "o_que_faz": "Dinheiro de Macaco da vitória: base 75, x1"
+     }
+    ],
+    "Deflation": [
+     {
+      "tipo": "LockTowerModModel",
+      "valores": {
+       "towerToLock": "BananaFarm"
+      },
+      "o_que_faz": "bloqueia BananaFarm"
+     },
+     {
+      "tipo": "DeflationModel",
+      "valores": {},
+      "o_que_faz": "marcador do Esvaziamento, sem nenhum número; o que ele faz fica no código"
+     },
+     {
+      "tipo": "ModifyAllCashModModel",
+      "valores": {
+       "multiplier": 0.0
+      },
+      "o_que_faz": "todo dinheiro ganho x0"
+     },
+     {
+      "tipo": "StartingCashModModel",
+      "valores": {
+       "changeBase": 20000.0,
+       "addition": 0.0,
+       "multiplier": 0.0
+      },
+      "o_que_faz": "dinheiro inicial = 20000"
+     },
+     {
+      "tipo": "DisableContinueModModel",
+      "valores": {},
+      "o_que_faz": "não pode continuar depois de perder"
+     },
+     {
+      "tipo": "StartingRoundModModel",
+      "valores": {
+       "round": 31
+      },
+      "o_que_faz": "começa na rodada 31"
+     },
+     {
+      "tipo": "EndRoundModModel",
+      "valores": {
+       "round": 60
+      },
+      "o_que_faz": "vence na rodada 60"
+     }
+    ]
+   }
+  },
+  {
+   "dificuldade": "medio",
+   "modo": "padrao",
+   "nome_pt": "Padrão",
+   "arquivos_do_jogo_usados": [
+    "Medium"
+   ],
+   "texto_do_jogo": {
+    "dificuldade": "No Médio os macacos custam o normal os Bloons se movem normalmente e você tem 150 vidas. Vencer a rodada 60 no Médio te dá uma medalha de prata na pista.",
+    "modo": null
+   },
+   "regras": {
+    "conhecimento_simio": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "poderes": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga poderes"
+    },
+    "vender": {
+     "ligado": true,
+     "devolve": 0.7,
+     "fonte": "arquivo (Mods/Medium): SellMultiplierModModel"
+    },
+    "continuar": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "bonus_fim_de_rodada": {
+     "valor": "100 + rodada",
+     "fonte": "arquivo (Mods/Medium): BonusCashPerRoundModModel"
+    },
+    "dinheiro_de_estouro": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "renda_fazenda_e_vila": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "multiplicador_preco": {
+     "valor": 1.0,
+     "fonte": "nenhum arquivo muda (x1)"
+    }
+   },
+   "modificadores": {
+    "Medium": [
+     {
+      "tipo": "StartingCashModModel",
+      "valores": {
+       "changeBase": 650.0,
+       "addition": 0.0,
+       "multiplier": 0.0
+      },
+      "o_que_faz": "dinheiro inicial = 650"
+     },
+     {
+      "tipo": "StartingHealthModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 150.0
+      },
+      "o_que_faz": "vidas iniciais = 150"
+     },
+     {
+      "tipo": "SellMultiplierModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 0.7
+      },
+      "o_que_faz": "vender devolve 0.7 do que gastou"
+     },
+     {
+      "tipo": "BonusCashPerRoundModModel",
+      "valores": {
+       "roundMultiple": 1.0,
+       "baseCash": 100.0
+      },
+      "o_que_faz": "bônus de fim de rodada = 100 + 1 x número da rodada"
+     },
+     {
+      "tipo": "GlobalSpeedModModel",
+      "valores": {
+       "multiplier": 1.1,
+       "addition": 0.0
+      },
+      "o_que_faz": "velocidade dos balões x1.1"
+     },
+     {
+      "tipo": "EndRoundModModel",
+      "valores": {
+       "round": 60
+      },
+      "o_que_faz": "vence na rodada 60"
+     },
+     {
+      "tipo": "MonkeyMoneyModModel",
+      "valores": {
+       "changeBase": 125.0,
+       "multiplier": 1.0
+      },
+      "o_que_faz": "Dinheiro de Macaco da vitória: base 125, x1"
+     }
+    ]
+   }
+  },
+  {
+   "dificuldade": "medio",
+   "modo": "so_militares",
+   "nome_pt": "Só Militares",
+   "arquivos_do_jogo_usados": [
+    "Medium",
+    "MilitaryOnly"
+   ],
+   "texto_do_jogo": {
+    "dificuldade": "No Médio os macacos custam o normal os Bloons se movem normalmente e você tem 150 vidas. Vencer a rodada 60 no Médio te dá uma medalha de prata na pista.",
+    "modo": null
+   },
+   "regras": {
+    "conhecimento_simio": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "poderes": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga poderes"
+    },
+    "vender": {
+     "ligado": true,
+     "devolve": 0.7,
+     "fonte": "arquivo (Mods/Medium): SellMultiplierModModel"
+    },
+    "continuar": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "bonus_fim_de_rodada": {
+     "valor": "100 + rodada",
+     "fonte": "arquivo (Mods/Medium): BonusCashPerRoundModModel"
+    },
+    "dinheiro_de_estouro": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "renda_fazenda_e_vila": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "categorias_bloqueadas": [
+     "primario",
+     "magico",
+     "suporte"
+    ],
+    "multiplicador_preco": {
+     "valor": 1.0,
+     "fonte": "nenhum arquivo muda (x1)"
+    }
+   },
+   "modificadores": {
+    "Medium": [
+     {
+      "tipo": "StartingCashModModel",
+      "valores": {
+       "changeBase": 650.0,
+       "addition": 0.0,
+       "multiplier": 0.0
+      },
+      "o_que_faz": "dinheiro inicial = 650"
+     },
+     {
+      "tipo": "StartingHealthModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 150.0
+      },
+      "o_que_faz": "vidas iniciais = 150"
+     },
+     {
+      "tipo": "SellMultiplierModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 0.7
+      },
+      "o_que_faz": "vender devolve 0.7 do que gastou"
+     },
+     {
+      "tipo": "BonusCashPerRoundModModel",
+      "valores": {
+       "roundMultiple": 1.0,
+       "baseCash": 100.0
+      },
+      "o_que_faz": "bônus de fim de rodada = 100 + 1 x número da rodada"
+     },
+     {
+      "tipo": "GlobalSpeedModModel",
+      "valores": {
+       "multiplier": 1.1,
+       "addition": 0.0
+      },
+      "o_que_faz": "velocidade dos balões x1.1"
+     },
+     {
+      "tipo": "EndRoundModModel",
+      "valores": {
+       "round": 60
+      },
+      "o_que_faz": "vence na rodada 60"
+     },
+     {
+      "tipo": "MonkeyMoneyModModel",
+      "valores": {
+       "changeBase": 125.0,
+       "multiplier": 1.0
+      },
+      "o_que_faz": "Dinheiro de Macaco da vitória: base 125, x1"
+     }
+    ],
+    "MilitaryOnly": [
+     {
+      "tipo": "LockTowerSetModModel",
+      "valores": {
+       "towerSetToLock": 1
+      },
+      "o_que_faz": "bloqueia categoria primario"
+     },
+     {
+      "tipo": "LockTowerSetModModel",
+      "valores": {
+       "towerSetToLock": 4
+      },
+      "o_que_faz": "bloqueia categoria magico"
+     },
+     {
+      "tipo": "LockTowerSetModModel",
+      "valores": {
+       "towerSetToLock": 8
+      },
+      "o_que_faz": "bloqueia categoria suporte"
+     }
+    ]
+   }
+  },
+  {
+   "dificuldade": "medio",
+   "modo": "apopalypse",
+   "nome_pt": "Estouralipse",
+   "arquivos_do_jogo_usados": [
+    "Medium",
+    "Apopalypse"
+   ],
+   "texto_do_jogo": {
+    "dificuldade": "No Médio os macacos custam o normal os Bloons se movem normalmente e você tem 150 vidas. Vencer a rodada 60 no Médio te dá uma medalha de prata na pista.",
+    "modo": "Ondas de Bloons sempre crescentes, sem pausas ao fim de cada rodada. Até onde você consegue chegar? | Obs.: jogos salvos começam assim que você selecionar Jogar."
+   },
+   "regras": {
+    "conhecimento_simio": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "poderes": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga poderes"
+    },
+    "vender": {
+     "ligado": true,
+     "devolve": 0.7,
+     "fonte": "arquivo (Mods/Medium): SellMultiplierModModel"
+    },
+    "continuar": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "bonus_fim_de_rodada": {
+     "valor": "100 + rodada",
+     "fonte": "arquivo (Mods/Medium): BonusCashPerRoundModModel"
+    },
+    "dinheiro_de_estouro": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "renda_fazenda_e_vila": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "multiplicador_preco": {
+     "valor": 1.0,
+     "fonte": "nenhum arquivo muda (x1)"
+    }
+   },
+   "modificadores": {
+    "Medium": [
+     {
+      "tipo": "StartingCashModModel",
+      "valores": {
+       "changeBase": 650.0,
+       "addition": 0.0,
+       "multiplier": 0.0
+      },
+      "o_que_faz": "dinheiro inicial = 650"
+     },
+     {
+      "tipo": "StartingHealthModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 150.0
+      },
+      "o_que_faz": "vidas iniciais = 150"
+     },
+     {
+      "tipo": "SellMultiplierModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 0.7
+      },
+      "o_que_faz": "vender devolve 0.7 do que gastou"
+     },
+     {
+      "tipo": "BonusCashPerRoundModModel",
+      "valores": {
+       "roundMultiple": 1.0,
+       "baseCash": 100.0
+      },
+      "o_que_faz": "bônus de fim de rodada = 100 + 1 x número da rodada"
+     },
+     {
+      "tipo": "GlobalSpeedModModel",
+      "valores": {
+       "multiplier": 1.1,
+       "addition": 0.0
+      },
+      "o_que_faz": "velocidade dos balões x1.1"
+     },
+     {
+      "tipo": "EndRoundModModel",
+      "valores": {
+       "round": 60
+      },
+      "o_que_faz": "vence na rodada 60"
+     },
+     {
+      "tipo": "MonkeyMoneyModModel",
+      "valores": {
+       "changeBase": 125.0,
+       "multiplier": 1.0
+      },
+      "o_que_faz": "Dinheiro de Macaco da vitória: base 125, x1"
+     }
+    ],
+    "Apopalypse": [
+     {
+      "tipo": "EndRoundModModel",
+      "valores": {
+       "round": 60
+      },
+      "o_que_faz": "vence na rodada 60"
+     }
+    ]
+   }
+  },
+  {
+   "dificuldade": "medio",
+   "modo": "reverso",
+   "nome_pt": "Reverso",
+   "arquivos_do_jogo_usados": [
+    "Medium",
+    "Reverse"
+   ],
+   "texto_do_jogo": {
+    "dificuldade": "No Médio os macacos custam o normal os Bloons se movem normalmente e você tem 150 vidas. Vencer a rodada 60 no Médio te dá uma medalha de prata na pista.",
+    "modo": null
+   },
+   "regras": {
+    "conhecimento_simio": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "poderes": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga poderes"
+    },
+    "vender": {
+     "ligado": true,
+     "devolve": 0.7,
+     "fonte": "arquivo (Mods/Medium): SellMultiplierModModel"
+    },
+    "continuar": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "bonus_fim_de_rodada": {
+     "valor": "100 + rodada",
+     "fonte": "arquivo (Mods/Medium): BonusCashPerRoundModModel"
+    },
+    "dinheiro_de_estouro": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "renda_fazenda_e_vila": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "multiplicador_preco": {
+     "valor": 1.0,
+     "fonte": "nenhum arquivo muda (x1)"
+    }
+   },
+   "modificadores": {
+    "Medium": [
+     {
+      "tipo": "StartingCashModModel",
+      "valores": {
+       "changeBase": 650.0,
+       "addition": 0.0,
+       "multiplier": 0.0
+      },
+      "o_que_faz": "dinheiro inicial = 650"
+     },
+     {
+      "tipo": "StartingHealthModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 150.0
+      },
+      "o_que_faz": "vidas iniciais = 150"
+     },
+     {
+      "tipo": "SellMultiplierModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 0.7
+      },
+      "o_que_faz": "vender devolve 0.7 do que gastou"
+     },
+     {
+      "tipo": "BonusCashPerRoundModModel",
+      "valores": {
+       "roundMultiple": 1.0,
+       "baseCash": 100.0
+      },
+      "o_que_faz": "bônus de fim de rodada = 100 + 1 x número da rodada"
+     },
+     {
+      "tipo": "GlobalSpeedModModel",
+      "valores": {
+       "multiplier": 1.1,
+       "addition": 0.0
+      },
+      "o_que_faz": "velocidade dos balões x1.1"
+     },
+     {
+      "tipo": "EndRoundModModel",
+      "valores": {
+       "round": 60
+      },
+      "o_que_faz": "vence na rodada 60"
+     },
+     {
+      "tipo": "MonkeyMoneyModModel",
+      "valores": {
+       "changeBase": 125.0,
+       "multiplier": 1.0
+      },
+      "o_que_faz": "Dinheiro de Macaco da vitória: base 125, x1"
+     }
+    ],
+    "Reverse": [
+     {
+      "tipo": "ReverseModel",
+      "valores": {},
+      "o_que_faz": "balões andam do fim pro começo da pista (como fica no código)"
+     }
+    ]
+   }
+  },
+  {
+   "dificuldade": "dificil",
+   "modo": "padrao",
+   "nome_pt": "Padrão",
+   "arquivos_do_jogo_usados": [
+    "Hard"
+   ],
+   "texto_do_jogo": {
+    "dificuldade": "No Difícil os macacos custam mais que o normal você começa na rodada 3, os Bloons se movem um pouco mais rápido e você tem 100 vidas. Vencer a rodada 80 no Difícil te dá uma medalha de ouro na pista.",
+    "modo": null
+   },
+   "regras": {
+    "conhecimento_simio": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "poderes": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga poderes"
+    },
+    "vender": {
+     "ligado": true,
+     "devolve": 0.7,
+     "fonte": "arquivo (Mods/Hard): SellMultiplierModModel"
+    },
+    "continuar": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "bonus_fim_de_rodada": {
+     "valor": "100 + rodada",
+     "fonte": "arquivo (Mods/Hard): BonusCashPerRoundModModel"
+    },
+    "dinheiro_de_estouro": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "renda_fazenda_e_vila": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "multiplicador_preco": {
+     "valor": 1.08,
+     "fonte": "Hard: GlobalCostModModel 1.08"
+    }
+   },
+   "modificadores": {
+    "Hard": [
+     {
+      "tipo": "StartingCashModModel",
+      "valores": {
+       "changeBase": 650.0,
+       "addition": 0.0,
+       "multiplier": 0.0
+      },
+      "o_que_faz": "dinheiro inicial = 650"
+     },
+     {
+      "tipo": "StartingHealthModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 100.0
+      },
+      "o_que_faz": "vidas iniciais = 100"
+     },
+     {
+      "tipo": "SellMultiplierModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 0.7
+      },
+      "o_que_faz": "vender devolve 0.7 do que gastou"
+     },
+     {
+      "tipo": "GlobalCostModModel",
+      "valores": {
+       "multiplier": 1.08
+      },
+      "o_que_faz": "preço de tudo x1.08 (um multiplicador só, global; não existe um separado pra herói)"
+     },
+     {
+      "tipo": "GlobalSpeedModModel",
+      "valores": {
+       "multiplier": 1.25,
+       "addition": 0.0
+      },
+      "o_que_faz": "velocidade dos balões x1.25"
+     },
+     {
+      "tipo": "BonusCashPerRoundModModel",
+      "valores": {
+       "roundMultiple": 1.0,
+       "baseCash": 100.0
+      },
+      "o_que_faz": "bônus de fim de rodada = 100 + 1 x número da rodada"
+     },
+     {
+      "tipo": "StartingRoundModModel",
+      "valores": {
+       "round": 3
+      },
+      "o_que_faz": "começa na rodada 3"
+     },
+     {
+      "tipo": "EndRoundModModel",
+      "valores": {
+       "round": 80
+      },
+      "o_que_faz": "vence na rodada 80"
+     },
+     {
+      "tipo": "MonkeyMoneyModModel",
+      "valores": {
+       "changeBase": 200.0,
+       "multiplier": 1.0
+      },
+      "o_que_faz": "Dinheiro de Macaco da vitória: base 200, x1"
+     }
+    ]
+   }
+  },
+  {
+   "dificuldade": "dificil",
+   "modo": "so_magicos",
+   "nome_pt": "Apenas Macacos Mágicos",
+   "arquivos_do_jogo_usados": [
+    "Hard",
+    "MagicOnly"
+   ],
+   "texto_do_jogo": {
+    "dificuldade": "No Difícil os macacos custam mais que o normal você começa na rodada 3, os Bloons se movem um pouco mais rápido e você tem 100 vidas. Vencer a rodada 80 no Difícil te dá uma medalha de ouro na pista.",
+    "modo": null
+   },
+   "regras": {
+    "conhecimento_simio": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "poderes": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga poderes"
+    },
+    "vender": {
+     "ligado": true,
+     "devolve": 0.7,
+     "fonte": "arquivo (Mods/Hard): SellMultiplierModModel"
+    },
+    "continuar": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "bonus_fim_de_rodada": {
+     "valor": "100 + rodada",
+     "fonte": "arquivo (Mods/Hard): BonusCashPerRoundModModel"
+    },
+    "dinheiro_de_estouro": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "renda_fazenda_e_vila": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "categorias_bloqueadas": [
+     "primario",
+     "militar",
+     "suporte"
+    ],
+    "multiplicador_preco": {
+     "valor": 1.08,
+     "fonte": "Hard: GlobalCostModModel 1.08"
+    }
+   },
+   "modificadores": {
+    "Hard": [
+     {
+      "tipo": "StartingCashModModel",
+      "valores": {
+       "changeBase": 650.0,
+       "addition": 0.0,
+       "multiplier": 0.0
+      },
+      "o_que_faz": "dinheiro inicial = 650"
+     },
+     {
+      "tipo": "StartingHealthModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 100.0
+      },
+      "o_que_faz": "vidas iniciais = 100"
+     },
+     {
+      "tipo": "SellMultiplierModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 0.7
+      },
+      "o_que_faz": "vender devolve 0.7 do que gastou"
+     },
+     {
+      "tipo": "GlobalCostModModel",
+      "valores": {
+       "multiplier": 1.08
+      },
+      "o_que_faz": "preço de tudo x1.08 (um multiplicador só, global; não existe um separado pra herói)"
+     },
+     {
+      "tipo": "GlobalSpeedModModel",
+      "valores": {
+       "multiplier": 1.25,
+       "addition": 0.0
+      },
+      "o_que_faz": "velocidade dos balões x1.25"
+     },
+     {
+      "tipo": "BonusCashPerRoundModModel",
+      "valores": {
+       "roundMultiple": 1.0,
+       "baseCash": 100.0
+      },
+      "o_que_faz": "bônus de fim de rodada = 100 + 1 x número da rodada"
+     },
+     {
+      "tipo": "StartingRoundModModel",
+      "valores": {
+       "round": 3
+      },
+      "o_que_faz": "começa na rodada 3"
+     },
+     {
+      "tipo": "EndRoundModModel",
+      "valores": {
+       "round": 80
+      },
+      "o_que_faz": "vence na rodada 80"
+     },
+     {
+      "tipo": "MonkeyMoneyModModel",
+      "valores": {
+       "changeBase": 200.0,
+       "multiplier": 1.0
+      },
+      "o_que_faz": "Dinheiro de Macaco da vitória: base 200, x1"
+     }
+    ],
+    "MagicOnly": [
+     {
+      "tipo": "LockTowerSetModModel",
+      "valores": {
+       "towerSetToLock": 1
+      },
+      "o_que_faz": "bloqueia categoria primario"
+     },
+     {
+      "tipo": "LockTowerSetModModel",
+      "valores": {
+       "towerSetToLock": 2
+      },
+      "o_que_faz": "bloqueia categoria militar"
+     },
+     {
+      "tipo": "LockTowerSetModModel",
+      "valores": {
+       "towerSetToLock": 8
+      },
+      "o_que_faz": "bloqueia categoria suporte"
+     }
+    ]
+   }
+  },
+  {
+   "dificuldade": "dificil",
+   "modo": "moab_vida_dobrada",
+   "nome_pt": "MOABs de Vida em Dobro",
+   "arquivos_do_jogo_usados": [
+    "Hard",
+    "DoubleMoabHealth"
+   ],
+   "texto_do_jogo": {
+    "dificuldade": "No Difícil os macacos custam mais que o normal você começa na rodada 3, os Bloons se movem um pouco mais rápido e você tem 100 vidas. Vencer a rodada 80 no Difícil te dá uma medalha de ouro na pista.",
+    "modo": null
+   },
+   "regras": {
+    "conhecimento_simio": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "poderes": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga poderes"
+    },
+    "vender": {
+     "ligado": true,
+     "devolve": 0.7,
+     "fonte": "arquivo (Mods/Hard): SellMultiplierModModel"
+    },
+    "continuar": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "bonus_fim_de_rodada": {
+     "valor": "100 + rodada",
+     "fonte": "arquivo (Mods/Hard): BonusCashPerRoundModModel"
+    },
+    "dinheiro_de_estouro": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "renda_fazenda_e_vila": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "multiplicador_preco": {
+     "valor": 1.08,
+     "fonte": "Hard: GlobalCostModModel 1.08"
+    }
+   },
+   "modificadores": {
+    "Hard": [
+     {
+      "tipo": "StartingCashModModel",
+      "valores": {
+       "changeBase": 650.0,
+       "addition": 0.0,
+       "multiplier": 0.0
+      },
+      "o_que_faz": "dinheiro inicial = 650"
+     },
+     {
+      "tipo": "StartingHealthModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 100.0
+      },
+      "o_que_faz": "vidas iniciais = 100"
+     },
+     {
+      "tipo": "SellMultiplierModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 0.7
+      },
+      "o_que_faz": "vender devolve 0.7 do que gastou"
+     },
+     {
+      "tipo": "GlobalCostModModel",
+      "valores": {
+       "multiplier": 1.08
+      },
+      "o_que_faz": "preço de tudo x1.08 (um multiplicador só, global; não existe um separado pra herói)"
+     },
+     {
+      "tipo": "GlobalSpeedModModel",
+      "valores": {
+       "multiplier": 1.25,
+       "addition": 0.0
+      },
+      "o_que_faz": "velocidade dos balões x1.25"
+     },
+     {
+      "tipo": "BonusCashPerRoundModModel",
+      "valores": {
+       "roundMultiple": 1.0,
+       "baseCash": 100.0
+      },
+      "o_que_faz": "bônus de fim de rodada = 100 + 1 x número da rodada"
+     },
+     {
+      "tipo": "StartingRoundModModel",
+      "valores": {
+       "round": 3
+      },
+      "o_que_faz": "começa na rodada 3"
+     },
+     {
+      "tipo": "EndRoundModModel",
+      "valores": {
+       "round": 80
+      },
+      "o_que_faz": "vence na rodada 80"
+     },
+     {
+      "tipo": "MonkeyMoneyModModel",
+      "valores": {
+       "changeBase": 200.0,
+       "multiplier": 1.0
+      },
+      "o_que_faz": "Dinheiro de Macaco da vitória: base 200, x1"
+     }
+    ],
+    "DoubleMoabHealth": [
+     {
+      "tipo": "BloonHealthModel",
+      "valores": {
+       "healthMod": 2.0,
+       "bloonTag": "Moabs"
+      },
+      "o_que_faz": "vida dos balões com a tag Moabs x2"
+     }
+    ]
+   }
+  },
+  {
+   "dificuldade": "dificil",
+   "modo": "meio_dinheiro",
+   "nome_pt": "Metade do Dinheiro",
+   "arquivos_do_jogo_usados": [
+    "Hard",
+    "HalfCash"
+   ],
+   "texto_do_jogo": {
+    "dificuldade": "No Difícil os macacos custam mais que o normal você começa na rodada 3, os Bloons se movem um pouco mais rápido e você tem 100 vidas. Vencer a rodada 80 no Difícil te dá uma medalha de ouro na pista.",
+    "modo": "Metade do dinheiro inicial, do dinheiro ao final da rodada e de todas as gerações de renda. ALERTA: também cai pela metade a Descarga de Dinheiro e Continuar!"
+   },
+   "regras": {
+    "conhecimento_simio": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "poderes": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga poderes"
+    },
+    "vender": {
+     "ligado": true,
+     "devolve": 0.7,
+     "fonte": "arquivo (Mods/Hard): SellMultiplierModModel"
+    },
+    "continuar": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga",
+     "obs": "texto do jogo (et_halfcashdescription): o Continuar também cai pela metade"
+    },
+    "bonus_fim_de_rodada": {
+     "valor": "(100 + rodada) x 0.5",
+     "fonte": "arquivo (Mods/HalfCash): ModifyAllCashModModel x0.5; o texto do jogo confirma que vale pro dinheiro de fim de rodada"
+    },
+    "dinheiro_de_estouro": {
+     "multiplicador": 0.5,
+     "fonte": "arquivo (Mods/HalfCash): ModifyAllCashModModel x0.5"
+    },
+    "renda_fazenda_e_vila": {
+     "multiplicador": 0.5,
+     "fonte": "ModifyAllCashModModel x0.5; texto do jogo (et_halfcashdescription): \"Metade do dinheiro inicial, do dinheiro ao final da rodada e de todas as gerações de renda. ALERTA: também cai pela metade a Descarga de Dinheiro e Continuar!\""
+    },
+    "multiplicador_preco": {
+     "valor": 1.08,
+     "fonte": "Hard: GlobalCostModModel 1.08"
+    }
+   },
+   "modificadores": {
+    "Hard": [
+     {
+      "tipo": "StartingCashModModel",
+      "valores": {
+       "changeBase": 650.0,
+       "addition": 0.0,
+       "multiplier": 0.0
+      },
+      "o_que_faz": "dinheiro inicial = 650"
+     },
+     {
+      "tipo": "StartingHealthModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 100.0
+      },
+      "o_que_faz": "vidas iniciais = 100"
+     },
+     {
+      "tipo": "SellMultiplierModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 0.7
+      },
+      "o_que_faz": "vender devolve 0.7 do que gastou"
+     },
+     {
+      "tipo": "GlobalCostModModel",
+      "valores": {
+       "multiplier": 1.08
+      },
+      "o_que_faz": "preço de tudo x1.08 (um multiplicador só, global; não existe um separado pra herói)"
+     },
+     {
+      "tipo": "GlobalSpeedModModel",
+      "valores": {
+       "multiplier": 1.25,
+       "addition": 0.0
+      },
+      "o_que_faz": "velocidade dos balões x1.25"
+     },
+     {
+      "tipo": "BonusCashPerRoundModModel",
+      "valores": {
+       "roundMultiple": 1.0,
+       "baseCash": 100.0
+      },
+      "o_que_faz": "bônus de fim de rodada = 100 + 1 x número da rodada"
+     },
+     {
+      "tipo": "StartingRoundModModel",
+      "valores": {
+       "round": 3
+      },
+      "o_que_faz": "começa na rodada 3"
+     },
+     {
+      "tipo": "EndRoundModModel",
+      "valores": {
+       "round": 80
+      },
+      "o_que_faz": "vence na rodada 80"
+     },
+     {
+      "tipo": "MonkeyMoneyModModel",
+      "valores": {
+       "changeBase": 200.0,
+       "multiplier": 1.0
+      },
+      "o_que_faz": "Dinheiro de Macaco da vitória: base 200, x1"
+     }
+    ],
+    "HalfCash": [
+     {
+      "tipo": "StartingCashModModel",
+      "valores": {
+       "changeBase": 0.0,
+       "addition": 0.0,
+       "multiplier": 0.5
+      },
+      "o_que_faz": "dinheiro inicial x0.5"
+     },
+     {
+      "tipo": "ModifyAllCashModModel",
+      "valores": {
+       "multiplier": 0.5
+      },
+      "o_que_faz": "todo dinheiro ganho x0.5"
+     }
+    ]
+   }
+  },
+  {
+   "dificuldade": "dificil",
+   "modo": "abr",
+   "nome_pt": "Rodadas Bloons Alternativas",
+   "arquivos_do_jogo_usados": [
+    "Hard",
+    "AlternateBloonsRounds"
+   ],
+   "texto_do_jogo": {
+    "dificuldade": "No Difícil os macacos custam mais que o normal você começa na rodada 3, os Bloons se movem um pouco mais rápido e você tem 100 vidas. Vencer a rodada 80 no Difícil te dá uma medalha de ouro na pista.",
+    "modo": null
+   },
+   "regras": {
+    "conhecimento_simio": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "poderes": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga poderes"
+    },
+    "vender": {
+     "ligado": true,
+     "devolve": 0.7,
+     "fonte": "arquivo (Mods/Hard): SellMultiplierModModel"
+    },
+    "continuar": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "bonus_fim_de_rodada": {
+     "valor": "100 + rodada",
+     "fonte": "arquivo (Mods/Hard): BonusCashPerRoundModModel"
+    },
+    "dinheiro_de_estouro": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "renda_fazenda_e_vila": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "multiplicador_preco": {
+     "valor": 1.08,
+     "fonte": "Hard: GlobalCostModModel 1.08"
+    }
+   },
+   "modificadores": {
+    "Hard": [
+     {
+      "tipo": "StartingCashModModel",
+      "valores": {
+       "changeBase": 650.0,
+       "addition": 0.0,
+       "multiplier": 0.0
+      },
+      "o_que_faz": "dinheiro inicial = 650"
+     },
+     {
+      "tipo": "StartingHealthModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 100.0
+      },
+      "o_que_faz": "vidas iniciais = 100"
+     },
+     {
+      "tipo": "SellMultiplierModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 0.7
+      },
+      "o_que_faz": "vender devolve 0.7 do que gastou"
+     },
+     {
+      "tipo": "GlobalCostModModel",
+      "valores": {
+       "multiplier": 1.08
+      },
+      "o_que_faz": "preço de tudo x1.08 (um multiplicador só, global; não existe um separado pra herói)"
+     },
+     {
+      "tipo": "GlobalSpeedModModel",
+      "valores": {
+       "multiplier": 1.25,
+       "addition": 0.0
+      },
+      "o_que_faz": "velocidade dos balões x1.25"
+     },
+     {
+      "tipo": "BonusCashPerRoundModModel",
+      "valores": {
+       "roundMultiple": 1.0,
+       "baseCash": 100.0
+      },
+      "o_que_faz": "bônus de fim de rodada = 100 + 1 x número da rodada"
+     },
+     {
+      "tipo": "StartingRoundModModel",
+      "valores": {
+       "round": 3
+      },
+      "o_que_faz": "começa na rodada 3"
+     },
+     {
+      "tipo": "EndRoundModModel",
+      "valores": {
+       "round": 80
+      },
+      "o_que_faz": "vence na rodada 80"
+     },
+     {
+      "tipo": "MonkeyMoneyModModel",
+      "valores": {
+       "changeBase": 200.0,
+       "multiplier": 1.0
+      },
+      "o_que_faz": "Dinheiro de Macaco da vitória: base 200, x1"
+     }
+    ],
+    "AlternateBloonsRounds": [
+     {
+      "tipo": "RoundSetModModel",
+      "valores": {
+       "roundsetName": "AlternateRoundSet"
+      },
+      "o_que_faz": "usa as rodadas AlternateRoundSet"
+     }
+    ]
+   }
+  },
+  {
+   "dificuldade": "dificil",
+   "modo": "impoppable",
+   "nome_pt": "Inestourável",
+   "arquivos_do_jogo_usados": [
+    "Hard",
+    "Impoppable"
+   ],
+   "texto_do_jogo": {
+    "dificuldade": "No Difícil os macacos custam mais que o normal você começa na rodada 3, os Bloons se movem um pouco mais rápido e você tem 100 vidas. Vencer a rodada 80 no Difícil te dá uma medalha de ouro na pista.",
+    "modo": "No Inestourável os macacos custam muito mais que o normal, você começa na rodada 6, os Bloons se movem mais rápido e você tem 1 vida. Vencer a rodada 100 no Inestourável te dá uma medalha de platina na pista."
+   },
+   "regras": {
+    "conhecimento_simio": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga",
+     "obs": "Escudo de Mana desligado (RemoveManaShieldModModel); o resto do Conhecimento vale."
+    },
+    "poderes": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga poderes"
+    },
+    "vender": {
+     "ligado": true,
+     "devolve": 0.7,
+     "fonte": "arquivo (Mods/Hard): SellMultiplierModModel"
+    },
+    "continuar": {
+     "ligado": true,
+     "fonte": "nenhum arquivo do modo desliga"
+    },
+    "bonus_fim_de_rodada": {
+     "valor": "100 + rodada",
+     "fonte": "arquivo (Mods/Hard): BonusCashPerRoundModModel"
+    },
+    "dinheiro_de_estouro": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "renda_fazenda_e_vila": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo do modo muda"
+    },
+    "multiplicador_preco": {
+     "valor": 1.2096,
+     "fonte": "Hard: GlobalCostModModel 1.08 x Impoppable: GlobalCostModModel 1.12"
+    }
+   },
+   "modificadores": {
+    "Hard": [
+     {
+      "tipo": "StartingCashModModel",
+      "valores": {
+       "changeBase": 650.0,
+       "addition": 0.0,
+       "multiplier": 0.0
+      },
+      "o_que_faz": "dinheiro inicial = 650"
+     },
+     {
+      "tipo": "StartingHealthModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 100.0
+      },
+      "o_que_faz": "vidas iniciais = 100"
+     },
+     {
+      "tipo": "SellMultiplierModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 0.7
+      },
+      "o_que_faz": "vender devolve 0.7 do que gastou"
+     },
+     {
+      "tipo": "GlobalCostModModel",
+      "valores": {
+       "multiplier": 1.08
+      },
+      "o_que_faz": "preço de tudo x1.08 (um multiplicador só, global; não existe um separado pra herói)"
+     },
+     {
+      "tipo": "GlobalSpeedModModel",
+      "valores": {
+       "multiplier": 1.25,
+       "addition": 0.0
+      },
+      "o_que_faz": "velocidade dos balões x1.25"
+     },
+     {
+      "tipo": "BonusCashPerRoundModModel",
+      "valores": {
+       "roundMultiple": 1.0,
+       "baseCash": 100.0
+      },
+      "o_que_faz": "bônus de fim de rodada = 100 + 1 x número da rodada"
+     },
+     {
+      "tipo": "StartingRoundModModel",
+      "valores": {
+       "round": 3
+      },
+      "o_que_faz": "começa na rodada 3"
+     },
+     {
+      "tipo": "EndRoundModModel",
+      "valores": {
+       "round": 80
+      },
+      "o_que_faz": "vence na rodada 80"
+     },
+     {
+      "tipo": "MonkeyMoneyModModel",
+      "valores": {
+       "changeBase": 200.0,
+       "multiplier": 1.0
+      },
+      "o_que_faz": "Dinheiro de Macaco da vitória: base 200, x1"
+     }
+    ],
+    "Impoppable": [
+     {
+      "tipo": "StartingRoundModModel",
+      "valores": {
+       "round": 6
+      },
+      "o_que_faz": "começa na rodada 6"
+     },
+     {
+      "tipo": "MaxHealthModModel",
+      "valores": {
+       "multiplier": 1.0,
+       "addition": 0.0,
+       "set": 1.0
+      },
+      "o_que_faz": "vidas máximas fixas em 1"
+     },
+     {
+      "tipo": "GlobalCostModModel",
+      "valores": {
+       "multiplier": 1.12
+      },
+      "o_que_faz": "preço de tudo x1.12 (um multiplicador só, global; não existe um separado pra herói)"
+     },
+     {
+      "tipo": "EndRoundModModel",
+      "valores": {
+       "round": 100
+      },
+      "o_que_faz": "vence na rodada 100"
+     },
+     {
+      "tipo": "MonkeyMoneyModModel",
+      "valores": {
+       "changeBase": 0.0,
+       "multiplier": 1.5
+      },
+      "o_que_faz": "Dinheiro de Macaco da vitória: base 0, x1.5"
+     },
+     {
+      "tipo": "RemoveManaShieldModModel",
+      "valores": {},
+      "o_que_faz": "tira o Escudo de Mana (Conhecimento Símio ManaShield)"
+     },
+     {
+      "tipo": "ImpoppableModel",
+      "valores": {},
+      "o_que_faz": "marcador do Inestourável, sem nenhum número; o que ele faz fica no código"
+     }
+    ]
+   }
+  },
+  {
+   "dificuldade": "dificil",
+   "modo": "chimps",
+   "nome_pt": "CHIMPS",
+   "arquivos_do_jogo_usados": [
+    "Hard",
+    "Clicks"
+   ],
+   "texto_do_jogo": {
+    "dificuldade": "No Difícil os macacos custam mais que o normal você começa na rodada 3, os Bloons se movem um pouco mais rápido e você tem 100 vidas. Vencer a rodada 80 no Difícil te dá uma medalha de ouro na pista.",
+    "modo": "O verdadeiro teste do mestre do BTD. Sem continuações, corações perdidos, renda, conhecimentos símios, poderes ou vendas."
+   },
+   "regras": {
+    "conhecimento_simio": {
+     "ligado": false,
+     "fonte": "arquivo (Mods/Clicks): DisableMonkeyKnowledgeModModel"
+    },
+    "poderes": {
+     "ligado": false,
+     "fonte": "texto do jogo (et_clicksdescription: \"O verdadeiro teste do mestre do BTD. Sem continuações, corações perdidos, renda, conhecimentos símios, poderes ou vendas.\"); nenhum arquivo tem um modificador que desliga poderes, então o mecanismo fica no código (ChimpsModModel)"
+    },
+    "vender": {
+     "ligado": false,
+     "devolve": 0,
+     "fonte": "arquivo (Mods/Clicks): DisableSellTowerModModel + SellMultiplierModModel 0"
+    },
+    "continuar": {
+     "ligado": false,
+     "fonte": "arquivo (Mods/Clicks): DisableContinueModModel"
+    },
+    "bonus_fim_de_rodada": {
+     "valor": "fica no código",
+     "fonte": "O arquivo Clicks NÃO tem regra de bônus (então, somando só os arquivos, ficaria o do Difícil: 100 + rodada, que é o que o dados-gerais.json mostra). Mas o texto do jogo diz \"sem renda\" no CHIMPS; o que o ChimpsModModel desliga fica no código. Não use o \"100 + rodada\" do dados-gerais.json pro CHIMPS sem conferir no jogo."
+    },
+    "dinheiro_de_estouro": {
+     "multiplicador": 1,
+     "fonte": "nenhum arquivo muda: estourar balão dá dinheiro normal (tabela dinheiro_por_estouro)"
+    },
+    "renda_fazenda_e_vila": {
+     "multiplicador": "fica no código",
+     "fonte": "Fazenda bloqueada no arquivo (Clicks: LockTowerModModel BananaFarm). As outras fontes de renda (Vila, Bucaneiro, Engenheiro, Benjamin, Druida etc., lista em fontes_de_renda): o arquivo não diz; o texto do jogo diz \"sem renda\" e o resto fica no código."
+    },
+    "bloqueados": [
+     "BananaFarm"
+    ],
+    "multiplicador_preco": {
+     "valor": 1.08,
+     "fonte": "Hard: GlobalCostModModel 1.08",
+     "obs": "O arquivo Clicks não tem GlobalCostModModel; somando Hard + Clicks dá 1,08 (é o que o dados-gerais.json mostra). Se o jogo usa no CHIMPS o preço do Inestourável (1,08 x 1,12), isso fica no código: conferir num print do jogo."
+    }
+   },
+   "modificadores": {
+    "Hard": [
+     {
+      "tipo": "StartingCashModModel",
+      "valores": {
+       "changeBase": 650.0,
+       "addition": 0.0,
+       "multiplier": 0.0
+      },
+      "o_que_faz": "dinheiro inicial = 650"
+     },
+     {
+      "tipo": "StartingHealthModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 100.0
+      },
+      "o_que_faz": "vidas iniciais = 100"
+     },
+     {
+      "tipo": "SellMultiplierModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 0.7
+      },
+      "o_que_faz": "vender devolve 0.7 do que gastou"
+     },
+     {
+      "tipo": "GlobalCostModModel",
+      "valores": {
+       "multiplier": 1.08
+      },
+      "o_que_faz": "preço de tudo x1.08 (um multiplicador só, global; não existe um separado pra herói)"
+     },
+     {
+      "tipo": "GlobalSpeedModModel",
+      "valores": {
+       "multiplier": 1.25,
+       "addition": 0.0
+      },
+      "o_que_faz": "velocidade dos balões x1.25"
+     },
+     {
+      "tipo": "BonusCashPerRoundModModel",
+      "valores": {
+       "roundMultiple": 1.0,
+       "baseCash": 100.0
+      },
+      "o_que_faz": "bônus de fim de rodada = 100 + 1 x número da rodada"
+     },
+     {
+      "tipo": "StartingRoundModModel",
+      "valores": {
+       "round": 3
+      },
+      "o_que_faz": "começa na rodada 3"
+     },
+     {
+      "tipo": "EndRoundModModel",
+      "valores": {
+       "round": 80
+      },
+      "o_que_faz": "vence na rodada 80"
+     },
+     {
+      "tipo": "MonkeyMoneyModModel",
+      "valores": {
+       "changeBase": 200.0,
+       "multiplier": 1.0
+      },
+      "o_que_faz": "Dinheiro de Macaco da vitória: base 200, x1"
+     }
+    ],
+    "Clicks": [
+     {
+      "tipo": "LockTowerModModel",
+      "valores": {
+       "towerToLock": "BananaFarm"
+      },
+      "o_que_faz": "bloqueia BananaFarm"
+     },
+     {
+      "tipo": "StartingRoundModModel",
+      "valores": {
+       "round": 6
+      },
+      "o_que_faz": "começa na rodada 6"
+     },
+     {
+      "tipo": "MaxHealthModModel",
+      "valores": {
+       "multiplier": 1.0,
+       "addition": 0.0,
+       "set": 1.0
+      },
+      "o_que_faz": "vidas máximas fixas em 1"
+     },
+     {
+      "tipo": "SellMultiplierModModel",
+      "valores": {
+       "multiplier": 0.0,
+       "addition": 0.0
+      },
+      "o_que_faz": "vender devolve 0"
+     },
+     {
+      "tipo": "ChimpsModModel",
+      "valores": {},
+      "o_que_faz": "marcador do CHIMPS, sem nenhum número; o que ele desliga fica no código"
+     },
+     {
+      "tipo": "DisableSellTowerModModel",
+      "valores": {},
+      "o_que_faz": "não pode vender"
+     },
+     {
+      "tipo": "DisableContinueModModel",
+      "valores": {},
+      "o_que_faz": "não pode continuar depois de perder"
+     },
+     {
+      "tipo": "DisableMonkeyKnowledgeModModel",
+      "valores": {},
+      "o_que_faz": "Conhecimento Símio desligado"
+     },
+     {
+      "tipo": "EndRoundModModel",
+      "valores": {
+       "round": 100
+      },
+      "o_que_faz": "vence na rodada 100"
+     },
+     {
+      "tipo": "MonkeyMoneyModModel",
+      "valores": {
+       "changeBase": 0.0,
+       "multiplier": 1.5
+      },
+      "o_que_faz": "Dinheiro de Macaco da vitória: base 0, x1.5"
+     }
+    ]
+   }
+  }
+ ],
+ "dinheiro_por_estouro": {
+  "regra": "Cada camada estourada vale $1 (DistributeCashModel cash 1 nos arquivos dos balões) x o multiplicador da faixa da rodada. Depois disso ainda entram o multiplicador do modo (Metade do Dinheiro x0,5, Esvaziamento x0) e o Dinheiro Dobrado.",
+  "fonte": "IncomeSets/DefaultIncomeSet.json (threshold = até qual rodada vale; depois da última vale finalMultiplier). Mesma leitura do rodadas.py.",
+  "faixas_modos_normais": [
+   {
+    "de": 1,
+    "ate": 50,
+    "multiplicador": 1.0
+   },
+   {
+    "de": 51,
+    "ate": 60,
+    "multiplicador": 0.5
+   },
+   {
+    "de": 61,
+    "ate": 85,
+    "multiplicador": 0.2
+   },
+   {
+    "de": 86,
+    "ate": 100,
+    "multiplicador": 0.1
+   },
+   {
+    "de": 101,
+    "ate": 120,
+    "multiplicador": 0.05
+   },
+   {
+    "de": 121,
+    "ate": 140,
+    "multiplicador": 0.04
+   },
+   {
+    "de": 141,
+    "ate": null,
+    "multiplicador": 0.02
+   }
+  ],
+  "obs": "O pedido falava em \"depois da 50 e depois da 85\": pelo arquivo são 6 cortes (50, 60, 85, 100, 120, 140). Nenhum arquivo de modo troca o IncomeSet, então vale igual em todos os modos da lista (inclusive CHIMPS e ABR). Os chefões em si dão $0 por camada (DistributeCashModel cash 0 nos arquivos dos chefões).",
+  "outros_conjuntos_nos_arquivos": {
+   "Accelerated": [
+    {
+     "de": 1,
+     "ate": 5,
+     "multiplicador": 1.2
+    },
+    {
+     "de": 6,
+     "ate": 10,
+     "multiplicador": 0.7
+    },
+    {
+     "de": 11,
+     "ate": 15,
+     "multiplicador": 0.35
+    },
+    {
+     "de": 16,
+     "ate": 20,
+     "multiplicador": 0.2
+    },
+    {
+     "de": 21,
+     "ate": 25,
+     "multiplicador": 0.05
+    },
+    {
+     "de": 26,
+     "ate": 30,
+     "multiplicador": 0.05
+    },
+    {
+     "de": 31,
+     "ate": null,
+     "multiplicador": 0.02
+    }
+   ],
+   "Endurance": [
+    {
+     "de": 1,
+     "ate": 40,
+     "multiplicador": 1.0
+    },
+    {
+     "de": 41,
+     "ate": 50,
+     "multiplicador": 0.5
+    },
+    {
+     "de": 51,
+     "ate": 60,
+     "multiplicador": 0.2
+    },
+    {
+     "de": 61,
+     "ate": 80,
+     "multiplicador": 0.1
+    },
+    {
+     "de": 81,
+     "ate": 100,
+     "multiplicador": 0.05
+    },
+    {
+     "de": 101,
+     "ate": null,
+     "multiplicador": 0.02
+    }
+   ],
+   "MOABMadness": [
+    {
+     "de": 1,
+     "ate": 1,
+     "multiplicador": 0.5
+    },
+    {
+     "de": 2,
+     "ate": 2,
+     "multiplicador": 0.4
+    },
+    {
+     "de": 3,
+     "ate": 3,
+     "multiplicador": 0.3
+    },
+    {
+     "de": 4,
+     "ate": 4,
+     "multiplicador": 0.2
+    },
+    {
+     "de": 5,
+     "ate": 5,
+     "multiplicador": 0.1
+    },
+    {
+     "de": 6,
+     "ate": null,
+     "multiplicador": 0.02
+    }
+   ],
+   "Frontier": [
+    {
+     "de": 1,
+     "ate": 5,
+     "multiplicador": 1.1
+    },
+    {
+     "de": 6,
+     "ate": 10,
+     "multiplicador": 1.0
+    },
+    {
+     "de": 11,
+     "ate": 15,
+     "multiplicador": 0.65
+    },
+    {
+     "de": 16,
+     "ate": 20,
+     "multiplicador": 0.55
+    },
+    {
+     "de": 21,
+     "ate": 25,
+     "multiplicador": 0.4
+    },
+    {
+     "de": 26,
+     "ate": 30,
+     "multiplicador": 0.22
+    },
+    {
+     "de": 31,
+     "ate": 35,
+     "multiplicador": 0.14
+    },
+    {
+     "de": 36,
+     "ate": 40,
+     "multiplicador": 0.11
+    },
+    {
+     "de": 41,
+     "ate": 45,
+     "multiplicador": 0.09
+    },
+    {
+     "de": 46,
+     "ate": 55,
+     "multiplicador": 0.07
+    },
+    {
+     "de": 56,
+     "ate": 60,
+     "multiplicador": 0.05
+    },
+    {
+     "de": 61,
+     "ate": 65,
+     "multiplicador": 0.04
+    },
+    {
+     "de": 66,
+     "ate": 70,
+     "multiplicador": 0.03
+    },
+    {
+     "de": 71,
+     "ate": null,
+     "multiplicador": 0.02
+    }
+   ],
+   "FrontierReduced": [
+    {
+     "de": 1,
+     "ate": 5,
+     "multiplicador": 0.001
+    },
+    {
+     "de": 6,
+     "ate": 10,
+     "multiplicador": 0.00075
+    },
+    {
+     "de": 11,
+     "ate": 15,
+     "multiplicador": 0.0005
+    },
+    {
+     "de": 16,
+     "ate": 20,
+     "multiplicador": 0.0004
+    },
+    {
+     "de": 21,
+     "ate": 25,
+     "multiplicador": 0.0003
+    },
+    {
+     "de": 26,
+     "ate": 30,
+     "multiplicador": 0.0002
+    },
+    {
+     "de": 31,
+     "ate": 35,
+     "multiplicador": 0.0001
+    },
+    {
+     "de": 36,
+     "ate": 40,
+     "multiplicador": 9e-05
+    },
+    {
+     "de": 41,
+     "ate": 45,
+     "multiplicador": 8e-05
+    },
+    {
+     "de": 46,
+     "ate": 55,
+     "multiplicador": 7e-05
+    },
+    {
+     "de": 56,
+     "ate": 60,
+     "multiplicador": 5e-05
+    },
+    {
+     "de": 61,
+     "ate": 65,
+     "multiplicador": 4e-05
+    },
+    {
+     "de": 66,
+     "ate": 70,
+     "multiplicador": 3e-05
+    },
+    {
+     "de": 71,
+     "ate": null,
+     "multiplicador": 2e-05
+    }
+   ],
+   "Rogue": [
+    {
+     "de": 1,
+     "ate": 5,
+     "multiplicador": 1.1
+    },
+    {
+     "de": 6,
+     "ate": 10,
+     "multiplicador": 0.7
+    },
+    {
+     "de": 11,
+     "ate": 15,
+     "multiplicador": 0.45
+    },
+    {
+     "de": 16,
+     "ate": 20,
+     "multiplicador": 0.39
+    },
+    {
+     "de": 21,
+     "ate": 25,
+     "multiplicador": 0.28
+    },
+    {
+     "de": 26,
+     "ate": 30,
+     "multiplicador": 0.16
+    },
+    {
+     "de": 31,
+     "ate": 35,
+     "multiplicador": 0.1
+    },
+    {
+     "de": 36,
+     "ate": 45,
+     "multiplicador": 0.09
+    },
+    {
+     "de": 46,
+     "ate": 55,
+     "multiplicador": 0.07
+    },
+    {
+     "de": 56,
+     "ate": 60,
+     "multiplicador": 0.05
+    },
+    {
+     "de": 61,
+     "ate": 65,
+     "multiplicador": 0.04
+    },
+    {
+     "de": 66,
+     "ate": 70,
+     "multiplicador": 0.03
+    },
+    {
+     "de": 71,
+     "ate": null,
+     "multiplicador": 0.02
+    }
+   ]
+  },
+  "outros_conjuntos_obs": "Existem nos arquivos mas não são usados pelos modos da lista. Qual modo/evento usa cada um fica no código (os nomes sugerem: rodadas aceleradas, resistência, Loucura MOAB, Fronteira e Rogue Legends)."
+ },
+ "dinheiro_dobrado": {
+  "nos_arquivos": {
+   "texto_do_jogo": {
+    "btd6_doublecashmode Description": "Receba o dobro de dinheiro em jogo para sempre! Pode ser desativado.",
+    "NoDoubleCash": "Sem Dinheiro Dobrado",
+    "NoDoubleCashDescription": "O modo Dinheiro Dobrado estará desativado no desafio",
+    "DoubleCashDisabled": "Dinheiro Dobrado desabilitado",
+    "CoopDoubleCash": "(apenas um jogador)"
+   },
+   "regra_de_desafio": "Existe a regra de desafio \"Sem Dinheiro Dobrado\" (NoDoubleCash): o Desafio do Dia/Avançado pode desligar o Dinheiro Dobrado. Quais desafios usam vem do servidor, não dos arquivos.",
+   "campo_por_fonte": "Cada fonte de renda tem um campo próprio: CashModel.isDoubleable e GiveCashOnPopModel/CashIncreaseModel.allowDoubleCash (lista em fontes_de_renda). Fazendas, Vila (005), Heli (04x/05x) e Atirador (04x/05x) têm isDoubleable=false; Engenheiro (armadilha), Obyn e Fazendeiro Pro têm true; Alquimista, Pistoleiro, Bucaneiro 05x, Vila e Supermacaco 4xx têm allowDoubleCash=true. O que o jogo faz com esse campo fica no código: o nome sugere \"pode ser dobrado\", mas o wiki diz que a Fazenda dobra com Dinheiro Dobrado, então NÃO dá pra concluir só pelo campo.",
+   "modos": "Nenhum arquivo de modo fala de Dinheiro Dobrado. Em quais modos ele fica desligado e se dobra o dinheiro inicial fica no código."
+  },
+  "wiki": {
+   "fonte": "bloonswiki.com, página \"Double Cash Mode (BTD6)\" (não está nos arquivos)",
+   "dobra": "dinheiro inicial ($1.300 nos modos com $650; $40.000 no Esvaziamento), dinheiro por estouro (x2 sobre a faixa da rodada), dinheiro de completar rodada e renda de torres (Fazenda com todas as melhorias).",
+   "desligado_em": "CHIMPS, Corridas, Território Disputado, Evento de Chefão ranqueado, Desafio de Chefão no modo Batalha, Boss Rush, Legends e qualquer desafio com a regra \"Sem Dinheiro Dobrado\".",
+   "metade_do_dinheiro": "Com Dinheiro Dobrado, o Metade do Dinheiro vira praticamente um Difícil normal.",
+   "cooperativo": "Dobra depois de dividir o dinheiro, só pra quem tem o Dinheiro Dobrado."
+  }
+ },
+ "fontes_de_renda": {
+  "como_ler": "Torres e poderes que geram dinheiro, por modelo. primeiro_arquivo = primeiro upgrade (nome do arquivo, ex.: MonkeyVillage-003 = 0-0-3) que tem o modelo. campo_dinheiro_dobrado = valor do campo isDoubleable/allowDoubleCash (ver dinheiro_dobrado).",
+  "lista": [
+   {
+    "torre": "Alchemist",
+    "modelo": "GiveCashOnPopModel",
+    "qtd_arquivos": 15,
+    "primeiro_arquivo": "Alchemist-003",
+    "campo_dinheiro_dobrado": {
+     "allowDoubleCash": true
+    }
+   },
+   {
+    "torre": "BananaFarm",
+    "modelo": "BankModel",
+    "qtd_arquivos": 15,
+    "primeiro_arquivo": "BananaFarm-030",
+    "campo_dinheiro_dobrado": null
+   },
+   {
+    "torre": "BananaFarm",
+    "modelo": "CashModel",
+    "qtd_arquivos": 64,
+    "primeiro_arquivo": "BananaFarm",
+    "campo_dinheiro_dobrado": {
+     "isDoubleable": false
+    }
+   },
+   {
+    "torre": "BananaFarm",
+    "modelo": "PerRoundCashBonusTowerModel",
+    "qtd_arquivos": 10,
+    "primeiro_arquivo": "BananaFarm-004",
+    "campo_dinheiro_dobrado": null
+   },
+   {
+    "torre": "BananaFarmerPro",
+    "modelo": "CashModel",
+    "qtd_arquivos": 3,
+    "primeiro_arquivo": "BananaFarmerPro-010",
+    "campo_dinheiro_dobrado": {
+     "isDoubleable": true
+    }
+   },
+   {
+    "torre": "Benjamin",
+    "modelo": "BananaCashIncreaseSupportModel",
+    "qtd_arquivos": 16,
+    "primeiro_arquivo": "Benjamin 10",
+    "campo_dinheiro_dobrado": null
+   },
+   {
+    "torre": "Benjamin",
+    "modelo": "PerRoundCashBonusTowerModel",
+    "qtd_arquivos": 20,
+    "primeiro_arquivo": "Benjamin",
+    "campo_dinheiro_dobrado": null
+   },
+   {
+    "torre": "Bloonscrapper",
+    "modelo": "ScrapToCashModel",
+    "qtd_arquivos": 10,
+    "primeiro_arquivo": "Bloonscrapper-040",
+    "campo_dinheiro_dobrado": null
+   },
+   {
+    "torre": "Desperado",
+    "modelo": "GiveCashOnPopModel",
+    "qtd_arquivos": 10,
+    "primeiro_arquivo": "Desperado-040",
+    "campo_dinheiro_dobrado": {
+     "allowDoubleCash": true
+    }
+   },
+   {
+    "torre": "Druid",
+    "modelo": "CashPerTowerInRangeModel",
+    "qtd_arquivos": 11,
+    "primeiro_arquivo": "Druid-040",
+    "campo_dinheiro_dobrado": null
+   },
+   {
+    "torre": "Druid",
+    "modelo": "PerRoundCashBonusTowerModel",
+    "qtd_arquivos": 5,
+    "primeiro_arquivo": "Druid-050",
+    "campo_dinheiro_dobrado": null
+   },
+   {
+    "torre": "EngineerMonkey",
+    "modelo": "CashModel",
+    "qtd_arquivos": 10,
+    "primeiro_arquivo": "EngineerMonkey-004",
+    "campo_dinheiro_dobrado": {
+     "isDoubleable": true
+    }
+   },
+   {
+    "torre": "HeliPilot",
+    "modelo": "CashModel",
+    "qtd_arquivos": 10,
+    "primeiro_arquivo": "HeliPilot-040",
+    "campo_dinheiro_dobrado": {
+     "isDoubleable": false
+    }
+   },
+   {
+    "torre": "MonkeyBuccaneer",
+    "modelo": "GiveCashOnPopModel",
+    "qtd_arquivos": 5,
+    "primeiro_arquivo": "MonkeyBuccaneer-050",
+    "campo_dinheiro_dobrado": {
+     "allowDoubleCash": true
+    }
+   },
+   {
+    "torre": "MonkeyBuccaneer",
+    "modelo": "PerRoundCashBonusTowerModel",
+    "qtd_arquivos": 16,
+    "primeiro_arquivo": "MonkeyBuccaneer-003",
+    "campo_dinheiro_dobrado": null
+   },
+   {
+    "torre": "MonkeyVillage",
+    "modelo": "CashIncreaseModel",
+    "qtd_arquivos": 15,
+    "primeiro_arquivo": "MonkeyVillage-003",
+    "campo_dinheiro_dobrado": {
+     "allowDoubleCash": true
+    }
+   },
+   {
+    "torre": "MonkeyVillage",
+    "modelo": "CashModel",
+    "qtd_arquivos": 5,
+    "primeiro_arquivo": "MonkeyVillage-005",
+    "campo_dinheiro_dobrado": {
+     "isDoubleable": false
+    }
+   },
+   {
+    "torre": "MonkeyVillage",
+    "modelo": "MonkeyCityIncomeSupportModel",
+    "qtd_arquivos": 10,
+    "primeiro_arquivo": "MonkeyVillage-004",
+    "campo_dinheiro_dobrado": null
+   },
+   {
+    "torre": "ObynGreenfoot",
+    "modelo": "CashModel",
+    "qtd_arquivos": 11,
+    "primeiro_arquivo": "ObynGreenfoot 10",
+    "campo_dinheiro_dobrado": {
+     "isDoubleable": true
+    }
+   },
+   {
+    "torre": "ObynGreenfoot",
+    "modelo": "MonkeyCityIncomeSupportModel",
+    "qtd_arquivos": 16,
+    "primeiro_arquivo": "ObynGreenfoot 10",
+    "campo_dinheiro_dobrado": null
+   },
+   {
+    "torre": "Poder BananaFarmerProPower",
+    "modelo": "CashModel",
+    "qtd_arquivos": 1,
+    "primeiro_arquivo": "BananaFarmerProPower",
+    "campo_dinheiro_dobrado": {
+     "isDoubleable": true
+    }
+   },
+   {
+    "torre": "Poder CashDrop",
+    "modelo": "CashModel",
+    "qtd_arquivos": 1,
+    "primeiro_arquivo": "CashDrop",
+    "campo_dinheiro_dobrado": {
+     "isDoubleable": false
+    }
+   },
+   {
+    "torre": "Poder SpookyCreature",
+    "modelo": "GiveCashOnPopModel",
+    "qtd_arquivos": 1,
+    "primeiro_arquivo": "SpookyCreature",
+    "campo_dinheiro_dobrado": {
+     "allowDoubleCash": true
+    }
+   },
+   {
+    "torre": "SniperMonkey",
+    "modelo": "CashModel",
+    "qtd_arquivos": 11,
+    "primeiro_arquivo": "SniperMonkey-040",
+    "campo_dinheiro_dobrado": {
+     "isDoubleable": false
+    }
+   },
+   {
+    "torre": "SuperMonkey",
+    "modelo": "CashIncreaseModel",
+    "qtd_arquivos": 10,
+    "primeiro_arquivo": "SuperMonkey-400",
+    "campo_dinheiro_dobrado": {
+     "allowDoubleCash": true
+    }
+   },
+   {
+    "torre": "SuperMonkey",
+    "modelo": "PerRoundCashBonusTowerModel",
+    "qtd_arquivos": 10,
+    "primeiro_arquivo": "SuperMonkey-400",
+    "campo_dinheiro_dobrado": null
+   }
+  ]
+ },
+ "heroi": {
+  "preco": "Nos arquivos só existe um multiplicador de preço por modo (GlobalCostModModel), que vale pra tudo; não existe um separado pra herói. O dados-gerais.json já aplica o mesmo multiplicador nos heróis (ex.: Quincy 540 no Médio).",
+  "xp_por_modo": "Nenhum arquivo de modo (Mods/) tem regra de XP. Não está nos arquivos.",
+  "xp_por_mapa": {
+   "nos_arquivos": "Os mapas só têm a dificuldade (Maps/*: difficulty 0 a 3 = Iniciante, Intermediário, Avançado, Expert). O multiplicador de XP por dificuldade do mapa não está nos arquivos.",
+   "mapas_por_dificuldade": {
+    "Avancado": 24,
+    "Iniciante": 26,
+    "Expert": 14,
+    "Intermediario": 28
+   },
+   "wiki": "x1 Iniciante, x1,1 Intermediário, x1,2 Avançado, x1,3 Expert (mesmo valor do dados-respostas-chimps.json)."
+  },
+  "xp_por_rodada": "Não está nos arquivos (fórmula do wiki no dados-respostas-chimps.json e no campo xp_wiki do dados-rodadas.json).",
+  "conhecimento": "XP e preço de nível de herói mudam com Conhecimento Símio (ver conhecimento_que_mexe_em_dinheiro_vidas_xp: MonkeysTogetherStrong, EmpoweredHeroes, Scholarships). No CHIMPS o Conhecimento fica desligado."
+ },
+ "conhecimento_que_mexe_em_dinheiro_vidas_xp": {
+  "como_ler": "Conhecimento Símio que mexe com dinheiro, vidas, bancos e XP. Desligado no CHIMPS (DisableMonkeyKnowledgeModModel). O Escudo de Mana (ManaShield) é tirado no Inestourável (RemoveManaShieldModModel).",
+  "lista": [
+   {
+    "id": "EmpoweredHeroes",
+    "nome_pt": "Heróis Empoderados",
+    "arvore": "Heroes",
+    "modelo": "HeroXpInjectionModModel",
+    "valores": {
+     "amount": 0,
+     "levels": 2,
+     "subtractHeroCost": false
+    },
+    "descricao_jogo": null
+   },
+   {
+    "id": "MonkeysTogetherStrong",
+    "nome_pt": "Macacos Fortes Juntos",
+    "arvore": "Heroes",
+    "modelo": "HeroXPBonusModModel",
+    "valores": {
+     "percentMultiplier": 0.05
+    },
+    "descricao_jogo": null
+   },
+   {
+    "id": "Scholarships",
+    "nome_pt": "Bolsas de Estudo",
+    "arvore": "Heroes",
+    "modelo": "HeroCostToLevelModModel",
+    "valores": {
+     "costMultiplier": 0.9
+    },
+    "descricao_jogo": null
+   },
+   {
+    "id": "ManaShield",
+    "nome_pt": "Escudo de Mana",
+    "arvore": "Magic",
+    "modelo": "StartingShieldModModel",
+    "valores": {
+     "startingShield": 25.0,
+     "maxShield": 25.0,
+     "shieldPerRound": 5.0
+    },
+    "descricao_jogo": null
+   },
+   {
+    "id": "MoMonkeyMoney",
+    "nome_pt": "Mais Dinheiro de Macaco",
+    "arvore": "Magic",
+    "modelo": "MonkeyMoneyModModel",
+    "valores": {
+     "changeBase": 0.0,
+     "multiplier": 1.1
+    },
+    "descricao_jogo": null
+   },
+   {
+    "id": "ChargedChinooks",
+    "nome_pt": "Chinooks Carregados",
+    "arvore": "Military",
+    "modelo": "LivesModModel",
+    "valores": {
+     "percentBonus": 0.25
+    },
+    "descricao_jogo": null
+   },
+   {
+    "id": "ChargedChinooks",
+    "nome_pt": "Chinooks Carregados",
+    "arvore": "Military",
+    "modelo": "CashModModel",
+    "valores": {
+     "percentBonus": 0.25,
+     "bonusMultiplierBuff": 0.0
+    },
+    "descricao_jogo": null
+   },
+   {
+    "id": "TradeAgreements",
+    "nome_pt": "Acordos Comerciais",
+    "arvore": "Military",
+    "modelo": "CashPerRoundModModel",
+    "valores": {
+     "additionalMoney": 20.0
+    },
+    "descricao_jogo": null
+   },
+   {
+    "id": "BonusGlueGunner",
+    "nome_pt": "Cospe Cola Bônus",
+    "arvore": "Primary",
+    "modelo": "FreeTowerModModel",
+    "valores": {
+     "baseTowerID": "GlueGunner",
+     "charges": 1,
+     "mutuallyExclusiveWith": "DartMonkey",
+     "priority": -1
+    },
+    "descricao_jogo": null
+   },
+   {
+    "id": "BonusMonkey",
+    "nome_pt": "Macaco Bônus!",
+    "arvore": "Primary",
+    "modelo": "FreeTowerModModel",
+    "valores": {
+     "baseTowerID": "DartMonkey",
+     "charges": 1,
+     "mutuallyExclusiveWith": "GlueGunner",
+     "priority": -1
+    },
+    "descricao_jogo": null
+   },
+   {
+    "id": "MoreCash",
+    "nome_pt": "Mais Dinheiro",
+    "arvore": "Primary",
+    "modelo": "StartingCashModModel",
+    "valores": {
+     "changeBase": 0.0,
+     "addition": 200.0,
+     "multiplier": 1.0
+    },
+    "descricao_jogo": null
+   },
+   {
+    "id": "BackroomDeals",
+    "nome_pt": "Acordos Por Debaixo dos Panos",
+    "arvore": "Support",
+    "modelo": "ImfLoanModModel",
+    "valores": {
+     "additionalLoanAmount": 1000.0,
+     "interestRateDecreaseAmount": 0.1
+    },
+    "descricao_jogo": null
+   },
+   {
+    "id": "BankDeposits",
+    "nome_pt": "Depósitos Bancários",
+    "arvore": "Support",
+    "modelo": "BankDepositsModModel",
+    "valores": {
+     "depositPercent": 0.5,
+     "towerSelectionMenuThemeId": "BananaFarmDeposit",
+     "displayLifetime": 1.0
+    },
+    "descricao_jogo": null
+   },
+   {
+    "id": "BiggerBanks",
+    "nome_pt": "Bancos Maiores",
+    "arvore": "Support",
+    "modelo": "BankModModel",
+    "valores": {
+     "additionalCapacity": 2500.0
+    },
+    "descricao_jogo": null
+   },
+   {
+    "id": "HealthyBananas",
+    "nome_pt": "Bananas Saudáveis",
+    "arvore": "Support",
+    "modelo": "HealthyBananasModModel",
+    "valores": {
+     "marketplaceLives": 1,
+     "centralMarketLives": 3,
+     "displayLifespan": 1.25
+    },
+    "descricao_jogo": null
+   },
+   {
+    "id": "InlandRevenueStreams",
+    "nome_pt": "Fluxo de Receita Interna",
+    "arvore": "Support",
+    "modelo": "CashIncreaseModModel",
+    "valores": {
+     "additionalAmount": 0.0,
+     "percentIncrease": 0.1
+    },
+    "descricao_jogo": null
+   },
+   {
+    "id": "MoreValuableBananas",
+    "nome_pt": "Bananas Mais Valiosas",
+    "arvore": "Support",
+    "modelo": "CashModModel",
+    "valores": {
+     "percentBonus": 0.0,
+     "bonusMultiplierBuff": 0.05
+    },
+    "descricao_jogo": null
+   }
+  ]
+ },
+ "desafio_do_dia": {
+  "como_juntam_as_regras": "Fica no código / servidor. Os desafios vêm do servidor da Ninja Kiwi e não estão nos arquivos exportados. O editor de desafios escolhe Dificuldade e Modo de jogo (EditorDifficulty, EditorGameMode) e depois os valores da tela; o mais provável é que o modo escolhido traga os arquivos dele (ex.: Esvaziamento = ModifyAllCashModModel x0, não ganha dinheiro nenhum, só o inicial) e os valores da tela substituam os do modo, mas essa ordem não está nos arquivos.",
+  "regras_da_tela_no_jogo": {
+   "EditorStartingCash": "Dinheiro inicial:",
+   "EditorStartingLives": "Vidas iniciais",
+   "EditorMaxLives": "Máxima de vidas:",
+   "EditorStartRound": "Rodada inicial:",
+   "EditorEndRound": "Rodada final:",
+   "EditorMonkeysExcluded": "Macacos excluídos",
+   "EditorMaxMonkeys": "Máximo de macacos:",
+   "EditorBloonSpeed": "Velocidade dos Bloons",
+   "EditorMoabSpeed": "Velocidade dos MOAB",
+   "EditorCeramicHealth": "Vida dos Cerâmicos",
+   "EditorMoabHealth": "Vida dos MOAB",
+   "EditorRegrowSpeed": "Velocidade de Regeneração",
+   "EditorPowers": "Poderes:",
+   "EditorSelling": "Venda:",
+   "EditorMonkeyKnowledge": "Conhecimento Símio:",
+   "EditorContinues": "Continuações:",
+   "EditorAllCamo": "Todos são Camuflados",
+   "EditorAllRegrow": "Todos são Regeneradores",
+   "EditorAbilityCooldown": "Recarga de Habilidade",
+   "EditorRemovableCost": "Custo de Remover",
+   "NoDoubleCash": "Sem Dinheiro Dobrado",
+   "No Insta Reward": "Sem Recompensa na Rodada 100"
+  },
+  "sem_recompensa_na_rodada_100": "É a regra \"Sem Recompensa na Rodada 100\" (chave No Insta Reward). Pelo nome interno, é sobre a recompensa de Macaco Insta ao vencer a rodada 100, NÃO sobre o bônus de fim de rodada. Nada nos arquivos mostra ela mudando o bônus de fim de rodada.",
+  "esvaziamento": "Esvaziamento = Deflation.json: ModifyAllCashModModel x0 (nenhum dinheiro: estouro, bônus e renda), Fazenda bloqueada, começa com 20000 na rodada 31 e vai até a 60, sem continuar. Texto do jogo: \"Você começa na rodada {0} com {1} de dinheiro, mas não poderá ganhar mais.\""
+ },
+ "evento_de_chefao": {
+  "texto_do_jogo": "Saudações, corajoso aventureiro, você entrou no reino dos Chefes. Boa sorte e lembre-se dessas regras importantes: | • O Evento de Chefe começa assim que você apertar em Jogar. Chefes não podem ser desacelerados e não há pausa entre rodadas quando um Chefe estiver na tela. | • Estoure todos os 5 níveis do Chefe para vencer cada modo de Chefe. Vença o Normal para liberar o Elite. | • Construa sua economia, prepare suas habilidades e faça uso do tempo entre níveis! | • Ganhe troféus ou outras recompensas a cada nível derrotado, mas se não derrotar um nível em 20 rodadas, você perde. | • Compita contra outros jogadores no modo ranqueado para ver quem consegue derrotar o chefe mais rápido e ganhar prêmios! | • Sua melhor classificação no modo solo OU cooperativo determina as recompensas que você vai ganhar. | • Modos Normal e Elite possuem placares e prêmios separados, você pode ganhar em ambos!",
+  "nos_arquivos": "Não tem arquivo de Mods pro evento de chefão: as regras de dinheiro, bônus e Dinheiro Dobrado do evento ficam no código/servidor. Os chefões dão $0 por camada (DistributeCashModel cash 0). O resto (vida, rodadas, habilidades) está no dados-chefoes.json.",
+  "regras_que_o_texto_diz": [
+   "começa quando aperta Jogar",
+   "chefão não pode ser desacelerado",
+   "não tem pausa entre rodadas com chefão na tela",
+   "5 níveis; vencer o Normal libera o Elite",
+   "perde se não derrotar um nível em 20 rodadas"
+  ],
+  "wiki": "Dinheiro Dobrado desligado no evento ranqueado (bloonswiki, página \"Double Cash Mode (BTD6)\")."
+ },
+ "outras_regras": [
+  "Velocidade dos balões por dificuldade (GlobalSpeedModModel): Fácil x1 (sem modificador), Médio x1,1, Difícil x1,25 (Inestourável e CHIMPS somam o Difícil).",
+  "Fácil: MOAB da rodada 40 com vida x0,6667 (SetHealthForBloonModModel).",
+  "Vidas: Fácil 200, Médio 150, Difícil 100; Inestourável e CHIMPS: vidas máximas fixas em 1 (MaxHealthModModel set 1).",
+  "Dinheiro de Macaco da vitória (MonkeyMoneyModModel): Fácil base 75, Médio 125, Difícil 200, Inestourável e CHIMPS x1,5 (base 0 no arquivo do modo; o que soma com a do Difícil fica no código).",
+  "Estouralipse (Apopalypse.json): o arquivo só muda a rodada final (60). As rodadas sem pausa ficam no código. Texto do jogo: \"Ondas de Bloons sempre crescentes, sem pausas ao fim de cada rodada. Até onde você consegue chegar? | Obs.: jogos salvos começam assim que você selecionar Jogar.\"",
+  "Reverso: ReverseModel (marcador, sem número).",
+  "MOABs de Vida em Dobro: BloonHealthModel healthMod 2 na tag Moabs (MOAB, BFB, ZOMG, DDT, BAD).",
+  "Rodadas Alternativas: RoundSetModModel AlternateRoundSet (dados-rodadas.json, parte ABR).",
+  "Inestourável: ImpoppableModel é só marcador; o texto do jogo diz que \"algumas regras livres e dificuldades se aplicarão nas últimas rodadas\" (et_impoppabledescription), mas quais são fica no código.",
+  "Cooperativo: dinheiro inicial muda pelo número de jogadores (CoopStandardCash2/3/4 = 1100/1500/1800; CoopDeflationCash2/3/4 = 24000/25500/28000). Texto do jogo: \"Todos os jogos cooperativos dividem dinheiro e XP de herói igualmente. Neste jogo, você está jogando: {0}   {1}\"",
+  "Sandbox: dinheiro 9999999 e vidas 999999."
+ ]
+}

@@ -1,0 +1,3675 @@
+{
+ "versao_jogo": "58.2.12456",
+ "como_ler": {
+  "origem": "Bloons/ do zip 1 (versão 58.2.12456). Um item por variação (ex.: Ceramic, CeramicFortified, CeramicRegrowCamo). Chefões ficam no dados-chefoes.json.",
+  "vida_da_camada": "Vida só dessa camada (Cerâmica 10, Cerâmica Fortificada 20, Chumbo Fortificado 4, MOAB 200...). rbe = vida total contando os filhos, SEM as regras da 81+.",
+  "velocidade": "Unidades do mapa por segundo em 1x, sem multiplicador de dificuldade (vermelho = 25).",
+  "regenera": "Balões Regrow: a_cada_s = segundos pra recuperar uma camada (GrowModel rate = 3 s em todos), vira = em qual balão ele volta a crescer.",
+  "leakDamage_do_arquivo": "Valor leakDamage do arquivo (vida dessa camada). Quantas vidas o jogo tira quando o balão vaza (pelo wiki, o RBE do balão inteiro) fica no código.",
+  "dinheiro_cheio": "Dinheiro de estourar tudo, antes do multiplicador da rodada (dados-rodadas.json).",
+  "supercerâmica_e_81_mais": "Não está nos arquivos (fica no código): Supercerâmica = vida da camada x6 (60; Fortificada 120) e solta só 1 filho, dando o mesmo dinheiro; da 81 em diante todo balão que não é MOAB solta só 1 filho; vida dos MOABs +2%/rodada (81-100), +5% (101-124), +15% (125-150) etc. Tudo conferido pelo RBE no dados-rodadas.json (campo regras.jogo_livre_e_81_mais).",
+  "velocidade_81_mais": "Não está nos arquivos. Pelo wiki: +2% por rodada a partir da 81, com saltos na 101, 151, 201 e 252 (ver dados-rodadas.json)."
+ },
+ "baloes": [
+  {
+   "id": "AuraBloon",
+   "base": "AuraBloon",
+   "nome_pt": null,
+   "vida_da_camada": 40,
+   "velocidade": 25,
+   "velocidade_x_vermelho": 1,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Frontier",
+    "AuraBloon"
+   ],
+   "filhos": [
+    "Pink",
+    "Pink",
+    "Pink",
+    "Yellow",
+    "Yellow",
+    "Yellow",
+    "Green",
+    "Green",
+    "Green",
+    "Blue",
+    "Blue",
+    "Blue",
+    "Red",
+    "Red",
+    "Red"
+   ],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 85,
+   "dinheiro_cheio": 46.0
+  },
+  {
+   "id": "Bad",
+   "base": "Bad",
+   "nome_pt": "BAD",
+   "vida_da_camada": 20000,
+   "velocidade": 4.5,
+   "velocidade_x_vermelho": 0.18,
+   "raio": 40,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": true,
+   "propriedades": [],
+   "tags": [
+    "Bad",
+    "Moabs"
+   ],
+   "filhos": [
+    "Zomg",
+    "Zomg",
+    "DdtCamo",
+    "DdtCamo",
+    "DdtCamo"
+   ],
+   "leakDamage_do_arquivo": 20000,
+   "rbe": 55760,
+   "dinheiro_cheio": 13346.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "BadFortified",
+   "base": "Bad",
+   "nome_pt": "BAD",
+   "vida_da_camada": 40000,
+   "velocidade": 4.5,
+   "velocidade_x_vermelho": 0.18,
+   "raio": 40,
+   "camo": false,
+   "regrow": false,
+   "fortificado": true,
+   "moab": true,
+   "propriedades": [],
+   "tags": [
+    "Bad",
+    "Moabs",
+    "Fortified"
+   ],
+   "filhos": [
+    "ZomgFortified",
+    "ZomgFortified",
+    "DdtFortifiedCamo",
+    "DdtFortifiedCamo",
+    "DdtFortifiedCamo"
+   ],
+   "leakDamage_do_arquivo": 40000,
+   "rbe": 98360,
+   "dinheiro_cheio": 13346.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "Bfb",
+   "base": "Bfb",
+   "nome_pt": "BFB",
+   "vida_da_camada": 700,
+   "velocidade": 6.25,
+   "velocidade_x_vermelho": 0.25,
+   "raio": 30,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": true,
+   "propriedades": [],
+   "tags": [
+    "Bfb",
+    "Moabs"
+   ],
+   "filhos": [
+    "Moab",
+    "Moab",
+    "Moab",
+    "Moab"
+   ],
+   "leakDamage_do_arquivo": 700,
+   "rbe": 3164,
+   "dinheiro_cheio": 1525.0
+  },
+  {
+   "id": "BfbFortified",
+   "base": "Bfb",
+   "nome_pt": "BFB",
+   "vida_da_camada": 1400,
+   "velocidade": 6.25,
+   "velocidade_x_vermelho": 0.25,
+   "raio": 30,
+   "camo": false,
+   "regrow": false,
+   "fortificado": true,
+   "moab": true,
+   "propriedades": [],
+   "tags": [
+    "Bfb",
+    "Moabs",
+    "Fortified"
+   ],
+   "filhos": [
+    "MoabFortified",
+    "MoabFortified",
+    "MoabFortified",
+    "MoabFortified"
+   ],
+   "leakDamage_do_arquivo": 1400,
+   "rbe": 4824,
+   "dinheiro_cheio": 1525.0
+  },
+  {
+   "id": "Black",
+   "base": "Black",
+   "nome_pt": "Preto",
+   "vida_da_camada": 1,
+   "velocidade": 45,
+   "velocidade_x_vermelho": 1.8,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "preto"
+   ],
+   "tags": [
+    "Black"
+   ],
+   "filhos": [
+    "Pink",
+    "Pink"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 11,
+   "dinheiro_cheio": 11.0
+  },
+  {
+   "id": "BlackCamo",
+   "base": "Black",
+   "nome_pt": "Preto",
+   "vida_da_camada": 1,
+   "velocidade": 45,
+   "velocidade_x_vermelho": 1.8,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "preto"
+   ],
+   "tags": [
+    "Black",
+    "Camo"
+   ],
+   "filhos": [
+    "PinkCamo",
+    "PinkCamo"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 11,
+   "dinheiro_cheio": 11.0
+  },
+  {
+   "id": "BlackRegrow",
+   "base": "Black",
+   "nome_pt": "Preto",
+   "vida_da_camada": 1,
+   "velocidade": 45,
+   "velocidade_x_vermelho": 1.8,
+   "raio": 8,
+   "camo": false,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "preto"
+   ],
+   "tags": [
+    "Black",
+    "Grow"
+   ],
+   "filhos": [
+    "PinkRegrow",
+    "PinkRegrow"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 11,
+   "dinheiro_cheio": 11.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": "ZebraRegrow"
+   }
+  },
+  {
+   "id": "BlackRegrowCamo",
+   "base": "Black",
+   "nome_pt": "Preto",
+   "vida_da_camada": 1,
+   "velocidade": 45,
+   "velocidade_x_vermelho": 1.8,
+   "raio": 8,
+   "camo": true,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "preto"
+   ],
+   "tags": [
+    "Black",
+    "Grow",
+    "Camo"
+   ],
+   "filhos": [
+    "PinkRegrowCamo",
+    "PinkRegrowCamo"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 11,
+   "dinheiro_cheio": 11.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": "ZebraRegrowCamo"
+   }
+  },
+  {
+   "id": "Blue",
+   "base": "Blue",
+   "nome_pt": "Azul",
+   "vida_da_camada": 1,
+   "velocidade": 35,
+   "velocidade_x_vermelho": 1.4,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Blue"
+   ],
+   "filhos": [
+    "Red"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 2,
+   "dinheiro_cheio": 2.0
+  },
+  {
+   "id": "BlueCamo",
+   "base": "Blue",
+   "nome_pt": "Azul",
+   "vida_da_camada": 1,
+   "velocidade": 35,
+   "velocidade_x_vermelho": 1.4,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Blue",
+    "Camo"
+   ],
+   "filhos": [
+    "RedCamo"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 2,
+   "dinheiro_cheio": 2.0
+  },
+  {
+   "id": "BlueRegrow",
+   "base": "Blue",
+   "nome_pt": "Azul",
+   "vida_da_camada": 1,
+   "velocidade": 35,
+   "velocidade_x_vermelho": 1.4,
+   "raio": 8,
+   "camo": false,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Blue",
+    "Grow"
+   ],
+   "filhos": [
+    "RedRegrow"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 2,
+   "dinheiro_cheio": 2.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": "GreenRegrow"
+   }
+  },
+  {
+   "id": "BlueRegrowCamo",
+   "base": "Blue",
+   "nome_pt": "Azul",
+   "vida_da_camada": 1,
+   "velocidade": 35,
+   "velocidade_x_vermelho": 1.4,
+   "raio": 8,
+   "camo": true,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Blue",
+    "Grow",
+    "Camo"
+   ],
+   "filhos": [
+    "RedRegrowCamo"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 2,
+   "dinheiro_cheio": 2.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": "GreenRegrowCamo"
+   }
+  },
+  {
+   "id": "Ceramic",
+   "base": "Ceramic",
+   "nome_pt": "Cerâmica",
+   "vida_da_camada": 10,
+   "velocidade": 62.5,
+   "velocidade_x_vermelho": 2.5,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Ceramic"
+   ],
+   "filhos": [
+    "Rainbow",
+    "Rainbow"
+   ],
+   "leakDamage_do_arquivo": 10,
+   "rbe": 104,
+   "dinheiro_cheio": 95.0
+  },
+  {
+   "id": "CeramicCamo",
+   "base": "Ceramic",
+   "nome_pt": "Cerâmica",
+   "vida_da_camada": 10,
+   "velocidade": 62.5,
+   "velocidade_x_vermelho": 2.5,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Ceramic",
+    "Camo"
+   ],
+   "filhos": [
+    "RainbowCamo",
+    "RainbowCamo"
+   ],
+   "leakDamage_do_arquivo": 10,
+   "rbe": 104,
+   "dinheiro_cheio": 95.0
+  },
+  {
+   "id": "CeramicFortified",
+   "base": "Ceramic",
+   "nome_pt": "Cerâmica",
+   "vida_da_camada": 20,
+   "velocidade": 62.5,
+   "velocidade_x_vermelho": 2.5,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": true,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Ceramic",
+    "Fortified"
+   ],
+   "filhos": [
+    "Rainbow",
+    "Rainbow"
+   ],
+   "leakDamage_do_arquivo": 20,
+   "rbe": 114,
+   "dinheiro_cheio": 95.0
+  },
+  {
+   "id": "CeramicFortifiedCamo",
+   "base": "Ceramic",
+   "nome_pt": "Cerâmica",
+   "vida_da_camada": 20,
+   "velocidade": 62.5,
+   "velocidade_x_vermelho": 2.5,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": true,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Ceramic",
+    "Fortified",
+    "Camo"
+   ],
+   "filhos": [
+    "RainbowCamo",
+    "RainbowCamo"
+   ],
+   "leakDamage_do_arquivo": 20,
+   "rbe": 114,
+   "dinheiro_cheio": 95.0
+  },
+  {
+   "id": "CeramicRegrow",
+   "base": "Ceramic",
+   "nome_pt": "Cerâmica",
+   "vida_da_camada": 10,
+   "velocidade": 62.5,
+   "velocidade_x_vermelho": 2.5,
+   "raio": 8,
+   "camo": false,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Ceramic",
+    "Grow"
+   ],
+   "filhos": [
+    "RainbowRegrow",
+    "RainbowRegrow"
+   ],
+   "leakDamage_do_arquivo": 10,
+   "rbe": 104,
+   "dinheiro_cheio": 95.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": null
+   }
+  },
+  {
+   "id": "CeramicRegrowCamo",
+   "base": "Ceramic",
+   "nome_pt": "Cerâmica",
+   "vida_da_camada": 10,
+   "velocidade": 62.5,
+   "velocidade_x_vermelho": 2.5,
+   "raio": 8,
+   "camo": true,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Ceramic",
+    "Grow",
+    "Camo"
+   ],
+   "filhos": [
+    "RainbowRegrowCamo",
+    "RainbowRegrowCamo"
+   ],
+   "leakDamage_do_arquivo": 10,
+   "rbe": 104,
+   "dinheiro_cheio": 95.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": null
+   }
+  },
+  {
+   "id": "CeramicRegrowFortified",
+   "base": "Ceramic",
+   "nome_pt": "Cerâmica",
+   "vida_da_camada": 20,
+   "velocidade": 62.5,
+   "velocidade_x_vermelho": 2.5,
+   "raio": 8,
+   "camo": false,
+   "regrow": true,
+   "fortificado": true,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Ceramic",
+    "Grow",
+    "Fortified"
+   ],
+   "filhos": [
+    "RainbowRegrow",
+    "RainbowRegrow"
+   ],
+   "leakDamage_do_arquivo": 20,
+   "rbe": 114,
+   "dinheiro_cheio": 95.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": null
+   }
+  },
+  {
+   "id": "CeramicRegrowFortifiedCamo",
+   "base": "Ceramic",
+   "nome_pt": "Cerâmica",
+   "vida_da_camada": 20,
+   "velocidade": 62.5,
+   "velocidade_x_vermelho": 2.5,
+   "raio": 8,
+   "camo": true,
+   "regrow": true,
+   "fortificado": true,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Ceramic",
+    "Grow",
+    "Fortified",
+    "Camo"
+   ],
+   "filhos": [
+    "RainbowRegrowCamo",
+    "RainbowRegrowCamo"
+   ],
+   "leakDamage_do_arquivo": 20,
+   "rbe": 114,
+   "dinheiro_cheio": 95.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": null
+   }
+  },
+  {
+   "id": "Ddt",
+   "base": "Ddt",
+   "nome_pt": "DDT",
+   "vida_da_camada": 400,
+   "velocidade": 66,
+   "velocidade_x_vermelho": 2.64,
+   "raio": 30,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": true,
+   "propriedades": [
+    "chumbo",
+    "preto"
+   ],
+   "tags": [
+    "Ddt",
+    "Moabs"
+   ],
+   "filhos": [
+    "CeramicRegrow",
+    "CeramicRegrow",
+    "CeramicRegrow",
+    "CeramicRegrow"
+   ],
+   "leakDamage_do_arquivo": 400,
+   "rbe": 816,
+   "dinheiro_cheio": 381.0
+  },
+  {
+   "id": "DdtCamo",
+   "base": "Ddt",
+   "nome_pt": "DDT",
+   "vida_da_camada": 400,
+   "velocidade": 66,
+   "velocidade_x_vermelho": 2.64,
+   "raio": 30,
+   "camo": true,
+   "regrow": false,
+   "fortificado": false,
+   "moab": true,
+   "propriedades": [
+    "chumbo",
+    "preto"
+   ],
+   "tags": [
+    "Ddt",
+    "Moabs",
+    "Camo"
+   ],
+   "filhos": [
+    "CeramicRegrowCamo",
+    "CeramicRegrowCamo",
+    "CeramicRegrowCamo",
+    "CeramicRegrowCamo"
+   ],
+   "leakDamage_do_arquivo": 400,
+   "rbe": 816,
+   "dinheiro_cheio": 381.0
+  },
+  {
+   "id": "DdtFortified",
+   "base": "Ddt",
+   "nome_pt": "DDT",
+   "vida_da_camada": 800,
+   "velocidade": 66,
+   "velocidade_x_vermelho": 2.64,
+   "raio": 30,
+   "camo": false,
+   "regrow": false,
+   "fortificado": true,
+   "moab": true,
+   "propriedades": [
+    "chumbo",
+    "preto"
+   ],
+   "tags": [
+    "Ddt",
+    "Moabs",
+    "Fortified"
+   ],
+   "filhos": [
+    "CeramicRegrowFortified",
+    "CeramicRegrowFortified",
+    "CeramicRegrowFortified",
+    "CeramicRegrowFortified"
+   ],
+   "leakDamage_do_arquivo": 800,
+   "rbe": 1256,
+   "dinheiro_cheio": 381.0
+  },
+  {
+   "id": "DdtFortifiedCamo",
+   "base": "Ddt",
+   "nome_pt": "DDT",
+   "vida_da_camada": 800,
+   "velocidade": 66,
+   "velocidade_x_vermelho": 2.64,
+   "raio": 30,
+   "camo": true,
+   "regrow": false,
+   "fortificado": true,
+   "moab": true,
+   "propriedades": [
+    "chumbo",
+    "preto"
+   ],
+   "tags": [
+    "Ddt",
+    "Moabs",
+    "Fortified",
+    "Camo"
+   ],
+   "filhos": [
+    "CeramicRegrowFortifiedCamo",
+    "CeramicRegrowFortifiedCamo",
+    "CeramicRegrowFortifiedCamo",
+    "CeramicRegrowFortifiedCamo"
+   ],
+   "leakDamage_do_arquivo": 800,
+   "rbe": 1256,
+   "dinheiro_cheio": 381.0
+  },
+  {
+   "id": "DiamondBloon",
+   "base": "DiamondBloon",
+   "nome_pt": null,
+   "vida_da_camada": 80,
+   "velocidade": 30,
+   "velocidade_x_vermelho": 1.2,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Frontier",
+    "DiamondBloon"
+   ],
+   "filhos": [
+    "CeramicFortified"
+   ],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 194,
+   "dinheiro_cheio": 96.0,
+   "imunidades": [
+    "BadImmunity"
+   ],
+   "imune_a_lentidao": true
+  },
+  {
+   "id": "DiamondbackDiamondBloon1",
+   "base": "DiamondBloon",
+   "nome_pt": null,
+   "vida_da_camada": 20,
+   "velocidade": 20,
+   "velocidade_x_vermelho": 0.8,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Boss"
+   ],
+   "filhos": [
+    "CeramicFortified"
+   ],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 134,
+   "dinheiro_cheio": 96.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "DiamondbackDiamondBloon2",
+   "base": "DiamondBloon",
+   "nome_pt": null,
+   "vida_da_camada": 30,
+   "velocidade": 20,
+   "velocidade_x_vermelho": 0.8,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Boss"
+   ],
+   "filhos": [
+    "CeramicFortified"
+   ],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 144,
+   "dinheiro_cheio": 96.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "DiamondbackDiamondBloon3",
+   "base": "DiamondBloon",
+   "nome_pt": null,
+   "vida_da_camada": 40,
+   "velocidade": 20,
+   "velocidade_x_vermelho": 0.8,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Boss"
+   ],
+   "filhos": [
+    "CeramicFortified"
+   ],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 154,
+   "dinheiro_cheio": 96.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "DiamondbackDiamondBloon4",
+   "base": "DiamondBloon",
+   "nome_pt": null,
+   "vida_da_camada": 50,
+   "velocidade": 20,
+   "velocidade_x_vermelho": 0.8,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Boss"
+   ],
+   "filhos": [
+    "CeramicFortified"
+   ],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 164,
+   "dinheiro_cheio": 96.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "DiamondbackDiamondBloon5",
+   "base": "DiamondBloon",
+   "nome_pt": null,
+   "vida_da_camada": 80,
+   "velocidade": 20,
+   "velocidade_x_vermelho": 0.8,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Boss"
+   ],
+   "filhos": [
+    "CeramicFortified"
+   ],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 194,
+   "dinheiro_cheio": 96.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "DiamondbackDiamondBloonElite1",
+   "base": "DiamondBloon",
+   "nome_pt": null,
+   "vida_da_camada": 50,
+   "velocidade": 30,
+   "velocidade_x_vermelho": 1.2,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Boss"
+   ],
+   "filhos": [
+    "CeramicFortified"
+   ],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 164,
+   "dinheiro_cheio": 96.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "DiamondbackDiamondBloonElite2",
+   "base": "DiamondBloon",
+   "nome_pt": null,
+   "vida_da_camada": 60,
+   "velocidade": 30,
+   "velocidade_x_vermelho": 1.2,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Boss"
+   ],
+   "filhos": [
+    "CeramicFortified"
+   ],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 174,
+   "dinheiro_cheio": 96.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "DiamondbackDiamondBloonElite3",
+   "base": "DiamondBloon",
+   "nome_pt": null,
+   "vida_da_camada": 70,
+   "velocidade": 30,
+   "velocidade_x_vermelho": 1.2,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Boss"
+   ],
+   "filhos": [
+    "CeramicFortified"
+   ],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 184,
+   "dinheiro_cheio": 96.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "DiamondbackDiamondBloonElite4",
+   "base": "DiamondBloon",
+   "nome_pt": null,
+   "vida_da_camada": 80,
+   "velocidade": 30,
+   "velocidade_x_vermelho": 1.2,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Boss"
+   ],
+   "filhos": [
+    "CeramicFortified"
+   ],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 194,
+   "dinheiro_cheio": 96.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "DiamondbackDiamondBloonElite5",
+   "base": "DiamondBloon",
+   "nome_pt": null,
+   "vida_da_camada": 100,
+   "velocidade": 30,
+   "velocidade_x_vermelho": 1.2,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Boss"
+   ],
+   "filhos": [
+    "CeramicFortified"
+   ],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 214,
+   "dinheiro_cheio": 96.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "DoshBloon",
+   "base": "DoshBloon",
+   "nome_pt": null,
+   "vida_da_camada": 50,
+   "velocidade": 100,
+   "velocidade_x_vermelho": 4,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Frontier",
+    "DoshBloon"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 50,
+   "dinheiro_cheio": 0.0
+  },
+  {
+   "id": "DreadRockBloonElite1",
+   "base": "DreadRockBloonElite1",
+   "nome_pt": null,
+   "vida_da_camada": 500,
+   "velocidade": 18,
+   "velocidade_x_vermelho": 0.72,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "DreadRockBloon",
+    "Moabs",
+    "Boss",
+    "Rock"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 20,
+   "rbe": 500,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "DreadRockBloonElite2",
+   "base": "DreadRockBloonElite2",
+   "nome_pt": null,
+   "vida_da_camada": 2200,
+   "velocidade": 18,
+   "velocidade_x_vermelho": 0.72,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "DreadRockBloon",
+    "Moabs",
+    "Boss",
+    "Rock"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 30,
+   "rbe": 2200,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "DreadRockBloonElite3",
+   "base": "DreadRockBloonElite3",
+   "nome_pt": null,
+   "vida_da_camada": 8000,
+   "velocidade": 18,
+   "velocidade_x_vermelho": 0.72,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "DreadRockBloon",
+    "Moabs",
+    "Boss",
+    "Rock"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 50,
+   "rbe": 8000,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "DreadRockBloonElite4",
+   "base": "DreadRockBloonElite4",
+   "nome_pt": null,
+   "vida_da_camada": 19500,
+   "velocidade": 18,
+   "velocidade_x_vermelho": 0.72,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "DreadRockBloon",
+    "Moabs",
+    "Boss",
+    "Rock"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 75,
+   "rbe": 19500,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "DreadRockBloonElite5",
+   "base": "DreadRockBloonElite5",
+   "nome_pt": null,
+   "vida_da_camada": 40000,
+   "velocidade": 18,
+   "velocidade_x_vermelho": 0.72,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "DreadRockBloon",
+    "Moabs",
+    "Boss",
+    "Rock"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 100,
+   "rbe": 40000,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "DreadRockBloonStandard1",
+   "base": "DreadRockBloonStandard1",
+   "nome_pt": null,
+   "vida_da_camada": 250,
+   "velocidade": 18,
+   "velocidade_x_vermelho": 0.72,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "DreadRockBloon",
+    "Moabs",
+    "Boss",
+    "Rock"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 5,
+   "rbe": 250,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "DreadRockBloonStandard2",
+   "base": "DreadRockBloonStandard2",
+   "nome_pt": null,
+   "vida_da_camada": 500,
+   "velocidade": 18,
+   "velocidade_x_vermelho": 0.72,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "DreadRockBloon",
+    "Moabs",
+    "Boss",
+    "Rock"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 10,
+   "rbe": 500,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "DreadRockBloonStandard3",
+   "base": "DreadRockBloonStandard3",
+   "nome_pt": null,
+   "vida_da_camada": 750,
+   "velocidade": 18,
+   "velocidade_x_vermelho": 0.72,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "DreadRockBloon",
+    "Moabs",
+    "Boss",
+    "Rock"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 15,
+   "rbe": 750,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "DreadRockBloonStandard4",
+   "base": "DreadRockBloonStandard4",
+   "nome_pt": null,
+   "vida_da_camada": 8000,
+   "velocidade": 18,
+   "velocidade_x_vermelho": 0.72,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "DreadRockBloon",
+    "Moabs",
+    "Boss",
+    "Rock"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 20,
+   "rbe": 8000,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "DreadRockBloonStandard5",
+   "base": "DreadRockBloonStandard5",
+   "nome_pt": null,
+   "vida_da_camada": 20000,
+   "velocidade": 18,
+   "velocidade_x_vermelho": 0.72,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "DreadRockBloon",
+    "Moabs",
+    "Boss",
+    "Rock"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 25,
+   "rbe": 20000,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "BadImmunity"
+   ]
+  },
+  {
+   "id": "DynamiteBloon",
+   "base": "DynamiteBloon",
+   "nome_pt": null,
+   "vida_da_camada": 30,
+   "velocidade": 25,
+   "velocidade_x_vermelho": 1,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Frontier",
+    "DynamiteBloon"
+   ],
+   "filhos": [
+    "RedRegrow",
+    "Black",
+    "RedRegrow",
+    "Black",
+    "RedRegrow"
+   ],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 55,
+   "dinheiro_cheio": 26.0
+  },
+  {
+   "id": "GlassBloon",
+   "base": "GlassBloon",
+   "nome_pt": null,
+   "vida_da_camada": 20,
+   "velocidade": 88,
+   "velocidade_x_vermelho": 3.52,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "vidro"
+   ],
+   "tags": [
+    "Glass",
+    "Frontier",
+    "GlassBloon"
+   ],
+   "filhos": [
+    "Zebra",
+    "ZebraRegrow",
+    "ZebraCamo"
+   ],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 89,
+   "dinheiro_cheio": 70.0
+  },
+  {
+   "id": "Golden",
+   "base": "Golden",
+   "nome_pt": "Dourado",
+   "vida_da_camada": 8,
+   "velocidade": 30,
+   "velocidade_x_vermelho": 1.2,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Golden"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 8,
+   "dinheiro_cheio": 0.0
+  },
+  {
+   "id": "GoldenCamo",
+   "base": "Golden",
+   "nome_pt": "Dourado",
+   "vida_da_camada": 8,
+   "velocidade": 30,
+   "velocidade_x_vermelho": 1.2,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Golden",
+    "Camo"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 8,
+   "dinheiro_cheio": 0.0
+  },
+  {
+   "id": "GoldenLead",
+   "base": "GoldenLead",
+   "nome_pt": null,
+   "vida_da_camada": 14,
+   "velocidade": 30,
+   "velocidade_x_vermelho": 1.2,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "chumbo"
+   ],
+   "tags": [
+    "Golden"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 14,
+   "dinheiro_cheio": 0.0
+  },
+  {
+   "id": "GoldenLeadCamo",
+   "base": "GoldenLead",
+   "nome_pt": null,
+   "vida_da_camada": 14,
+   "velocidade": 30,
+   "velocidade_x_vermelho": 1.2,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "chumbo"
+   ],
+   "tags": [
+    "Golden",
+    "Camo"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 14,
+   "dinheiro_cheio": 0.0
+  },
+  {
+   "id": "GoldenLeadFortified",
+   "base": "GoldenLead",
+   "nome_pt": null,
+   "vida_da_camada": 21,
+   "velocidade": 30,
+   "velocidade_x_vermelho": 1.2,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": true,
+   "moab": false,
+   "propriedades": [
+    "chumbo"
+   ],
+   "tags": [
+    "Golden",
+    "Fortified"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 21,
+   "dinheiro_cheio": 0.0
+  },
+  {
+   "id": "GoldenLeadFortifiedCamo",
+   "base": "GoldenLead",
+   "nome_pt": null,
+   "vida_da_camada": 21,
+   "velocidade": 30,
+   "velocidade_x_vermelho": 1.2,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": true,
+   "moab": false,
+   "propriedades": [
+    "chumbo"
+   ],
+   "tags": [
+    "Golden",
+    "Fortified",
+    "Camo"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 21,
+   "dinheiro_cheio": 0.0
+  },
+  {
+   "id": "GoldenLeadPurple",
+   "base": "GoldenLeadPurple",
+   "nome_pt": null,
+   "vida_da_camada": 15,
+   "velocidade": 30,
+   "velocidade_x_vermelho": 1.2,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "chumbo",
+    "roxo"
+   ],
+   "tags": [
+    "Golden"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 15,
+   "dinheiro_cheio": 0.0
+  },
+  {
+   "id": "GoldenLeadPurpleCamo",
+   "base": "GoldenLeadPurple",
+   "nome_pt": null,
+   "vida_da_camada": 15,
+   "velocidade": 30,
+   "velocidade_x_vermelho": 1.2,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "chumbo",
+    "roxo"
+   ],
+   "tags": [
+    "Golden",
+    "Camo"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 15,
+   "dinheiro_cheio": 0.0
+  },
+  {
+   "id": "GoldenLeadPurpleFortified",
+   "base": "GoldenLeadPurple",
+   "nome_pt": null,
+   "vida_da_camada": 23,
+   "velocidade": 30,
+   "velocidade_x_vermelho": 1.2,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": true,
+   "moab": false,
+   "propriedades": [
+    "chumbo",
+    "roxo"
+   ],
+   "tags": [
+    "Golden",
+    "Fortified"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 23,
+   "dinheiro_cheio": 0.0
+  },
+  {
+   "id": "GoldenLeadPurpleFortifiedCamo",
+   "base": "GoldenLeadPurple",
+   "nome_pt": null,
+   "vida_da_camada": 23,
+   "velocidade": 30,
+   "velocidade_x_vermelho": 1.2,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": true,
+   "moab": false,
+   "propriedades": [
+    "chumbo",
+    "roxo"
+   ],
+   "tags": [
+    "Golden",
+    "Fortified",
+    "Camo"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 23,
+   "dinheiro_cheio": 0.0
+  },
+  {
+   "id": "GoldenLeadPurpleZebra",
+   "base": "GoldenLeadPurpleZebra",
+   "nome_pt": null,
+   "vida_da_camada": 18,
+   "velocidade": 30,
+   "velocidade_x_vermelho": 1.2,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "chumbo",
+    "preto",
+    "branco",
+    "roxo"
+   ],
+   "tags": [
+    "Golden"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 18,
+   "dinheiro_cheio": 0.0
+  },
+  {
+   "id": "GoldenLeadPurpleZebraCamo",
+   "base": "GoldenLeadPurpleZebra",
+   "nome_pt": null,
+   "vida_da_camada": 18,
+   "velocidade": 30,
+   "velocidade_x_vermelho": 1.2,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "chumbo",
+    "preto",
+    "branco",
+    "roxo"
+   ],
+   "tags": [
+    "Golden",
+    "Camo"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 18,
+   "dinheiro_cheio": 0.0
+  },
+  {
+   "id": "GoldenLeadPurpleZebraFortified",
+   "base": "GoldenLeadPurpleZebra",
+   "nome_pt": null,
+   "vida_da_camada": 27,
+   "velocidade": 30,
+   "velocidade_x_vermelho": 1.2,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": true,
+   "moab": false,
+   "propriedades": [
+    "chumbo",
+    "preto",
+    "branco",
+    "roxo"
+   ],
+   "tags": [
+    "Golden",
+    "Fortified"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 27,
+   "dinheiro_cheio": 0.0
+  },
+  {
+   "id": "GoldenLeadPurpleZebraFortifiedCamo",
+   "base": "GoldenLeadPurpleZebra",
+   "nome_pt": null,
+   "vida_da_camada": 27,
+   "velocidade": 30,
+   "velocidade_x_vermelho": 1.2,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": true,
+   "moab": false,
+   "propriedades": [
+    "chumbo",
+    "preto",
+    "branco",
+    "roxo"
+   ],
+   "tags": [
+    "Golden",
+    "Fortified",
+    "Camo"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 27,
+   "dinheiro_cheio": 0.0
+  },
+  {
+   "id": "Green",
+   "base": "Green",
+   "nome_pt": "Verde",
+   "vida_da_camada": 1,
+   "velocidade": 45,
+   "velocidade_x_vermelho": 1.8,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Green"
+   ],
+   "filhos": [
+    "Blue"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 3,
+   "dinheiro_cheio": 3.0
+  },
+  {
+   "id": "GreenCamo",
+   "base": "Green",
+   "nome_pt": "Verde",
+   "vida_da_camada": 1,
+   "velocidade": 45,
+   "velocidade_x_vermelho": 1.8,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Green",
+    "Camo"
+   ],
+   "filhos": [
+    "BlueCamo"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 3,
+   "dinheiro_cheio": 3.0
+  },
+  {
+   "id": "GreenRegrow",
+   "base": "Green",
+   "nome_pt": "Verde",
+   "vida_da_camada": 1,
+   "velocidade": 45,
+   "velocidade_x_vermelho": 1.8,
+   "raio": 8,
+   "camo": false,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Green",
+    "Grow"
+   ],
+   "filhos": [
+    "BlueRegrow"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 3,
+   "dinheiro_cheio": 3.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": "YellowRegrow"
+   }
+  },
+  {
+   "id": "GreenRegrowCamo",
+   "base": "Green",
+   "nome_pt": "Verde",
+   "vida_da_camada": 1,
+   "velocidade": 45,
+   "velocidade_x_vermelho": 1.8,
+   "raio": 8,
+   "camo": true,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Green",
+    "Grow",
+    "Camo"
+   ],
+   "filhos": [
+    "BlueRegrowCamo"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 3,
+   "dinheiro_cheio": 3.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": "YellowRegrowCamo"
+   }
+  },
+  {
+   "id": "Lead",
+   "base": "Lead",
+   "nome_pt": "Chumbo",
+   "vida_da_camada": 1,
+   "velocidade": 25,
+   "velocidade_x_vermelho": 1,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "chumbo"
+   ],
+   "tags": [
+    "Lead"
+   ],
+   "filhos": [
+    "Black",
+    "Black"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 23,
+   "dinheiro_cheio": 23.0
+  },
+  {
+   "id": "LeadCamo",
+   "base": "Lead",
+   "nome_pt": "Chumbo",
+   "vida_da_camada": 1,
+   "velocidade": 25,
+   "velocidade_x_vermelho": 1,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "chumbo"
+   ],
+   "tags": [
+    "Lead",
+    "Camo"
+   ],
+   "filhos": [
+    "BlackCamo",
+    "BlackCamo"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 23,
+   "dinheiro_cheio": 23.0
+  },
+  {
+   "id": "LeadFortified",
+   "base": "Lead",
+   "nome_pt": "Chumbo",
+   "vida_da_camada": 4,
+   "velocidade": 25,
+   "velocidade_x_vermelho": 1,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": true,
+   "moab": false,
+   "propriedades": [
+    "chumbo"
+   ],
+   "tags": [
+    "Lead",
+    "Fortified"
+   ],
+   "filhos": [
+    "Black",
+    "Black"
+   ],
+   "leakDamage_do_arquivo": 4,
+   "rbe": 26,
+   "dinheiro_cheio": 23.0
+  },
+  {
+   "id": "LeadFortifiedCamo",
+   "base": "Lead",
+   "nome_pt": "Chumbo",
+   "vida_da_camada": 4,
+   "velocidade": 25,
+   "velocidade_x_vermelho": 1,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": true,
+   "moab": false,
+   "propriedades": [
+    "chumbo"
+   ],
+   "tags": [
+    "Lead",
+    "Fortified",
+    "Camo"
+   ],
+   "filhos": [
+    "BlackCamo",
+    "BlackCamo"
+   ],
+   "leakDamage_do_arquivo": 4,
+   "rbe": 26,
+   "dinheiro_cheio": 23.0
+  },
+  {
+   "id": "LeadRegrow",
+   "base": "Lead",
+   "nome_pt": "Chumbo",
+   "vida_da_camada": 1,
+   "velocidade": 25,
+   "velocidade_x_vermelho": 1,
+   "raio": 8,
+   "camo": false,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "chumbo"
+   ],
+   "tags": [
+    "Lead",
+    "Grow"
+   ],
+   "filhos": [
+    "BlackRegrow",
+    "BlackRegrow"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 23,
+   "dinheiro_cheio": 23.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": null
+   }
+  },
+  {
+   "id": "LeadRegrowCamo",
+   "base": "Lead",
+   "nome_pt": "Chumbo",
+   "vida_da_camada": 1,
+   "velocidade": 25,
+   "velocidade_x_vermelho": 1,
+   "raio": 8,
+   "camo": true,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "chumbo"
+   ],
+   "tags": [
+    "Lead",
+    "Grow",
+    "Camo"
+   ],
+   "filhos": [
+    "BlackRegrowCamo",
+    "BlackRegrowCamo"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 23,
+   "dinheiro_cheio": 23.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": null
+   }
+  },
+  {
+   "id": "LeadRegrowFortified",
+   "base": "Lead",
+   "nome_pt": "Chumbo",
+   "vida_da_camada": 4,
+   "velocidade": 25,
+   "velocidade_x_vermelho": 1,
+   "raio": 8,
+   "camo": false,
+   "regrow": true,
+   "fortificado": true,
+   "moab": false,
+   "propriedades": [
+    "chumbo"
+   ],
+   "tags": [
+    "Lead",
+    "Grow",
+    "Fortified"
+   ],
+   "filhos": [
+    "BlackRegrow",
+    "BlackRegrow"
+   ],
+   "leakDamage_do_arquivo": 4,
+   "rbe": 26,
+   "dinheiro_cheio": 23.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": null
+   }
+  },
+  {
+   "id": "LeadRegrowFortifiedCamo",
+   "base": "Lead",
+   "nome_pt": "Chumbo",
+   "vida_da_camada": 4,
+   "velocidade": 25,
+   "velocidade_x_vermelho": 1,
+   "raio": 8,
+   "camo": true,
+   "regrow": true,
+   "fortificado": true,
+   "moab": false,
+   "propriedades": [
+    "chumbo"
+   ],
+   "tags": [
+    "Lead",
+    "Grow",
+    "Fortified",
+    "Camo"
+   ],
+   "filhos": [
+    "BlackRegrowCamo",
+    "BlackRegrowCamo"
+   ],
+   "leakDamage_do_arquivo": 4,
+   "rbe": 26,
+   "dinheiro_cheio": 23.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": null
+   }
+  },
+  {
+   "id": "MiniLych1",
+   "base": "MiniLych",
+   "nome_pt": null,
+   "vida_da_camada": 750,
+   "velocidade": 17,
+   "velocidade_x_vermelho": 0.68,
+   "raio": 40,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": true,
+   "propriedades": [],
+   "tags": [
+    "Moabs",
+    "Boss",
+    "Reanimated",
+    "Miniboss",
+    "LychSoul"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 100000,
+   "rbe": 750,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "MinibossImmunity"
+   ]
+  },
+  {
+   "id": "MiniLych2",
+   "base": "MiniLych",
+   "nome_pt": null,
+   "vida_da_camada": 2500,
+   "velocidade": 18,
+   "velocidade_x_vermelho": 0.72,
+   "raio": 40,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Moabs",
+    "Boss",
+    "Reanimated",
+    "Miniboss",
+    "LychSoul"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 100000,
+   "rbe": 2500,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "MinibossImmunity"
+   ]
+  },
+  {
+   "id": "MiniLych3",
+   "base": "MiniLych",
+   "nome_pt": null,
+   "vida_da_camada": 5000,
+   "velocidade": 18,
+   "velocidade_x_vermelho": 0.72,
+   "raio": 40,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Moabs",
+    "Boss",
+    "Reanimated",
+    "Miniboss",
+    "LychSoul"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 100000,
+   "rbe": 5000,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "MinibossImmunity"
+   ]
+  },
+  {
+   "id": "MiniLych4",
+   "base": "MiniLych",
+   "nome_pt": null,
+   "vida_da_camada": 12500,
+   "velocidade": 18,
+   "velocidade_x_vermelho": 0.72,
+   "raio": 40,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Moabs",
+    "Boss",
+    "Reanimated",
+    "Miniboss",
+    "LychSoul"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 100000,
+   "rbe": 12500,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "MinibossImmunity"
+   ]
+  },
+  {
+   "id": "MiniLych5",
+   "base": "MiniLych",
+   "nome_pt": null,
+   "vida_da_camada": 45000,
+   "velocidade": 18,
+   "velocidade_x_vermelho": 0.72,
+   "raio": 40,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Moabs",
+    "Boss",
+    "Reanimated",
+    "Miniboss",
+    "LychSoul"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 100000,
+   "rbe": 45000,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "MinibossImmunity"
+   ]
+  },
+  {
+   "id": "MiniLychElite1",
+   "base": "MiniLych",
+   "nome_pt": null,
+   "vida_da_camada": 1400,
+   "velocidade": 21,
+   "velocidade_x_vermelho": 0.84,
+   "raio": 40,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Moabs",
+    "Boss",
+    "Reanimated",
+    "Miniboss",
+    "LychSoul"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 100000,
+   "rbe": 1400,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "MinibossImmunity"
+   ]
+  },
+  {
+   "id": "MiniLychElite2",
+   "base": "MiniLych",
+   "nome_pt": null,
+   "vida_da_camada": 5600,
+   "velocidade": 23,
+   "velocidade_x_vermelho": 0.92,
+   "raio": 40,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Moabs",
+    "Boss",
+    "Reanimated",
+    "Miniboss",
+    "LychSoul"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 100000,
+   "rbe": 5600,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "MinibossImmunity"
+   ]
+  },
+  {
+   "id": "MiniLychElite3",
+   "base": "MiniLych",
+   "nome_pt": null,
+   "vida_da_camada": 25000,
+   "velocidade": 23,
+   "velocidade_x_vermelho": 0.92,
+   "raio": 40,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Moabs",
+    "Boss",
+    "Reanimated",
+    "Miniboss",
+    "LychSoul"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 100000,
+   "rbe": 25000,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "MinibossImmunity"
+   ]
+  },
+  {
+   "id": "MiniLychElite4",
+   "base": "MiniLych",
+   "nome_pt": null,
+   "vida_da_camada": 100000,
+   "velocidade": 23,
+   "velocidade_x_vermelho": 0.92,
+   "raio": 40,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Moabs",
+    "Boss",
+    "Reanimated",
+    "Miniboss",
+    "LychSoul"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 100000,
+   "rbe": 100000,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "MinibossImmunity"
+   ]
+  },
+  {
+   "id": "MiniLychElite5",
+   "base": "MiniLych",
+   "nome_pt": null,
+   "vida_da_camada": 485000,
+   "velocidade": 23,
+   "velocidade_x_vermelho": 0.92,
+   "raio": 40,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Moabs",
+    "Boss",
+    "Reanimated",
+    "Miniboss",
+    "LychSoul"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 100000,
+   "rbe": 485000,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "MinibossImmunity"
+   ]
+  },
+  {
+   "id": "Moab",
+   "base": "Moab",
+   "nome_pt": "MOAB",
+   "vida_da_camada": 200,
+   "velocidade": 25,
+   "velocidade_x_vermelho": 1,
+   "raio": 21,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": true,
+   "propriedades": [],
+   "tags": [
+    "Moab",
+    "Moabs"
+   ],
+   "filhos": [
+    "Ceramic",
+    "Ceramic",
+    "Ceramic",
+    "Ceramic"
+   ],
+   "leakDamage_do_arquivo": 200,
+   "rbe": 616,
+   "dinheiro_cheio": 381.0
+  },
+  {
+   "id": "MoabFortified",
+   "base": "Moab",
+   "nome_pt": "MOAB",
+   "vida_da_camada": 400,
+   "velocidade": 25,
+   "velocidade_x_vermelho": 1,
+   "raio": 21,
+   "camo": false,
+   "regrow": false,
+   "fortificado": true,
+   "moab": true,
+   "propriedades": [],
+   "tags": [
+    "Moab",
+    "Moabs",
+    "Fortified"
+   ],
+   "filhos": [
+    "CeramicFortified",
+    "CeramicFortified",
+    "CeramicFortified",
+    "CeramicFortified"
+   ],
+   "leakDamage_do_arquivo": 400,
+   "rbe": 856,
+   "dinheiro_cheio": 381.0
+  },
+  {
+   "id": "Pink",
+   "base": "Pink",
+   "nome_pt": "Rosa",
+   "vida_da_camada": 1,
+   "velocidade": 87.5,
+   "velocidade_x_vermelho": 3.5,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Pink"
+   ],
+   "filhos": [
+    "Yellow"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 5,
+   "dinheiro_cheio": 5.0
+  },
+  {
+   "id": "PinkCamo",
+   "base": "Pink",
+   "nome_pt": "Rosa",
+   "vida_da_camada": 1,
+   "velocidade": 87.5,
+   "velocidade_x_vermelho": 3.5,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Pink",
+    "Camo"
+   ],
+   "filhos": [
+    "YellowCamo"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 5,
+   "dinheiro_cheio": 5.0
+  },
+  {
+   "id": "PinkRegrow",
+   "base": "Pink",
+   "nome_pt": "Rosa",
+   "vida_da_camada": 1,
+   "velocidade": 87.5,
+   "velocidade_x_vermelho": 3.5,
+   "raio": 8,
+   "camo": false,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Pink",
+    "Grow"
+   ],
+   "filhos": [
+    "YellowRegrow"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 5,
+   "dinheiro_cheio": 5.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": "BlackRegrow"
+   }
+  },
+  {
+   "id": "PinkRegrowCamo",
+   "base": "Pink",
+   "nome_pt": "Rosa",
+   "vida_da_camada": 1,
+   "velocidade": 87.5,
+   "velocidade_x_vermelho": 3.5,
+   "raio": 8,
+   "camo": true,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Pink",
+    "Grow",
+    "Camo"
+   ],
+   "filhos": [
+    "YellowRegrowCamo"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 5,
+   "dinheiro_cheio": 5.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": "BlackRegrowCamo"
+   }
+  },
+  {
+   "id": "Purple",
+   "base": "Purple",
+   "nome_pt": "Roxo",
+   "vida_da_camada": 1,
+   "velocidade": 75,
+   "velocidade_x_vermelho": 3,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "roxo"
+   ],
+   "tags": [
+    "Purple"
+   ],
+   "filhos": [
+    "Pink",
+    "Pink"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 11,
+   "dinheiro_cheio": 11.0
+  },
+  {
+   "id": "PurpleCamo",
+   "base": "Purple",
+   "nome_pt": "Roxo",
+   "vida_da_camada": 1,
+   "velocidade": 75,
+   "velocidade_x_vermelho": 3,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "roxo"
+   ],
+   "tags": [
+    "Purple",
+    "Camo"
+   ],
+   "filhos": [
+    "PinkCamo",
+    "PinkCamo"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 11,
+   "dinheiro_cheio": 11.0
+  },
+  {
+   "id": "PurpleRegrow",
+   "base": "Purple",
+   "nome_pt": "Roxo",
+   "vida_da_camada": 1,
+   "velocidade": 75,
+   "velocidade_x_vermelho": 3,
+   "raio": 8,
+   "camo": false,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "roxo"
+   ],
+   "tags": [
+    "Purple",
+    "Grow"
+   ],
+   "filhos": [
+    "PinkRegrow",
+    "PinkRegrow"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 11,
+   "dinheiro_cheio": 11.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": null
+   }
+  },
+  {
+   "id": "PurpleRegrowCamo",
+   "base": "Purple",
+   "nome_pt": "Roxo",
+   "vida_da_camada": 1,
+   "velocidade": 75,
+   "velocidade_x_vermelho": 3,
+   "raio": 8,
+   "camo": true,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "roxo"
+   ],
+   "tags": [
+    "Purple",
+    "Grow",
+    "Camo"
+   ],
+   "filhos": [
+    "PinkRegrowCamo",
+    "PinkRegrowCamo"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 11,
+   "dinheiro_cheio": 11.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": null
+   }
+  },
+  {
+   "id": "Rainbow",
+   "base": "Rainbow",
+   "nome_pt": "Arco-Íris",
+   "vida_da_camada": 1,
+   "velocidade": 55,
+   "velocidade_x_vermelho": 2.2,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Rainbow"
+   ],
+   "filhos": [
+    "Zebra",
+    "Zebra"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 47,
+   "dinheiro_cheio": 47.0
+  },
+  {
+   "id": "RainbowCamo",
+   "base": "Rainbow",
+   "nome_pt": "Arco-Íris",
+   "vida_da_camada": 1,
+   "velocidade": 55,
+   "velocidade_x_vermelho": 2.2,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Rainbow",
+    "Camo"
+   ],
+   "filhos": [
+    "ZebraCamo",
+    "ZebraCamo"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 47,
+   "dinheiro_cheio": 47.0
+  },
+  {
+   "id": "RainbowRegrow",
+   "base": "Rainbow",
+   "nome_pt": "Arco-Íris",
+   "vida_da_camada": 1,
+   "velocidade": 55,
+   "velocidade_x_vermelho": 2.2,
+   "raio": 8,
+   "camo": false,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Rainbow",
+    "Grow"
+   ],
+   "filhos": [
+    "ZebraRegrow",
+    "ZebraRegrow"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 47,
+   "dinheiro_cheio": 47.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": "CeramicRegrow"
+   }
+  },
+  {
+   "id": "RainbowRegrowCamo",
+   "base": "Rainbow",
+   "nome_pt": "Arco-Íris",
+   "vida_da_camada": 1,
+   "velocidade": 55,
+   "velocidade_x_vermelho": 2.2,
+   "raio": 8,
+   "camo": true,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Rainbow",
+    "Grow",
+    "Camo"
+   ],
+   "filhos": [
+    "ZebraRegrowCamo",
+    "ZebraRegrowCamo"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 47,
+   "dinheiro_cheio": 47.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": "CeramicRegrowCamo"
+   }
+  },
+  {
+   "id": "Red",
+   "base": "Red",
+   "nome_pt": "Vermelho",
+   "vida_da_camada": 1,
+   "velocidade": 25,
+   "velocidade_x_vermelho": 1,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Red"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 1,
+   "dinheiro_cheio": 1.0
+  },
+  {
+   "id": "RedCamo",
+   "base": "Red",
+   "nome_pt": "Vermelho",
+   "vida_da_camada": 1,
+   "velocidade": 25,
+   "velocidade_x_vermelho": 1,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Red",
+    "Camo"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 1,
+   "dinheiro_cheio": 1.0
+  },
+  {
+   "id": "RedRegrow",
+   "base": "Red",
+   "nome_pt": "Vermelho",
+   "vida_da_camada": 1,
+   "velocidade": 25,
+   "velocidade_x_vermelho": 1,
+   "raio": 8,
+   "camo": false,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Red",
+    "Grow"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 1,
+   "dinheiro_cheio": 1.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": "BlueRegrow"
+   }
+  },
+  {
+   "id": "RedRegrowCamo",
+   "base": "Red",
+   "nome_pt": "Vermelho",
+   "vida_da_camada": 1,
+   "velocidade": 25,
+   "velocidade_x_vermelho": 1,
+   "raio": 8,
+   "camo": true,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Red",
+    "Grow",
+    "Camo"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 1,
+   "dinheiro_cheio": 1.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": "BlueRegrowCamo"
+   }
+  },
+  {
+   "id": "RetributionBloon",
+   "base": "RetributionBloon",
+   "nome_pt": null,
+   "vida_da_camada": 100,
+   "velocidade": 15,
+   "velocidade_x_vermelho": 0.6,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Frontier",
+    "RetributionBloon"
+   ],
+   "filhos": [
+    "Purple",
+    "Purple",
+    "Yellow",
+    "Yellow",
+    "Yellow",
+    "Yellow"
+   ],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 138,
+   "dinheiro_cheio": 39.0,
+   "imunidades": [
+    "BadImmunity"
+   ],
+   "imune_a_lentidao": true
+  },
+  {
+   "id": "RingleaderBloon",
+   "base": "RingleaderBloon",
+   "nome_pt": null,
+   "vida_da_camada": 30,
+   "velocidade": 25,
+   "velocidade_x_vermelho": 1,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Frontier",
+    "RingleaderBloon"
+   ],
+   "filhos": [
+    "Rainbow",
+    "Rainbow",
+    "Rainbow"
+   ],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 171,
+   "dinheiro_cheio": 142.0
+  },
+  {
+   "id": "TestBloon",
+   "base": "TestBloon",
+   "nome_pt": null,
+   "vida_da_camada": 999999,
+   "velocidade": 25,
+   "velocidade_x_vermelho": 1,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Test"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 999999,
+   "dinheiro_cheio": 0.0
+  },
+  {
+   "id": "TestBloonMoab",
+   "base": "TestBloonMoab",
+   "nome_pt": null,
+   "vida_da_camada": 100000000,
+   "velocidade": 25,
+   "velocidade_x_vermelho": 1,
+   "raio": 21,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": true,
+   "propriedades": [],
+   "tags": [
+    "Moab",
+    "Moabs",
+    "Test"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 100000000,
+   "dinheiro_cheio": 0.0
+  },
+  {
+   "id": "Tombstone1",
+   "base": "Tombstone",
+   "nome_pt": null,
+   "vida_da_camada": 1000,
+   "velocidade": 0,
+   "velocidade_x_vermelho": 0,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Tombstone",
+    "Moabs",
+    "Boss",
+    "Bad"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 1000,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "BadImmunity"
+   ],
+   "imune_a_lentidao": true
+  },
+  {
+   "id": "Tombstone2",
+   "base": "Tombstone",
+   "nome_pt": null,
+   "vida_da_camada": 1000,
+   "velocidade": 0,
+   "velocidade_x_vermelho": 0,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Tombstone",
+    "Moabs",
+    "Boss",
+    "Bad"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 1000,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "BadImmunity"
+   ],
+   "imune_a_lentidao": true
+  },
+  {
+   "id": "Tombstone3",
+   "base": "Tombstone",
+   "nome_pt": null,
+   "vida_da_camada": 1000,
+   "velocidade": 0,
+   "velocidade_x_vermelho": 0,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Tombstone",
+    "Moabs",
+    "Boss",
+    "Bad"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 1000,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "BadImmunity"
+   ],
+   "imune_a_lentidao": true
+  },
+  {
+   "id": "Tombstone4",
+   "base": "Tombstone",
+   "nome_pt": null,
+   "vida_da_camada": 1000,
+   "velocidade": 0,
+   "velocidade_x_vermelho": 0,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Tombstone",
+    "Moabs",
+    "Boss",
+    "Bad"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 1000,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "BadImmunity"
+   ],
+   "imune_a_lentidao": true
+  },
+  {
+   "id": "Tombstone5",
+   "base": "Tombstone",
+   "nome_pt": null,
+   "vida_da_camada": 1000,
+   "velocidade": 0,
+   "velocidade_x_vermelho": 0,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Tombstone",
+    "Moabs",
+    "Boss",
+    "Bad"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 1000,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "BadImmunity"
+   ],
+   "imune_a_lentidao": true
+  },
+  {
+   "id": "TombstoneElite1",
+   "base": "Tombstone",
+   "nome_pt": null,
+   "vida_da_camada": 1000,
+   "velocidade": 0,
+   "velocidade_x_vermelho": 0,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Tombstone",
+    "Moabs",
+    "Boss",
+    "Elite",
+    "Bad"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 1000,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "BadImmunity"
+   ],
+   "imune_a_lentidao": true
+  },
+  {
+   "id": "TombstoneElite2",
+   "base": "Tombstone",
+   "nome_pt": null,
+   "vida_da_camada": 1000,
+   "velocidade": 0,
+   "velocidade_x_vermelho": 0,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Tombstone",
+    "Moabs",
+    "Boss",
+    "Elite",
+    "Bad"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 1000,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "BadImmunity"
+   ],
+   "imune_a_lentidao": true
+  },
+  {
+   "id": "TombstoneElite3",
+   "base": "Tombstone",
+   "nome_pt": null,
+   "vida_da_camada": 1000,
+   "velocidade": 0,
+   "velocidade_x_vermelho": 0,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Tombstone",
+    "Moabs",
+    "Boss",
+    "Elite",
+    "Bad"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 1000,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "BadImmunity"
+   ],
+   "imune_a_lentidao": true
+  },
+  {
+   "id": "TombstoneElite4",
+   "base": "Tombstone",
+   "nome_pt": null,
+   "vida_da_camada": 1000,
+   "velocidade": 0,
+   "velocidade_x_vermelho": 0,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Tombstone",
+    "Moabs",
+    "Boss",
+    "Elite",
+    "Bad"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 1000,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "BadImmunity"
+   ],
+   "imune_a_lentidao": true
+  },
+  {
+   "id": "TombstoneElite5",
+   "base": "Tombstone",
+   "nome_pt": null,
+   "vida_da_camada": 1000,
+   "velocidade": 0,
+   "velocidade_x_vermelho": 0,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Tombstone",
+    "Moabs",
+    "Boss",
+    "Elite",
+    "Bad"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 0,
+   "rbe": 1000,
+   "dinheiro_cheio": 0.0,
+   "imunidades": [
+    "BadImmunity"
+   ],
+   "imune_a_lentidao": true
+  },
+  {
+   "id": "UndeadBfb",
+   "base": "UndeadBfb",
+   "nome_pt": null,
+   "vida_da_camada": 700,
+   "velocidade": 6.25,
+   "velocidade_x_vermelho": 0.25,
+   "raio": 30,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": true,
+   "propriedades": [],
+   "tags": [
+    "Bfb",
+    "Moabs"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 700,
+   "rbe": 700,
+   "dinheiro_cheio": 1.0
+  },
+  {
+   "id": "UndeadMoab",
+   "base": "UndeadMoab",
+   "nome_pt": null,
+   "vida_da_camada": 200,
+   "velocidade": 20,
+   "velocidade_x_vermelho": 0.8,
+   "raio": 21,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": true,
+   "propriedades": [],
+   "tags": [
+    "Moab",
+    "Moabs"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 70,
+   "rbe": 200,
+   "dinheiro_cheio": 1.0
+  },
+  {
+   "id": "UndeadZomg",
+   "base": "UndeadZomg",
+   "nome_pt": null,
+   "vida_da_camada": 4000,
+   "velocidade": 4.5,
+   "velocidade_x_vermelho": 0.18,
+   "raio": 40,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": true,
+   "propriedades": [],
+   "tags": [
+    "Zomg",
+    "Moabs"
+   ],
+   "filhos": [],
+   "leakDamage_do_arquivo": 4000,
+   "rbe": 4000,
+   "dinheiro_cheio": 1.0
+  },
+  {
+   "id": "White",
+   "base": "White",
+   "nome_pt": "Branco",
+   "vida_da_camada": 1,
+   "velocidade": 50,
+   "velocidade_x_vermelho": 2,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "branco"
+   ],
+   "tags": [
+    "White",
+    "Ice"
+   ],
+   "filhos": [
+    "Pink",
+    "Pink"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 11,
+   "dinheiro_cheio": 11.0
+  },
+  {
+   "id": "WhiteCamo",
+   "base": "White",
+   "nome_pt": "Branco",
+   "vida_da_camada": 1,
+   "velocidade": 50,
+   "velocidade_x_vermelho": 2,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "branco"
+   ],
+   "tags": [
+    "White",
+    "Ice",
+    "Camo"
+   ],
+   "filhos": [
+    "PinkCamo",
+    "PinkCamo"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 11,
+   "dinheiro_cheio": 11.0
+  },
+  {
+   "id": "WhiteRegrow",
+   "base": "White",
+   "nome_pt": "Branco",
+   "vida_da_camada": 1,
+   "velocidade": 50,
+   "velocidade_x_vermelho": 2,
+   "raio": 8,
+   "camo": false,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "branco"
+   ],
+   "tags": [
+    "White",
+    "Ice",
+    "Grow"
+   ],
+   "filhos": [
+    "PinkRegrow",
+    "PinkRegrow"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 11,
+   "dinheiro_cheio": 11.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": "ZebraRegrow"
+   }
+  },
+  {
+   "id": "WhiteRegrowCamo",
+   "base": "White",
+   "nome_pt": "Branco",
+   "vida_da_camada": 1,
+   "velocidade": 50,
+   "velocidade_x_vermelho": 2,
+   "raio": 8,
+   "camo": true,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "branco"
+   ],
+   "tags": [
+    "White",
+    "Ice",
+    "Grow",
+    "Camo"
+   ],
+   "filhos": [
+    "PinkRegrowCamo",
+    "PinkRegrowCamo"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 11,
+   "dinheiro_cheio": 11.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": "ZebraRegrowCamo"
+   }
+  },
+  {
+   "id": "Yellow",
+   "base": "Yellow",
+   "nome_pt": "Amarelo",
+   "vida_da_camada": 1,
+   "velocidade": 80,
+   "velocidade_x_vermelho": 3.2,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Yellow"
+   ],
+   "filhos": [
+    "Green"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 4,
+   "dinheiro_cheio": 4.0
+  },
+  {
+   "id": "YellowCamo",
+   "base": "Yellow",
+   "nome_pt": "Amarelo",
+   "vida_da_camada": 1,
+   "velocidade": 80,
+   "velocidade_x_vermelho": 3.2,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Yellow",
+    "Camo"
+   ],
+   "filhos": [
+    "GreenCamo"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 4,
+   "dinheiro_cheio": 4.0
+  },
+  {
+   "id": "YellowRegrow",
+   "base": "Yellow",
+   "nome_pt": "Amarelo",
+   "vida_da_camada": 1,
+   "velocidade": 80,
+   "velocidade_x_vermelho": 3.2,
+   "raio": 8,
+   "camo": false,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Yellow",
+    "Grow"
+   ],
+   "filhos": [
+    "GreenRegrow"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 4,
+   "dinheiro_cheio": 4.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": "PinkRegrow"
+   }
+  },
+  {
+   "id": "YellowRegrowCamo",
+   "base": "Yellow",
+   "nome_pt": "Amarelo",
+   "vida_da_camada": 1,
+   "velocidade": 80,
+   "velocidade_x_vermelho": 3.2,
+   "raio": 8,
+   "camo": true,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [],
+   "tags": [
+    "Yellow",
+    "Grow",
+    "Camo"
+   ],
+   "filhos": [
+    "GreenRegrowCamo"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 4,
+   "dinheiro_cheio": 4.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": "PinkRegrowCamo"
+   }
+  },
+  {
+   "id": "Zebra",
+   "base": "Zebra",
+   "nome_pt": "Zebra",
+   "vida_da_camada": 1,
+   "velocidade": 45,
+   "velocidade_x_vermelho": 1.8,
+   "raio": 8,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "preto",
+    "branco"
+   ],
+   "tags": [
+    "Zebra",
+    "Ice"
+   ],
+   "filhos": [
+    "Black",
+    "White"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 23,
+   "dinheiro_cheio": 23.0
+  },
+  {
+   "id": "ZebraCamo",
+   "base": "Zebra",
+   "nome_pt": "Zebra",
+   "vida_da_camada": 1,
+   "velocidade": 45,
+   "velocidade_x_vermelho": 1.8,
+   "raio": 8,
+   "camo": true,
+   "regrow": false,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "preto",
+    "branco"
+   ],
+   "tags": [
+    "Zebra",
+    "Ice",
+    "Camo"
+   ],
+   "filhos": [
+    "BlackCamo",
+    "WhiteCamo"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 23,
+   "dinheiro_cheio": 23.0
+  },
+  {
+   "id": "ZebraRegrow",
+   "base": "Zebra",
+   "nome_pt": "Zebra",
+   "vida_da_camada": 1,
+   "velocidade": 45,
+   "velocidade_x_vermelho": 1.8,
+   "raio": 8,
+   "camo": false,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "preto",
+    "branco"
+   ],
+   "tags": [
+    "Zebra",
+    "Ice",
+    "Grow"
+   ],
+   "filhos": [
+    "BlackRegrow",
+    "WhiteRegrow"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 23,
+   "dinheiro_cheio": 23.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": "RainbowRegrow"
+   }
+  },
+  {
+   "id": "ZebraRegrowCamo",
+   "base": "Zebra",
+   "nome_pt": "Zebra",
+   "vida_da_camada": 1,
+   "velocidade": 45,
+   "velocidade_x_vermelho": 1.8,
+   "raio": 8,
+   "camo": true,
+   "regrow": true,
+   "fortificado": false,
+   "moab": false,
+   "propriedades": [
+    "preto",
+    "branco"
+   ],
+   "tags": [
+    "Zebra",
+    "Ice",
+    "Grow",
+    "Camo"
+   ],
+   "filhos": [
+    "BlackRegrowCamo",
+    "WhiteRegrowCamo"
+   ],
+   "leakDamage_do_arquivo": 1,
+   "rbe": 23,
+   "dinheiro_cheio": 23.0,
+   "regenera": {
+    "a_cada_s": 3,
+    "vira": "RainbowRegrowCamo"
+   }
+  },
+  {
+   "id": "Zomg",
+   "base": "Zomg",
+   "nome_pt": "ZOMG",
+   "vida_da_camada": 4000,
+   "velocidade": 4.5,
+   "velocidade_x_vermelho": 0.18,
+   "raio": 40,
+   "camo": false,
+   "regrow": false,
+   "fortificado": false,
+   "moab": true,
+   "propriedades": [],
+   "tags": [
+    "Zomg",
+    "Moabs"
+   ],
+   "filhos": [
+    "Bfb",
+    "Bfb",
+    "Bfb",
+    "Bfb"
+   ],
+   "leakDamage_do_arquivo": 4000,
+   "rbe": 16656,
+   "dinheiro_cheio": 6101.0
+  },
+  {
+   "id": "ZomgFortified",
+   "base": "Zomg",
+   "nome_pt": "ZOMG",
+   "vida_da_camada": 8000,
+   "velocidade": 4.5,
+   "velocidade_x_vermelho": 0.18,
+   "raio": 40,
+   "camo": false,
+   "regrow": false,
+   "fortificado": true,
+   "moab": true,
+   "propriedades": [],
+   "tags": [
+    "Zomg",
+    "Moabs",
+    "Fortified"
+   ],
+   "filhos": [
+    "BfbFortified",
+    "BfbFortified",
+    "BfbFortified",
+    "BfbFortified"
+   ],
+   "leakDamage_do_arquivo": 8000,
+   "rbe": 27296,
+   "dinheiro_cheio": 6101.0
+  }
+ ]
+}

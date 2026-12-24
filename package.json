@@ -1,0 +1,36 @@
+{
+  "name": "bloonstd6-site-pessoal",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Site pessoal e local sobre Bloons TD 6",
+  "scripts": {
+    "dev": "node server/index.js",
+    "build": "tsc -b && vite build",
+    "checar": "tsc -b --noEmit",
+    "test": "npm run checar && npm run test:motor && npm run test:eventos",
+    "test:motor": "node -e \"require('node:fs').mkdirSync('.wiki-cache',{recursive:true})\" && rolldown scripts/testar-motor.ts --file .wiki-cache/testar-motor.mjs --format esm --platform node --log-level silent && node .wiki-cache/testar-motor.mjs",
+    "test:eventos": "node -e \"require('node:fs').mkdirSync('.wiki-cache',{recursive:true})\" && rolldown scripts/testar-eventos.ts --file .wiki-cache/testar-eventos.mjs --format esm --platform node --log-level silent && node .wiki-cache/testar-eventos.mjs",
+    "test:navegador": "node scripts/testar-navegador.mjs",
+    "test:celular": "node scripts/testar-celular.mjs",
+    "publicar": "node scripts/publicar.mjs",
+    "atualizar": "node scripts/atualizar.mjs"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

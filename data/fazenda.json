@@ -1,0 +1,691 @@
+{
+ "versao_jogo": "58.2.12456",
+ "fonte": "BloonsTD6-mapas/dados-renda-e-zonas.json (BananaFarm)",
+ "montagens": {
+  "0-0-0": {
+   "bananas": 4,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "0-0-1": {
+   "bananas": 4,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "0-0-2": {
+   "bananas": 4,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "0-0-3": {
+   "bananas": 16,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "0-0-4": {
+   "bananas": 16,
+   "valor": 70,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1.1,
+   "auto": false
+  },
+  "0-0-5": {
+   "bananas": 16,
+   "valor": 70,
+   "bonus": 0,
+   "fixo": 4000,
+   "banco": null,
+   "central": 1,
+   "mercado": 1.1,
+   "auto": true
+  },
+  "0-1-0": {
+   "bananas": 4,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "0-1-1": {
+   "bananas": 4,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "0-1-2": {
+   "bananas": 4,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "0-1-3": {
+   "bananas": 16,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "0-1-4": {
+   "bananas": 16,
+   "valor": 70,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1.1,
+   "auto": false
+  },
+  "0-1-5": {
+   "bananas": 16,
+   "valor": 70,
+   "bonus": 0,
+   "fixo": 4000,
+   "banco": null,
+   "central": 1,
+   "mercado": 1.1,
+   "auto": true
+  },
+  "0-2-0": {
+   "bananas": 4,
+   "valor": 20,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "0-2-1": {
+   "bananas": 4,
+   "valor": 20,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "0-2-2": {
+   "bananas": 4,
+   "valor": 20,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "0-2-3": {
+   "bananas": 16,
+   "valor": 20,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "0-2-4": {
+   "bananas": 16,
+   "valor": 70,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1.1,
+   "auto": false
+  },
+  "0-2-5": {
+   "bananas": 16,
+   "valor": 70,
+   "bonus": 0.25,
+   "fixo": 4000,
+   "banco": null,
+   "central": 1,
+   "mercado": 1.1,
+   "auto": true
+  },
+  "0-3-0": {
+   "bananas": 4,
+   "valor": 45,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": {
+    "capacidade": 7000,
+    "juros": 0.15
+   },
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "0-3-1": {
+   "bananas": 4,
+   "valor": 45,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": {
+    "capacidade": 7000,
+    "juros": 0.15
+   },
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "0-3-2": {
+   "bananas": 4,
+   "valor": 45,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": {
+    "capacidade": 7000,
+    "juros": 0.15
+   },
+   "central": 1,
+   "mercado": 1,
+   "auto": true
+  },
+  "0-4-0": {
+   "bananas": 4,
+   "valor": 45,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": {
+    "capacidade": 10000,
+    "juros": 0.15
+   },
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "0-4-1": {
+   "bananas": 4,
+   "valor": 45,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": {
+    "capacidade": 10000,
+    "juros": 0.15
+   },
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "0-4-2": {
+   "bananas": 4,
+   "valor": 45,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": {
+    "capacidade": 10000,
+    "juros": 0.15
+   },
+   "central": 1,
+   "mercado": 1,
+   "auto": true
+  },
+  "0-5-0": {
+   "bananas": 4,
+   "valor": 45,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": {
+    "capacidade": 10000,
+    "juros": 0.15
+   },
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "0-5-1": {
+   "bananas": 4,
+   "valor": 45,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": {
+    "capacidade": 10000,
+    "juros": 0.15
+   },
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "0-5-2": {
+   "bananas": 4,
+   "valor": 45,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": {
+    "capacidade": 10000,
+    "juros": 0.15
+   },
+   "central": 1,
+   "mercado": 1,
+   "auto": true
+  },
+  "1-0-0": {
+   "bananas": 6,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "1-0-1": {
+   "bananas": 6,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "1-0-2": {
+   "bananas": 6,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "1-0-3": {
+   "bananas": 18,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "1-0-4": {
+   "bananas": 18,
+   "valor": 70,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1.1,
+   "auto": false
+  },
+  "1-0-5": {
+   "bananas": 18,
+   "valor": 70,
+   "bonus": 0,
+   "fixo": 4000,
+   "banco": null,
+   "central": 1,
+   "mercado": 1.1,
+   "auto": true
+  },
+  "1-1-0": {
+   "bananas": 6,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "1-2-0": {
+   "bananas": 6,
+   "valor": 20,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "1-3-0": {
+   "bananas": 6,
+   "valor": 36.6667,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": {
+    "capacidade": 7000,
+    "juros": 0.15
+   },
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "1-4-0": {
+   "bananas": 6,
+   "valor": 36.6667,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": {
+    "capacidade": 10000,
+    "juros": 0.15
+   },
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "1-5-0": {
+   "bananas": 6,
+   "valor": 36.6667,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": {
+    "capacidade": 10000,
+    "juros": 0.15
+   },
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "2-0-0": {
+   "bananas": 8,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "2-0-1": {
+   "bananas": 8,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "2-0-2": {
+   "bananas": 8,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "2-0-3": {
+   "bananas": 20,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "2-0-4": {
+   "bananas": 20,
+   "valor": 70,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1.1,
+   "auto": false
+  },
+  "2-0-5": {
+   "bananas": 20,
+   "valor": 70,
+   "bonus": 0,
+   "fixo": 4000,
+   "banco": null,
+   "central": 1,
+   "mercado": 1.1,
+   "auto": true
+  },
+  "2-1-0": {
+   "bananas": 8,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "2-2-0": {
+   "bananas": 8,
+   "valor": 20,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "2-3-0": {
+   "bananas": 8,
+   "valor": 32.5,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": {
+    "capacidade": 7000,
+    "juros": 0.15
+   },
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "2-4-0": {
+   "bananas": 8,
+   "valor": 32.5,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": {
+    "capacidade": 10000,
+    "juros": 0.15
+   },
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "2-5-0": {
+   "bananas": 8,
+   "valor": 32.5,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": {
+    "capacidade": 10000,
+    "juros": 0.15
+   },
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "3-0-0": {
+   "bananas": 16,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "3-0-1": {
+   "bananas": 16,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "3-0-2": {
+   "bananas": 16,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "3-1-0": {
+   "bananas": 16,
+   "valor": 20,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "3-2-0": {
+   "bananas": 16,
+   "valor": 20,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "4-0-0": {
+   "bananas": 5,
+   "valor": 300,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "4-0-1": {
+   "bananas": 5,
+   "valor": 300,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "4-0-2": {
+   "bananas": 5,
+   "valor": 300,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "4-1-0": {
+   "bananas": 5,
+   "valor": 300,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "4-2-0": {
+   "bananas": 5,
+   "valor": 300,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": null,
+   "central": 1,
+   "mercado": 1,
+   "auto": false
+  },
+  "5-0-0": {
+   "bananas": 5,
+   "valor": 1200,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1.25,
+   "mercado": 1,
+   "auto": false
+  },
+  "5-0-1": {
+   "bananas": 5,
+   "valor": 1200,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1.25,
+   "mercado": 1,
+   "auto": false
+  },
+  "5-0-2": {
+   "bananas": 5,
+   "valor": 1200,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1.25,
+   "mercado": 1,
+   "auto": false
+  },
+  "5-1-0": {
+   "bananas": 5,
+   "valor": 1200,
+   "bonus": 0,
+   "fixo": 0,
+   "banco": null,
+   "central": 1.25,
+   "mercado": 1,
+   "auto": false
+  },
+  "5-2-0": {
+   "bananas": 5,
+   "valor": 1200,
+   "bonus": 0.25,
+   "fixo": 0,
+   "banco": null,
+   "central": 1.25,
+   "mercado": 1,
+   "auto": false
+  }
+ }
+}

@@ -1,0 +1,2050 @@
+{
+ "_sobre": "Gerado por scripts/aplicar-wiki-recomendados.mjs (não editar à mão). Em cada mapa: heróis e montagens da tabela \"Recommended towers and upgrades\" da página do mapa no Bloons Wiki (bloonswiki.com, conteúdo CC BY-SA). O site testa isso como a estratégia \"Recomendada pelo Bloons Wiki\".",
+ "gerado_em": "2026-12-15",
+ "mapas": {
+  "tree-stump": {
+   "pagina": "https://www.bloonswiki.com/Tree_Stump",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "dartling-gunner",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "heli-pilot",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "town-center": {
+   "pagina": "https://www.bloonswiki.com/Town_Center",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "boomerang-monkey",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "glue-gunner",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "four-circles": {
+   "pagina": "https://www.bloonswiki.com/Four_Circles",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "boomerang-monkey",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "boomerang-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "hedge": {
+   "pagina": "https://www.bloonswiki.com/Hedge",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "dart-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "heli-pilot",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "wizard-monkey",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "wizard-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "logs": {
+   "pagina": "https://www.bloonswiki.com/Logs",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      3,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      0,
+      5,
+      0
+     ]
+    }
+   ]
+  },
+  "frozen-over": {
+   "pagina": "https://www.bloonswiki.com/Frozen_Over",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "tack-shooter",
+     "cp": [
+      0,
+      0,
+      4
+     ]
+    },
+    {
+     "id": "boomerang-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "alpine-run": {
+   "pagina": "https://www.bloonswiki.com/Alpine_Run",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "boomerang-monkey",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "dartling-gunner",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "carved": {
+   "pagina": "https://www.bloonswiki.com/Carved",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "tack-shooter",
+     "cp": [
+      0,
+      0,
+      4
+     ]
+    },
+    {
+     "id": "tack-shooter",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "boomerang-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "winter-park": {
+   "pagina": "https://www.bloonswiki.com/Winter_Park",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      3,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "candy-falls": {
+   "pagina": "https://www.bloonswiki.com/Candy_Falls",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      3,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "boomerang-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "lotus-island": {
+   "pagina": "https://www.bloonswiki.com/Lotus_Island",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "skates": {
+   "pagina": "https://www.bloonswiki.com/Skates",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "dartling-gunner",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "resort": {
+   "pagina": "https://www.bloonswiki.com/Resort",
+   "herois": [
+    "sauda"
+   ],
+   "montagens": [
+    {
+     "id": "tack-shooter",
+     "cp": [
+      0,
+      0,
+      4
+     ]
+    },
+    {
+     "id": "tack-shooter",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "ice-monkey",
+     "cp": [
+      4,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "mortar-monkey",
+     "cp": [
+      0,
+      4,
+      0
+     ]
+    },
+    {
+     "id": "mortar-monkey",
+     "cp": [
+      0,
+      5,
+      0
+     ]
+    }
+   ]
+  },
+  "the-cabin": {
+   "pagina": "https://www.bloonswiki.com/The_Cabin",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "one-two-tree": {
+   "pagina": "https://www.bloonswiki.com/One_Two_Tree",
+   "herois": [
+    "geraldo"
+   ],
+   "montagens": [
+    {
+     "id": "ice-monkey",
+     "cp": [
+      0,
+      4,
+      0
+     ]
+    },
+    {
+     "id": "glue-gunner",
+     "cp": [
+      0,
+      4,
+      0
+     ]
+    }
+   ]
+  },
+  "middle-of-the-road": {
+   "pagina": "https://www.bloonswiki.com/Middle_of_the_Road",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "dartling-gunner",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "tinkerton": {
+   "pagina": "https://www.bloonswiki.com/Tinkerton",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "glue-gunner",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "dartling-gunner",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "cracked": {
+   "pagina": "https://www.bloonswiki.com/Cracked",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "heli-pilot",
+     "cp": [
+      0,
+      0,
+      4
+     ]
+    },
+    {
+     "id": "heli-pilot",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "glue-gunner",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "streambed": {
+   "pagina": "https://www.bloonswiki.com/Streambed",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      3,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "glue-gunner",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "chutes": {
+   "pagina": "https://www.bloonswiki.com/Chutes",
+   "herois": [
+    "geraldo"
+   ],
+   "montagens": [
+    {
+     "id": "heli-pilot",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "rake": {
+   "pagina": "https://www.bloonswiki.com/Rake",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "boomerang-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "spice-islands": {
+   "pagina": "https://www.bloonswiki.com/Spice_Islands",
+   "herois": [
+    "admiral-brickell"
+   ],
+   "montagens": [
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      3,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "firing-range": {
+   "pagina": "https://www.bloonswiki.com/Firing_Range",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      3,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "mortar-monkey",
+     "cp": [
+      0,
+      5,
+      0
+     ]
+    },
+    {
+     "id": "glue-gunner",
+     "cp": [
+      0,
+      0,
+      3
+     ]
+    }
+   ]
+  },
+  "haunted": {
+   "pagina": "https://www.bloonswiki.com/Haunted",
+   "herois": [
+    "admiral-brickell"
+   ],
+   "montagens": [
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      3,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "monkey-sub",
+     "cp": [
+      4,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "kartsndarts": {
+   "pagina": "https://www.bloonswiki.com/KartsNDarts",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "boomerang-monkey",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "spring-spring": {
+   "pagina": "https://www.bloonswiki.com/Spring_Spring",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "boomerang-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      3,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      4,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "adoras-temple": {
+   "pagina": "https://www.bloonswiki.com/Adora's_Temple",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "boomerang-monkey",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "boomerang-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "bazaar": {
+   "pagina": "https://www.bloonswiki.com/Bazaar",
+   "herois": [
+    "rosalia"
+   ],
+   "montagens": [
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "wizard-monkey",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "heli-pilot",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "encrypted": {
+   "pagina": "https://www.bloonswiki.com/Encrypted",
+   "herois": [
+    "sauda"
+   ],
+   "montagens": [
+    {
+     "id": "dart-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "wizard-monkey",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "mermonkey",
+     "cp": [
+      0,
+      4,
+      0
+     ]
+    },
+    {
+     "id": "mermonkey",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "balance": {
+   "pagina": "https://www.bloonswiki.com/Balance",
+   "herois": [
+    "sauda"
+   ],
+   "montagens": [
+    {
+     "id": "tack-shooter",
+     "cp": [
+      0,
+      0,
+      4
+     ]
+    },
+    {
+     "id": "ice-monkey",
+     "cp": [
+      4,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "mortar-monkey",
+     "cp": [
+      0,
+      4,
+      0
+     ]
+    },
+    {
+     "id": "mortar-monkey",
+     "cp": [
+      0,
+      5,
+      0
+     ]
+    }
+   ]
+  },
+  "bloonarius-prime": {
+   "pagina": "https://www.bloonswiki.com/Bloonarius_Prime",
+   "herois": [
+    "corvus",
+    "geraldo"
+   ],
+   "montagens": [
+    {
+     "id": "heli-pilot",
+     "cp": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "quiet-street": {
+   "pagina": "https://www.bloonswiki.com/Quiet_Street",
+   "herois": [
+    "corvus"
+   ],
+   "montagens": [
+    {
+     "id": "dartling-gunner",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      5,
+      0
+     ]
+    }
+   ]
+  },
+  "quarry": {
+   "pagina": "https://www.bloonswiki.com/Quarry",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "wizard-monkey",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "heli-pilot",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "covered-garden": {
+   "pagina": "https://www.bloonswiki.com/Covered_Garden",
+   "herois": [
+    "corvus",
+    "geraldo"
+   ],
+   "montagens": [
+    {
+     "id": "heli-pilot",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "water-park": {
+   "pagina": "https://www.bloonswiki.com/Water_Park",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "heli-pilot",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "boomerang-monkey",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "sulfur-springs": {
+   "pagina": "https://www.bloonswiki.com/Sulfur_Springs",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "dart-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      3,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "luminous-cove": {
+   "pagina": "https://www.bloonswiki.com/Luminous_Cove",
+   "herois": [
+    "admiral-brickell"
+   ],
+   "montagens": [
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "ancient-portal": {
+   "pagina": "https://www.bloonswiki.com/Ancient_Portal",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "mortar-monkey",
+     "cp": [
+      0,
+      5,
+      0
+     ]
+    },
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "tack-shooter",
+     "cp": [
+      0,
+      0,
+      4
+     ]
+    },
+    {
+     "id": "tack-shooter",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "lost-crevasse": {
+   "pagina": "https://www.bloonswiki.com/Lost_Crevasse",
+   "herois": [
+    "sauda"
+   ],
+   "montagens": [
+    {
+     "id": "glue-gunner",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "sniper-monkey",
+     "cp": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "scrapyard-derby": {
+   "pagina": "https://www.bloonswiki.com/Scrapyard_Derby",
+   "herois": [
+    "sauda"
+   ],
+   "montagens": [
+    {
+     "id": "glue-gunner",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "cornfield": {
+   "pagina": "https://www.bloonswiki.com/Cornfield",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "dart-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "underground": {
+   "pagina": "https://www.bloonswiki.com/Underground",
+   "herois": [
+    "sauda"
+   ],
+   "montagens": [
+    {
+     "id": "boomerang-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      5,
+      0
+     ]
+    },
+    {
+     "id": "glue-gunner",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "wizard-monkey",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "high-finance": {
+   "pagina": "https://www.bloonswiki.com/High_Finance",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "glue-gunner",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "heli-pilot",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "another-brick": {
+   "pagina": "https://www.bloonswiki.com/Another_Brick",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "wizard-monkey",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "peninsula": {
+   "pagina": "https://www.bloonswiki.com/Peninsula",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "beast-handler",
+     "cp": [
+      4,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "pats-pond": {
+   "pagina": "https://www.bloonswiki.com/Pat's_Pond",
+   "herois": [
+    "sauda"
+   ],
+   "montagens": [
+    {
+     "id": "glue-gunner",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      5,
+      0
+     ]
+    },
+    {
+     "id": "boomerang-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "cargo": {
+   "pagina": "https://www.bloonswiki.com/Cargo",
+   "herois": [
+    "corvus"
+   ],
+   "montagens": [
+    {
+     "id": "boomerang-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "geared": {
+   "pagina": "https://www.bloonswiki.com/Geared",
+   "herois": [
+    "corvus",
+    "rosalia"
+   ],
+   "montagens": [
+    {
+     "id": "sniper-monkey",
+     "cp": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "heli-pilot",
+     "cp": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "mesa": {
+   "pagina": "https://www.bloonswiki.com/Mesa",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "beast-handler",
+     "cp": [
+      0,
+      0,
+      4
+     ]
+    },
+    {
+     "id": "mermonkey",
+     "cp": [
+      0,
+      0,
+      4
+     ]
+    }
+   ]
+  },
+  "x-factor": {
+   "pagina": "https://www.bloonswiki.com/X_Factor",
+   "herois": [
+    "psi"
+   ],
+   "montagens": [
+    {
+     "id": "sniper-monkey",
+     "cp": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      5,
+      0
+     ]
+    }
+   ]
+  },
+  "sunken-columns": {
+   "pagina": "https://www.bloonswiki.com/Sunken_Columns",
+   "herois": [
+    "sauda"
+   ],
+   "montagens": [
+    {
+     "id": "boomerang-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "glue-gunner",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "midnight-mansion": {
+   "pagina": "https://www.bloonswiki.com/Midnight_Mansion",
+   "herois": [
+    "sauda"
+   ],
+   "montagens": [
+    {
+     "id": "tack-shooter",
+     "cp": [
+      0,
+      0,
+      4
+     ]
+    },
+    {
+     "id": "tack-shooter",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "glue-gunner",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "boomerang-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "tack-shooter",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "erosion": {
+   "pagina": "https://www.bloonswiki.com/Erosion",
+   "herois": [
+    "corvus",
+    "dan-d-monke",
+    "psi"
+   ],
+   "montagens": [
+    {
+     "id": "dartling-gunner",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      5,
+      0
+     ]
+    },
+    {
+     "id": "monkey-sub",
+     "cp": [
+      2,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "ice-monkey",
+     "cp": [
+      0,
+      3,
+      0
+     ]
+    }
+   ]
+  },
+  "dark-path": {
+   "pagina": "https://www.bloonswiki.com/Dark_Path",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "mortar-monkey",
+     "cp": [
+      0,
+      4,
+      0
+     ]
+    },
+    {
+     "id": "mortar-monkey",
+     "cp": [
+      0,
+      5,
+      0
+     ]
+    },
+    {
+     "id": "dart-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "castle-revenge": {
+   "pagina": "https://www.bloonswiki.com/Castle_Revenge",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      5,
+      0
+     ]
+    },
+    {
+     "id": "beast-handler",
+     "cp": [
+      0,
+      0,
+      4
+     ]
+    },
+    {
+     "id": "dart-monkey",
+     "cp": [
+      4,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "last-resort": {
+   "pagina": "https://www.bloonswiki.com/Last_Resort",
+   "herois": [
+    "corvus",
+    "sauda"
+   ],
+   "montagens": [
+    {
+     "id": "beast-handler",
+     "cp": [
+      0,
+      0,
+      4
+     ]
+    },
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "enchanted-glade": {
+   "pagina": "https://www.bloonswiki.com/Enchanted_Glade",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "druid",
+     "cp": [
+      0,
+      3,
+      0
+     ]
+    },
+    {
+     "id": "monkey-ace",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "mortar-monkey",
+     "cp": [
+      0,
+      5,
+      0
+     ]
+    },
+    {
+     "id": "mortar-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "sunset-gulch": {
+   "pagina": "https://www.bloonswiki.com/Sunset_Gulch",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "desperado",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "desperado",
+     "cp": [
+      0,
+      5,
+      0
+     ]
+    },
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "glue-gunner",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "party-parade": {
+   "pagina": "https://www.bloonswiki.com/Party_Parade",
+   "herois": [
+    "psi"
+   ],
+   "montagens": [
+    {
+     "id": "wizard-monkey",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "druid",
+     "cp": [
+      0,
+      5,
+      0
+     ]
+    },
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      5,
+      0
+     ]
+    },
+    {
+     "id": "monkey-ace",
+     "cp": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "mushroom-grotto": {
+   "pagina": "https://www.bloonswiki.com/Mushroom_Grotto",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      5,
+      0
+     ]
+    },
+    {
+     "id": "mortar-monkey",
+     "cp": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "dartling-gunner",
+     "cp": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "ship-capture": {
+   "pagina": "https://www.bloonswiki.com/Ship_Capture",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "mermonkey",
+     "cp": [
+      4,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "mermonkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "flooded-valley": {
+   "pagina": "https://www.bloonswiki.com/Flooded_Valley",
+   "herois": [
+    "silas",
+    "admiral-brickell"
+   ],
+   "montagens": [
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "ice-monkey",
+     "cp": [
+      0,
+      5,
+      0
+     ]
+    }
+   ]
+  },
+  "infernal": {
+   "pagina": "https://www.bloonswiki.com/Infernal",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "alchemist",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "sniper-monkey",
+     "cp": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "heli-pilot",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "dartling-gunner",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "bloody-puddles": {
+   "pagina": "https://www.bloonswiki.com/Bloody_Puddles",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "beast-handler",
+     "cp": [
+      0,
+      0,
+      4
+     ]
+    },
+    {
+     "id": "monkey-sub",
+     "cp": [
+      0,
+      0,
+      2
+     ]
+    },
+    {
+     "id": "desperado",
+     "cp": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "quad": {
+   "pagina": "https://www.bloonswiki.com/Quad",
+   "herois": [
+    "sauda"
+   ],
+   "montagens": [
+    {
+     "id": "spike-factory",
+     "cp": [
+      3,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "spike-factory",
+     "cp": [
+      4,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "boomerang-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "beast-handler",
+     "cp": [
+      0,
+      0,
+      4
+     ]
+    }
+   ]
+  },
+  "dark-castle": {
+   "pagina": "https://www.bloonswiki.com/Dark_Castle",
+   "herois": [],
+   "montagens": [
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "druid",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "monkey-village",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "muddy-puddles": {
+   "pagina": "https://www.bloonswiki.com/Muddy_Puddles",
+   "herois": [
+    "corvus",
+    "rosalia"
+   ],
+   "montagens": [
+    {
+     "id": "heli-pilot",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "monkey-sub",
+     "cp": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "beast-handler",
+     "cp": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "glacial-trail": {
+   "pagina": "https://www.bloonswiki.com/Glacial_Trail",
+   "herois": [
+    "silas",
+    "benjamin"
+   ],
+   "montagens": [
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "dart-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "ice-monkey",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "mortar-monkey",
+     "cp": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "monkey-buccaneer",
+     "cp": [
+      0,
+      0,
+      3
+     ]
+    }
+   ]
+  },
+  "dark-dungeons": {
+   "pagina": "https://www.bloonswiki.com/Dark_Dungeons",
+   "herois": [
+    "sauda",
+    "adora",
+    "geraldo"
+   ],
+   "montagens": [
+    {
+     "id": "spike-factory",
+     "cp": [
+      3,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "spike-factory",
+     "cp": [
+      4,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "tack-shooter",
+     "cp": [
+      0,
+      0,
+      4
+     ]
+    },
+    {
+     "id": "tack-shooter",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "mermonkey",
+     "cp": [
+      0,
+      4,
+      0
+     ]
+    },
+    {
+     "id": "dart-monkey",
+     "cp": [
+      4,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "sanctuary": {
+   "pagina": "https://www.bloonswiki.com/Sanctuary",
+   "herois": [
+    "corvus"
+   ],
+   "montagens": [
+    {
+     "id": "spike-factory",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "dartling-gunner",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "ravine": {
+   "pagina": "https://www.bloonswiki.com/Ravine",
+   "herois": [
+    "corvus",
+    "sauda"
+   ],
+   "montagens": [
+    {
+     "id": "monkey-ace",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "wizard-monkey",
+     "cp": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "id": "spike-factory",
+     "cp": [
+      3,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "spike-factory",
+     "cp": [
+      4,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "tricky-tracks": {
+   "pagina": "https://www.bloonswiki.com/Tricky_Tracks",
+   "herois": [
+    "etienne"
+   ],
+   "montagens": [
+    {
+     "id": "desperado",
+     "cp": [
+      0,
+      3,
+      0
+     ]
+    },
+    {
+     "id": "wizard-monkey",
+     "cp": [
+      5,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ }
+}

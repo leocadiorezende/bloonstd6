@@ -1,0 +1,188 @@
+{
+  "_sobre": "Paragons de cada macaco: nome, preço por dificuldade e frase do jogo (em inglês). Fonte: Bloons Wiki. \"pt\" = nome oficial em português quando veio de print do jogo (null = ainda não sei). Gerado por scripts/baixar-paragons.mjs.",
+  "fonte": "https://bloons.fandom.com (páginas dos Paragons)",
+  "paragons": {
+    "dart-monkey": {
+      "nome": {
+        "en": "Apex Plasma Master",
+        "pt": null
+      },
+      "preco": {
+        "easy": 127500,
+        "medium": 150000,
+        "hard": 162000,
+        "impoppable": 180000
+      },
+      "descricao_jogo": "Fill the area with Bloon shredding plasma juggernaut balls, leaving nothing behind..."
+    },
+    "boomerang-monkey": {
+      "nome": {
+        "en": "Glaive Dominus",
+        "pt": null
+      },
+      "preco": {
+        "easy": 318750,
+        "medium": 375000,
+        "hard": 405000,
+        "impoppable": 450000
+      },
+      "descricao_jogo": null
+    },
+    "bomb-shooter": {
+      "nome": {
+        "en": "Ballistic Obliteration Missile Bunker",
+        "pt": null
+      },
+      "preco": {
+        "easy": 510000,
+        "medium": 600000,
+        "hard": 648000,
+        "impoppable": 720000
+      },
+      "descricao_jogo": null
+    },
+    "tack-shooter": {
+      "nome": {
+        "en": "Crucible of Steel and Flame",
+        "pt": null
+      },
+      "preco": {
+        "easy": 170000,
+        "medium": 200000,
+        "hard": 216000,
+        "impoppable": 240000
+      },
+      "descricao_jogo": "Spinning blades of Bloon immolation!"
+    },
+    "ice-monkey": {
+      "nome": {
+        "en": "Herald of Everfrost",
+        "pt": null
+      },
+      "preco": {
+        "easy": 255000,
+        "medium": 300000,
+        "hard": 324000,
+        "impoppable": 360000
+      },
+      "descricao_jogo": "As the eternal frost descends and cold reigns supreme, even the baddest of Bloons are helpless against its icy grasp."
+    },
+    "sniper-monkey": {
+      "nome": {
+        "en": "S.P.I.D.E.R. Monkey",
+        "pt": null
+      },
+      "preco": {
+        "easy": 680000,
+        "medium": 800000,
+        "hard": 864000,
+        "impoppable": 960000
+      },
+      "descricao_jogo": null
+    },
+    "monkey-sub": {
+      "nome": {
+        "en": "Nautic Siege Core",
+        "pt": null
+      },
+      "preco": {
+        "easy": 340000,
+        "medium": 400000,
+        "hard": 432000,
+        "impoppable": 480000
+      },
+      "descricao_jogo": "Unfathomable range, power, and synergies with other Monkey Towers and Heroes put all Bloons under assault."
+    },
+    "monkey-buccaneer": {
+      "nome": {
+        "en": "Navarch of the Seas",
+        "pt": null
+      },
+      "preco": {
+        "easy": 467500,
+        "medium": 550000,
+        "hard": 594000,
+        "impoppable": 660000
+      },
+      "descricao_jogo": null
+    },
+    "monkey-ace": {
+      "nome": {
+        "en": "Goliath Doomship",
+        "pt": null
+      },
+      "preco": {
+        "easy": 765000,
+        "medium": 900000,
+        "hard": 972000,
+        "impoppable": 1080000
+      },
+      "descricao_jogo": "A flying shadow of darkness spells Bloon obliteration."
+    },
+    "wizard-monkey": {
+      "nome": {
+        "en": "Magus Perfectus",
+        "pt": null
+      },
+      "preco": {
+        "easy": 680000,
+        "medium": 800000,
+        "hard": 864000,
+        "impoppable": 960000
+      },
+      "descricao_jogo": "Only the most perfect Wizard can channel the ancient powers of the beyond."
+    },
+    "ninja-monkey": {
+      "nome": {
+        "en": "Ascended Shadow",
+        "pt": null
+      },
+      "preco": {
+        "easy": 425000,
+        "medium": 500000,
+        "hard": 540000,
+        "impoppable": 600000
+      },
+      "descricao_jogo": null
+    },
+    "druid": {
+      "nome": {
+        "en": "Root of All Nature",
+        "pt": null
+      },
+      "preco": {
+        "easy": 403750,
+        "medium": 475000,
+        "hard": 513000,
+        "impoppable": 570000
+      },
+      "descricao_jogo": null
+    },
+    "spike-factory": {
+      "nome": {
+        "en": "Mega Massive Munitions Factory",
+        "pt": "Fábrica de Munições Megamassivas"
+      },
+      "preco": {
+        "easy": 637500,
+        "medium": 750000,
+        "hard": 810000,
+        "impoppable": 900000
+      },
+      "descricao_jogo": "A factory of explosive spike Bloon annihilation."
+    },
+    "engineer-monkey": {
+      "nome": {
+        "en": "Master Builder",
+        "pt": null
+      },
+      "preco": {
+        "easy": 552500,
+        "medium": 650000,
+        "hard": 702000,
+        "impoppable": 780000
+      },
+      "descricao_jogo": "Monkey engineering developed to perfection. Can Overclock other Paragons, and creates three Mega Sentries that can build their own sentries."
+    }
+  }
+}
