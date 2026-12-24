@@ -3,16 +3,22 @@
 import fs from 'node:fs';
 import { MACACOS, RODADAS, mapaPorId } from '../src/dados';
 import * as dados from '../src/dados';
-import { desafioDeTeste, desafioPadrao, desafioParaModo, gerarEstrategias, modoPorId, type Desafio } from '../src/logica/simulador';
+import { desafioDeTeste, desafioPadrao, desafioParaModo, gerarEstrategias, modoEfetivo, modoPorId, type Desafio } from '../src/logica/simulador';
 import type { AreasMapa, ArquivoChefes } from '../src/tipos';
 import { desafioDoJogo } from '../src/logica/ninjaKiwi';
+import { salvarDonoDinheiroDobrado } from '../src/logica/preferencias';
 const CHEFES = JSON.parse(fs.readFileSync('data/chefoes.json', 'utf8')) as ArquivoChefes;
 
 const areas = (id: string): AreasMapa | null => {
   const f = `data/areas/${id}.json`;
   return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
 };
-const ok = (cond: boolean, texto: string) => console.log(`${cond ? '✅' : '❌'} ${texto}`);
+let testes = 0, falhas = 0;
+const ok = (cond: boolean, texto: string) => {
+  testes++;
+  if (!cond) falhas++;
+  console.log(`${cond ? '✅' : '❌'} ${texto}`);
+};
 
 // 1) upgrades
 const ups = MACACOS.flatMap((m) => m.caminhos.flatMap((c) => c.upgrades));
@@ -38,7 +44,7 @@ function conferirVida(modo: string, lista: typeof RODADAS | undefined, nome: str
   d.herois = [];
   const r = gerarEstrategias(d, null);
   const e = r.estrategias[0];
-  if (!e) { console.log(`❌ ${nome}: ${r.erro}`); return; }
+  if (!e) { ok(false, `${nome}: ${r.erro}`); return; }
   const erradas = e.rodadas.filter((x) => { const rb = lista.find((y) => y.rodada === x.rodada)?.rbe; return rb == null || Math.abs(x.vidaNormal + x.vidaMoab - rb) > 0.5; });
   ok(erradas.length === 0, `${nome}: vida do motor = RBE do arquivo em ${e.rodadas.length - erradas.length} de ${e.rodadas.length} rodadas${erradas.length ? ' (diferentes: ' + erradas.slice(0, 8).map((x) => `${x.rodada}: ${Math.round(x.vidaNormal + x.vidaMoab)} x ${lista.find((y) => y.rodada === x.rodada)?.rbe}`).join(', ') + ')' : ''}`);
 }
@@ -74,7 +80,7 @@ function tier5Unico(nome: string, ests: { nome: string; torres: { tipo: string; 
 function rodar(nome: string, d: Desafio) {
   const t = Date.now();
   const r = gerarEstrategias(d, areas(d.mapa));
-  if (r.erro) { console.log(`❌ ${nome}: ${r.erro}`); return; }
+  if (r.erro) { ok(false, `${nome}: ${r.erro}`); return; }
   const e = r.estrategias[0];
   tier5Unico(nome, r.estrategias);
   const fora = e.torres.filter((x) => x.celula === null).length;
@@ -93,7 +99,7 @@ function chefe(nome: string, id: string, elite: boolean, tiers: number, mapa = '
   const d = desafioParaModo({ ...desafioPadrao(), mapa, chefe: { id, elite, tiers, jogadores: 1 } }, 'chefe');
   const t = Date.now();
   const r = gerarEstrategias(d, areas(d.mapa), CHEFES);
-  if (r.erro) { console.log(`❌ ${nome}: ${r.erro}`); return; }
+  if (r.erro) { ok(false, `${nome}: ${r.erro}`); return; }
   const e = r.estrategias[0];
   tier5Unico(nome, r.estrategias);
   const comChefe = e.rodadas.filter((x) => x.rodada >= 40);
@@ -115,7 +121,7 @@ function so(ids: string[], tier: [number, number, number] = [5, 5, 5]) {
 }
 function regras(nome: string, d: Desafio) {
   const r = gerarEstrategias(d, areas(d.mapa));
-  if (r.erro) { console.log(`❌ ${nome}: ${r.erro}`); return null; }
+  if (r.erro) { ok(false, `${nome}: ${r.erro}`); return null; }
   const e = r.estrategias[0];
   console.log(`• ${nome}: ${e.vermelhas} vermelhas, ${e.amarelas} amarelas · ${e.nome} · ${e.torres.length} torres (máx. ${d.max_macacos ?? '∞'}) · gasta $${e.gastoTotal} · ${e.niveis} níveis`);
   ok(d.max_macacos == null || r.estrategias.every((x) => x.torres.length <= d.max_macacos!), `${nome}: nenhuma estratégia passa do máximo de macacos`);
@@ -183,7 +189,7 @@ for (const est of (comunidade as unknown as { estrategias: EstrategiaComunidade[
   const { r } = testarEstrategiaComunidade(est, areas(est.mapa));
   tier5Unico(est.nome, r.estrategias);
   const e = r.estrategias[0];
-  if (!e) { console.log(`❌ ${est.nome}: ${r.erro}`); continue; }
+  if (!e) { ok(false, `${est.nome}: ${r.erro}`); continue; }
   console.log(`• ${est.nome}: ${e.vermelhas} vermelhas, ${e.amarelas} amarelas · ${e.torres.length} torres · gasta $${e.gastoTotal}`);
   // o guia do Campo já foi acertado com a conta (tem que dar 0 vermelhas); os guias novos mostram onde a conta ainda erra
   // (falta dado do jogo: Espírito da Floresta, glaives em órbita etc. — docs/pedido-outro-assistente-comportamentos.md)
@@ -201,7 +207,7 @@ import { heroiPorId, macacoPorId } from '../src/dados';
 function obstaculos(nome: string, d: Desafio) {
   const a = areas(d.mapa)!;
   const r = gerarEstrategias(d, a);
-  if (r.erro) { console.log(`❌ ${nome}: ${r.erro}`); return []; }
+  if (r.erro) { ok(false, `${nome}: ${r.erro}`); return []; }
   // todas as estratégias testadas (não só as 3 que aparecem): o teste é do preço e do lugar da remoção
   const testadas = (gerarEstrategias(d, a, null, { parte: [0, 1] }).parte ?? []).map((x) => x.e);
   const todas = testadas.flatMap((e) => e.acoes.filter((x) => x.tipo === 'remover').map((x) => ({ e, x })));
@@ -319,3 +325,46 @@ import { RODADAS as RODADAS_N } from '../src/dados';
   const vida = (t: string) => Number(t.match(/perder ([\d.]+) de vida/)?.[1].replace(/\./g, '') ?? 0);
   ok(vida(com) > 0 && Math.abs(vida(com) / vida(sem) - 1.1) < 0.01, `Chefão com 110% de vida na conta: ${vida(com)} × ${vida(sem)}`);
 }
+
+// 16) Estado entre desafios e regras de modo: montar um evento não pode herdar lixo do anterior nem perder preferências do dono.
+{
+  const ev = JSON.parse(fs.readFileSync('public/eventos-nk.json', 'utf8'));
+  const diario = ev.diarios.find((x: { jogo: unknown }) => x.jogo).jogo;
+  const chefe = ev.chefes.find((x: { normal: unknown }) => x.normal).normal;
+  const sujo: Desafio = {
+    ...desafioPadrao(), max_macacos: 4, pontuacao: 'menos_dinheiro', recorde: 12345, reliquias: 'Relíquia antiga', territorio: true, origem: 'desafio antigo',
+    em_andamento: { ativo: true, rodada: 40, dinheiro: 3000, vidas: 1, torres: [{ tipo: 'macaco', id: 'dart-monkey', cp: [2, 0, 0] }] },
+  };
+  const { d: limpo } = desafioDoJogo(sujo, diario, { origem: 'teste: diário limpo' });
+  ok(limpo.max_macacos === null, `evento sem limite não herda o máximo de macacos (${limpo.max_macacos})`);
+  ok(limpo.pontuacao === 'nenhuma' && limpo.recorde == null, `diário sem pontuação não herda pontuação/recorde (${limpo.pontuacao}, ${limpo.recorde})`);
+  ok(!limpo.reliquias && !limpo.em_andamento, 'montar um evento limpa relíquias e partida em andamento antigas');
+  ok(limpo.origem === 'teste: diário limpo', 'origem do evento substitui a anterior');
+
+  // Dinheiro Dobrado é do dono; o evento só diz se pode usar. Chefão desliga sem apagar a preferência.
+  const b = desafioDoJogo(desafioPadrao(), chefe, { tipo: 'chefe', origem: 'teste: chefão', chefe: { id: 'bloonarius', elite: false }, semDinheiroDobrado: true });
+  ok(!b.d.modificadores.dinheiro_dobro && b.d.dinheiro_inicial === chefe.startingCash, `chefão não usa Dinheiro Dobrado ($${b.d.dinheiro_inicial})`);
+  const d = desafioDoJogo(b.d, diario, { origem: 'teste: diário depois do chefão' });
+  ok(d.d.modificadores.dinheiro_dobro && d.d.dinheiro_inicial === diario.startingCash * 2, `diário seguinte volta a dobrar ($${d.d.dinheiro_inicial})`);
+
+  const ch = desafioParaModo(desafioPadrao(), 'chimps');
+  ok(ch.dinheiro_inicial === 650 && !ch.modificadores.dinheiro_dobro && ch.modificadores.sem_continuar, 'CHIMPS: $650, sem Dinheiro Dobrado e sem continuar');
+  const volta = desafioParaModo(ch, 'medium-standard');
+  ok(volta.dinheiro_inicial === 1300 && volta.modificadores.dinheiro_dobro, `voltando ao Médio, o Dinheiro Dobrado do dono volta ($${volta.dinheiro_inicial})`);
+  const boss = desafioParaModo(desafioPadrao(), 'chefe');
+  ok(boss.dinheiro_inicial === 650 && !boss.modificadores.dinheiro_dobro, `chefão manual não dobra o dinheiro ($${boss.dinheiro_inicial})`);
+
+  const baseado = { ...desafioPadrao(), modo: 'desafio', regras_modo: 'primary-only' };
+  ok(modoEfetivo(baseado).categorias?.join(',') === 'Primary', 'Desafio baseado em Só Primários usa as categorias do modo efetivo');
+  const modoNormal = aplicarLeitura(desafioPadrao(), { tipo: 'modo', modo_base: 'chimps', dificuldade: 'hard' }).d;
+  ok(modoNormal.modo === 'chimps' && modoNormal.dinheiro_inicial === 650 && modoNormal.modificadores.sem_continuar, 'print de partida normal em CHIMPS abre o modo CHIMPS');
+
+  // sem o item, o evento pode permitir, mas o dinheiro não dobra
+  salvarDonoDinheiroDobrado(false);
+  const semDono = desafioDoJogo(desafioPadrao(), diario, { origem: 'teste: sem Dinheiro Dobrado' }).d;
+  ok(semDono.dinheiro_inicial === diario.startingCash && !semDono.modificadores.dinheiro_dobro, `sem o item, o diário não dobra ($${semDono.dinheiro_inicial})`);
+  salvarDonoDinheiroDobrado(true);
+}
+
+console.log(`\n${testes} verificações: ${testes - falhas} ✅, ${falhas} ❌`);
+if (falhas) process.exitCode = 1;

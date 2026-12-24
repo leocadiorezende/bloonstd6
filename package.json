@@ -8,6 +8,11 @@
     "dev": "node server/index.js",
     "build": "tsc -b && vite build",
     "checar": "tsc -b --noEmit",
+    "test": "npm run checar && npm run test:motor && npm run test:eventos",
+    "test:motor": "node -e \"require('node:fs').mkdirSync('.wiki-cache',{recursive:true})\" && rolldown scripts/testar-motor.ts --file .wiki-cache/testar-motor.mjs --format esm --platform node --log-level silent && node .wiki-cache/testar-motor.mjs",
+    "test:eventos": "node -e \"require('node:fs').mkdirSync('.wiki-cache',{recursive:true})\" && rolldown scripts/testar-eventos.ts --file .wiki-cache/testar-eventos.mjs --format esm --platform node --log-level silent && node .wiki-cache/testar-eventos.mjs",
+    "test:navegador": "node scripts/testar-navegador.mjs",
+    "test:celular": "node scripts/testar-celular.mjs",
     "publicar": "node scripts/publicar.mjs",
     "atualizar": "node scripts/atualizar.mjs"
   },

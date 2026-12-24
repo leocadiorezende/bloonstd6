@@ -30,7 +30,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-      - name: Pegar os eventos que já estão no site (pra comparar)
-        run: git fetch --depth=1 origin gh-pages && git show FETCH_HEAD:eventos-nk.json > public/eventos-nk.json || true
       - name: Buscar eventos e publicar
         run: node scripts/publicar.mjs

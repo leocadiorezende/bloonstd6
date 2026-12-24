@@ -7,7 +7,8 @@ import { HEROIS, MACACOS, MAPAS, MAPAS_COM_AREAS, mapaPorId } from '../dados';
 import { CardTorre, COR_CATEGORIA, DIFICULDADES, IconeTorre, Modal, NOME_CATEGORIA, TituloJanela, arquivo, classeCategoria, idJanela, useAberta, useTelaPequena } from './ui';
 import { IconeUpgrade } from './ImagensUpgrade';
 import { crosspathValido, fmtDinheiro, type Crosspath } from '../logica/torres';
-import { MAX_COPIAS_PADRAO, MODOS, NOME_PONTUACAO, desafioParaModo, modoPorId, type Desafio, type Pontuacao, type TorreEmJogo } from '../logica/simulador';
+import { MAX_COPIAS_PADRAO, MODOS, NOME_PONTUACAO, desafioParaModo, modoEfetivo, modoPorId, type Desafio, type Pontuacao, type TorreEmJogo } from '../logica/simulador';
+import { salvarDonoDinheiroDobrado } from '../logica/preferencias';
 
 type SetD = (f: (x: Desafio) => Desafio) => void;
 type Mods = Desafio['modificadores'];
@@ -151,7 +152,7 @@ const temLimite = (c: { tier_max: Crosspath; limite: number | null }) => c.tier_
 export function MacacosDisponiveis({ d, setD }: { d: Desafio; setD: SetD }) {
   const [escolhendo, setEscolhendo] = useState<'towers' | 'heroes' | null>(null);
   const [editando, setEditando] = useState<string | null>(null);
-  const modo = modoPorId(d.modo);
+  const modo = modoEfetivo(d);
   const liberados = MACACOS.filter((m) => d.macacos[m.id]?.liberado && (!modo.categorias || modo.categorias.includes(m.categoria)));
   const todos = (on: boolean) => setD((x) => ({ ...x, macacos: Object.fromEntries(Object.entries(x.macacos).map(([id, c]) => [id, { ...c, liberado: on }])) }));
   const soCategoria = (cat: Categoria) => setD((x) => ({ ...x, macacos: Object.fromEntries(MACACOS.map((m) => [m.id, { ...x.macacos[m.id], liberado: m.categoria === cat }])) }));
@@ -378,21 +379,26 @@ export function Modificadores({ d, mudaMod }: { d: Desafio; mudaMod: (p: Partial
 /* ---------- Regras (ligar/desligar), como os ícones cortados de vermelho do jogo ---------- */
 export function Regras({ d, mudaMod, setD, chimps }: { d: Desafio; mudaMod: (p: Partial<Mods>) => void; setD: SetD; chimps: boolean }) {
   const md = d.modificadores;
-  const modo = modoPorId(d.modo);
-  const dobro = (v: boolean) => setD((x) => {
-    const base = modo.dinheiro;
-    let dinheiro = x.dinheiro_inicial;
-    if (!modo.sem_renda && v && dinheiro === base) dinheiro = base * 2;
-    if (!modo.sem_renda && !v && dinheiro === base * 2) dinheiro = base;
-    return { ...x, dinheiro_inicial: dinheiro, modificadores: { ...x.modificadores, dinheiro_dobro: v } };
-  });
+  const modo = modoEfetivo(d);
+  const proibido = !!modo.chimps || d.modo === 'chefe';
+  const dobro = (v: boolean) => {
+    salvarDonoDinheiroDobrado(v);
+    setD((x) => {
+      const efetivo = v && !proibido;
+      const base = modo.dinheiro;
+      let dinheiro = x.dinheiro_inicial;
+      if (dinheiro === base) dinheiro = base * (efetivo ? 2 : 1);
+      else if (dinheiro === base * 2) dinheiro = base * (efetivo ? 2 : 1);
+      return { ...x, dinheiro_inicial: dinheiro, modificadores: { ...x.modificadores, dinheiro_dobro: efetivo } };
+    });
+  };
   // proibido = o ícone fica cortado de vermelho (regra que desliga algo); ligada = regra que deixa o desafio mais difícil
   const regras: { id: string; icone: string; cor: string; sim: string; nao: string; ativo: boolean; proibidoQuando: boolean; trocar: () => void; dica?: string }[] = [
     { id: 'mk', icone: '📘', cor: '#b57cf0', sim: 'Conhecimento Símio liberado', nao: 'Conhecimento Símio desabilitado', ativo: md.monkey_knowledge !== 'nenhum', proibidoQuando: false, trocar: () => mudaMod({ monkey_knowledge: md.monkey_knowledge === 'nenhum' ? 'todos' : 'nenhum' }) },
     { id: 'poderes', icone: '⚡', cor: '#ffd23f', sim: 'Poderes liberados', nao: 'Poderes desabilitados', ativo: md.poderes, proibidoQuando: false, trocar: () => mudaMod({ poderes: !md.poderes }), dica: 'O plano nunca usa poderes' },
     { id: 'vender', icone: '💸', cor: '#6bd35a', sim: 'Venda liberada', nao: 'Venda desabilitada', ativo: md.vender, proibidoQuando: false, trocar: () => mudaMod({ vender: !md.vender }), dica: 'O plano nunca vende' },
     { id: 'continuar', icone: '➕', cor: '#6bd35a', sim: 'Pode continuar', nao: 'Sem continuações', ativo: !md.sem_continuar, proibidoQuando: false, trocar: () => mudaMod({ sem_continuar: !md.sem_continuar }) },
-    { id: 'dobro', icone: '💰', cor: '#ffd23f', sim: 'Dinheiro dobrado', nao: 'Dinheiro dobrado desabilitado', ativo: md.dinheiro_dobro, proibidoQuando: false, trocar: () => dobro(!md.dinheiro_dobro), dica: 'Ligado = você tem o Dinheiro Dobrado e ele vale neste desafio' },
+    { id: 'dobro', icone: '💰', cor: '#ffd23f', sim: 'Dinheiro dobrado', nao: 'Dinheiro dobrado desabilitado', ativo: md.dinheiro_dobro, proibidoQuando: false, trocar: () => { if (!proibido) dobro(!md.dinheiro_dobro); }, dica: proibido ? 'Este modo/evento não deixa usar Dinheiro Dobrado' : 'Ligado = você tem o Dinheiro Dobrado e ele vale neste desafio' },
     { id: 'rapida', icone: '⏩', cor: '#6bd35a', sim: 'Via rápida liberada', nao: 'Via rápida desabilitada', ativo: md.via_rapida !== false, proibidoQuando: false, trocar: () => mudaMod({ via_rapida: md.via_rapida === false }) },
     { id: 'renda', icone: '🍌', cor: '#ffe14d', sim: 'Renda extra (fazendas) liberada', nao: 'Renda extra desabilitada', ativo: md.renda_extra, proibidoQuando: false, trocar: () => mudaMod({ renda_extra: !md.renda_extra }) },
     { id: 'r100', icone: '🎁', cor: '#5fb8ff', sim: 'Recompensa na rodada 100', nao: 'Sem recompensa na rodada 100', ativo: !md.sem_recompensa_100, proibidoQuando: false, trocar: () => mudaMod({ sem_recompensa_100: !md.sem_recompensa_100 }) },

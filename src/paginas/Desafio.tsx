@@ -18,7 +18,7 @@ import { paraPct } from '../logica/areas';
 import { anotarVazamento, apagarVazamento, fatorCalibracao, textoParaCopiar, useVazamentos } from '../logica/calibrar';
 import { fmtDinheiro, type Crosspath } from '../logica/torres';
 import {
-  AVISOS_SIMULADOR, alcanceEBuffs, tamanhoNoChao, testarEstrategiaComunidade, type EstrategiaComunidade, desafioDeTeste, desafioPadrao, desafioParaModo, fimDoEventoChefe, fmtPontuacao, modoPorId, pontosMKAtivos, valorPontuacao, NOME_PONTUACAO,
+  AVISOS_SIMULADOR, alcanceEBuffs, tamanhoNoChao, testarEstrategiaComunidade, type EstrategiaComunidade, desafioDeTeste, desafioPadrao, desafioParaModo, fimDoEventoChefe, fmtPontuacao, modoEfetivo, modoPorId, pontosMKAtivos, valorPontuacao, NOME_PONTUACAO,
   type Desafio as TDesafio, type Estrategia, type OpcaoMK, type Resultado, type RodadaSim, type Status,
 } from '../logica/simulador';
 
@@ -83,7 +83,7 @@ export default function Desafio() {
   useEffect(() => { localStorage.setItem(CHAVE, JSON.stringify(d)); }, [d]);
 
   const mudaMod = (p: Partial<TDesafio['modificadores']>) => setD((x) => ({ ...x, modificadores: { ...x.modificadores, ...p } }));
-  const modo = modoPorId(d.modo);
+  const modo = modoEfetivo(d);
 
   const gerar = (pronto?: TDesafio) => {
     setCalculando(true);
@@ -190,7 +190,7 @@ function EstrategiasComunidade({ d, setD, aoTestar }: { d: TDesafio; setD: (f: (
     carregarAreas(est.mapa).then((areas) => setTimeout(() => { const { d: d2, r } = testarEstrategiaComunidade(est, areas); aoTestar(d2, r); setTestando(null); }, 30));
   };
   const nomeMapa = mapaPorId(d.mapa)?.nome.pt ?? d.mapa;
-  const chimps = !!modoPorId(d.modo).chimps;
+  const chimps = !!modoEfetivo(d).chimps;
   // guias deste mapa primeiro (e do modo escolhido antes dos outros modos)
   const guias = [...COMUNIDADE].sort((x, y) => Number(y.mapa === d.mapa) * 2 + Number(y.modo === d.modo) - (Number(x.mapa === d.mapa) * 2 + Number(x.modo === d.modo)));
   const doMapa = guias.filter((g) => g.mapa === d.mapa);

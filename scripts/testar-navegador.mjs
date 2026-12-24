@@ -10,6 +10,7 @@ const CHROME = process.env.CHROME || 'chrome';
 const PASTA = path.resolve('.wiki-cache/shots');
 fs.mkdirSync(PASTA, { recursive: true });
 const perfil = path.resolve('.wiki-cache/chrome-perfil');
+fs.mkdirSync(perfil, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const chrome = spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--disable-crash-reporter', '--disable-breakpad', '--no-zygote', `--user-data-dir=${perfil}`, '--remote-debugging-port=9333', '--window-size=1366,1000', 'about:blank'], { stdio: 'ignore', env: { ...process.env, HOME: perfil } });
@@ -310,7 +311,7 @@ if (roteiro.includes('vazou')) {
 }
 if (roteiro.includes('jogo')) {
   // "🎮 Agora no jogo": busca na Ninja Kiwi de verdade e monta o Desafio Avançado de hoje
-  await js(`sessionStorage.removeItem('btd6:nk-cache'); localStorage.removeItem('btd6:desafio'); localStorage.removeItem('btd6:eventos-vistos')`);
+  await js(`sessionStorage.removeItem('btd6:nk-cache'); localStorage.removeItem('btd6:nk-ultima-boa'); localStorage.removeItem('btd6:desafio'); localStorage.removeItem('btd6:eventos-vistos')`);
   await passo('recarregar', () => js(`location.reload(), true`));
   await sleep(3000);
   await passo('aba desafio', () => clicarTexto('nav button', 'Desafio do Dia'));
@@ -436,4 +437,4 @@ for (const extra of (process.env.EXTRA || '').split(',').filter(Boolean)) {
 console.log('PASSOS:\n - ' + passos.join('\n - '));
 console.log('ERROS/AVISOS NO CONSOLE:', erros.length ? '\n - ' + erros.join('\n - ') : 'nenhum');
 ws.close(); chrome.kill();
-process.exit(0);
+process.exitCode = erros.length ? 1 : 0;

@@ -7,6 +7,7 @@ import { FORCA_ZERO, LOTE_MAX, PERFURACAO_MAX, PERFURACAO_MAX_MOAB_PISTA, SEM_RE
 import { bonusLentidao, chaveLentidao, itensLentidao, resumoLentidao } from './lentidao';
 import { CAPS, capsDe, crosspathValido, exigenciasCompletas, type Crosspath, fmtDinheiro } from './torres';
 import { TAMANHO_PADRAO, X_MAX, X_MIN, Z_MAX, Z_MIN, caminhosAtivos, celulaDe, criarPosicionador, encostam, textoTamanho, type Ocupado, type Onde, type Posicionador, type Quem } from './areas';
+import { donoTemDinheiroDobrado } from './preferencias';
 
 /* ======================= Formulário ======================= */
 export type OpcaoMK = 'todos' | 'sem_ultimo_update' | 'nenhum' | 'personalizado';
@@ -122,11 +123,12 @@ export const rodadasDe = (d: Desafio) => rodadasDoModo(modoBase(d)?.id === 'abr'
 export function desafioPadrao(): Desafio {
   const macacos: Record<string, ConfigMacaco> = {};
   for (const m of MACACOS) macacos[m.id] = { liberado: true, tier_max: [5, 5, 5], limite: null };
+  const dinheiroDobro = donoTemDinheiroDobrado(true);
   return {
-    mapa: 'monkey-meadow', dificuldade: 'medium', modo: 'medium-standard', rodada_inicial: 1, rodada_final: 60, dinheiro_inicial: 1300, vidas: 150, // o dono tem Dinheiro Dobrado: começa com 650 × 2
+    mapa: 'monkey-meadow', dificuldade: 'medium', modo: 'medium-standard', rodada_inicial: 1, rodada_final: 60, dinheiro_inicial: dinheiroDobro ? 1300 : 650, vidas: 150, // Médio: $650, ou $1.300 com Dinheiro Dobrado
     macacos, herois: HEROIS.map((h) => h.id), herois_favoritos: ['etienne'], montagens_favoritas: [{ id: 'dart-monkey', cp: [4, 0, 2] }], max_macacos: null, territorio: false, pontuacao: 'nenhuma', recorde: null, reliquias: '',
     modificadores: {
-      dinheiro_dobro: true, monkey_knowledge: 'todos', monkey_knowledge_pontos: [], poderes: true, vender: true, renda_extra: true,
+      dinheiro_dobro: dinheiroDobro, monkey_knowledge: 'todos', monkey_knowledge_pontos: [], poderes: true, vender: true, renda_extra: true,
       velocidade_baloes_pct: 100, vida_baloes_pct: 100, vida_ceramica_pct: 100, vida_moab_pct: 100,
       velocidade_moab_pct: 100, regeneracao_pct: 100, recarga_habilidade_pct: 100, custo_remover_pct: 100,
       todos_camo: false, todos_regen: false, nenhuma_vida_perdida: false, sem_continuar: false, sem_recompensa_100: false, via_rapida: true, limite_excelencia: null,
@@ -138,11 +140,16 @@ export function desafioPadrao(): Desafio {
 export function desafioParaModo(x: Desafio, id: string): Desafio {
   const m = modoPorId(id);
   const chefe = id === 'chefe' ? x.chefe ?? { id: 'bloonarius', elite: false, tiers: 5, jogadores: 1 } : x.chefe;
+  // Dinheiro Dobrado é uma preferência do dono; o modo só decide se ele vale nesta partida.
+  const dono = donoTemDinheiroDobrado(true);
+  const dobro = dono && !m.chimps && id !== 'chefe';
   return {
     ...x, modo: id, chefe, dificuldade: m.dif, rodada_inicial: m.ini, rodada_final: id === 'chefe' ? fimDoEventoChefe(chefe!.tiers) : m.fim, vidas: m.vidas,
-    // CHIMPS não deixa usar Dinheiro Dobrado: começa com o dinheiro do modo ($650), mesmo que o dono tenha
-    dinheiro_inicial: m.dinheiro * (x.modificadores.dinheiro_dobro && !m.sem_renda && !m.chimps ? 2 : 1),
-    modificadores: { ...x.modificadores, vida_moab_pct: 100, ...(m.chimps ? { monkey_knowledge: 'nenhum' as OpcaoMK, poderes: false, vender: false, renda_extra: false, dinheiro_dobro: false } : {}) },
+    dinheiro_inicial: m.dinheiro * (dobro ? 2 : 1),
+    modificadores: {
+      ...x.modificadores, vida_moab_pct: 100, dinheiro_dobro: dobro, sem_continuar: !!m.chimps,
+      ...(m.chimps ? { monkey_knowledge: 'nenhum' as OpcaoMK, poderes: false, vender: false, renda_extra: false } : {}),
+    },
   };
 }
 

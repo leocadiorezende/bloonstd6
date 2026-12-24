@@ -9,6 +9,23 @@ import path from 'node:path';
 const rodar = (cmd, cwd = '.') => execSync(cmd, { cwd, stdio: 'inherit' });
 const saida = (cmd, cwd = '.') => execSync(cmd, { cwd, encoding: 'utf8' }).trim();
 
+// Antes de buscar na Ninja Kiwi, aproveita a cópia de eventos que já está publicada no gh-pages.
+// Assim, se a API estiver fora, a publicação local não volta para uma cópia velha que ficou no código.
+function trazerEventosDoSite() {
+  const ler = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
+  try {
+    if (saida('git ls-remote --heads origin gh-pages') === '') return;
+    saida('git fetch --depth=1 origin gh-pages');
+    const remoto = JSON.parse(saida('git show FETCH_HEAD:eventos-nk.json'));
+    const local = ler('public/eventos-nk.json');
+    if (remoto && (!local || (remoto.buscado ?? 0) > (local.buscado ?? 0))) {
+      fs.writeFileSync('public/eventos-nk.json', JSON.stringify(remoto) + '\n');
+      console.log('eventos-nk.json: usando a cópia mais nova que já estava no site.');
+    }
+  } catch { console.log('Não deu pra conferir os eventos do site publicado: vou usar o arquivo local.'); }
+}
+trazerEventosDoSite();
+
 // eventos do jogo de agora (desafio do dia, chefão, odisseia...) vão junto no site: public/eventos-nk.json
 try {
   rodar('npx rolldown scripts/buscar-eventos.ts --file .wiki-cache/buscar-eventos.mjs --format esm --platform node --log-level silent');

@@ -164,4 +164,4 @@ if (quer('perguntas')) {
   await aba('Perguntas'); await foto('10-perguntas.jpg', true); await vazando('perguntas');
 }
 console.log('erros:', erros.length ? erros.slice(0, 10) : 'nenhum');
-ws.close(); chrome.kill(); process.exit(0);
+ws.close(); chrome.kill(); process.exitCode = erros.length ? 1 : 0;

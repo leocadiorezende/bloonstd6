@@ -4,6 +4,7 @@
 import { HEROIS, MACACOS, MAPAS } from '../dados';
 import { aplicarLeitura, type LeituraPrint } from './lerPrint';
 import { fimDoEventoChefe, type Desafio } from './simulador';
+import { donoTemDinheiroDobrado } from './preferencias';
 
 export const API_NK = 'https://data.ninjakiwi.com/btd6';
 const GUARDA = 'btd6:nk-cache';
@@ -104,6 +105,7 @@ async function buscarEventos_(forcar: boolean): Promise<EventosNK> {
   }
   const agora = Date.now();
   const falhas: string[] = [];
+  const marca = (parte: string) => { if (!falhas.includes(parte)) falhas.push(parte); };
   const vale = (x: { start?: number; end?: number; inicio?: number; fim?: number }) => (x.end ?? x.fim ?? 0) > agora; // ainda não acabou (valendo ou vai começar)
   const [diariosL, chefesL, odisseiasL, corridasL, ctL] = await Promise.all([
     talvez<{ name: string; id: string; createdAt: number; metadata: string }[]>(`${API_NK}/challenges/filter/daily`),
@@ -112,37 +114,47 @@ async function buscarEventos_(forcar: boolean): Promise<EventosNK> {
     talvez<{ id: string; name: string; start: number; end: number; metadata: string }[]>(`${API_NK}/races`),
     talvez<{ id: string; start: number; end: number }[]>(`${API_NK}/ct`),
   ]);
-  if (!diariosL) falhas.push('desafios diários');
-  if (!chefesL) falhas.push('chefão');
-  if (!odisseiasL) falhas.push('odisseia');
-  if (!corridasL) falhas.push('corrida');
-  if (!ctL) falhas.push('Território Contestado');
+  if (!diariosL) marca('desafios diários');
+  if (!chefesL) marca('chefão');
+  if (!odisseiasL) marca('odisseia');
+  if (!corridasL) marca('corrida');
+  if (!ctL) marca('Território Contestado');
 
   // desafios: o mais novo de cada tipo (Diário, Avançado, Coop); cada um vale 1 dia
   const diarios: DiarioNK[] = [];
   // (o Coop fica de fora: a API não devolve as regras dele)
   for (const tipo of ['Standard', 'Advanced'] as const) {
     const x = (diariosL ?? []).filter((c) => c.name.toLowerCase().startsWith(tipo.toLowerCase())).sort((a, b) => b.createdAt - a.createdAt)[0];
-    if (x) diarios.push({ tipo, nome: x.name, id: x.id, criado: x.createdAt, ate: x.createdAt + DIA_MS, jogo: await talvez<JogoNK>(x.metadata) });
+    if (x) {
+      const jogo = await talvez<JogoNK>(x.metadata);
+      if (!jogo) marca('desafios diários');
+      diarios.push({ tipo, nome: x.name, id: x.id, criado: x.createdAt, ate: x.createdAt + DIA_MS, jogo });
+    }
   }
-  const chefes: ChefeNK[] = await Promise.all((chefesL ?? []).filter(vale).slice(0, 2).map(async (c) => ({
-    id: c.id, nome: c.name, chefe: c.bossType, imagem: c.bossTypeURL, inicio: c.start, fim: c.end, pontuacao: c.normalScoringType, pontuacaoElite: c.eliteScoringType,
-    normal: await talvez<JogoNK>(c.metadataStandard), elite: await talvez<JogoNK>(c.metadataElite),
-  })));
+  const chefes: ChefeNK[] = await Promise.all((chefesL ?? []).filter(vale).slice(0, 2).map(async (c) => {
+    const [normal, elite] = await Promise.all([talvez<JogoNK>(c.metadataStandard), talvez<JogoNK>(c.metadataElite)]);
+    if (!normal || !elite) marca('chefão');
+    return { id: c.id, nome: c.name, chefe: c.bossType, imagem: c.bossTypeURL, inicio: c.start, fim: c.end, pontuacao: c.normalScoringType, pontuacaoElite: c.eliteScoringType, normal, elite };
+  }));
   const odisseias: OdisseiaNK[] = await Promise.all((odisseiasL ?? []).filter(vale).slice(0, 2).map(async (o) => {
     const dificuldades: OdisseiaNK['dificuldades'] = {};
     await Promise.all((['easy', 'medium', 'hard'] as const).map(async (k) => {
       const m = await talvez<{ isExtreme: boolean; maxMonkeySeats: number; maxMonkeysOnBoat: number; startingHealth: number; _availableTowers: TorreNK[]; _defaultTowers: { name: string; quantity: number }[]; maps: string }>(o[`metadata_${k}`]);
-      if (!m) return;
-      const ilhas = (await talvez<JogoNK[]>(m.maps)) ?? [];
-      dificuldades[k] = { extrema: m.isExtreme, assentos: m.maxMonkeySeats, noBarco: m.maxMonkeysOnBoat, vidas: m.startingHealth, torres: m._availableTowers ?? [], padrao: m._defaultTowers ?? [], ilhas };
+      if (!m) { marca('odisseia'); return; }
+      const ilhas = await talvez<JogoNK[]>(m.maps);
+      if (!ilhas) marca('odisseia');
+      dificuldades[k] = { extrema: m.isExtreme, assentos: m.maxMonkeySeats, noBarco: m.maxMonkeysOnBoat, vidas: m.startingHealth, torres: m._availableTowers ?? [], padrao: m._defaultTowers ?? [], ilhas: ilhas ?? [] };
     }));
     return { id: o.id, nome: o.name, descricao: o.description, inicio: o.start, fim: o.end, dificuldades };
   }));
-  const corridas: CorridaNK[] = await Promise.all((corridasL ?? []).filter(vale).sort((a, b) => a.start - b.start).slice(0, 1).map(async (c) => ({ id: c.id, nome: c.name, inicio: c.start, fim: c.end, jogo: await talvez<JogoNK>(c.metadata) })));
+  const corridas: CorridaNK[] = await Promise.all((corridasL ?? []).filter(vale).sort((a, b) => a.start - b.start).slice(0, 1).map(async (c) => {
+    const jogo = await talvez<JogoNK>(c.metadata);
+    if (!jogo) marca('corrida');
+    return { id: c.id, nome: c.name, inicio: c.start, fim: c.end, jogo };
+  }));
   const territorios: TerritorioNK[] = (ctL ?? []).filter(vale).sort((a, b) => a.start - b.start).slice(0, 1).map((c) => ({ id: c.id, inicio: c.start, fim: c.end }));
   let ev: EventosNK = { buscado: agora, diarios, chefes, odisseias, corridas, territorios, falhas };
-  // o que não veio agora: usa a última cópia boa (deste navegador ou a que vai junto no site), a mais nova
+  // o que não veio agora (ou veio sem os detalhes): usa a última cópia boa (deste navegador ou a que vai junto no site), a mais nova
   if (falhas.length) {
     try {
       let boa: EventosNK | null = null;
@@ -152,16 +164,28 @@ async function buscarEventos_(forcar: boolean): Promise<EventosNK> {
       if (boa) {
         const usou: string[] = [];
         const ainda = <X extends { fim?: number; ate?: number }>(l: X[]) => l.filter((x) => (x.fim ?? x.ate ?? 0) > agora);
-        if (!diariosL && ainda(boa.diarios).length) { ev.diarios = ainda(boa.diarios); usou.push('desafios diários'); }
-        if (!chefesL && ainda(boa.chefes).length) { ev.chefes = ainda(boa.chefes); usou.push('chefão'); }
-        if (!odisseiasL && ainda(boa.odisseias).length) { ev.odisseias = ainda(boa.odisseias); usou.push('odisseia'); }
-        if (!corridasL && ainda(boa.corridas).length) { ev.corridas = ainda(boa.corridas); usou.push('corrida'); }
-        if (!ctL && ainda(boa.territorios).length) { ev.territorios = ainda(boa.territorios); usou.push('Território Contestado'); }
+        if (falhas.includes('desafios diários')) {
+          const validos = ainda(boa.diarios).filter((x) => x.jogo);
+          if (validos.length) { ev.diarios = validos; usou.push('desafios diários'); }
+        }
+        if (falhas.includes('chefão')) {
+          const validos = ainda(boa.chefes).filter((x) => x.normal && x.elite);
+          if (validos.length) { ev.chefes = validos; usou.push('chefão'); }
+        }
+        if (falhas.includes('odisseia')) {
+          const validos = ainda(boa.odisseias).filter((x) => Object.keys(x.dificuldades).length === 3 && Object.values(x.dificuldades).every((d) => d.ilhas.length > 0));
+          if (validos.length) { ev.odisseias = validos; usou.push('odisseia'); }
+        }
+        if (falhas.includes('corrida')) {
+          const validos = ainda(boa.corridas).filter((x) => x.jogo);
+          if (validos.length) { ev.corridas = validos; usou.push('corrida'); }
+        }
+        if (falhas.includes('Território Contestado') && ainda(boa.territorios).length) { ev.territorios = ainda(boa.territorios); usou.push('Território Contestado'); }
         if (usou.length) ev = { ...ev, falhas: falhas.filter((f) => !usou.includes(f)), daCopia: { partes: usou, de: boa.buscado } };
       }
     } catch { /* sem cópia boa */ }
   }
-  // só guarda (e vira "cópia boa") quando veio tudo: falha não fica guardada
+  // só guarda (e vira "cópia boa") quando veio tudo, inclusive os detalhes: falha não fica guardada
   if (!falhas.length) {
     try { sessionStorage.setItem(GUARDA, JSON.stringify(ev)); localStorage.setItem(BOA, JSON.stringify(ev)); } catch { /* cheio */ }
   }
@@ -184,7 +208,9 @@ export function desafioDoJogo(d0: Desafio, j: JogoNK, opcoes: { tipo?: 'dia' | '
   // Dinheiro Dobrado (dados-regras-modos.json, wiki): dobra o dinheiro inicial; desligado no CHIMPS, corridas, chefão ranqueado
   // e nos desafios com "Sem Dinheiro Dobrado". A tela do jogo mostra o valor sem dobrar.
   const semDobro = j.disableDoubleCash || !!opcoes.semDinheiroDobrado || modoNK(j.mode) === 'chimps';
-  const dobra = d0.modificadores.dinheiro_dobro && !semDobro;
+  // a preferência é do dono: o evento só pode proibir o uso, não apagar o que ele tem
+  const dono = donoTemDinheiroDobrado(true);
+  const dobra = dono && !semDobro;
   const pct = (x: number | undefined) => (typeof x === 'number' && Number.isFinite(x) ? Math.round(x * 100) : null);
   const pont = j.leastCashUsed >= 0 ? 'menos_dinheiro' : j.leastTiersUsed >= 0 ? 'menos_niveis' : undefined;
   const leitura: LeituraPrint = {
@@ -205,11 +231,12 @@ export function desafioDoJogo(d0: Desafio, j: JogoNK, opcoes: { tipo?: 'dia' | '
     },
     regras: {
       conhecimento_simio: !j.disableMK, poderes: !j.disablePowers, vender: !j.disableSelling, continuar: !j.noContinues,
-      ...(semDobro ? { dinheiro_dobrado: false } : {}),
+      dinheiro_dobrado: !semDobro,
       todos_camo: !!b?.allCamo, todos_regen: !!b?.allRegen,
-      ...(j.lives === 1 && j.maxLives === 1 ? { nenhuma_vida_perdida: true } : {}),
+      nenhuma_vida_perdida: j.lives === 1 && j.maxLives === 1,
+      limite_excelencia: null, // a Open Data API não manda o grau máximo; não herda o de outro desafio
     },
-    ...(pont ? { pontuacao: pont } : {}),
+    pontuacao: pont ?? 'nenhuma', recorde: null, reliquias: '',
   };
   const { d, mudou } = aplicarLeitura(d0, leitura);
   d.origem = opcoes.origem;

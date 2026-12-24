@@ -5,7 +5,8 @@ import { MODELO_PADRAO, MODELOS_IA, URL_API, lerResposta } from '../../server/ia
 // mesmas chaves do "Configurar IA" (src/logica/ia.ts); lidas aqui direto pra este arquivo não depender da tela
 const chaveSalva = () => localStorage.getItem('btd6:ia-chave') || '';
 const modeloSalvo = () => localStorage.getItem('btd6:ia-modelo') || MODELO_PADRAO;
-import { MODOS, desafioParaModo, type Desafio, type Pontuacao } from './simulador';
+import { MODOS, desafioPadrao, desafioParaModo, type Desafio, type Pontuacao } from './simulador';
+import { donoTemDinheiroDobrado } from './preferencias';
 import type { Crosspath } from './torres';
 
 export interface ImagemPrint { nome: string; base64: string; tipo: 'image/jpeg' | 'image/png' }
@@ -133,13 +134,36 @@ const NOME_MOD: Record<string, string> = {
 };
 const n = (v: unknown, min: number, max: number) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(min, Math.min(max, Math.round(v))) : null);
 
+/** Base de um desafio novo: não carrega limite, pontuação, partida em andamento ou regras do desafio anterior.
+ * Preserva só as preferências do dono (herói/montagem favoritos, calibração e escolha de Conhecimento Símio). */
+function baseDeEvento(d0: Desafio): Desafio {
+  const p = desafioPadrao();
+  return {
+    ...p,
+    herois_favoritos: d0.herois_favoritos ? [...d0.herois_favoritos] : p.herois_favoritos,
+    montagens_favoritas: d0.montagens_favoritas?.map((f) => ({ ...f, cp: [...f.cp] as typeof f.cp })) ?? p.montagens_favoritas,
+    calibracao: d0.calibracao,
+    modificadores: {
+      ...p.modificadores,
+      monkey_knowledge: d0.modificadores.monkey_knowledge,
+      monkey_knowledge_pontos: [...(d0.modificadores.monkey_knowledge_pontos ?? [])],
+    },
+  };
+}
+
 /** Aplica a leitura no desafio (só o que veio no print) e diz o que mudou, pra o dono conferir. */
 export function aplicarLeitura(d0: Desafio, l: LeituraPrint): { d: Desafio; mudou: string[] } {
   const mudou: string[] = [];
-  let d: Desafio = structuredClone(d0);
+  let d: Desafio = baseDeEvento(d0);
   const tipo = l.tipo ?? 'dia';
-  if (tipo === 'chefe') d = desafioParaModo(d, 'chefe');
-  else if (tipo !== 'modo') d = { ...desafioParaModo(d, 'desafio'), territorio: tipo === 'territorio' };
+  if (tipo === 'modo') {
+    const dif = l.dificuldade ?? d.dificuldade;
+    const padrao = { easy: 'easy-standard', medium: 'medium-standard', hard: 'hard-standard', impoppable: 'impoppable' }[dif];
+    const idModo = l.modo_base && MODOS.some((m) => m.id === l.modo_base) ? l.modo_base : padrao;
+    d = desafioParaModo(d, idModo);
+    mudou.push(`Modo: ${MODOS.find((m) => m.id === idModo)?.nome_pt ?? idModo}`);
+  } else if (tipo === 'chefe') d = desafioParaModo(d, 'chefe');
+  else d = { ...desafioParaModo(d, 'desafio'), territorio: tipo === 'territorio' };
   mudou.push({ dia: 'Tipo: Desafio do Dia', territorio: 'Tipo: Território Contestado', chefe: 'Tipo: Evento de Chefão', modo: 'Tipo: partida normal' }[tipo]);
   if (l.modo_base !== undefined && (tipo === 'dia' || tipo === 'chefe' || tipo === 'territorio')) {
     const b = l.modo_base ? MODOS.find((m) => m.id === l.modo_base && m.id !== 'desafio' && m.id !== 'chefe') : null;
@@ -150,7 +174,8 @@ export function aplicarLeitura(d0: Desafio, l: LeituraPrint): { d: Desafio; mudo
   if (l.dificuldade && ['easy', 'medium', 'hard', 'impoppable'].includes(l.dificuldade)) d.dificuldade = l.dificuldade;
   if (d.regras_modo === 'impoppable') d.dificuldade = 'impoppable'; // Inestourável tem preços próprios (o jogo diz "Difícil")
   mudou.push(`Dificuldade: ${{ easy: 'Fácil', medium: 'Médio', hard: 'Difícil', impoppable: 'Inestourável' }[d.dificuldade]}`);
-  const mm = n(l.max_macacos, 1, 500); if (mm !== null) { d.max_macacos = mm; mudou.push(`Máximo de macacos: ${mm}`); }
+  const mm = l.max_macacos === null || l.max_macacos === undefined ? null : n(l.max_macacos, 1, 500);
+  if (l.max_macacos !== undefined) { d.max_macacos = mm; if (mm !== null) mudou.push(`Máximo de macacos: ${mm}`); }
   const din = n(l.dinheiro_inicial, 0, 1e8); if (din !== null) { d.dinheiro_inicial = din; mudou.push(`Dinheiro inicial: $${din.toLocaleString('pt-BR')}`); }
   const vid = n(l.vidas, 1, 1e5); if (vid !== null) { d.vidas = vid; mudou.push(`Vidas: ${vid}`); }
   const ri = n(l.rodada_inicial, 1, 140), rf = n(l.rodada_final, 1, 140);
@@ -160,7 +185,7 @@ export function aplicarLeitura(d0: Desafio, l: LeituraPrint): { d: Desafio; mudo
   if (l.macacos === 'todos') {
     for (const id of Object.keys(d.macacos)) d.macacos[id] = { liberado: true, tier_max: [5, 5, 5], limite: null };
     mudou.push('Macacos: todos, sem limite');
-  } else if (Array.isArray(l.macacos) && l.macacos.length) {
+  } else if (Array.isArray(l.macacos)) {
     for (const id of Object.keys(d.macacos)) d.macacos[id] = { ...d.macacos[id], liberado: false };
     const ok: string[] = [];
     for (const x of l.macacos) {
@@ -177,26 +202,34 @@ export function aplicarLeitura(d0: Desafio, l: LeituraPrint): { d: Desafio; mudo
   if (l.herois) mudou.push(`Heróis: ${l.herois === 'todos' ? 'qualquer um' : d.herois.length ? d.herois.map((id) => HEROIS.find((h) => h.id === id)!.nome.pt).join(', ') : 'nenhum'}`);
   const md = d.modificadores;
   for (const [k, v] of Object.entries(l.modificadores ?? {})) {
-    if (k === 'custo_remover_pct') { if (v === 'desabilitado') { md.custo_remover_pct = null; mudou.push('Custo de remover: desabilitado'); } else if (n(v, 1, 1e5) !== null) md.custo_remover_pct = n(v, 1, 1e5); continue; }
+    if (k === 'custo_remover_pct') {
+      if (v === 'desabilitado') { md.custo_remover_pct = null; mudou.push('Custo de remover: desabilitado'); }
+      else if (v === null) md.custo_remover_pct = 100;
+      else { const x = n(v, 1, 1e5); if (x !== null) md.custo_remover_pct = x; }
+      continue;
+    }
+    if (!(k in md)) continue;
+    if (v === null) { (md as Record<string, unknown>)[k] = 100; continue; }
     const x = n(v, 1, 1e5);
-    if (x !== null && k in md) { (md as Record<string, unknown>)[k] = x; if (x !== 100) mudou.push(`${NOME_MOD[k] ?? k.replace(/_pct$/, '').replace(/_/g, ' ')}: ${x.toLocaleString('pt-BR')}%`); }
+    if (x !== null) { (md as Record<string, unknown>)[k] = x; if (x !== 100) mudou.push(`${NOME_MOD[k] ?? k.replace(/_pct$/, '').replace(/_/g, ' ')}: ${x.toLocaleString('pt-BR')}%`); }
   }
   const rg = l.regras ?? {};
   const regra = (v: boolean | undefined, f: (b: boolean) => void, texto: (b: boolean) => string) => { if (typeof v === 'boolean') { f(v); mudou.push(texto(v)); } };
-  regra(rg.conhecimento_simio, (b) => { md.monkey_knowledge = b ? 'todos' : 'nenhum'; }, (b) => (b ? 'Conhecimento Símio liberado' : 'Conhecimento Símio desabilitado'));
+  regra(rg.conhecimento_simio, (b) => { md.monkey_knowledge = b ? (md.monkey_knowledge === 'nenhum' ? 'todos' : md.monkey_knowledge) : 'nenhum'; }, (b) => (b ? 'Conhecimento Símio liberado' : 'Conhecimento Símio desabilitado'));
   regra(rg.poderes, (b) => { md.poderes = b; }, (b) => (b ? 'Poderes liberados' : 'Poderes desabilitados'));
   regra(rg.vender, (b) => { md.vender = b; }, (b) => (b ? 'Venda liberada' : 'Venda desabilitada'));
   regra(rg.continuar, (b) => { md.sem_continuar = !b; }, (b) => (b ? 'Pode continuar' : 'Sem continuações'));
-  regra(rg.dinheiro_dobrado, (b) => { md.dinheiro_dobro = b; }, (b) => (b ? 'Dinheiro dobrado' : 'Dinheiro dobrado desabilitado'));
+  regra(rg.dinheiro_dobrado, (b) => { md.dinheiro_dobro = donoTemDinheiroDobrado(md.dinheiro_dobro) && b; }, () => (md.dinheiro_dobro ? 'Dinheiro dobrado' : 'Dinheiro dobrado desabilitado'));
   regra(rg.via_rapida, (b) => { md.via_rapida = b; }, (b) => (b ? 'Via rápida' : 'Via rápida desabilitada'));
   regra(rg.recompensa_100, (b) => { md.sem_recompensa_100 = !b; }, (b) => (b ? 'Recompensa na 100' : 'Sem recompensa na rodada 100'));
   regra(rg.nenhuma_vida_perdida, (b) => { md.nenhuma_vida_perdida = b; }, (b) => (b ? 'Nenhuma vida perdida' : 'Pode perder vidas'));
   // só aparece na lista quando liga (desligado é o normal)
   if (typeof rg.todos_camo === 'boolean') { md.todos_camo = rg.todos_camo; if (rg.todos_camo) mudou.push('Todos são camuflados'); }
   if (typeof rg.todos_regen === 'boolean') { md.todos_regen = rg.todos_regen; if (rg.todos_regen) mudou.push('Todos são regeneradores'); }
-  const le = n(rg.limite_excelencia, 1, 100); if (le !== null) { md.limite_excelencia = le; mudou.push(`Limite de excelência: ${le}`); }
-  if (l.pontuacao && ['nenhuma', 'menos_dinheiro', 'menos_niveis', 'menos_tempo'].includes(l.pontuacao)) { d.pontuacao = l.pontuacao; mudou.push(`Pontuação: ${l.pontuacao.replace('_', ' ')}`); }
+  const le = rg.limite_excelencia === null || rg.limite_excelencia === undefined ? null : n(rg.limite_excelencia, 1, 100);
+  if (rg.limite_excelencia !== undefined) { md.limite_excelencia = le; if (le !== null) mudou.push(`Limite de excelência: ${le}`); }
+  if (l.pontuacao !== undefined && ['nenhuma', 'menos_dinheiro', 'menos_niveis', 'menos_tempo'].includes(l.pontuacao)) { d.pontuacao = l.pontuacao; mudou.push(`Pontuação: ${l.pontuacao.replace('_', ' ')}`); }
   if (l.recorde !== undefined) d.recorde = n(l.recorde, 0, 1e9);
-  if (l.reliquias) d.reliquias = String(l.reliquias).slice(0, 300);
+  if (l.reliquias !== undefined) d.reliquias = String(l.reliquias).slice(0, 300);
   return { d, mudou };
 }
